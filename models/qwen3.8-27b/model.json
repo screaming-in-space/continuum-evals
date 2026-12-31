@@ -1,0 +1,136 @@
+{
+  "model": "qwen3.8-27b",
+  "id": "qwen3.8-27b",
+  "virtualModels": [],
+  "makersRepository": "Qwen/Qwen3.8-27B",
+  "name": "Qwen3.8 27B",
+  "developer": "Qwen",
+  "family": "Qwen3.8",
+  "weights": "unsloth/Qwen3.8-27B-GGUF",
+  "quantization": "UD-Q4_K_S",
+  "kind": "stock",
+  "evidence": "its header names it \"Qwen3.8-27B\" and records its base as \"Qwen3.8 27B\" by Qwen, the same name; quantised by Unsloth, Unsloth's dynamic kind",
+  "files": [
+    {
+      "file": "Qwen3.8-27B-UD-Q4_K_S.gguf",
+      "bytes": 15358213024,
+      "sha256": "75bc9c8adba2842e72f0ab5201aaa07133c5010b566305c09187fcbdcd364017"
+    }
+  ],
+  "trainedContextLength": 262144,
+  "makersSamplers": {
+    "temp": 1,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "loadFields": {
+    "llm.load.contextLength": "16384",
+    "llm.load.numParallelSessions": "1",
+    "llm.load.llama.flashAttention": "true",
+    "llm.load.llama.keepModelInMemory": "true",
+    "llm.load.offloadKVCacheToGpu": "true",
+    "llm.load.seed": "{\"checked\":true,\"value\":42}",
+    "llm.load.llama.kCacheQuantizationType": "{\"checked\":true,\"value\":\"q8_0\"}",
+    "llm.load.llama.vCacheQuantizationType": "{\"checked\":true,\"value\":\"q8_0\"}",
+    "llm.load.llama.speculativeDecoding.draftMtp": "true"
+  },
+  "load": {
+    "model": "qwen3.8-27b",
+    "floor": 110,
+    "set": {
+      "llm.load.llama.speculativeDecoding.draftMtp": "true"
+    },
+    "guide": {
+      "thinking": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1
+      },
+      "notThinking": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1
+      },
+      "structured": null,
+      "source": "unsloth.ai/docs/models/qwen3.8",
+      "readOn": "2026-12-30",
+      "leftOut": "its presence penalty of 1.5 when not thinking, which Continuum can't send yet and which works against quoting word for word"
+    }
+  },
+  "thinking": {
+    "control": "switchable",
+    "requestedId": "qwen3.8-27b",
+    "engine": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+    "measuredAt": "2026-12-30T21:15:12.4023513Z",
+    "observations": [
+      {
+        "asked": "none",
+        "reasoned": false,
+        "reasoningTokens": 0,
+        "error": null
+      },
+      {
+        "asked": null,
+        "reasoned": true,
+        "reasoningTokens": 59,
+        "error": null
+      },
+      {
+        "asked": "high",
+        "reasoned": true,
+        "reasoningTokens": 59,
+        "error": null
+      }
+    ]
+  },
+  "tokensPerCharacter": 0.2744,
+  "paces": [
+    {
+      "configuration": "no-thinking",
+      "prompt": "ff360a4c4a6d22c5a4f8f18b874cb4741598f685e9c90ed9aee20c9fec69e624",
+      "seconds": 0.35,
+      "outputTokens": 51,
+      "cutOff": false
+    },
+    {
+      "configuration": "no-thinking",
+      "prompt": "4935706bd7756a275ffd76b33fb0bcd6898195c3b7c5bddd3e0c0f6d8d8e91f2",
+      "seconds": 4.93,
+      "outputTokens": 751,
+      "cutOff": false
+    },
+    {
+      "configuration": "no-thinking",
+      "prompt": "97401c31b877c2313c1eef255421cea0a8354157789352902d00674ef4890490",
+      "seconds": 1.44,
+      "outputTokens": 61,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "ff360a4c4a6d22c5a4f8f18b874cb4741598f685e9c90ed9aee20c9fec69e624",
+      "seconds": 0.64,
+      "outputTokens": 80,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "4935706bd7756a275ffd76b33fb0bcd6898195c3b7c5bddd3e0c0f6d8d8e91f2",
+      "seconds": 21.95,
+      "outputTokens": 4324,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "97401c31b877c2313c1eef255421cea0a8354157789352902d00674ef4890490",
+      "seconds": 4.52,
+      "outputTokens": 612,
+      "cutOff": false
+    }
+  ],
+  "describedAt": "2026-12-30T21:19:46.4870626Z"
+}

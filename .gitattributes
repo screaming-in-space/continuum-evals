@@ -1,0 +1,9 @@
+# Kept byte for byte. A result holds the SHA-256 of the rows beside it, and a prompt is the exact text a model was sent,
+# so converting line endings would break both.
+* -text
+
+# Written by the tool, so GitHub folds them in a diff.
+artifacts/** linguist-generated=true
+results/** linguist-generated=true
+runs/** linguist-generated=true
+models/**/*.json linguist-generated=true

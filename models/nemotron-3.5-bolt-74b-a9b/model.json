@@ -1,0 +1,131 @@
+{
+  "model": "nemotron-3.5-bolt-74b-a9b",
+  "id": "nvidia-nemotron-3.5-bolt-74b-a9b",
+  "virtualModels": [],
+  "makersRepository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16",
+  "name": "NVIDIA Nemotron 3.5 Bolt 74B A9B BF16",
+  "developer": "Nvidia",
+  "family": "Nemotron",
+  "weights": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF",
+  "quantization": "UD-IQ2_XXS",
+  "kind": "stock",
+  "evidence": "its header names it \"NVIDIA-Nemotron-3.5-Bolt-74B-A9B\" and records its base as \"NVIDIA Nemotron 3.5 Bolt 74B A9B BF16\" by Nvidia, the same name; no quantiser recorded, published by unsloth, Unsloth's dynamic kind",
+  "files": [
+    {
+      "file": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-IQ2_XXS.gguf",
+      "bytes": 22018255872,
+      "sha256": "ca066649ee6707dab84aebaeff6455905d91c49dde21d174dad0d232da765cf5"
+    }
+  ],
+  "trainedContextLength": 262144,
+  "makersSamplers": {
+    "temp": 1,
+    "top_p": 0.95
+  },
+  "loadFields": {
+    "llm.load.contextLength": "16384",
+    "llm.load.numParallelSessions": "1",
+    "llm.load.llama.flashAttention": "true",
+    "llm.load.llama.keepModelInMemory": "true",
+    "llm.load.offloadKVCacheToGpu": "true",
+    "llm.load.seed": "{\"checked\":true,\"value\":42}",
+    "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+    "llm.load.speculativeDecoding.draftModel": "\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\""
+  },
+  "load": {
+    "model": "nemotron-3.5-bolt-74b-a9b",
+    "floor": 190,
+    "set": {
+      "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+      "llm.load.speculativeDecoding.draftModel": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf"
+    },
+    "guide": {
+      "thinking": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "repeat_penalty": 1
+      },
+      "notThinking": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "repeat_penalty": 1
+      },
+      "structured": null,
+      "source": "NVIDIA's model card and unsloth.ai/docs/models/nemotron-3.5-bolt",
+      "readOn": "2026-12-31",
+      "leftOut": "its medium thinking effort, which LM Studio drops for its weights"
+    }
+  },
+  "thinking": {
+    "control": "switchable",
+    "requestedId": "nvidia-nemotron-3.5-bolt-74b-a9b",
+    "engine": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+    "measuredAt": "2026-12-31T01:05:34.2119785Z",
+    "observations": [
+      {
+        "asked": "none",
+        "reasoned": false,
+        "reasoningTokens": 0,
+        "error": null
+      },
+      {
+        "asked": null,
+        "reasoned": true,
+        "reasoningTokens": 72,
+        "error": null
+      },
+      {
+        "asked": "high",
+        "reasoned": true,
+        "reasoningTokens": 72,
+        "error": null
+      }
+    ]
+  },
+  "tokensPerCharacter": 0.2902,
+  "paces": [
+    {
+      "configuration": "no-thinking",
+      "prompt": "ff360a4c4a6d22c5a4f8f18b874cb4741598f685e9c90ed9aee20c9fec69e624",
+      "seconds": 0.29,
+      "outputTokens": 51,
+      "cutOff": false
+    },
+    {
+      "configuration": "no-thinking",
+      "prompt": "4935706bd7756a275ffd76b33fb0bcd6898195c3b7c5bddd3e0c0f6d8d8e91f2",
+      "seconds": 4.16,
+      "outputTokens": 805,
+      "cutOff": false
+    },
+    {
+      "configuration": "no-thinking",
+      "prompt": "97401c31b877c2313c1eef255421cea0a8354157789352902d00674ef4890490",
+      "seconds": 1.63,
+      "outputTokens": 64,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "ff360a4c4a6d22c5a4f8f18b874cb4741598f685e9c90ed9aee20c9fec69e624",
+      "seconds": 0.72,
+      "outputTokens": 149,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "4935706bd7756a275ffd76b33fb0bcd6898195c3b7c5bddd3e0c0f6d8d8e91f2",
+      "seconds": 5.67,
+      "outputTokens": 1100,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "97401c31b877c2313c1eef255421cea0a8354157789352902d00674ef4890490",
+      "seconds": 2.43,
+      "outputTokens": 581,
+      "cutOff": false
+    }
+  ],
+  "describedAt": "2026-12-31T01:05:53.3675641Z"
+}

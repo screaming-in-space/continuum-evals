@@ -1,0 +1,157 @@
+{
+  "model": "qwen4-35b-a3b",
+  "id": "qwen4-35b-a3b",
+  "virtualModels": [
+    {
+      "id": "continuum/qwen4-35b-a3b-effort",
+      "wraps": [
+        "unsloth/qwen4-35b-a3b-gguf"
+      ],
+      "fields": [
+        "reasoningEffort (off, low, high, xhigh; default high)"
+      ],
+      "settings": [
+        "llm.load.llama.keepModelInMemory=false",
+        "llm.load.llama.speculativeDecoding.draftMtp=true",
+        "llm.load.llama.flashAttention=true"
+      ],
+      "roles": [],
+      "problem": null
+    }
+  ],
+  "makersRepository": "Qwen/Qwen4-35B-A3B",
+  "name": "Qwen4 35B-A3B",
+  "developer": "Qwen",
+  "family": "Qwen4",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF",
+  "quantization": "UD-Q4_K_S",
+  "kind": "baseNotRecorded",
+  "evidence": "its header records no base model; its header names it \"Qwen4-35B-A3B\", its repository is unsloth/Qwen4-35B-A3B and its file Qwen4-35B-A3B-UD-Q4_K_S-00001-of-00002.gguf; tags unsloth; quantised by Unsloth, Unsloth's dynamic kind",
+  "files": [
+    {
+      "file": "Qwen4-35B-A3B-UD-Q4_K_S-00001-of-00002.gguf",
+      "bytes": 22655508576,
+      "sha256": "abc32169ddeeec56f2a246a9372d2456ffe03073b5ef0fd901a9f38fe77f3080"
+    },
+    {
+      "file": "Qwen4-35B-A3B-UD-Q4_K_S-00002-of-00002.gguf",
+      "bytes": 11520258240,
+      "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+    }
+  ],
+  "trainedContextLength": 1048576,
+  "makersSamplers": {
+    "temp": 1,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "loadFields": {
+    "llm.load.contextLength": "16384",
+    "llm.load.numParallelSessions": "1",
+    "llm.load.llama.flashAttention": "true",
+    "llm.load.offloadKVCacheToGpu": "true",
+    "llm.load.seed": "{\"checked\":true,\"value\":42}",
+    "llm.load.llama.keepModelInMemory": "false",
+    "llm.load.llama.speculativeDecoding.draftMtp": "true"
+  },
+  "load": {
+    "model": "qwen4-35b-a3b",
+    "floor": 220,
+    "set": {
+      "llm.load.llama.keepModelInMemory": "false",
+      "llm.load.llama.speculativeDecoding.draftMtp": "true"
+    },
+    "guide": {
+      "thinking": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1
+      },
+      "notThinking": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1
+      },
+      "structured": null,
+      "source": "unsloth.ai/docs/models/qwen4",
+      "readOn": "2026-12-30",
+      "leftOut": "its presence penalty of 1.5 when not thinking, which Continuum can't send yet and which works against quoting word for word"
+    }
+  },
+  "thinking": {
+    "control": "switchable",
+    "requestedId": "qwen4-35b-a3b",
+    "engine": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+    "measuredAt": "2026-12-30T21:17:47.9010998Z",
+    "observations": [
+      {
+        "asked": "none",
+        "reasoned": false,
+        "reasoningTokens": 0,
+        "error": null
+      },
+      {
+        "asked": null,
+        "reasoned": true,
+        "reasoningTokens": 38,
+        "error": null
+      },
+      {
+        "asked": "high",
+        "reasoned": true,
+        "reasoningTokens": 38,
+        "error": null
+      }
+    ]
+  },
+  "tokensPerCharacter": 0.2747,
+  "paces": [
+    {
+      "configuration": "no-thinking",
+      "prompt": "ff360a4c4a6d22c5a4f8f18b874cb4741598f685e9c90ed9aee20c9fec69e624",
+      "seconds": 0.27,
+      "outputTokens": 51,
+      "cutOff": false
+    },
+    {
+      "configuration": "no-thinking",
+      "prompt": "4935706bd7756a275ffd76b33fb0bcd6898195c3b7c5bddd3e0c0f6d8d8e91f2",
+      "seconds": 2.81,
+      "outputTokens": 676,
+      "cutOff": false
+    },
+    {
+      "configuration": "no-thinking",
+      "prompt": "97401c31b877c2313c1eef255421cea0a8354157789352902d00674ef4890490",
+      "seconds": 1.21,
+      "outputTokens": 106,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "ff360a4c4a6d22c5a4f8f18b874cb4741598f685e9c90ed9aee20c9fec69e624",
+      "seconds": 0.27,
+      "outputTokens": 73,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "4935706bd7756a275ffd76b33fb0bcd6898195c3b7c5bddd3e0c0f6d8d8e91f2",
+      "seconds": 6.39,
+      "outputTokens": 1572,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "97401c31b877c2313c1eef255421cea0a8354157789352902d00674ef4890490",
+      "seconds": 1.29,
+      "outputTokens": 239,
+      "cutOff": false
+    }
+  ],
+  "describedAt": "2026-12-30T21:19:46.4915364Z"
+}

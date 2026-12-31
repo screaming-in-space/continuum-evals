@@ -1,0 +1,104 @@
+{
+  "model": "flint-v1.1",
+  "id": "flint-v1.1",
+  "virtualModels": [],
+  "makersRepository": "RecursiveSI/flint-v1.1",
+  "name": "Flint 1.1",
+  "developer": "Recursive",
+  "family": "Flint",
+  "weights": "unsloth/flint-v1.1-GGUF",
+  "quantization": "UD-Q4_K_XL",
+  "kind": "baseNotRecorded",
+  "evidence": "its header records no base model; its header names it \"Flint v1.1\", its repository is unsloth/flint-v1.1 and its file flint-v1.1-UD-Q4_K_XL.gguf; tags unsloth, text-generation; no quantiser recorded, published by unsloth, Unsloth's dynamic kind",
+  "files": [
+    {
+      "file": "flint-v1.1-UD-Q4_K_XL.gguf",
+      "bytes": 25105479424,
+      "sha256": "22053cd4ac82aeb5b2cef4254e0d729635e0e9741796633788fbb9a06e577d59"
+    }
+  ],
+  "trainedContextLength": 262144,
+  "makersSamplers": {
+    "temp": 1,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "loadFields": {
+    "llm.load.contextLength": "16384",
+    "llm.load.numParallelSessions": "1",
+    "llm.load.llama.flashAttention": "true",
+    "llm.load.llama.keepModelInMemory": "true",
+    "llm.load.offloadKVCacheToGpu": "true",
+    "llm.load.seed": "{\"checked\":true,\"value\":42}"
+  },
+  "load": {
+    "model": "flint-v1.1",
+    "floor": 100,
+    "set": null,
+    "guide": {
+      "thinking": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1
+      },
+      "notThinking": null,
+      "structured": null,
+      "source": "unsloth.ai/docs/models/flint",
+      "readOn": "2026-12-30",
+      "leftOut": null
+    }
+  },
+  "thinking": {
+    "control": "always",
+    "requestedId": "flint-v1.1",
+    "engine": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+    "measuredAt": "2026-12-30T21:12:51.611812Z",
+    "observations": [
+      {
+        "asked": "none",
+        "reasoned": true,
+        "reasoningTokens": 59,
+        "error": null
+      },
+      {
+        "asked": null,
+        "reasoned": true,
+        "reasoningTokens": 55,
+        "error": null
+      },
+      {
+        "asked": "high",
+        "reasoned": true,
+        "reasoningTokens": 55,
+        "error": null
+      }
+    ]
+  },
+  "tokensPerCharacter": 0.257,
+  "paces": [
+    {
+      "configuration": "thinking",
+      "prompt": "ff360a4c4a6d22c5a4f8f18b874cb4741598f685e9c90ed9aee20c9fec69e624",
+      "seconds": 0.31,
+      "outputTokens": 74,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "4935706bd7756a275ffd76b33fb0bcd6898195c3b7c5bddd3e0c0f6d8d8e91f2",
+      "seconds": 16.63,
+      "outputTokens": 4511,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "97401c31b877c2313c1eef255421cea0a8354157789352902d00674ef4890490",
+      "seconds": 3,
+      "outputTokens": 695,
+      "cutOff": false
+    }
+  ],
+  "describedAt": "2026-12-30T21:19:46.4817966Z"
+}

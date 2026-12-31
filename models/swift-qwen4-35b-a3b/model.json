@@ -1,0 +1,151 @@
+{
+  "model": "swift-qwen4-35b-a3b",
+  "id": "swift-qwen4-35b-a3b",
+  "virtualModels": [
+    {
+      "id": "continuum/swift-qwen4-35b-a3b-effort",
+      "wraps": [
+        "ukisai/swift-qwen4-35b-a3b-gguf"
+      ],
+      "fields": [
+        "reasoningEffort (off, low, high, xhigh; default xhigh)"
+      ],
+      "settings": [
+        "llm.load.llama.keepModelInMemory=false",
+        "llm.load.llama.speculativeDecoding.draftMtp=true",
+        "llm.load.llama.flashAttention=true"
+      ],
+      "roles": [],
+      "problem": null
+    }
+  ],
+  "makersRepository": "ukisai/Swift-Qwen4-35B-A3B",
+  "name": "Swift Qwen4 35B-A3B",
+  "developer": "UkisAI",
+  "family": "Qwen4",
+  "weights": "ukisai/Swift-Qwen4-35B-A3B-GGUF",
+  "quantization": "Q4_K_S",
+  "kind": "baseNotRecorded",
+  "evidence": "its header records no base model; its header names it \"Src\", its repository is ukisai/Swift-Qwen4-35B-A3B and its file Swift-Qwen4-35B-A3B-Q4_K_S-00001-of-00002.gguf; tags image-text-to-text; no quantiser recorded, published by ukisai",
+  "files": [
+    {
+      "file": "Swift-Qwen4-35B-A3B-Q4_K_S-00001-of-00002.gguf",
+      "bytes": 22655508448,
+      "sha256": "c9faa11481a62cc888bd97ec2684aca68dc09f4b5786f83cd2d3f4820d9139fa"
+    },
+    {
+      "file": "Swift-Qwen4-35B-A3B-Q4_K_S-00002-of-00002.gguf",
+      "bytes": 11520258240,
+      "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+    }
+  ],
+  "trainedContextLength": 1048576,
+  "makersSamplers": {
+    "temp": 1,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "loadFields": {
+    "llm.load.contextLength": "16384",
+    "llm.load.numParallelSessions": "1",
+    "llm.load.llama.flashAttention": "true",
+    "llm.load.offloadKVCacheToGpu": "true",
+    "llm.load.seed": "{\"checked\":true,\"value\":42}",
+    "llm.load.llama.keepModelInMemory": "false",
+    "llm.load.llama.speculativeDecoding.draftMtp": "true"
+  },
+  "load": {
+    "model": "swift-qwen4-35b-a3b",
+    "floor": 220,
+    "set": {
+      "llm.load.llama.keepModelInMemory": "false",
+      "llm.load.llama.speculativeDecoding.draftMtp": "true"
+    },
+    "guide": {
+      "thinking": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1
+      },
+      "notThinking": null,
+      "structured": null,
+      "source": "UkisAI's model card, which gives none for not thinking",
+      "readOn": "2026-12-30",
+      "leftOut": null
+    }
+  },
+  "thinking": {
+    "control": "switchable",
+    "requestedId": "swift-qwen4-35b-a3b",
+    "engine": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+    "measuredAt": "2026-12-30T21:18:46.0857612Z",
+    "observations": [
+      {
+        "asked": "none",
+        "reasoned": false,
+        "reasoningTokens": 0,
+        "error": null
+      },
+      {
+        "asked": null,
+        "reasoned": true,
+        "reasoningTokens": 38,
+        "error": null
+      },
+      {
+        "asked": "high",
+        "reasoned": true,
+        "reasoningTokens": 38,
+        "error": null
+      }
+    ]
+  },
+  "tokensPerCharacter": 0.2747,
+  "paces": [
+    {
+      "configuration": "no-thinking",
+      "prompt": "ff360a4c4a6d22c5a4f8f18b874cb4741598f685e9c90ed9aee20c9fec69e624",
+      "seconds": 0.23,
+      "outputTokens": 51,
+      "cutOff": false
+    },
+    {
+      "configuration": "no-thinking",
+      "prompt": "4935706bd7756a275ffd76b33fb0bcd6898195c3b7c5bddd3e0c0f6d8d8e91f2",
+      "seconds": 3.09,
+      "outputTokens": 731,
+      "cutOff": false
+    },
+    {
+      "configuration": "no-thinking",
+      "prompt": "97401c31b877c2313c1eef255421cea0a8354157789352902d00674ef4890490",
+      "seconds": 1.15,
+      "outputTokens": 97,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "ff360a4c4a6d22c5a4f8f18b874cb4741598f685e9c90ed9aee20c9fec69e624",
+      "seconds": 0.26,
+      "outputTokens": 73,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "4935706bd7756a275ffd76b33fb0bcd6898195c3b7c5bddd3e0c0f6d8d8e91f2",
+      "seconds": 5.66,
+      "outputTokens": 1316,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "97401c31b877c2313c1eef255421cea0a8354157789352902d00674ef4890490",
+      "seconds": 1.45,
+      "outputTokens": 275,
+      "cutOff": false
+    }
+  ],
+  "describedAt": "2026-12-30T21:19:46.4937204Z"
+}

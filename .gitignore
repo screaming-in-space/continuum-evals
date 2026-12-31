@@ -1,0 +1,14 @@
+# A build of the engine, pinned per run. BUILD.txt inside says which commit; /model-eval rebuilds it.
+.tools/
+
+# This machine's cache of model file hashes, by local path. Each model's hash is in its model.json too.
+artifacts/model-hashes.json
+
+# The coding challenge's hidden cases, 84 MB a run and the same every time: the engine's cases.mjs writes them from a fixed seed.
+runs/*/cases/
+
+# Where the coding challenge compiles and runs the programs it was given. The programs themselves are kept.
+runs/*/work/
+
+# This machine's own Claude Code settings.
+.claude/settings.local.json

@@ -1,0 +1,132 @@
+{
+  "model": "nemotron-3.5-lightning-30b-a3b",
+  "id": "nvidia-nemotron-3.5-lightning-30b-a3b",
+  "virtualModels": [],
+  "makersRepository": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+  "name": "Nemotron 3.5 Lightning 30B-A3B",
+  "developer": "NVIDIA",
+  "family": "Nemotron",
+  "weights": "unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+  "quantization": "UD-Q4_K_S",
+  "kind": "baseNotRecorded",
+  "evidence": "its header records no base model; its header names it \"Nvidia-Nemotron-3.5-Lightning-30B-A3B\", its repository is unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B and its file NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_S.gguf; tags nvidia, pytorch, nemotron-3.5, text-generation; quantised by Unsloth, Unsloth's dynamic kind",
+  "files": [
+    {
+      "file": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_S.gguf",
+      "bytes": 24468027456,
+      "sha256": "98f35cfb211ee7e777f3d2625ba78931b1df870395b175ec98d775caf15705c6"
+    }
+  ],
+  "trainedContextLength": 1048576,
+  "makersSamplers": {
+    "temp": 1,
+    "top_p": 0.95
+  },
+  "loadFields": {
+    "llm.load.contextLength": "16384",
+    "llm.load.numParallelSessions": "1",
+    "llm.load.llama.flashAttention": "false",
+    "llm.load.llama.keepModelInMemory": "true",
+    "llm.load.offloadKVCacheToGpu": "true",
+    "llm.load.seed": "{\"checked\":true,\"value\":42}",
+    "llm.load.llama.speculativeDecoding.draftMtp": "true"
+  },
+  "load": {
+    "model": "nemotron-3.5-lightning-30b-a3b",
+    "floor": 340,
+    "set": {
+      "llm.load.llama.speculativeDecoding.draftMtp": "true"
+    },
+    "guide": {
+      "thinking": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 0,
+        "min_p": 0.01,
+        "repeat_penalty": 1
+      },
+      "notThinking": {
+        "temperature": 0.2,
+        "top_k": 0,
+        "min_p": 0.01,
+        "repeat_penalty": 1
+      },
+      "structured": null,
+      "source": "unsloth.ai/docs/models/nemotron-3.5",
+      "readOn": "2026-12-30",
+      "leftOut": null
+    }
+  },
+  "thinking": {
+    "control": "switchable",
+    "requestedId": "nvidia-nemotron-3.5-lightning-30b-a3b",
+    "engine": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+    "measuredAt": "2026-12-30T21:14:24.6702197Z",
+    "observations": [
+      {
+        "asked": "none",
+        "reasoned": false,
+        "reasoningTokens": 0,
+        "error": null
+      },
+      {
+        "asked": null,
+        "reasoned": true,
+        "reasoningTokens": 238,
+        "error": null
+      },
+      {
+        "asked": "high",
+        "reasoned": true,
+        "reasoningTokens": 238,
+        "error": null
+      }
+    ]
+  },
+  "tokensPerCharacter": 0.2902,
+  "paces": [
+    {
+      "configuration": "no-thinking",
+      "prompt": "ff360a4c4a6d22c5a4f8f18b874cb4741598f685e9c90ed9aee20c9fec69e624",
+      "seconds": 0.15,
+      "outputTokens": 51,
+      "cutOff": false
+    },
+    {
+      "configuration": "no-thinking",
+      "prompt": "4935706bd7756a275ffd76b33fb0bcd6898195c3b7c5bddd3e0c0f6d8d8e91f2",
+      "seconds": 3.05,
+      "outputTokens": 969,
+      "cutOff": false
+    },
+    {
+      "configuration": "no-thinking",
+      "prompt": "97401c31b877c2313c1eef255421cea0a8354157789352902d00674ef4890490",
+      "seconds": 0.68,
+      "outputTokens": 71,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "ff360a4c4a6d22c5a4f8f18b874cb4741598f685e9c90ed9aee20c9fec69e624",
+      "seconds": 1.15,
+      "outputTokens": 467,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "4935706bd7756a275ffd76b33fb0bcd6898195c3b7c5bddd3e0c0f6d8d8e91f2",
+      "seconds": 5.35,
+      "outputTokens": 1697,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "97401c31b877c2313c1eef255421cea0a8354157789352902d00674ef4890490",
+      "seconds": 3.8,
+      "outputTokens": 1473,
+      "cutOff": false
+    }
+  ],
+  "describedAt": "2026-12-30T21:19:46.4853319Z"
+}

@@ -1,0 +1,131 @@
+{
+  "model": "gemma-4-26b-a4b-it",
+  "id": "gemma-4-26b-a4b-it",
+  "virtualModels": [],
+  "makersRepository": "google/gemma-4-26B-A4B-it",
+  "name": "Gemma 4 26B-A4B",
+  "developer": "Google",
+  "family": "Gemma",
+  "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+  "quantization": "UD-Q4_K_S",
+  "kind": "instructionTuned",
+  "evidence": "its header names it \"Gemma-4-26B-A4B-It\" and records its base as \"Gemma 4 26B A4B It\" by Google: the maker's instruction-tuned release; quantised by Unsloth, Unsloth's dynamic kind",
+  "files": [
+    {
+      "file": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+      "bytes": 16487610080,
+      "sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b"
+    }
+  ],
+  "trainedContextLength": 262144,
+  "makersSamplers": {
+    "temp": 1,
+    "top_k": 64,
+    "top_p": 0.95
+  },
+  "loadFields": {
+    "llm.load.contextLength": "40960",
+    "llm.load.numParallelSessions": "1",
+    "llm.load.llama.flashAttention": "true",
+    "llm.load.llama.keepModelInMemory": "true",
+    "llm.load.offloadKVCacheToGpu": "true",
+    "llm.load.seed": "{\"checked\":true,\"value\":42}"
+  },
+  "load": {
+    "model": "gemma-4-26b-a4b-it",
+    "floor": 80,
+    "set": null,
+    "guide": {
+      "thinking": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 64,
+        "min_p": 0,
+        "repeat_penalty": 1
+      },
+      "notThinking": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 64,
+        "min_p": 0,
+        "repeat_penalty": 1
+      },
+      "structured": null,
+      "source": "unsloth.ai/docs/models/gemma-4",
+      "readOn": "2026-12-30",
+      "leftOut": null
+    }
+  },
+  "thinking": {
+    "control": "switchable",
+    "requestedId": "gemma-4-26b-a4b-it",
+    "engine": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+    "measuredAt": "2026-12-30T21:13:39.6913697Z",
+    "observations": [
+      {
+        "asked": "none",
+        "reasoned": false,
+        "reasoningTokens": 0,
+        "error": null
+      },
+      {
+        "asked": null,
+        "reasoned": true,
+        "reasoningTokens": 105,
+        "error": null
+      },
+      {
+        "asked": "high",
+        "reasoned": true,
+        "reasoningTokens": 114,
+        "error": null
+      }
+    ]
+  },
+  "tokensPerCharacter": 0.2871,
+  "paces": [
+    {
+      "configuration": "no-thinking",
+      "prompt": "ff360a4c4a6d22c5a4f8f18b874cb4741598f685e9c90ed9aee20c9fec69e624",
+      "seconds": 0.25,
+      "outputTokens": 51,
+      "cutOff": false
+    },
+    {
+      "configuration": "no-thinking",
+      "prompt": "4935706bd7756a275ffd76b33fb0bcd6898195c3b7c5bddd3e0c0f6d8d8e91f2",
+      "seconds": 2.89,
+      "outputTokens": 712,
+      "cutOff": false
+    },
+    {
+      "configuration": "no-thinking",
+      "prompt": "97401c31b877c2313c1eef255421cea0a8354157789352902d00674ef4890490",
+      "seconds": 0.66,
+      "outputTokens": 59,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "ff360a4c4a6d22c5a4f8f18b874cb4741598f685e9c90ed9aee20c9fec69e624",
+      "seconds": 1.3,
+      "outputTokens": 310,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "4935706bd7756a275ffd76b33fb0bcd6898195c3b7c5bddd3e0c0f6d8d8e91f2",
+      "seconds": 6.68,
+      "outputTokens": 1664,
+      "cutOff": false
+    },
+    {
+      "configuration": "thinking",
+      "prompt": "97401c31b877c2313c1eef255421cea0a8354157789352902d00674ef4890490",
+      "seconds": 6.67,
+      "outputTokens": 1530,
+      "cutOff": false
+    }
+  ],
+  "describedAt": "2026-12-31T01:05:53.3782482Z"
+}
