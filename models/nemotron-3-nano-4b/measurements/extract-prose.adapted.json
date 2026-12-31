@@ -26,7 +26,7 @@
     ],
     "producedBy": {
       "code": {
-        "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+        "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
         "source": "as committed"
       },
       "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
@@ -66,10 +66,10 @@
         }
       }
     },
-    "run": "20261231-1",
+    "run": "20261231-2",
     "instruments": "instruments/1",
     "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, not thinking, room for 4,174 tokens in, 8,192 out",
-    "warmupTokensPerSecond": 295.3
+    "warmupTokensPerSecond": 300
   },
   "grader": {
     "label": "gemma-facts",
@@ -594,35 +594,35 @@
     }
   },
   "cost": {
-    "itemSecondsP95": 25.098,
+    "itemSecondsP95": 25.354,
     "itemSecondsP99": null,
     "items": 20,
     "reasoningTokensP95": 0,
     "decodeTokensPerSecond": null,
     "firstTokenSecondsP95": null,
-    "memoryMiB": 6433,
+    "memoryMiB": 6839,
     "loadsAlone": null
   },
   "times": {
     "answers": 24,
     "firstTokenMs": {
-      "value": 494,
+      "value": 534,
       "p99": null,
       "answers": 24
     },
     "lastTokenMs": {
-      "value": 23300.8,
+      "value": 23916.9,
       "p99": null,
       "answers": 24
     },
     "tokensPerSecond": {
-      "value": 298.3,
+      "value": 291.3,
       "p99": null,
       "answers": 24
     },
     "thinkingMs": null,
     "responseMs": {
-      "value": 23169.3,
+      "value": 23781.7,
       "p99": null,
       "answers": 24
     }
@@ -651,9 +651,9 @@
     "in failed sections": 0
   },
   "run": {
-    "at": "2026-12-31T00:48:33.146739Z",
+    "at": "2026-12-31T01:45:47.9668385Z",
     "paths": [
-      "artifacts/facts/20261231-1-nemotron-3-nano-4b-extract-prose-adapted"
+      "artifacts/extract-prose/nemotron-3-nano-4b/20261231-2/adapted"
     ],
     "collector": "extract"
   }

@@ -16,14 +16,14 @@
       "seed": 42,
       "thinking_budget_tokens": 8192
     },
-    "arm": "20261231-1-nemotron-3-nano-4b-write-code-adapted",
-    "run": "20261231-1",
+    "arm": "adapted",
+    "run": "20261231-2",
     "instruments": "instruments/1",
     "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, thinking, room for 8,962 tokens in, 16,384 out and 8,192 to think",
-    "warmupTokensPerSecond": 337.5,
+    "warmupTokensPerSecond": 338,
     "producedBy": {
       "code": {
-        "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+        "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
         "source": "as committed"
       },
       "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
@@ -227,39 +227,39 @@
   ],
   "gates": null,
   "cost": {
-    "itemSecondsP95": 32.391,
+    "itemSecondsP95": 32.399,
     "itemSecondsP99": null,
     "items": 32,
     "reasoningTokensP95": 8163,
     "decodeTokensPerSecond": null,
     "firstTokenSecondsP95": null,
-    "memoryMiB": 6770,
+    "memoryMiB": 6704,
     "loadsAlone": null
   },
   "times": {
     "answers": 64,
     "firstTokenMs": {
-      "value": 329,
+      "value": 307.4,
       "p99": null,
       "answers": 64
     },
     "lastTokenMs": {
-      "value": 29367.3,
+      "value": 29512.4,
       "p99": null,
       "answers": 64
     },
     "tokensPerSecond": {
-      "value": 312.5,
+      "value": 334.9,
       "p99": null,
       "answers": 64
     },
     "thinkingMs": {
-      "value": 23845.6,
+      "value": 23812,
       "p99": null,
       "answers": 64
     },
     "responseMs": {
-      "value": 8522.3,
+      "value": 8514.5,
       "p99": null,
       "answers": 64
     }
@@ -283,9 +283,9 @@
     "not tested by the runner": 0
   },
   "run": {
-    "at": "2026-12-31T00:40:06.277Z",
+    "at": "2026-12-31T01:37:38.764Z",
     "paths": [
-      "runs/20261231-1/code/20261231-1-nemotron-3-nano-4b-write-code-adapted/results.json"
+      "artifacts/write-code/nemotron-3-nano-4b/20261231-2/adapted/results.json"
     ],
     "collector": "write-code"
   }

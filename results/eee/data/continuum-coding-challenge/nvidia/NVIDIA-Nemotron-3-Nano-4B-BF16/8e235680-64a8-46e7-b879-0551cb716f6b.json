@@ -1,0 +1,877 @@
+{
+  "schema_version": "0.3.0",
+  "evaluation_id": "continuum-coding-challenge/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-2/write-code.adapted",
+  "evaluation_timestamp": "2026-12-31T01:37:38Z",
+  "retrieved_timestamp": "1798681804",
+  "source_metadata": {
+    "source_name": "Continuum Engine benchmarks",
+    "source_type": "evaluation_run",
+    "source_organization_name": "screaming-in-space",
+    "source_organization_url": "https://threadunsafe.dev",
+    "evaluator_relationship": "third_party",
+    "additional_details": {
+      "raw_files_sha256_over_lf": "{\"results.json\":\"601683810c26a72278ab47cb3a0e05e0536e50fe94dfa6b6a41ab7f13ac938a9\",\"cache.csharp.first.json\":\"658300d93cf8e2812d1ba087983e60853dba140dffc244499fb0fc283d45def0\",\"cache.csharp.repair.json\":\"613ec7a2989f42f57ee0fe235ecd22fc375d624be561e46e203a8a8f8db1baf1\",\"cache.go.first.json\":\"35a9e1f62ddf4590659843c3eefaa80150415996405ae017053da28ebb2558c7\",\"cache.go.repair.json\":\"b30c8c902695c514341dc42c972f2fbfb10ad8b1c87ce942b8abb7ebec0cf699\",\"cache.java.first.json\":\"8f1cacd056baf96928f6260c823085d3d3586c4f6ece8c0f5b1962e9cd7af6d7\",\"cache.java.repair.json\":\"7c97c113019554e6f0405ea1014b30a922246d0bd02778e55609106e048a1704\",\"cache.rust.first.json\":\"bf6983e405f316a8e3507ee5dc20c13643b3f4b8745067b8a0429a7b5598f0a8\",\"cache.rust.repair.json\":\"3e23629fbc9c4dd36a7edc1ad7866aecdf9586c001dac6bd5980f6d294f04619\",\"expr.csharp.first.json\":\"cd5c9ab12aa19d41c91837008b15ea8effef35a1d281218e402865e0c1dd8491\",\"expr.csharp.repair.json\":\"efff705736d0be0c17eb366e5625a99cd35338addc94d8b5d8b3d7ce975594fc\",\"expr.go.first.json\":\"06db3b122159b5076b816db25c114862789b818c1115acdf20cf31554cfa2441\",\"expr.go.repair.json\":\"63170afe8834427a68948fce94e5e36005125c912f19cd0e0a50d46d6e14a175\",\"expr.java.first.json\":\"8f5d832a41cff15aab0e1f0cad76350cfe009efe6b017666067964ae4449f65d\",\"expr.java.repair.json\":\"76a15d82a17c71588c87bcb35eaeb912f3cd3a8980c17d6c08d096591b986f65\",\"expr.rust.first.json\":\"561695a460dba642eb34d92689203b8c73c436022bf7d6dccd987ac0ed0a99da\",\"expr.rust.repair.json\":\"02d78c62606cc3e4d2ea5e8edb2991270a57ba7fde089a4d4d9f02af193d804b\",\"csv.csharp.first.json\":\"0fc58185e91c74e5f876c7c2066b9438b91b6dbb5bea8a02072c0950f1ead11c\",\"csv.csharp.repair.json\":\"c1c0156866ebb19b5f76b8ad510c36e659acfede9fb00ac20521282fddb39003\",\"csv.go.first.json\":\"687a9f17d34ac140d7bc80159e62a02f92192a2d485176612a4cc71051cea775\",\"csv.go.repair.json\":\"ddd4b5b2c832a6f059459ae0b71e6b388cec18bf80ddd2bc001fad37dc68ca12\",\"csv.java.first.json\":\"2f2d6deddc138f2a5ec815901dc29cbd4666543a644210e7a49f63e8b2ccd7cc\",\"csv.java.repair.json\":\"c4d3972f785ff4eea1d2d78be1a68196cc1fdf55de6ffabf153d30a1e409568f\",\"csv.rust.first.json\":\"c3b95b506b1dfc7f8d5ab7310518db441fc6cbac09b6ccdf5f0b1bb044e2a33d\",\"csv.rust.repair.json\":\"57c499af231e5072c1111fd6a2a3a22b553c1ac1dde3a29c1cd8ed0ec146220f\",\"bookings.csharp.first.json\":\"5068d648973e031b37967aafe0991d1125765e978e681de3c88a5c290ff9cd1e\",\"bookings.csharp.repair.json\":\"f11b86bad9d5773920fc021cf6b0e6252bdc806c3813f2d9434d09baf942bbee\",\"bookings.go.first.json\":\"06582e00fc9d4736443d4e39653562b10ec8e61075beb46672f2d04687d41ce0\",\"bookings.go.repair.json\":\"e7d54c26f66789bd96d2829a7d383b115585af4e4d00b9fee3cab2b6c395b094\",\"bookings.java.first.json\":\"9967d7ed344d650435245358597be9e9f7daab55e66833af734c1a564ef72f11\",\"bookings.java.repair.json\":\"d05a3963bc823a599883d026c138486a9999eee54884d5a1d3c0803c23f151ff\",\"bookings.rust.first.json\":\"e4e1ef7b423133ce459f4b1ec7175f0527756ea5a34b364717fd0b65aef230ef\",\"bookings.rust.repair.json\":\"d514862e5ad1c079d01a5820ed06e21d106dbd2f88690b635bc1d2cbfcc51551\",\"limiter.csharp.first.json\":\"30fe3f4ec98cee71fc833ef6872716562086464e6bc667fb36ac4b32ad859d0d\",\"limiter.csharp.repair.json\":\"eed72b65d57f12003a051252cacf3bfb76bf9fa4056ea0f301c35ba952aefc05\",\"limiter.go.first.json\":\"3bb799680bf0b7883bb11cfe5d8225eb0fbca56164d598e5f16929f681b800fa\",\"limiter.go.repair.json\":\"3104ba5410fbbcf6d643bf51aadd94ce521cfbf7cd366049e1172e9e32841545\",\"limiter.java.first.json\":\"ea9a97394aa89d7dac2b1e8b401b42300f7c8daadd91c5254670d221b83bf49e\",\"limiter.java.repair.json\":\"2d4c562cc415c330601bdf659609715b4b213f855f1c9db5bd8fcf4d655a70b8\",\"limiter.rust.first.json\":\"4625fb3a2fbfea4de65a09b9bf45ccac8eae34dc4e3d525ff555c409597311c3\",\"limiter.rust.repair.json\":\"03df438e8cca594707ff5533b42029d08396e6d59969871107fe6a7eae0ac639\",\"build.csharp.first.json\":\"573d856b2d57ac72808836fc1b9f6a5a58ebcf09821b9ecf5629456d6f62f659\",\"build.csharp.repair.json\":\"43b2ab1fcf38e8de3f75966fd4697af4c4c47489eae169125df651c491a7d6bb\",\"build.go.first.json\":\"c3cc0bbb2d29fec1e4c50f9c8f2e747441db6ddb9d6e407a080d931d1d46f745\",\"build.go.repair.json\":\"ebbfdca98927e7038387aff8d0efda56e26b5b8b4ada8608f2be4f0918341200\",\"build.java.first.json\":\"c1314c9142add8d06c8be9991872f005afbc9c79e6493f2874d3c40e7cb7229a\",\"build.java.repair.json\":\"b83e22f03f090856269d8290351111014344addfef34c0e8539ef42d687a5b30\",\"build.rust.first.json\":\"775b72f8f47c88b70b8851359e4e10688fdd06fcfb8a947cd81cfecb0440defa\",\"build.rust.repair.json\":\"53dcdec548801a79484da71b7ac0709391cf4952b61ee842204164e1b70609c1\",\"semver.csharp.first.json\":\"4b7aff618548d36adb4863ca7df63630ed24f3f66b6481a04e01d989c18af9f8\",\"semver.csharp.repair.json\":\"698904795a5f48f60affc94b256b31e0658453443902232c7050b96d6862c57d\",\"semver.go.first.json\":\"66994d21989e74c130d2d121ed5b826597d6b21e87c346168bd70a19cfa34478\",\"semver.go.repair.json\":\"5e07a06269dd2ac0ebdeb8710f003c8ac8718465ccb2229a6d62cb281acb388f\",\"semver.java.first.json\":\"0b9b16e9a7487e1eb155373233ce7458092fc6c3e20a791e970529a73ddf8ab2\",\"semver.java.repair.json\":\"d5888ba1a638d83b3216a37ebf2b4ddd98b2d696a0b746f62e7ac011b3a12e88\",\"semver.rust.first.json\":\"71bcce9eea07d521fb07df08f1b524b22e5fdaf7b5459d8cf79ff9ee92c6681d\",\"semver.rust.repair.json\":\"413af5ae0b416e3a3193897c07885732dc101f1ee60b71384053724cc98f3869\",\"pool.csharp.first.json\":\"d17c9a249c6408ea7430fbbb2948aedc30e644b5db70bb526d32cfd30ebd16fe\",\"pool.csharp.repair.json\":\"85e73b8d2751e03c5a51b8ab37cee8717d355f3e3c967feb4d27222990631582\",\"pool.go.first.json\":\"67f57f1c79466e1d58ed646b9d0cf48b50337d4f4eb57afceddd19e3cf42b9fa\",\"pool.go.repair.json\":\"48f0614174a0493d842593934f2362e09f25628bc7da1792780a943bbc1f4c0c\",\"pool.java.first.json\":\"409127db1c16d4da50475ad79b6cd75314fadd6599732a8e4a32f197c048944a\",\"pool.java.repair.json\":\"5d07dcb5839fa22006445935bff7b912319b21d514c37b2b13accf6227e62084\",\"pool.rust.first.json\":\"07e17f73f22480101caca033c458c3b20a0290d3d72cb40a625f4d4e57bc6244\",\"pool.rust.repair.json\":\"13ce12876f64d9fad455e3a8427bebf5e667eb27053ca84b35d10df22fcb4290\"}",
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300"
+    }
+  },
+  "eval_library": {
+    "name": "continuum",
+    "version": "781064cd1d47977fd18040577ead22e0dbaed855",
+    "additional_details": {
+      "harness": "context/experiments/code-generation/harness/arm.mjs",
+      "grader": "hidden cases, run by the challenge's own runner",
+      "rows": "one a program, its first answer; a repair's answer is in the raw file its name ends .repair.json",
+      "source": "as committed"
+    }
+  },
+  "model_info": {
+    "name": "Nemotron 3 Nano 4B",
+    "id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+    "developer": "NVIDIA",
+    "inference_engine": {
+      "name": "llama.cpp",
+      "version": "2.91.0"
+    },
+    "additional_details": {
+      "deployment_type": "self_deployed",
+      "model_availability": "open_weights",
+      "quantization": "Q4_K_S",
+      "weights": "unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+      "weights_sha256": "0a03aa618c14742d252174d671fc059edde7e6a13f4c98b0c287d32f98fa68fa",
+      "weights_files": "NVIDIA-Nemotron-3-Nano-4B-Q4_K_S.gguf",
+      "served_as": "nvidia-nemotron-3-nano-4b",
+      "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+      "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_read_from": "the answer to a one-token request made before the run"
+    }
+  },
+  "evaluation_results": [
+    {
+      "evaluation_result_id": "continuum-coding-challenge/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-2/write-code.adapted#right_first_time",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs whose first answer compiled and passed every hidden case.",
+        "metric_id": "continuum.right_first_time",
+        "metric_name": "Right first time",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0,
+        "details": {
+          "passed": "0",
+          "of": "32"
+        },
+        "uncertainty": {
+          "num_samples": 32,
+          "confidence_interval": {
+            "lower": 0,
+            "upper": 0.1072,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-2/write-code.adapted#right_after_repair",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs right first time, or after one turn with what failed.",
+        "metric_id": "continuum.right_after_repair",
+        "metric_name": "Right after one repair",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0,
+        "details": {
+          "passed": "0",
+          "of": "32"
+        },
+        "uncertainty": {
+          "num_samples": 32,
+          "confidence_interval": {
+            "lower": 0,
+            "upper": 0.1072,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-2/write-code.adapted#compiles_first_time",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs whose first answer compiled.",
+        "metric_id": "continuum.compiles_first_time",
+        "metric_name": "Compiles first time",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0,
+        "details": {
+          "passed": "0",
+          "of": "32"
+        },
+        "uncertainty": {
+          "num_samples": 32,
+          "confidence_interval": {
+            "lower": 0,
+            "upper": 0.1072,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-2/write-code.adapted#right_first_time.csharp",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs in this language whose first answer passed every hidden case.",
+        "metric_id": "continuum.right_first_time.csharp",
+        "metric_name": "Right first time: csharp",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0,
+        "details": {
+          "passed": "0",
+          "of": "8"
+        },
+        "uncertainty": {
+          "num_samples": 8,
+          "confidence_interval": {
+            "lower": 0,
+            "upper": 0.3244,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-2/write-code.adapted#right_first_time.go",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs in this language whose first answer passed every hidden case.",
+        "metric_id": "continuum.right_first_time.go",
+        "metric_name": "Right first time: go",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0,
+        "details": {
+          "passed": "0",
+          "of": "8"
+        },
+        "uncertainty": {
+          "num_samples": 8,
+          "confidence_interval": {
+            "lower": 0,
+            "upper": 0.3244,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-2/write-code.adapted#right_first_time.java",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs in this language whose first answer passed every hidden case.",
+        "metric_id": "continuum.right_first_time.java",
+        "metric_name": "Right first time: java",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0,
+        "details": {
+          "passed": "0",
+          "of": "8"
+        },
+        "uncertainty": {
+          "num_samples": 8,
+          "confidence_interval": {
+            "lower": 0,
+            "upper": 0.3244,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-2/write-code.adapted#right_first_time.rust",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs in this language whose first answer passed every hidden case.",
+        "metric_id": "continuum.right_first_time.rust",
+        "metric_name": "Right first time: rust",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0,
+        "details": {
+          "passed": "0",
+          "of": "8"
+        },
+        "uncertainty": {
+          "num_samples": 8,
+          "confidence_interval": {
+            "lower": 0,
+            "upper": 0.3244,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-2/write-code.adapted#truncation_rate",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "First answers that ran to the token cap.",
+        "metric_id": "continuum.truncation_rate",
+        "metric_name": "First answers cut off",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.0312,
+        "details": {
+          "count": "1",
+          "of": "32",
+          "programs": "[\"expr/csharp\"]"
+        },
+        "uncertainty": {
+          "num_samples": 32,
+          "confidence_interval": {
+            "lower": 0.0055,
+            "upper": 0.1574,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-2/write-code.adapted#answer_time_slowest",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "One first answer, one at a time. The slowest of 32 runs.",
+        "metric_id": "continuum.answer_time_slowest",
+        "metric_name": "Time per program, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 74973,
+        "details": {
+          "p50": "13448",
+          "slowest": "74973"
+        },
+        "uncertainty": {
+          "num_samples": 32
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-2/write-code.adapted#first_token_slowest",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the request to the first token of any kind, by the client's clock. The slowest of 32 runs.",
+        "metric_id": "continuum.first_token_slowest",
+        "metric_name": "First token, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 785.6,
+        "details": {
+          "p50": "90.5",
+          "slowest": "785.6"
+        },
+        "uncertainty": {
+          "num_samples": 32
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-2/write-code.adapted#last_token_slowest",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the request to the last token, by the client's clock. The slowest of 32 runs.",
+        "metric_id": "continuum.last_token_slowest",
+        "metric_name": "Last token, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 74966.7,
+        "details": {
+          "p50": "13443",
+          "slowest": "74966.7"
+        },
+        "uncertainty": {
+          "num_samples": 32
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-2/write-code.adapted#ms_per_token_slowest",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "After the first token, over the answers of more than 32 tokens. The slowest of 32 runs.",
+        "metric_id": "continuum.ms_per_token_slowest",
+        "metric_name": "Time per output token, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms per token",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 3.046,
+        "details": {
+          "p50": "2.939",
+          "slowest": "3.046"
+        },
+        "uncertainty": {
+          "num_samples": 32
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-2/write-code.adapted#thinking_time_slowest",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the first token of its thinking to the first of its answer, over the answers that thought. The slowest of 32 runs.",
+        "metric_id": "continuum.thinking_time_slowest",
+        "metric_name": "Thinking, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 24305.2,
+        "details": {
+          "p50": "11658.7",
+          "slowest": "24305.2"
+        },
+        "uncertainty": {
+          "num_samples": 32
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-2/write-code.adapted#response_time_slowest",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the answer's own first token to its last. The slowest of 32 runs.",
+        "metric_id": "continuum.response_time_slowest",
+        "metric_name": "Response, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 61470.1,
+        "details": {
+          "p50": "2434.6",
+          "slowest": "61470.1"
+        },
+        "uncertainty": {
+          "num_samples": 32
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    }
+  ],
+  "detailed_evaluation_results": {
+    "format": "jsonl",
+    "file_path": "data/continuum-coding-challenge/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/8e235680-64a8-46e7-b879-0551cb716f6b_samples.jsonl",
+    "hash_algorithm": "sha256",
+    "checksum": "4593090771838328c4891f4f5b6c128f54fd18ec84535e112e741529c9352984",
+    "total_rows": 32
+  }
+}

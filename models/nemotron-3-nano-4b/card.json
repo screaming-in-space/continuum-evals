@@ -168,35 +168,35 @@
         "in failed sections": 0
       },
       "cost": {
-        "itemSecondsP95": 25.098,
+        "itemSecondsP95": 25.354,
         "itemSecondsP99": null,
         "items": 20,
         "reasoningTokensP95": 0,
         "decodeTokensPerSecond": null,
         "firstTokenSecondsP95": null,
-        "memoryMiB": 6433,
+        "memoryMiB": 6839,
         "loadsAlone": null
       },
       "times": {
         "answers": 24,
         "firstTokenMs": {
-          "value": 494,
+          "value": 534,
           "p99": null,
           "answers": 24
         },
         "lastTokenMs": {
-          "value": 23300.8,
+          "value": 23916.9,
           "p99": null,
           "answers": 24
         },
         "tokensPerSecond": {
-          "value": 298.3,
+          "value": 291.3,
           "p99": null,
           "answers": 24
         },
         "thinkingMs": null,
         "responseMs": {
-          "value": 23169.3,
+          "value": 23781.7,
           "p99": null,
           "answers": 24
         }
@@ -234,7 +234,7 @@
         ],
         "producedBy": {
           "code": {
-            "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+            "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
             "source": "as committed"
           },
           "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
@@ -274,10 +274,10 @@
             }
           }
         },
-        "run": "20261231-1",
+        "run": "20261231-2",
         "instruments": "instruments/1",
         "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, not thinking, room for 4,174 tokens in, 8,192 out",
-        "warmupTokensPerSecond": 295.3
+        "warmupTokensPerSecond": 300
       },
       "grader": {
         "label": "gemma-facts",
@@ -321,9 +321,9 @@
         "clusteredBy": "section"
       },
       "run": {
-        "at": "2026-12-31T00:48:33.146739Z",
+        "at": "2026-12-31T01:45:47.9668385Z",
         "paths": [
-          "artifacts/facts/20261231-1-nemotron-3-nano-4b-extract-prose-adapted"
+          "artifacts/extract-prose/nemotron-3-nano-4b/20261231-2/adapted"
         ],
         "collector": "extract"
       }
@@ -490,39 +490,39 @@
         "in failed sections": 0
       },
       "cost": {
-        "itemSecondsP95": 11.471,
+        "itemSecondsP95": 11.433,
         "itemSecondsP99": null,
         "items": 11,
         "reasoningTokensP95": 2841,
         "decodeTokensPerSecond": null,
         "firstTokenSecondsP95": null,
-        "memoryMiB": 6736,
+        "memoryMiB": 6577,
         "loadsAlone": null
       },
       "times": {
         "answers": 11,
         "firstTokenMs": {
-          "value": 950.9,
+          "value": 613.3,
           "p99": null,
           "answers": 11
         },
         "lastTokenMs": {
-          "value": 11466.6,
+          "value": 11427.9,
           "p99": null,
           "answers": 11
         },
         "tokensPerSecond": {
-          "value": 334.1,
+          "value": 335.1,
           "p99": null,
           "answers": 11
         },
         "thinkingMs": {
-          "value": 8507.6,
+          "value": 8472.9,
           "p99": null,
           "answers": 11
         },
         "responseMs": {
-          "value": 3700.6,
+          "value": 3714.4,
           "p99": null,
           "answers": 11
         }
@@ -561,7 +561,7 @@
         ],
         "producedBy": {
           "code": {
-            "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+            "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
             "source": "as committed"
           },
           "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
@@ -601,10 +601,10 @@
             }
           }
         },
-        "run": "20261231-1",
+        "run": "20261231-2",
         "instruments": "instruments/1",
         "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, thinking, room for 8,962 tokens in, 8,192 out and 8,192 to think",
-        "warmupTokensPerSecond": 335.6
+        "warmupTokensPerSecond": 338.6
       },
       "grader": {
         "label": "gemma-facts",
@@ -648,9 +648,9 @@
         "clusteredBy": "section"
       },
       "run": {
-        "at": "2026-12-31T00:51:18.8701288Z",
+        "at": "2026-12-31T01:48:23.4241497Z",
         "paths": [
-          "artifacts/facts/20261231-1-nemotron-3-nano-4b-extract-code-adapted"
+          "artifacts/extract-code/nemotron-3-nano-4b/20261231-2/adapted"
         ],
         "collector": "extract"
       }
@@ -733,35 +733,35 @@
         "explanations the judge gave no score": 0
       },
       "cost": {
-        "itemSecondsP95": 2.655,
+        "itemSecondsP95": 2.65,
         "itemSecondsP99": null,
         "items": 60,
         "reasoningTokensP95": 0,
         "decodeTokensPerSecond": null,
-        "firstTokenSecondsP95": 0.321,
-        "memoryMiB": 6603,
+        "firstTokenSecondsP95": 0.325,
+        "memoryMiB": 6436,
         "loadsAlone": null
       },
       "times": {
         "answers": 60,
         "firstTokenMs": {
-          "value": 321.1,
+          "value": 325.2,
           "p99": null,
           "answers": 60
         },
         "lastTokenMs": {
-          "value": 2651.1,
+          "value": 2646.1,
           "p99": null,
           "answers": 60
         },
         "tokensPerSecond": {
-          "value": 343.8,
+          "value": 344.9,
           "p99": null,
           "answers": 33
         },
         "thinkingMs": null,
         "responseMs": {
-          "value": 2583.4,
+          "value": 2579.1,
           "p99": null,
           "answers": 60
         }
@@ -792,7 +792,7 @@
         },
         "producedBy": {
           "code": {
-            "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+            "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
             "source": "as committed"
           },
           "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
@@ -832,10 +832,10 @@
             }
           }
         },
-        "run": "20261231-1",
+        "run": "20261231-2",
         "instruments": "instruments/1",
         "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, not thinking, room for 8,527 tokens in, 8,192 out",
-        "warmupTokensPerSecond": 336.6
+        "warmupTokensPerSecond": 335.4
       },
       "grader": {
         "checked-answers": "automatic checks, by code",
@@ -865,10 +865,10 @@
         "clusteredBy": "question"
       },
       "run": {
-        "at": "2026-12-31T00:22:30.0800411Z",
+        "at": "2026-12-31T01:19:58.2343575Z",
         "paths": [
-          "artifacts/model-quality/20261231-1-nemotron-3-nano-4b-chat-adapted/judged-gemma-chat.jsonl",
-          "artifacts/model-quality/20261231-1-nemotron-3-nano-4b-chat-adapted/run.json"
+          "artifacts/chat/nemotron-3-nano-4b/20261231-2/adapted/judged-gemma-chat.jsonl",
+          "artifacts/chat/nemotron-3-nano-4b/20261231-2/adapted/run.json"
         ],
         "collector": "chat"
       }
@@ -989,39 +989,39 @@
         "explanations the judge gave no score": 0
       },
       "cost": {
-        "itemSecondsP95": 6.718,
+        "itemSecondsP95": 6.739,
         "itemSecondsP99": null,
         "items": 60,
         "reasoningTokensP95": 878,
         "decodeTokensPerSecond": null,
-        "firstTokenSecondsP95": 0.324,
-        "memoryMiB": 6818,
+        "firstTokenSecondsP95": 0.322,
+        "memoryMiB": 6649,
         "loadsAlone": null
       },
       "times": {
         "answers": 60,
         "firstTokenMs": {
-          "value": 323.8,
+          "value": 322.2,
           "p99": null,
           "answers": 60
         },
         "lastTokenMs": {
-          "value": 6713.8,
+          "value": 6734.5,
           "p99": null,
           "answers": 60
         },
         "tokensPerSecond": {
-          "value": 329.9,
+          "value": 331.1,
           "p99": null,
           "answers": 60
         },
         "thinkingMs": {
-          "value": 2559.8,
+          "value": 2564.9,
           "p99": null,
           "answers": 60
         },
         "responseMs": {
-          "value": 4540.5,
+          "value": 4538.7,
           "p99": null,
           "answers": 60
         }
@@ -1053,7 +1053,7 @@
         },
         "producedBy": {
           "code": {
-            "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+            "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
             "source": "as committed"
           },
           "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
@@ -1093,10 +1093,10 @@
             }
           }
         },
-        "run": "20261231-1",
+        "run": "20261231-2",
         "instruments": "instruments/1",
         "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, thinking, room for 8,527 tokens in, 8,192 out and 8,192 to think",
-        "warmupTokensPerSecond": 332.9
+        "warmupTokensPerSecond": 336.5
       },
       "grader": {
         "checked-answers": "automatic checks, by code",
@@ -1126,10 +1126,10 @@
         "clusteredBy": "question"
       },
       "run": {
-        "at": "2026-12-31T00:23:21.4316893Z",
+        "at": "2026-12-31T01:20:50.0318534Z",
         "paths": [
-          "artifacts/model-quality/20261231-1-nemotron-3-nano-4b-chat-thinking/judged-gemma-chat.jsonl",
-          "artifacts/model-quality/20261231-1-nemotron-3-nano-4b-chat-thinking/run.json"
+          "artifacts/chat/nemotron-3-nano-4b/20261231-2/thinking/judged-gemma-chat.jsonl",
+          "artifacts/chat/nemotron-3-nano-4b/20261231-2/thinking/run.json"
         ],
         "collector": "chat"
       }
@@ -1213,39 +1213,39 @@
         "not tested by the runner": 0
       },
       "cost": {
-        "itemSecondsP95": 32.391,
+        "itemSecondsP95": 32.399,
         "itemSecondsP99": null,
         "items": 32,
         "reasoningTokensP95": 8163,
         "decodeTokensPerSecond": null,
         "firstTokenSecondsP95": null,
-        "memoryMiB": 6770,
+        "memoryMiB": 6704,
         "loadsAlone": null
       },
       "times": {
         "answers": 64,
         "firstTokenMs": {
-          "value": 329,
+          "value": 307.4,
           "p99": null,
           "answers": 64
         },
         "lastTokenMs": {
-          "value": 29367.3,
+          "value": 29512.4,
           "p99": null,
           "answers": 64
         },
         "tokensPerSecond": {
-          "value": 312.5,
+          "value": 334.9,
           "p99": null,
           "answers": 64
         },
         "thinkingMs": {
-          "value": 23845.6,
+          "value": 23812,
           "p99": null,
           "answers": 64
         },
         "responseMs": {
-          "value": 8522.3,
+          "value": 8514.5,
           "p99": null,
           "answers": 64
         }
@@ -1273,14 +1273,14 @@
           "seed": 42,
           "thinking_budget_tokens": 8192
         },
-        "arm": "20261231-1-nemotron-3-nano-4b-write-code-adapted",
-        "run": "20261231-1",
+        "arm": "adapted",
+        "run": "20261231-2",
         "instruments": "instruments/1",
         "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, thinking, room for 8,962 tokens in, 16,384 out and 8,192 to think",
-        "warmupTokensPerSecond": 337.5,
+        "warmupTokensPerSecond": 338,
         "producedBy": {
           "code": {
-            "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+            "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
             "source": "as committed"
           },
           "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
@@ -1330,9 +1330,9 @@
         "clusteredBy": "task"
       },
       "run": {
-        "at": "2026-12-31T00:40:06.277Z",
+        "at": "2026-12-31T01:37:38.764Z",
         "paths": [
-          "runs/20261231-1/code/20261231-1-nemotron-3-nano-4b-write-code-adapted/results.json"
+          "artifacts/write-code/nemotron-3-nano-4b/20261231-2/adapted/results.json"
         ],
         "collector": "write-code"
       }
@@ -1346,39 +1346,39 @@
         {
           "prompt": "short",
           "runs": 200,
-          "answerMsP95": 231.9,
-          "answerMsP99": 248.9,
-          "firstTokenMsP95": 86,
-          "firstTokenMsP99": 97.9,
-          "msPerTokenP95": 2.955,
-          "msPerTokenP99": 2.999,
-          "tokensPerSecondP95": 338.4,
-          "durabilityMsP95": 28.6,
-          "durabilityMsP99": 31.3,
+          "answerMsP95": 233.2,
+          "answerMsP99": 250.1,
+          "firstTokenMsP95": 83.7,
+          "firstTokenMsP99": 90.3,
+          "msPerTokenP95": 3.034,
+          "msPerTokenP99": 3.216,
+          "tokensPerSecondP95": 329.6,
+          "durabilityMsP95": 29.6,
+          "durabilityMsP99": 36.1,
           "outputTokensMost": 51,
           "distinctAnswers": 1,
           "reasoned": false,
-          "path": "artifacts/benchmarks/20261231-1-nemotron-3-nano-4b-durability-no-thinking-short/run-20261231-1-nemotron-3-nano-4b-durability-no-thinking-short.json"
+          "path": "artifacts/durability/nemotron-3-nano-4b/20261231-2/no-thinking/short/run-durability-nemotron-3-nano-4b-20261231-2-no-thinking-short.json"
         },
         {
           "prompt": "4k-document",
           "runs": 200,
-          "answerMsP95": 542.9,
-          "answerMsP99": 580.7,
-          "firstTokenMsP95": 274.9,
-          "firstTokenMsP99": 280,
-          "msPerTokenP95": 3.047,
-          "msPerTokenP99": 3.094,
-          "tokensPerSecondP95": 328.2,
-          "durabilityMsP95": 32.6,
-          "durabilityMsP99": 56.5,
-          "outputTokensMost": 126,
-          "distinctAnswers": 352,
+          "answerMsP95": 534.7,
+          "answerMsP99": 572.5,
+          "firstTokenMsP95": 275.2,
+          "firstTokenMsP99": 277.6,
+          "msPerTokenP95": 3.012,
+          "msPerTokenP99": 3.062,
+          "tokensPerSecondP95": 332,
+          "durabilityMsP95": 32.9,
+          "durabilityMsP99": 53,
+          "outputTokensMost": 149,
+          "distinctAnswers": 354,
           "reasoned": false,
-          "path": "artifacts/benchmarks/20261231-1-nemotron-3-nano-4b-durability-no-thinking-context-heavy-4k/run-20261231-1-nemotron-3-nano-4b-durability-no-thinking-context-heavy-4k.json"
+          "path": "artifacts/durability/nemotron-3-nano-4b/20261231-2/no-thinking/context-heavy-4k/run-durability-nemotron-3-nano-4b-20261231-2-no-thinking-context-heavy-4k.json"
         }
       ],
-      "memoryMiB": 6433,
+      "memoryMiB": 6839,
       "settings": {
         "requestedId": "nvidia-nemotron-3-nano-4b",
         "sampling": {
@@ -1394,10 +1394,10 @@
         "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, not thinking",
         "instruments": "instruments/1",
         "data": "durability-prompts/1, 200 runs",
-        "warmupTokensPerSecond": 295.3,
+        "warmupTokensPerSecond": 300,
         "producedBy": {
           "code": {
-            "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+            "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
             "source": "as committed"
           },
           "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
@@ -1438,8 +1438,8 @@
           }
         }
       },
-      "run": "20261231-1",
-      "at": "2026-12-31T00:20:58.6832506Z"
+      "run": "20261231-2",
+      "at": "2026-12-31T01:18:27.7173837Z"
     }
   ]
 }

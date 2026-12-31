@@ -1,0 +1,835 @@
+{
+  "run": "20261231-2",
+  "planSha256": "9e8a0f33c83b69b8d861b045335086be0ad80b0bfd3848a46c54dc5e9c5a62aa",
+  "steps": {
+    "write-code.cases": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T01:10:23.1854537Z",
+      "finishedAt": "2026-12-31T01:10:31.6871393Z",
+      "command": [
+        "node",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/experiments/code-generation/harness\\cases.mjs",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20261231-2\\cases"
+      ],
+      "exitCode": 0,
+      "log": "logs/write-code.cases.log",
+      "artifact": null,
+      "note": null
+    },
+    "nemotron-3-nano-4b.extract-prose.adapted.extract": {
+      "state": "incomplete",
+      "attempt": 1,
+      "startedAt": "2026-12-31T01:10:37.7959485Z",
+      "finishedAt": "2026-12-31T01:13:20.6731872Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "extract",
+        "--dry-run",
+        "--model",
+        "nvidia-nemotron-3-nano-4b",
+        "--sampling",
+        "temperature=0.6,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42",
+        "--run",
+        "artifacts/extract-prose/nemotron-3-nano-4b/20261231-2/adapted",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-prose/TASK_QUEUES.md",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-prose/ax/README.md",
+        "--headless"
+      ],
+      "exitCode": 2,
+      "log": "logs/nemotron-3-nano-4b.extract-prose.adapted.extract.log",
+      "artifact": "artifacts/extract-prose/nemotron-3-nano-4b/20261231-2/adapted",
+      "note": "No facts from README.md > README.md > CLI usage > Everyday commands: The extraction of 'README.md > README.md > CLI usage > Everyday commands' reached the token cap (8192 output tokens) and was cut off. Raise the extraction capability's max output tokens, or split the section."
+    },
+    "nemotron-3-nano-4b.durability.no-thinking.short": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T01:13:20.6816227Z",
+      "finishedAt": "2026-12-31T01:15:03.9857009Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "benchmark",
+        "durable-inference",
+        "--run",
+        "artifacts/durability/nemotron-3-nano-4b/20261231-2/no-thinking/short",
+        "--as-loaded",
+        "--run-id",
+        "--model",
+        "nvidia-nemotron-3-nano-4b",
+        "--sampling",
+        "temperature=1,top_p=1,top_k=0,min_p=0,repeat_penalty=1,max_output_tokens=256,seed=42,reasoning_effort=none",
+        "--prompt-file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\src/Core/Utilities/Continuum.Benchmarks/Models/Prompts/short.txt",
+        "--runs",
+        "200",
+        "--warmup",
+        "5",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/nemotron-3-nano-4b.durability.no-thinking.short.log",
+      "artifact": "artifacts/durability/nemotron-3-nano-4b/20261231-2/no-thinking/short",
+      "note": null
+    },
+    "nemotron-3-nano-4b.durability.no-thinking.context-heavy-4k": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T01:15:03.9881609Z",
+      "finishedAt": "2026-12-31T01:18:29.8840468Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "benchmark",
+        "durable-inference",
+        "--run",
+        "artifacts/durability/nemotron-3-nano-4b/20261231-2/no-thinking/context-heavy-4k",
+        "--as-loaded",
+        "--run-id",
+        "--model",
+        "nvidia-nemotron-3-nano-4b",
+        "--sampling",
+        "temperature=1,top_p=1,top_k=0,min_p=0,repeat_penalty=1,max_output_tokens=256,seed=42,reasoning_effort=none",
+        "--prompt-file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\src/Core/Utilities/Continuum.Benchmarks/Models/Prompts/context-heavy-4k.md",
+        "--runs",
+        "200",
+        "--warmup",
+        "5",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/nemotron-3-nano-4b.durability.no-thinking.context-heavy-4k.log",
+      "artifact": "artifacts/durability/nemotron-3-nano-4b/20261231-2/no-thinking/context-heavy-4k",
+      "note": null
+    },
+    "nemotron-3-nano-4b.extract-code.adapted.extract": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T01:18:34.8075505Z",
+      "finishedAt": "2026-12-31T01:19:53.5425726Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "extract",
+        "--dry-run",
+        "--model",
+        "nvidia-nemotron-3-nano-4b",
+        "--sampling",
+        "temperature=0.6,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=16384,seed=42,thinking_budget_tokens=8192",
+        "--run",
+        "artifacts/extract-code/nemotron-3-nano-4b/20261231-2/adapted",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/StreamAccumulatorContext.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/StreamAccumulatorResult.cs",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/nemotron-3-nano-4b.extract-code.adapted.extract.log",
+      "artifact": "artifacts/extract-code/nemotron-3-nano-4b/20261231-2/adapted",
+      "note": null
+    },
+    "nemotron-3-nano-4b.chat.adapted.answer": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T01:19:58.0257465Z",
+      "finishedAt": "2026-12-31T01:20:45.0592649Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "model-quality",
+        "answer",
+        "--battery",
+        "chat-v2",
+        "--instances",
+        "nvidia-nemotron-3-nano-4b",
+        "--sampling",
+        "temperature=1,top_p=1,top_k=0,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42",
+        "--seeds",
+        "42",
+        "--run",
+        "artifacts/chat/nemotron-3-nano-4b/20261231-2/adapted",
+        "--role",
+        "chat",
+        "--documents-for",
+        "16384/8192",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/nemotron-3-nano-4b.chat.adapted.answer.log",
+      "artifact": "artifacts/chat/nemotron-3-nano-4b/20261231-2/adapted",
+      "note": null
+    },
+    "nemotron-3-nano-4b.chat.thinking.answer": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T01:20:49.8192059Z",
+      "finishedAt": "2026-12-31T01:22:27.5303492Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "model-quality",
+        "answer",
+        "--battery",
+        "chat-v2",
+        "--instances",
+        "nvidia-nemotron-3-nano-4b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=16384,seed=42,thinking_budget_tokens=8192",
+        "--seeds",
+        "42",
+        "--run",
+        "artifacts/chat/nemotron-3-nano-4b/20261231-2/thinking",
+        "--role",
+        "chat",
+        "--documents-for",
+        "16384/8192",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/nemotron-3-nano-4b.chat.thinking.answer.log",
+      "artifact": "artifacts/chat/nemotron-3-nano-4b/20261231-2/thinking",
+      "note": null
+    },
+    "nemotron-3-nano-4b.write-code.adapted.write": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T01:22:32.2476077Z",
+      "finishedAt": "2026-12-31T01:37:38.9353224Z",
+      "command": [
+        "node",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/experiments/code-generation/harness\\arm.mjs",
+        "--continuum",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "--url",
+        "http://127.0.0.1:1234",
+        "--model",
+        "nvidia-nemotron-3-nano-4b",
+        "--arm",
+        "adapted",
+        "--settings",
+        "{\"temperature\":1,\"top_p\":0.95,\"top_k\":0,\"min_p\":0,\"repeat_penalty\":1,\"reasoning_effort\":\"high\",\"max_tokens\":24576,\"seed\":42,\"thinking_budget_tokens\":8192}",
+        "--out",
+        "artifacts/write-code/nemotron-3-nano-4b/20261231-2",
+        "--cases",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20261231-2\\cases",
+        "--work",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20261231-2\\work\\nemotron-3-nano-4b"
+      ],
+      "exitCode": 0,
+      "log": "logs/nemotron-3-nano-4b.write-code.adapted.write.log",
+      "artifact": "artifacts/write-code/nemotron-3-nano-4b/20261231-2/adapted",
+      "note": null
+    },
+    "nemotron-3-nano-4b.extract-prose.adapted.grade": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T01:37:55.9405806Z",
+      "finishedAt": "2026-12-31T01:45:48.188153Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/extract-prose/nemotron-3-nano-4b/20261231-2/adapted",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "gemma-facts",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,thinking_budget_tokens=8192,max_output_tokens=17408,seed=42",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/nemotron-3-nano-4b.extract-prose.adapted.grade.log",
+      "artifact": null,
+      "note": null
+    },
+    "nemotron-3-nano-4b.extract-code.adapted.grade": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T01:45:48.1913074Z",
+      "finishedAt": "2026-12-31T01:48:23.6426988Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/extract-code/nemotron-3-nano-4b/20261231-2/adapted",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "gemma-facts",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,thinking_budget_tokens=8192,max_output_tokens=17408,seed=42",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/nemotron-3-nano-4b.extract-code.adapted.grade.log",
+      "artifact": null,
+      "note": null
+    },
+    "nemotron-3-nano-4b.chat.adapted.grade": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T01:48:23.6452285Z",
+      "finishedAt": "2026-12-31T01:49:15.330087Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "model-quality",
+        "judge",
+        "--run",
+        "artifacts/chat/nemotron-3-nano-4b/20261231-2/adapted",
+        "--judge",
+        "gemma-4-26b-a4b-it",
+        "--as",
+        "gemma-chat",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/nemotron-3-nano-4b.chat.adapted.grade.log",
+      "artifact": null,
+      "note": null
+    },
+    "nemotron-3-nano-4b.chat.thinking.grade": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T01:49:15.3325209Z",
+      "finishedAt": "2026-12-31T01:50:04.4318666Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "model-quality",
+        "judge",
+        "--run",
+        "artifacts/chat/nemotron-3-nano-4b/20261231-2/thinking",
+        "--judge",
+        "gemma-4-26b-a4b-it",
+        "--as",
+        "gemma-chat",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/nemotron-3-nano-4b.chat.thinking.grade.log",
+      "artifact": null,
+      "note": null
+    },
+    "nemotron-3-nano-4b.extract-prose.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T01:50:04.4354503Z",
+      "finishedAt": "2026-12-31T01:50:04.5415151Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\nemotron-3-nano-4b\\measurements\\extract-prose.adapted.json",
+      "note": null
+    },
+    "nemotron-3-nano-4b.extract-code.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T01:50:04.5426349Z",
+      "finishedAt": "2026-12-31T01:50:04.634589Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\nemotron-3-nano-4b\\measurements\\extract-code.adapted.json",
+      "note": null
+    },
+    "nemotron-3-nano-4b.chat.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T01:50:04.6355807Z",
+      "finishedAt": "2026-12-31T01:50:04.6791333Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\nemotron-3-nano-4b\\measurements\\chat.adapted.json",
+      "note": null
+    },
+    "nemotron-3-nano-4b.chat.thinking.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T01:50:04.6801441Z",
+      "finishedAt": "2026-12-31T01:50:04.69958Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\nemotron-3-nano-4b\\measurements\\chat.thinking.json",
+      "note": null
+    },
+    "nemotron-3-nano-4b.write-code.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T01:50:04.7006198Z",
+      "finishedAt": "2026-12-31T01:50:04.8220071Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\nemotron-3-nano-4b\\measurements\\write-code.adapted.json",
+      "note": null
+    },
+    "nemotron-3-nano-4b.durability.no-thinking.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T01:50:04.8231348Z",
+      "finishedAt": "2026-12-31T01:50:04.8379509Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\nemotron-3-nano-4b\\durability\\no-thinking.json",
+      "note": null
+    }
+  },
+  "loads": [
+    {
+      "phase": "run",
+      "load": {
+        "model": "nvidia-nemotron-3-nano-4b",
+        "contextLength": 16384,
+        "slots": null,
+        "set": {},
+        "floor": 100
+      },
+      "startedAt": "2026-12-31T01:10:31.6933926Z",
+      "readyAt": "2026-12-31T01:10:37.7899497Z",
+      "cardMiBBefore": 9519,
+      "cardMiBAfter": 6839,
+      "warmupTokensPerSecond": 300,
+      "provenance": {
+        "code": {
+          "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "nvidia-nemotron-3-nano-4b",
+          "id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+          "name": "Nemotron 3 Nano 4B",
+          "developer": "NVIDIA",
+          "quantization": "Q4_K_S",
+          "weights": "unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+          "files": [
+            {
+              "file": "NVIDIA-Nemotron-3-Nano-4B-Q4_K_S.gguf",
+              "sha256": "0a03aa618c14742d252174d671fc059edde7e6a13f4c98b0c287d32f98fa68fa"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 16384,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "16384",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "nemotron-3-nano-4b.extract-prose.adapted",
+          "answeredBy": "nvidia-nemotron-3-nano-4b",
+          "content": "42",
+          "reasoningTokens": 0,
+          "problem": null,
+          "note": null
+        },
+        {
+          "item": "nemotron-3-nano-4b.durability.no-thinking",
+          "answeredBy": "nvidia-nemotron-3-nano-4b",
+          "content": "42",
+          "reasoningTokens": 0,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "run",
+      "load": {
+        "model": "nvidia-nemotron-3-nano-4b",
+        "contextLength": 28672,
+        "slots": null,
+        "set": {},
+        "floor": 100
+      },
+      "startedAt": "2026-12-31T01:18:29.8854109Z",
+      "readyAt": "2026-12-31T01:18:34.8049599Z",
+      "cardMiBBefore": 6485,
+      "cardMiBAfter": 6577,
+      "warmupTokensPerSecond": 338.6,
+      "provenance": {
+        "code": {
+          "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "nvidia-nemotron-3-nano-4b",
+          "id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+          "name": "Nemotron 3 Nano 4B",
+          "developer": "NVIDIA",
+          "quantization": "Q4_K_S",
+          "weights": "unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+          "files": [
+            {
+              "file": "NVIDIA-Nemotron-3-Nano-4B-Q4_K_S.gguf",
+              "sha256": "0a03aa618c14742d252174d671fc059edde7e6a13f4c98b0c287d32f98fa68fa"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 28672,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "28672",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "nemotron-3-nano-4b.extract-code.adapted",
+          "answeredBy": "nvidia-nemotron-3-nano-4b",
+          "content": "42",
+          "reasoningTokens": 38,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "run",
+      "load": {
+        "model": "nvidia-nemotron-3-nano-4b",
+        "contextLength": 20480,
+        "slots": null,
+        "set": {},
+        "floor": 100
+      },
+      "startedAt": "2026-12-31T01:19:53.5440789Z",
+      "readyAt": "2026-12-31T01:19:58.0231179Z",
+      "cardMiBBefore": 6686,
+      "cardMiBAfter": 6436,
+      "warmupTokensPerSecond": 335.4,
+      "provenance": {
+        "code": {
+          "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "nvidia-nemotron-3-nano-4b",
+          "id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+          "name": "Nemotron 3 Nano 4B",
+          "developer": "NVIDIA",
+          "quantization": "Q4_K_S",
+          "weights": "unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+          "files": [
+            {
+              "file": "NVIDIA-Nemotron-3-Nano-4B-Q4_K_S.gguf",
+              "sha256": "0a03aa618c14742d252174d671fc059edde7e6a13f4c98b0c287d32f98fa68fa"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 20480,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "20480",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "nemotron-3-nano-4b.chat.adapted",
+          "answeredBy": "nvidia-nemotron-3-nano-4b",
+          "content": "42",
+          "reasoningTokens": 0,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "run",
+      "load": {
+        "model": "nvidia-nemotron-3-nano-4b",
+        "contextLength": 32768,
+        "slots": null,
+        "set": {},
+        "floor": 100
+      },
+      "startedAt": "2026-12-31T01:20:45.0606Z",
+      "readyAt": "2026-12-31T01:20:49.8167193Z",
+      "cardMiBBefore": 6555,
+      "cardMiBAfter": 6649,
+      "warmupTokensPerSecond": 336.5,
+      "provenance": {
+        "code": {
+          "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "nvidia-nemotron-3-nano-4b",
+          "id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+          "name": "Nemotron 3 Nano 4B",
+          "developer": "NVIDIA",
+          "quantization": "Q4_K_S",
+          "weights": "unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+          "files": [
+            {
+              "file": "NVIDIA-Nemotron-3-Nano-4B-Q4_K_S.gguf",
+              "sha256": "0a03aa618c14742d252174d671fc059edde7e6a13f4c98b0c287d32f98fa68fa"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 32768,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "32768",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "nemotron-3-nano-4b.chat.thinking",
+          "answeredBy": "nvidia-nemotron-3-nano-4b",
+          "content": "42",
+          "reasoningTokens": 13,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "run",
+      "load": {
+        "model": "nvidia-nemotron-3-nano-4b",
+        "contextLength": 36864,
+        "slots": null,
+        "set": {},
+        "floor": 100
+      },
+      "startedAt": "2026-12-31T01:22:27.5319313Z",
+      "readyAt": "2026-12-31T01:22:32.2451504Z",
+      "cardMiBBefore": 6755,
+      "cardMiBAfter": 6704,
+      "warmupTokensPerSecond": 338,
+      "provenance": {
+        "code": {
+          "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "nvidia-nemotron-3-nano-4b",
+          "id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+          "name": "Nemotron 3 Nano 4B",
+          "developer": "NVIDIA",
+          "quantization": "Q4_K_S",
+          "weights": "unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+          "files": [
+            {
+              "file": "NVIDIA-Nemotron-3-Nano-4B-Q4_K_S.gguf",
+              "sha256": "0a03aa618c14742d252174d671fc059edde7e6a13f4c98b0c287d32f98fa68fa"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 36864,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "36864",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "nemotron-3-nano-4b.write-code.adapted",
+          "answeredBy": "nvidia-nemotron-3-nano-4b",
+          "content": "42",
+          "reasoningTokens": 13,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "grade",
+      "load": {
+        "model": "gemma-4-26b-a4b-it",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {},
+        "floor": 80
+      },
+      "startedAt": "2026-12-31T01:37:39.4228977Z",
+      "readyAt": "2026-12-31T01:37:55.9311621Z",
+      "cardMiBBefore": 6824,
+      "cardMiBAfter": 23150,
+      "warmupTokensPerSecond": 179.9,
+      "provenance": {
+        "code": {
+          "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "gemma-4-26b-a4b-it",
+          "id": "google/gemma-4-26B-A4B-it",
+          "name": "Gemma 4 26B-A4B",
+          "developer": "Google",
+          "quantization": "UD-Q4_K_S",
+          "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+          "files": [
+            {
+              "file": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+              "sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 40960,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "40960",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "gemma-facts",
+          "answeredBy": "gemma-4-26b-a4b-it",
+          "content": "42",
+          "reasoningTokens": 75,
+          "problem": null,
+          "note": null
+        },
+        {
+          "item": "gemma-chat",
+          "answeredBy": "gemma-4-26b-a4b-it",
+          "content": "42",
+          "reasoningTokens": 58,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    }
+  ]
+}

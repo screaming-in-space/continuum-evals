@@ -27,7 +27,7 @@
     ],
     "producedBy": {
       "code": {
-        "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+        "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
         "source": "as committed"
       },
       "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
@@ -67,10 +67,10 @@
         }
       }
     },
-    "run": "20261231-1",
+    "run": "20261231-2",
     "instruments": "instruments/1",
     "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, thinking, room for 8,962 tokens in, 8,192 out and 8,192 to think",
-    "warmupTokensPerSecond": 335.6
+    "warmupTokensPerSecond": 338.6
   },
   "grader": {
     "label": "gemma-facts",
@@ -430,39 +430,39 @@
     }
   },
   "cost": {
-    "itemSecondsP95": 11.471,
+    "itemSecondsP95": 11.433,
     "itemSecondsP99": null,
     "items": 11,
     "reasoningTokensP95": 2841,
     "decodeTokensPerSecond": null,
     "firstTokenSecondsP95": null,
-    "memoryMiB": 6736,
+    "memoryMiB": 6577,
     "loadsAlone": null
   },
   "times": {
     "answers": 11,
     "firstTokenMs": {
-      "value": 950.9,
+      "value": 613.3,
       "p99": null,
       "answers": 11
     },
     "lastTokenMs": {
-      "value": 11466.6,
+      "value": 11427.9,
       "p99": null,
       "answers": 11
     },
     "tokensPerSecond": {
-      "value": 334.1,
+      "value": 335.1,
       "p99": null,
       "answers": 11
     },
     "thinkingMs": {
-      "value": 8507.6,
+      "value": 8472.9,
       "p99": null,
       "answers": 11
     },
     "responseMs": {
-      "value": 3700.6,
+      "value": 3714.4,
       "p99": null,
       "answers": 11
     }
@@ -491,9 +491,9 @@
     "in failed sections": 0
   },
   "run": {
-    "at": "2026-12-31T00:51:18.8701288Z",
+    "at": "2026-12-31T01:48:23.4241497Z",
     "paths": [
-      "artifacts/facts/20261231-1-nemotron-3-nano-4b-extract-code-adapted"
+      "artifacts/extract-code/nemotron-3-nano-4b/20261231-2/adapted"
     ],
     "collector": "extract"
   }

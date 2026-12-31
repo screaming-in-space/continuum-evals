@@ -20,7 +20,7 @@
     },
     "producedBy": {
       "code": {
-        "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+        "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
         "source": "as committed"
       },
       "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
@@ -60,10 +60,10 @@
         }
       }
     },
-    "run": "20261231-1",
+    "run": "20261231-2",
     "instruments": "instruments/1",
     "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, thinking, room for 8,527 tokens in, 8,192 out and 8,192 to think",
-    "warmupTokensPerSecond": 332.9
+    "warmupTokensPerSecond": 336.5
   },
   "grader": {
     "checked-answers": "automatic checks, by code",
@@ -655,39 +655,39 @@
     }
   },
   "cost": {
-    "itemSecondsP95": 6.718,
+    "itemSecondsP95": 6.739,
     "itemSecondsP99": null,
     "items": 60,
     "reasoningTokensP95": 878,
     "decodeTokensPerSecond": null,
-    "firstTokenSecondsP95": 0.324,
-    "memoryMiB": 6818,
+    "firstTokenSecondsP95": 0.322,
+    "memoryMiB": 6649,
     "loadsAlone": null
   },
   "times": {
     "answers": 60,
     "firstTokenMs": {
-      "value": 323.8,
+      "value": 322.2,
       "p99": null,
       "answers": 60
     },
     "lastTokenMs": {
-      "value": 6713.8,
+      "value": 6734.5,
       "p99": null,
       "answers": 60
     },
     "tokensPerSecond": {
-      "value": 329.9,
+      "value": 331.1,
       "p99": null,
       "answers": 60
     },
     "thinkingMs": {
-      "value": 2559.8,
+      "value": 2564.9,
       "p99": null,
       "answers": 60
     },
     "responseMs": {
-      "value": 4540.5,
+      "value": 4538.7,
       "p99": null,
       "answers": 60
     }
@@ -713,10 +713,10 @@
     "explanations the judge gave no score": 0
   },
   "run": {
-    "at": "2026-12-31T00:23:21.4316893Z",
+    "at": "2026-12-31T01:20:50.0318534Z",
     "paths": [
-      "artifacts/model-quality/20261231-1-nemotron-3-nano-4b-chat-thinking/judged-gemma-chat.jsonl",
-      "artifacts/model-quality/20261231-1-nemotron-3-nano-4b-chat-thinking/run.json"
+      "artifacts/chat/nemotron-3-nano-4b/20261231-2/thinking/judged-gemma-chat.jsonl",
+      "artifacts/chat/nemotron-3-nano-4b/20261231-2/thinking/run.json"
     ],
     "collector": "chat"
   }

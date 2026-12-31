@@ -1,0 +1,55 @@
+{
+  "runId": "chat-nemotron-3-nano-4b-20261231-2-adapted",
+  "startedAt": "2026-12-31T01:19:58.2343575Z",
+  "model": "nvidia-nemotron-3-nano-4b",
+  "publisher": "unsloth",
+  "quant": "Q4_K_S",
+  "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+  "role": "chat",
+  "battery": "chat/2",
+  "judge": "",
+  "provenance": {
+    "nvidia-nemotron-3-nano-4b": {
+      "code": {
+        "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+        "source": "as committed"
+      },
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+      "model": {
+        "servedAs": "nvidia-nemotron-3-nano-4b",
+        "id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+        "name": "Nemotron 3 Nano 4B",
+        "developer": "NVIDIA",
+        "quantization": "Q4_K_S",
+        "weights": "unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+        "files": [
+          {
+            "file": "NVIDIA-Nemotron-3-Nano-4B-Q4_K_S.gguf",
+            "sha256": "0a03aa618c14742d252174d671fc059edde7e6a13f4c98b0c287d32f98fa68fa"
+          }
+        ],
+        "virtualModel": null
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "version": "2.91.0",
+        "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+        "readFrom": "the answer to a one-token request made before the run",
+        "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+      },
+      "load": {
+        "contextLength": 20480,
+        "slots": 1,
+        "fields": {
+          "llm.load.contextLength": "20480",
+          "llm.load.numParallelSessions": "1",
+          "llm.load.llama.flashAttention": "true",
+          "llm.load.llama.keepModelInMemory": "true",
+          "llm.load.offloadKVCacheToGpu": "true",
+          "llm.load.seed": "{\u0022checked\u0022:true,\u0022value\u0022:42}"
+        }
+      }
+    }
+  }
+}

@@ -18,11 +18,11 @@ The roles' own items, one request at a time, each token timed as it arrived. A f
 
 | Role | Configuration | Answers | First token | Last token | Writes at | Thinks for | Then answers for |
 |---|---|---|---|---|---|---|---|
-| extract-prose | adapted | 24 | 0.49 s (slowest of 24) | 23.3 s (slowest of 24) | 298.3 tokens/s (slowest of 24) | - | 23.17 s (slowest of 24) |
-| extract-code | adapted | 11 | 0.95 s (slowest of 11) | 11.47 s (slowest of 11) | 334.1 tokens/s (slowest of 11) | 8.51 s (slowest of 11) | 3.7 s (slowest of 11) |
-| chat | adapted | 60 | 0.32 s | 2.65 s | 343.8 tokens/s (slowest of 33) | - | 2.58 s |
-| chat | thinking | 60 | 0.32 s | 6.71 s | 329.9 tokens/s | 2.56 s | 4.54 s |
-| write-code | adapted | 64 | 0.33 s | 29.37 s | 312.5 tokens/s | 23.85 s | 8.52 s |
+| extract-prose | adapted | 24 | 0.53 s (slowest of 24) | 23.92 s (slowest of 24) | 291.3 tokens/s (slowest of 24) | - | 23.78 s (slowest of 24) |
+| extract-code | adapted | 11 | 0.61 s (slowest of 11) | 11.43 s (slowest of 11) | 335.1 tokens/s (slowest of 11) | 8.47 s (slowest of 11) | 3.71 s (slowest of 11) |
+| chat | adapted | 60 | 0.33 s | 2.65 s | 344.9 tokens/s (slowest of 33) | - | 2.58 s |
+| chat | thinking | 60 | 0.32 s | 6.73 s | 331.1 tokens/s | 2.56 s | 4.54 s |
+| write-code | adapted | 64 | 0.31 s | 29.51 s | 334.9 tokens/s | 23.81 s | 8.51 s |
 
 ## Durability
 
@@ -30,10 +30,10 @@ What a durable workflow adds around a model call: the same request made directly
 
 | Prompt | Runs | Durability adds, p95 | Durability adds, p99 | The call itself, p95 | Its first token, p95 |
 |---|---|---|---|---|---|
-| short | 200 | 28.6 ms | 31.3 ms | 0.23 s | 0.09 s |
-| 4k-document | 200 | 32.6 ms | 56.5 ms | 0.54 s | 0.27 s |
+| short | 200 | 29.6 ms | 36.1 ms | 0.23 s | 0.08 s |
+| 4k-document | 200 | 32.9 ms | 53 ms | 0.53 s | 0.28 s |
 
-- **no-thinking:** 2026-12-31 00:20 UTC, run 20261231-1, 6433 MiB of the card in use, `artifacts/benchmarks/20261231-1-nemotron-3-nano-4b-durability-no-thinking-short/run-20261231-1-nemotron-3-nano-4b-durability-no-thinking-short.json`, `artifacts/benchmarks/20261231-1-nemotron-3-nano-4b-durability-no-thinking-context-heavy-4k/run-20261231-1-nemotron-3-nano-4b-durability-no-thinking-context-heavy-4k.json`.
+- **no-thinking:** 2026-12-31 01:18 UTC, run 20261231-2, 6839 MiB of the card in use, `artifacts/durability/nemotron-3-nano-4b/20261231-2/no-thinking/short/run-durability-nemotron-3-nano-4b-20261231-2-no-thinking-short.json`, `artifacts/durability/nemotron-3-nano-4b/20261231-2/no-thinking/context-heavy-4k/run-durability-nemotron-3-nano-4b-20261231-2-no-thinking-context-heavy-4k.json`.
 
 ## extract-prose, adapted
 
@@ -53,11 +53,11 @@ What a durable workflow adds around a model call: the same request made directly
 - **Gate `says-little`** (at least 50.0%): not checked.
 - **Left out:** nothing recorded.
 - **Data:** unseen-prose/1, `50f0c36fd3aae083`.
-- **Run:** 2026-12-31 00:48 UTC, `artifacts/facts/20261231-1-nemotron-3-nano-4b-extract-prose-adapted`.
+- **Run:** 2026-12-31 01:45 UTC, `artifacts/extract-prose/nemotron-3-nano-4b/20261231-2/adapted`.
 
 | Items | One item, p95 | One item, p99 | Reasoning tokens, p95 | Memory | Loads alone |
 |---|---|---|---|---|---|
-| 20 | 25.1 s | under 200 items | 0 | 6433 MiB | - |
+| 20 | 25.35 s | under 200 items | 0 | 6839 MiB | - |
 
 **What it needed** (tokens)
 
@@ -91,7 +91,7 @@ What a durable workflow adds around a model call: the same request made directly
   ],
   "producedBy": {
     "code": {
-      "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+      "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
       "source": "as committed"
     },
     "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
@@ -131,10 +131,10 @@ What a durable workflow adds around a model call: the same request made directly
       }
     }
   },
-  "run": "20261231-1",
+  "run": "20261231-2",
   "instruments": "instruments/1",
   "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, not thinking, room for 4,174 tokens in, 8,192 out",
-  "warmupTokensPerSecond": 295.3
+  "warmupTokensPerSecond": 300
 }
 ```
 
@@ -213,11 +213,11 @@ What a durable workflow adds around a model call: the same request made directly
 - **Gate `says-little`** (at least 50.0%): not checked.
 - **Left out:** nothing recorded.
 - **Data:** unseen-code/1, `def3713a765ba227`.
-- **Run:** 2026-12-31 00:51 UTC, `artifacts/facts/20261231-1-nemotron-3-nano-4b-extract-code-adapted`.
+- **Run:** 2026-12-31 01:48 UTC, `artifacts/extract-code/nemotron-3-nano-4b/20261231-2/adapted`.
 
 | Items | One item, p95 | One item, p99 | Reasoning tokens, p95 | Memory | Loads alone |
 |---|---|---|---|---|---|
-| 11 | 11.47 s | under 200 items | 2841 | 6736 MiB | - |
+| 11 | 11.43 s | under 200 items | 2841 | 6577 MiB | - |
 
 **What it needed** (tokens)
 
@@ -252,7 +252,7 @@ What a durable workflow adds around a model call: the same request made directly
   ],
   "producedBy": {
     "code": {
-      "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+      "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
       "source": "as committed"
     },
     "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
@@ -292,10 +292,10 @@ What a durable workflow adds around a model call: the same request made directly
       }
     }
   },
-  "run": "20261231-1",
+  "run": "20261231-2",
   "instruments": "instruments/1",
   "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, thinking, room for 8,962 tokens in, 8,192 out and 8,192 to think",
-  "warmupTokensPerSecond": 335.6
+  "warmupTokensPerSecond": 338.6
 }
 ```
 
@@ -365,11 +365,11 @@ What a durable workflow adds around a model call: the same request made directly
 - **Gate `inadmissible`** (at most 5.0%): passed at 0.0%, 0 of 60.
 - **Left out:** nothing recorded.
 - **Data:** chat-v2, `275f5eaaff3c199a`.
-- **Run:** 2026-12-31 00:22 UTC, `artifacts/model-quality/20261231-1-nemotron-3-nano-4b-chat-adapted/judged-gemma-chat.jsonl`, `artifacts/model-quality/20261231-1-nemotron-3-nano-4b-chat-adapted/run.json`.
+- **Run:** 2026-12-31 01:19 UTC, `artifacts/chat/nemotron-3-nano-4b/20261231-2/adapted/judged-gemma-chat.jsonl`, `artifacts/chat/nemotron-3-nano-4b/20261231-2/adapted/run.json`.
 
 | Items | One item, p95 | One item, p99 | Reasoning tokens, p95 | Memory | Loads alone |
 |---|---|---|---|---|---|
-| 60 | 2.66 s | under 200 items | 0 | 6603 MiB | - |
+| 60 | 2.65 s | under 200 items | 0 | 6436 MiB | - |
 
 **What it needed** (tokens)
 
@@ -396,7 +396,7 @@ What a durable workflow adds around a model call: the same request made directly
   },
   "producedBy": {
     "code": {
-      "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+      "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
       "source": "as committed"
     },
     "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
@@ -436,10 +436,10 @@ What a durable workflow adds around a model call: the same request made directly
       }
     }
   },
-  "run": "20261231-1",
+  "run": "20261231-2",
   "instruments": "instruments/1",
   "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, not thinking, room for 8,527 tokens in, 8,192 out",
-  "warmupTokensPerSecond": 336.6
+  "warmupTokensPerSecond": 335.4
 }
 ```
 
@@ -491,11 +491,11 @@ What a durable workflow adds around a model call: the same request made directly
 - **Gate `inadmissible`** (at most 5.0%): passed at 0.0%, 0 of 60.
 - **Left out:** nothing recorded.
 - **Data:** chat-v2, `275f5eaaff3c199a`.
-- **Run:** 2026-12-31 00:23 UTC, `artifacts/model-quality/20261231-1-nemotron-3-nano-4b-chat-thinking/judged-gemma-chat.jsonl`, `artifacts/model-quality/20261231-1-nemotron-3-nano-4b-chat-thinking/run.json`.
+- **Run:** 2026-12-31 01:20 UTC, `artifacts/chat/nemotron-3-nano-4b/20261231-2/thinking/judged-gemma-chat.jsonl`, `artifacts/chat/nemotron-3-nano-4b/20261231-2/thinking/run.json`.
 
 | Items | One item, p95 | One item, p99 | Reasoning tokens, p95 | Memory | Loads alone |
 |---|---|---|---|---|---|
-| 60 | 6.72 s | under 200 items | 878 | 6818 MiB | - |
+| 60 | 6.74 s | under 200 items | 878 | 6649 MiB | - |
 
 **What it needed** (tokens)
 
@@ -523,7 +523,7 @@ What a durable workflow adds around a model call: the same request made directly
   },
   "producedBy": {
     "code": {
-      "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+      "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
       "source": "as committed"
     },
     "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
@@ -563,10 +563,10 @@ What a durable workflow adds around a model call: the same request made directly
       }
     }
   },
-  "run": "20261231-1",
+  "run": "20261231-2",
   "instruments": "instruments/1",
   "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, thinking, room for 8,527 tokens in, 8,192 out and 8,192 to think",
-  "warmupTokensPerSecond": 332.9
+  "warmupTokensPerSecond": 336.5
 }
 ```
 
@@ -621,11 +621,11 @@ What a durable workflow adds around a model call: the same request made directly
 - **Measured:** 100 of 100 weight, over 8 clusters (task).
 - **Left out:** nothing recorded.
 - **Data:** coding challenge.
-- **Run:** 2026-12-31 00:40 UTC, `runs/20261231-1/code/20261231-1-nemotron-3-nano-4b-write-code-adapted/results.json`.
+- **Run:** 2026-12-31 01:37 UTC, `artifacts/write-code/nemotron-3-nano-4b/20261231-2/adapted/results.json`.
 
 | Items | One item, p95 | One item, p99 | Reasoning tokens, p95 | Memory | Loads alone |
 |---|---|---|---|---|---|
-| 32 | 32.39 s | under 200 items | 8163 | 6770 MiB | - |
+| 32 | 32.4 s | under 200 items | 8163 | 6704 MiB | - |
 
 **What it needed** (tokens)
 
@@ -649,14 +649,14 @@ What a durable workflow adds around a model call: the same request made directly
     "seed": 42,
     "thinking_budget_tokens": 8192
   },
-  "arm": "20261231-1-nemotron-3-nano-4b-write-code-adapted",
-  "run": "20261231-1",
+  "arm": "adapted",
+  "run": "20261231-2",
   "instruments": "instruments/1",
   "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, thinking, room for 8,962 tokens in, 16,384 out and 8,192 to think",
-  "warmupTokensPerSecond": 337.5,
+  "warmupTokensPerSecond": 338,
   "producedBy": {
     "code": {
-      "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+      "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
       "source": "as committed"
     },
     "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",

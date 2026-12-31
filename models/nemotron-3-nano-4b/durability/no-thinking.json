@@ -5,39 +5,39 @@
     {
       "prompt": "short",
       "runs": 200,
-      "answerMsP95": 231.9,
-      "answerMsP99": 248.9,
-      "firstTokenMsP95": 86,
-      "firstTokenMsP99": 97.9,
-      "msPerTokenP95": 2.955,
-      "msPerTokenP99": 2.999,
-      "tokensPerSecondP95": 338.4,
-      "durabilityMsP95": 28.6,
-      "durabilityMsP99": 31.3,
+      "answerMsP95": 233.2,
+      "answerMsP99": 250.1,
+      "firstTokenMsP95": 83.7,
+      "firstTokenMsP99": 90.3,
+      "msPerTokenP95": 3.034,
+      "msPerTokenP99": 3.216,
+      "tokensPerSecondP95": 329.6,
+      "durabilityMsP95": 29.6,
+      "durabilityMsP99": 36.1,
       "outputTokensMost": 51,
       "distinctAnswers": 1,
       "reasoned": false,
-      "path": "artifacts/benchmarks/20261231-1-nemotron-3-nano-4b-durability-no-thinking-short/run-20261231-1-nemotron-3-nano-4b-durability-no-thinking-short.json"
+      "path": "artifacts/durability/nemotron-3-nano-4b/20261231-2/no-thinking/short/run-durability-nemotron-3-nano-4b-20261231-2-no-thinking-short.json"
     },
     {
       "prompt": "4k-document",
       "runs": 200,
-      "answerMsP95": 542.9,
-      "answerMsP99": 580.7,
-      "firstTokenMsP95": 274.9,
-      "firstTokenMsP99": 280,
-      "msPerTokenP95": 3.047,
-      "msPerTokenP99": 3.094,
-      "tokensPerSecondP95": 328.2,
-      "durabilityMsP95": 32.6,
-      "durabilityMsP99": 56.5,
-      "outputTokensMost": 126,
-      "distinctAnswers": 352,
+      "answerMsP95": 534.7,
+      "answerMsP99": 572.5,
+      "firstTokenMsP95": 275.2,
+      "firstTokenMsP99": 277.6,
+      "msPerTokenP95": 3.012,
+      "msPerTokenP99": 3.062,
+      "tokensPerSecondP95": 332,
+      "durabilityMsP95": 32.9,
+      "durabilityMsP99": 53,
+      "outputTokensMost": 149,
+      "distinctAnswers": 354,
       "reasoned": false,
-      "path": "artifacts/benchmarks/20261231-1-nemotron-3-nano-4b-durability-no-thinking-context-heavy-4k/run-20261231-1-nemotron-3-nano-4b-durability-no-thinking-context-heavy-4k.json"
+      "path": "artifacts/durability/nemotron-3-nano-4b/20261231-2/no-thinking/context-heavy-4k/run-durability-nemotron-3-nano-4b-20261231-2-no-thinking-context-heavy-4k.json"
     }
   ],
-  "memoryMiB": 6433,
+  "memoryMiB": 6839,
   "settings": {
     "requestedId": "nvidia-nemotron-3-nano-4b",
     "sampling": {
@@ -53,10 +53,10 @@
     "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, not thinking",
     "instruments": "instruments/1",
     "data": "durability-prompts/1, 200 runs",
-    "warmupTokensPerSecond": 295.3,
+    "warmupTokensPerSecond": 300,
     "producedBy": {
       "code": {
-        "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+        "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
         "source": "as committed"
       },
       "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
@@ -97,6 +97,6 @@
       }
     }
   },
-  "run": "20261231-1",
-  "at": "2026-12-31T00:20:58.6832506Z"
+  "run": "20261231-2",
+  "at": "2026-12-31T01:18:27.7173837Z"
 }
