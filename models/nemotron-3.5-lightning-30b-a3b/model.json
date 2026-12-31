@@ -23,7 +23,7 @@
     "top_p": 0.95
   },
   "loadFields": {
-    "llm.load.contextLength": "16384",
+    "llm.load.contextLength": "40960",
     "llm.load.numParallelSessions": "1",
     "llm.load.llama.flashAttention": "false",
     "llm.load.llama.keepModelInMemory": "true",
@@ -128,5 +128,5 @@
       "cutOff": false
     }
   ],
-  "describedAt": "2026-12-30T21:19:46.4853319Z"
+  "describedAt": "2026-12-31T03:02:17.3724122Z"
 }

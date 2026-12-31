@@ -1,0 +1,459 @@
+{
+  "schema_version": "0.3.0",
+  "evaluation_id": "continuum-durable-inference/meta-models/Muse-Glimmer-1.5-30B/durability-muse-glimmer-1.5-30b-20261231-4-thinking-short",
+  "evaluation_timestamp": "2026-12-31T06:14:28Z",
+  "retrieved_timestamp": "1798697777",
+  "source_metadata": {
+    "source_name": "Continuum Engine benchmarks",
+    "source_type": "evaluation_run",
+    "source_organization_name": "screaming-in-space",
+    "source_organization_url": "https://threadunsafe.dev",
+    "evaluator_relationship": "third_party",
+    "additional_details": {
+      "raw_files_sha256_over_lf": "{\"run-durability-muse-glimmer-1.5-30b-20261231-4-thinking-short.json\":\"377dbb7fd2731f2c030efc8fcad06ae5ac3feeeda4d8fa0da769d7e349e23bca\"}",
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300"
+    }
+  },
+  "eval_library": {
+    "name": "continuum",
+    "version": "781064cd1d47977fd18040577ead22e0dbaed855",
+    "additional_details": {
+      "harness": "benchmark durable-inference",
+      "arms": "direct, and in a Temporal workflow, alternating; one request at a time",
+      "warmup": "5 untimed calls an arm",
+      "answered_by": "muse-glimmer-1.5-30b",
+      "input_tokens": "178 to 183, mean 180",
+      "output_tokens": "127 to 256, mean 215",
+      "distinct_answers": "14",
+      "answers_sha256": "{\"8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0\":44,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\":21,\"8a2ddba46c83c9200c27fa4b1837029985f87d6cb73817eac213af747d11a595\":2,\"8596567c3639b1f88c5650c4f5d2ba2b5cee3bb38cbdfb00bd8dc5dd05089043\":2,\"63d9219a600685084840a92bd9487c5292ad17504da934d7584af5a4b55f6d97\":2,\"f385a0d856860f708a719e32528ef419cbd099786045d6b7657cd7f75a530412\":1,\"20059378774d8599798ccebb9d0b65f1f0d205023eafea58377fc0e1ed2a4a4e\":1,\"5828b2739c184f20a0cc860402fea5c947c7a2e253c1d8d910bce84e1f99c4ab\":1,\"01052016146786f69e4889f79948dcf1d997cc20c011edf20180a2da08394236\":1,\"518171ee48fbb7db2c9d24c1e9bab9a31f26d92e14076aeb25518049fd540bc6\":1,\"dbfb0fa41a2b5a14f27f0386532abb194b247c0ed07feae0619eb844ab2f9dd4\":1,\"86dc85aedff8511f1b0120dcb1317aaccc4d4f69a9e1727b35d870a23394eb64\":1,\"3277cf6112c80743178c1868dff3f58dc7498a8999a17bdeb20728eb57fc132f\":1,\"2f181bd8f4c7b57f959962d38a3a6c295b9c7ceb3f527e321c3f6e1782db5129\":1}",
+      "source": "as committed"
+    }
+  },
+  "model_info": {
+    "name": "Muse Glimmer 1.5 30B",
+    "id": "meta-models/Muse-Glimmer-1.5-30B",
+    "developer": "Meta",
+    "inference_engine": {
+      "name": "llama.cpp",
+      "version": "2.91.0"
+    },
+    "additional_details": {
+      "deployment_type": "self_deployed",
+      "model_availability": "open_weights",
+      "quantization": "NVFP4",
+      "weights": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "weights_sha256": "5d663ba8062efe86452504283ce17ade96e9696582b7a2e82a712dfb21308a24",
+      "weights_files": "Muse-Glimmer-1.5-30B-NVFP4.gguf",
+      "served_as": "muse-glimmer-1.5-30b",
+      "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+      "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_read_from": "the answer to a one-token request made before the run"
+    }
+  },
+  "evaluation_results": [
+    {
+      "evaluation_result_id": "continuum-durable-inference/meta-models/Muse-Glimmer-1.5-30B/durability-muse-glimmer-1.5-30b-20261231-4-thinking-short#call_time_p95",
+      "evaluation_name": "continuum.durable-inference.short",
+      "source_data": {
+        "dataset_name": "continuum-durable-inference",
+        "additional_details": {
+          "prompt": "short",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e",
+          "prompt_file": "short.txt"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "The whole model call, made directly. Nearest rank over 40 runs.",
+        "metric_id": "continuum.call_time_p95",
+        "metric_name": "Direct model call, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 1383.5,
+        "details": {
+          "p50": "1198.2",
+          "slowest": "1461.4"
+        },
+        "uncertainty": {
+          "num_samples": 40
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 256,
+          "reasoning": true,
+          "prompt_template": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else."
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "messages": "one user message holding prompt_template; no system message",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-durable-inference/meta-models/Muse-Glimmer-1.5-30B/durability-muse-glimmer-1.5-30b-20261231-4-thinking-short#first_token_p95",
+      "evaluation_name": "continuum.durable-inference.short",
+      "source_data": {
+        "dataset_name": "continuum-durable-inference",
+        "additional_details": {
+          "prompt": "short",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e",
+          "prompt_file": "short.txt"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "The direct call's first token. A prompt the runtime has seen may be served from its cache. Nearest rank over 40 runs.",
+        "metric_id": "continuum.first_token_p95",
+        "metric_name": "First token, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 107.7,
+        "details": {
+          "p50": "104.5",
+          "slowest": "110.7"
+        },
+        "uncertainty": {
+          "num_samples": 40
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 256,
+          "reasoning": true,
+          "prompt_template": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else."
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "messages": "one user message holding prompt_template; no system message",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-durable-inference/meta-models/Muse-Glimmer-1.5-30B/durability-muse-glimmer-1.5-30b-20261231-4-thinking-short#ms_per_token_p95",
+      "evaluation_name": "continuum.durable-inference.short",
+      "source_data": {
+        "dataset_name": "continuum-durable-inference",
+        "additional_details": {
+          "prompt": "short",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e",
+          "prompt_file": "short.txt"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "The direct call after its first token, over the tokens that followed. Nearest rank over 40 runs.",
+        "metric_id": "continuum.ms_per_token_p95",
+        "metric_name": "Time per output token, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms per token",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 5.004,
+        "details": {
+          "p50": "4.451",
+          "slowest": "5.349"
+        },
+        "uncertainty": {
+          "num_samples": 40
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 256,
+          "reasoning": true,
+          "prompt_template": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else."
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "messages": "one user message holding prompt_template; no system message",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-durable-inference/meta-models/Muse-Glimmer-1.5-30B/durability-muse-glimmer-1.5-30b-20261231-4-thinking-short#last_token_p95",
+      "evaluation_name": "continuum.durable-inference.short",
+      "source_data": {
+        "dataset_name": "continuum-durable-inference",
+        "additional_details": {
+          "prompt": "short",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e",
+          "prompt_file": "short.txt"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the request to the last token, by the client's clock. Nearest rank over 40 runs.",
+        "metric_id": "continuum.last_token_p95",
+        "metric_name": "Last token, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 1383.3,
+        "details": {
+          "p50": "1197.3",
+          "slowest": "1423.7"
+        },
+        "uncertainty": {
+          "num_samples": 40
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 256,
+          "reasoning": true,
+          "prompt_template": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else."
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "messages": "one user message holding prompt_template; no system message",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-durable-inference/meta-models/Muse-Glimmer-1.5-30B/durability-muse-glimmer-1.5-30b-20261231-4-thinking-short#thinking_time_p95",
+      "evaluation_name": "continuum.durable-inference.short",
+      "source_data": {
+        "dataset_name": "continuum-durable-inference",
+        "additional_details": {
+          "prompt": "short",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e",
+          "prompt_file": "short.txt"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the first token of its thinking to the first of its answer, or to where it was cut. Nearest rank over 40 runs.",
+        "metric_id": "continuum.thinking_time_p95",
+        "metric_name": "Thinking, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 1275.9,
+        "details": {
+          "p50": "970.4",
+          "slowest": "1326.4"
+        },
+        "uncertainty": {
+          "num_samples": 40
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 256,
+          "reasoning": true,
+          "prompt_template": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else."
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "messages": "one user message holding prompt_template; no system message",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-durable-inference/meta-models/Muse-Glimmer-1.5-30B/durability-muse-glimmer-1.5-30b-20261231-4-thinking-short#response_time_slowest",
+      "evaluation_name": "continuum.durable-inference.short",
+      "source_data": {
+        "dataset_name": "continuum-durable-inference",
+        "additional_details": {
+          "prompt": "short",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e",
+          "prompt_file": "short.txt"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the answer's own first token to its last. The slowest of 28 runs.",
+        "metric_id": "continuum.response_time_slowest",
+        "metric_name": "Response, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 151.3,
+        "details": {
+          "p50": "135.3",
+          "slowest": "151.3"
+        },
+        "uncertainty": {
+          "num_samples": 28
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 256,
+          "reasoning": true,
+          "prompt_template": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else."
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "messages": "one user message holding prompt_template; no system message",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-durable-inference/meta-models/Muse-Glimmer-1.5-30B/durability-muse-glimmer-1.5-30b-20261231-4-thinking-short#durability_p95",
+      "evaluation_name": "continuum.durable-inference.short",
+      "source_data": {
+        "dataset_name": "continuum-durable-inference",
+        "additional_details": {
+          "prompt": "short",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e",
+          "prompt_file": "short.txt"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "The workflow's time outside the model call: client total less the activity. Nearest rank over 40 runs.",
+        "metric_id": "continuum.durability_p95",
+        "metric_name": "Durability's own time, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 28.9,
+        "details": {
+          "p50": "16",
+          "slowest": "68.9"
+        },
+        "uncertainty": {
+          "num_samples": 40
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 256,
+          "reasoning": true,
+          "prompt_template": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else."
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "messages": "one user message holding prompt_template; no system message",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e"
+        }
+      }
+    }
+  ]
+}
