@@ -17,9 +17,25 @@
       "clusters": 20,
       "provisional": true,
       "measuredWeight": 85,
-      "verdict": "Could take it",
-      "reason": "the incumbent, nemotron-3.5-lightning-30b-a3b (adapted), isn't measured",
-      "difference": null,
+      "verdict": "Take it",
+      "reason": "beats the incumbent by more than the interval",
+      "difference": {
+        "points": 8.08,
+        "interval": {
+          "low": 3.14,
+          "high": 14.23
+        },
+        "toldApart": true,
+        "sharedClusters": 20,
+        "components": [
+          "supported-faithful",
+          "reads-alone",
+          "one-answer",
+          "right-kind",
+          "accepted"
+        ],
+        "noInterval": null
+      },
       "components": [
         {
           "id": "supported-faithful",
@@ -114,14 +130,42 @@
           "description": "fewer than half the incumbent's facts on the same files",
           "threshold": 0.5,
           "fails": "below",
-          "value": null,
-          "count": null,
-          "of": null,
+          "value": 1.6139,
+          "count": 255,
+          "of": 158,
           "failed": false,
-          "note": "not checked"
+          "note": "accepted facts, over the 20 clusters both hold"
         }
       ],
-      "strengths": [],
+      "strengths": [
+        {
+          "id": "one-answer",
+          "text": "One answer each: 3.2 points above the incumbent (95% 0.5 to 8.0)",
+          "difference": 0.0316,
+          "interval": {
+            "low": 0.0053,
+            "high": 0.0798
+          }
+        },
+        {
+          "id": "right-kind",
+          "text": "Right kind: 8.9 points above the incumbent (95% 0.3 to 23.0)",
+          "difference": 0.0889,
+          "interval": {
+            "low": 0.0031,
+            "high": 0.2301
+          }
+        },
+        {
+          "id": "accepted",
+          "text": "Accepted: 30.6 points above the incumbent (95% 6.6 to 55.4)",
+          "difference": 0.3061,
+          "interval": {
+            "low": 0.0659,
+            "high": 0.5544
+          }
+        }
+      ],
       "weaknesses": [],
       "anomalies": [
         {
@@ -143,6 +187,11 @@
           "tag": "over-claims",
           "count": 2,
           "text": "facts judged supported and not faithful"
+        },
+        {
+          "tag": "slow-tail",
+          "count": null,
+          "text": "an item takes 63 s at p95, against the incumbent's 11.2 s"
         },
         {
           "tag": "thinking-cut-short",

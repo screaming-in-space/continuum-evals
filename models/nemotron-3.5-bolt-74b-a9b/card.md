@@ -4,7 +4,7 @@ Suite `roles/1` ([what a score means](../ROLE_EVALUATION.md)). Built by `continu
 
 | Role | Configuration | Score (95%) | Verdict | Against the incumbent | Failed |
 |---|---|---|---|---|---|
-| extract-prose | adapted | 92.3* (86.8 to 96.4) | Could take it | - | - |
+| extract-prose | adapted | 92.3* (86.8 to 96.4) | Could take it | +1.7 (-4.8 to 8.2), not told apart | - |
 | extract-code | adapted | 93.9* (88.7 to 98.5) | Could take it | - | - |
 | chat | adapted | 94.5* (89.3 to 98.7) | Take it | +26.8 (16.8 to 38.5) | - |
 | chat | thinking | 93.3* (85.3 to 99.2) | Take it | +25.7 (15.0 to 37.4) | - |
@@ -37,7 +37,7 @@ What a durable workflow adds around a model call: the same request made directly
 
 ## extract-prose, adapted
 
-**92.3* (86.8 to 96.4): Could take it.** The incumbent, nemotron-3.5-lightning-30b-a3b (adapted), isn't measured.
+**92.3* (86.8 to 96.4): Could take it.** Not told apart from the incumbent; the cost decides.
 
 | Component | Weight | Floor | Value | Counted | Points |
 |---|---|---|---|---|---|
@@ -49,8 +49,9 @@ What a durable workflow adds around a model call: the same request made directly
 | Coverage | 15 | 0.0% | not measured | no instrument yet | - |
 
 - **Measured:** 85 of 100 weight, over 20 clusters (section).
+- **Against the incumbent:** +1.7 (-4.8 to 8.2), not told apart, over 20 shared clusters, on supported-faithful, reads-alone, one-answer, right-kind, accepted.
 - **Gate `sections-lost`** (at most 2.0%): passed at 0.0%, 0 of 20.
-- **Gate `says-little`** (at least 50.0%): not checked.
+- **Gate `says-little`** (at least 50.0%): passed at 131.0%, 207 of 158; accepted facts, over the 20 clusters both hold.
 - **Left out:** nothing recorded.
 - **Data:** unseen-prose/1, `50f0c36fd3aae083`.
 - **Run:** 2026-12-31 02:57 UTC, `artifacts/extract-prose/nemotron-3.5-bolt-74b-a9b/20261231-3/adapted`.
@@ -181,7 +182,9 @@ What a durable workflow adds around a model call: the same request made directly
 }
 ```
 
-**Strengths**: none.
+**Strengths**
+
+- Reads alone: 2.5 points above the incumbent (95% 0.6 to 5.1)
 
 **Weaknesses**: none.
 

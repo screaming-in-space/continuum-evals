@@ -1,0 +1,59 @@
+[07:28:18.030232 INF] (Continuum.Models.ModelRegistry) Registered model capability 'chat': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[07:28:18.035809 INF] (Continuum.Models.ModelRegistry) Registered model capability 'embedding': text-embedding-qwen3-embedding-0.6b @ http://127.0.0.1:1234 (OpenAICompatible)
+[07:28:18.035873 INF] (Continuum.Models.ModelRegistry) Registered model capability 'extraction': nvidia-nemotron-3.5-lightning-30b-a3b @ http://127.0.0.1:1234 (OpenAICompatible)
+[07:28:18.035889 INF] (Continuum.Models.ModelRegistry) Registered model capability 'inference': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[07:28:18.036430 INF] (Continuum.Models.ModelRegistry) Registered model capability 'judge': qwen3.8-27b @ http://127.0.0.1:1234 (OpenAICompatible)
+[07:28:18.036476 INF] (Continuum.Models.ModelRegistry) ModelRegistry initialized — 5 capabilities registered
+[07:28:18.040486 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[07:28:18.042096 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[07:28:18.118531 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading gemma-4-26b-a4b-it at 40960 for 4 step(s).
+[07:28:18.594962 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading nvidia-nemotron-3.5-lightning-30b-a3b (not in this profile).
+[07:28:18.595252 INF] (Continuum.Models.Runtime.LmsCli) lms unload nvidia-nemotron-3.5-lightning-30b-a3b
+[07:28:22.021509 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 6 load settings for gemma-4-26b-a4b-it.
+[07:28:22.022381 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading under-test: gemma-4-26b-a4b-it
+[07:28:22.022875 INF] (Continuum.Models.Runtime.LmsCli) lms load gemma-4-26b-a4b-it --yes --gpu max --context-length 40960 --identifier gemma-4-26b-a4b-it --parallel 1
+[07:28:30.956969 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model gemma-4-26b-a4b-it' loaded. Verifying.
+[07:28:30.981780 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK gemma-4-26b-a4b-it context 40960 quant Q4_K_S (verified against the request)
+[07:28:31.088825 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":0,"min_p":0,"repeat_penalty":1}
+[07:28:31.794689 INF] (Continuum.Models.Runtime.WarmupProbe) gemma-4-26b-a4b-it: 64 tokens at 162.3 tok/s (LM Studio), time to first token 0.27525700000000003s
+[07:28:31.795861 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":0,"min_p":0,"repeat_penalty":1}
+[07:28:32.199307 INF] (Continuum.Models.Runtime.WarmupProbe) gemma-4-26b-a4b-it: 64 tokens at 173.4 tok/s (LM Studio), time to first token 0.028701s
+[07:28:32.538047 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"gemma-4-26b-a4b-it"}
+[07:28:32.630086 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":17408,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":64,"min_p":0,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[07:28:32.997894 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0.2,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":2048,"seed":42,"model":"gemma-4-26b-a4b-it"}
+[07:28:33.302918 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.extract-prose.adapted.grade...
+[07:36:01.212291 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.extract-prose.adapted.grade: done in 448 s.
+[07:36:01.214992 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.extract-code.adapted.grade...
+[07:39:09.936748 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.extract-code.adapted.grade: done in 189 s.
+[07:39:09.938957 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.chat.adapted.grade...
+[07:39:53.076547 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.chat.adapted.grade: done in 43 s.
+[07:39:53.079286 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.chat.thinking.grade...
+[07:40:32.361372 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.chat.thinking.grade: done in 39 s.
+[07:40:32.712571 ERR] (Continuum.Models.Quality.Roles.Runs.EvaluationScorer) nemotron-3.5-lightning-30b-a3b.write-code.adapted wasn't counted: 4 answer(s) ran out of context, which is how it was set up and not what the model did, so nothing is scored: csv.csharp.repair; csv.go.repair; csv.rust.repair; and more. Give write-code more room in the instruments, then plan and run it again.
+[07:40:33.279000 INF] (Continuum.Models.Quality.Roles.RoleCardService) muse-glimmer-1.5-30b: 4 role row(s) written.
+[07:40:33.280427 INF] (Continuum.Models.Quality.Roles.RoleCardService) nemotron-3-nano-4b: 5 role row(s) written.
+[07:40:33.281732 INF] (Continuum.Models.Quality.Roles.RoleCardService) nemotron-3.5-bolt-74b-a9b: 5 role row(s) written.
+[07:40:33.283125 INF] (Continuum.Models.Quality.Roles.RoleCardService) nemotron-3.5-lightning-30b-a3b: 4 role row(s) written.
+── Run 20261231-5, the grading ──
+╭─────────────────────────────────────────────────────────────┬────────┬───────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Step                                                        │ State  │ Time  │ What was lost, or why it failed                                                                                                                                                                                                                     │
+├─────────────────────────────────────────────────────────────┼────────┼───────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ nemotron-3.5-lightning-30b-a3b.extract-prose.adapted.grade  │ Done   │ 448 s │                                                                                                                                                                                                                                                     │
+│ nemotron-3.5-lightning-30b-a3b.extract-prose.adapted.score  │ Done   │ 0 s   │                                                                                                                                                                                                                                                     │
+│ nemotron-3.5-lightning-30b-a3b.extract-code.adapted.grade   │ Done   │ 189 s │                                                                                                                                                                                                                                                     │
+│ nemotron-3.5-lightning-30b-a3b.extract-code.adapted.score   │ Done   │ 0 s   │                                                                                                                                                                                                                                                     │
+│ nemotron-3.5-lightning-30b-a3b.chat.adapted.grade           │ Done   │ 43 s  │                                                                                                                                                                                                                                                     │
+│ nemotron-3.5-lightning-30b-a3b.chat.adapted.score           │ Done   │ 0 s   │                                                                                                                                                                                                                                                     │
+│ nemotron-3.5-lightning-30b-a3b.chat.thinking.grade          │ Done   │ 39 s  │                                                                                                                                                                                                                                                     │
+│ nemotron-3.5-lightning-30b-a3b.chat.thinking.score          │ Done   │ 0 s   │                                                                                                                                                                                                                                                     │
+│ nemotron-3.5-lightning-30b-a3b.write-code.adapted.score     │ Failed │ -     │ 4 answer(s) ran out of context, which is how it was set up and not what the model did, so nothing is scored: csv.csharp.repair; csv.go.repair; csv.rust.repair; and more. Give write-code more room in the instruments, then plan and run it again. │
+│ nemotron-3.5-lightning-30b-a3b.durability.no-thinking.score │ Done   │ 0 s   │                                                                                                                                                                                                                                                     │
+╰─────────────────────────────────────────────────────────────┴────────┴───────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─────────────────────────────┬─────────────┬────────────┬───────────┬───────────────╮
+│ Loaded                      │ Card before │ After      │ Warmup    │ First answers │
+├─────────────────────────────┼─────────────┼────────────┼───────────┼───────────────┤
+│ gemma-4-26b-a4b-it at 40960 │ 30,615 MiB  │ 23,137 MiB │ 173 tok/s │ right         │
+╰─────────────────────────────┴─────────────┴────────────┴───────────┴───────────────╯
+✗ 9 done, 0 with items lost, 1 failed, 0 left. The ledger is C:\GitHub\screaming-in-space\continuum-evals\runs\20261231-5\ledger.json.
+Card: C:\GitHub\screaming-in-space\continuum-evals\models\nemotron-3.5-lightning-30b-a3b\card.md
+Matrix: C:\GitHub\screaming-in-space\continuum-evals\models\matrix.json. The card still holds the last judge: continuum models up --profile system puts the system's models back.

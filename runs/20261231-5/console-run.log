@@ -1,0 +1,124 @@
+[06:32:20.553776 INF] (Continuum.Models.ModelRegistry) Registered model capability 'chat': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[06:32:20.559576 INF] (Continuum.Models.ModelRegistry) Registered model capability 'embedding': text-embedding-qwen3-embedding-0.6b @ http://127.0.0.1:1234 (OpenAICompatible)
+[06:32:20.559630 INF] (Continuum.Models.ModelRegistry) Registered model capability 'extraction': nvidia-nemotron-3.5-lightning-30b-a3b @ http://127.0.0.1:1234 (OpenAICompatible)
+[06:32:20.559644 INF] (Continuum.Models.ModelRegistry) Registered model capability 'inference': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[06:32:20.560175 INF] (Continuum.Models.ModelRegistry) Registered model capability 'judge': qwen3.8-27b @ http://127.0.0.1:1234 (OpenAICompatible)
+[06:32:20.560206 INF] (Continuum.Models.ModelRegistry) ModelRegistry initialized — 5 capabilities registered
+[06:32:20.563965 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[06:32:20.565622 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[06:32:20.644583 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) write-code.cases...
+[06:32:28.872698 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) write-code.cases: done in 8 s.
+[06:32:28.873037 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading nvidia-nemotron-3.5-lightning-30b-a3b at 16384, llm.load.llama.speculativeDecoding.draftMtp=true for 3 step(s).
+[06:32:29.416009 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading nvidia-nemotron-3.5-lightning-30b-a3b (reloading with the table's settings).
+[06:32:29.416246 INF] (Continuum.Models.Runtime.LmsCli) lms unload nvidia-nemotron-3.5-lightning-30b-a3b
+[06:32:32.204183 INF] (Continuum.Models.Runtime.ModelLoadPlan) Load settings for extraction from the database (extraction v1).
+[06:32:32.208689 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 7 load settings for nvidia-nemotron-3.5-lightning-30b-a3b.
+[06:32:32.209210 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading extraction: nvidia-nemotron-3.5-lightning-30b-a3b
+[06:32:32.209611 INF] (Continuum.Models.Runtime.LmsCli) lms load nvidia-nemotron-3.5-lightning-30b-a3b --yes --gpu max --context-length 16384 --identifier nvidia-nemotron-3.5-lightning-30b-a3b --parallel 1
+[06:32:42.205882 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model nvidia-nemotron-3.5-lightning-30b-a3b' loaded. Verifying.
+[06:32:42.234019 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK nvidia-nemotron-3.5-lightning-30b-a3b context 16384 quant Q4_K_S (verified against the request)
+[06:32:42.358746 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:32:43.090867 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3.5-lightning-30b-a3b: 64 tokens at 335.8 tok/s (LM Studio), time to first token 0.491634s
+[06:32:43.091987 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:32:43.291975 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3.5-lightning-30b-a3b: 64 tokens at 388.5 tok/s (LM Studio), time to first token 0.022126s
+[06:32:43.722057 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"nvidia-nemotron-3.5-lightning-30b-a3b"}
+[06:32:43.833944 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.2,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":8192,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0.01,"repeat_penalty":1,"reasoning_effort":"none"}
+[06:32:43.920008 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.2,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":256,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0.01,"repeat_penalty":1,"reasoning_effort":"none"}
+[06:32:43.983916 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.extract-prose.adapted.extract...
+[06:34:10.573985 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.extract-prose.adapted.extract: done in 87 s.
+[06:34:10.576079 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.durability.no-thinking.short...
+[06:34:42.767193 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.durability.no-thinking.short: done in 32 s.
+[06:34:42.769706 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.durability.no-thinking.context-heavy-4k...
+[06:35:58.177981 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.durability.no-thinking.context-heavy-4k: done in 75 s.
+[06:35:58.178148 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading nvidia-nemotron-3.5-lightning-30b-a3b at 28672, llm.load.llama.speculativeDecoding.draftMtp=true for 1 step(s).
+[06:35:58.537463 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading nvidia-nemotron-3.5-lightning-30b-a3b (reloading with the table's settings).
+[06:35:58.537536 INF] (Continuum.Models.Runtime.LmsCli) lms unload nvidia-nemotron-3.5-lightning-30b-a3b
+[06:36:01.452602 INF] (Continuum.Models.Runtime.ModelLoadPlan) Load settings for extraction from the database (extraction v1).
+[06:36:01.453907 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 7 load settings for nvidia-nemotron-3.5-lightning-30b-a3b.
+[06:36:01.454028 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading extraction: nvidia-nemotron-3.5-lightning-30b-a3b
+[06:36:01.454066 INF] (Continuum.Models.Runtime.LmsCli) lms load nvidia-nemotron-3.5-lightning-30b-a3b --yes --gpu max --context-length 28672 --identifier nvidia-nemotron-3.5-lightning-30b-a3b --parallel 1
+[06:36:11.713085 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model nvidia-nemotron-3.5-lightning-30b-a3b' loaded. Verifying.
+[06:36:11.715347 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK nvidia-nemotron-3.5-lightning-30b-a3b context 28672 quant Q4_K_S (verified against the request)
+[06:36:11.760127 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:36:12.352656 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3.5-lightning-30b-a3b: 64 tokens at 405.5 tok/s (LM Studio), time to first token 0.42858300000000005s
+[06:36:12.353336 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:36:12.538794 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3.5-lightning-30b-a3b: 64 tokens at 435.3 tok/s (LM Studio), time to first token 0.023197s
+[06:36:12.876750 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"nvidia-nemotron-3.5-lightning-30b-a3b"}
+[06:36:12.954892 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":16384,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0.01,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[06:36:13.405372 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.extract-code.adapted.extract...
+[06:40:17.726567 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.extract-code.adapted.extract: done in 244 s.
+[06:40:17.726657 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading nvidia-nemotron-3.5-lightning-30b-a3b at 20480, llm.load.llama.speculativeDecoding.draftMtp=true for 1 step(s).
+[06:40:18.055250 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading nvidia-nemotron-3.5-lightning-30b-a3b (reloading with the table's settings).
+[06:40:18.055312 INF] (Continuum.Models.Runtime.LmsCli) lms unload nvidia-nemotron-3.5-lightning-30b-a3b
+[06:40:20.662985 INF] (Continuum.Models.Runtime.ModelLoadPlan) Load settings for extraction from the database (extraction v1).
+[06:40:20.664127 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 7 load settings for nvidia-nemotron-3.5-lightning-30b-a3b.
+[06:40:20.664226 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading extraction: nvidia-nemotron-3.5-lightning-30b-a3b
+[06:40:20.664240 INF] (Continuum.Models.Runtime.LmsCli) lms load nvidia-nemotron-3.5-lightning-30b-a3b --yes --gpu max --context-length 20480 --identifier nvidia-nemotron-3.5-lightning-30b-a3b --parallel 1
+[06:40:30.695244 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model nvidia-nemotron-3.5-lightning-30b-a3b' loaded. Verifying.
+[06:40:30.697614 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK nvidia-nemotron-3.5-lightning-30b-a3b context 20480 quant Q4_K_S (verified against the request)
+[06:40:30.739467 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:40:31.360795 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3.5-lightning-30b-a3b: 64 tokens at 345.4 tok/s (LM Studio), time to first token 0.43038099999999996s
+[06:40:31.361439 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:40:31.548134 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3.5-lightning-30b-a3b: 64 tokens at 428.4 tok/s (LM Studio), time to first token 0.021488s
+[06:40:31.942251 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"nvidia-nemotron-3.5-lightning-30b-a3b"}
+[06:40:32.018162 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.2,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":8192,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0.01,"repeat_penalty":1,"reasoning_effort":"none"}
+[06:40:32.090493 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.chat.adapted.answer...
+[06:41:29.569515 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.chat.adapted.answer: done in 57 s.
+[06:41:29.569604 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading nvidia-nemotron-3.5-lightning-30b-a3b at 32768, llm.load.llama.speculativeDecoding.draftMtp=true for 1 step(s).
+[06:41:29.905426 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading nvidia-nemotron-3.5-lightning-30b-a3b (reloading with the table's settings).
+[06:41:29.905481 INF] (Continuum.Models.Runtime.LmsCli) lms unload nvidia-nemotron-3.5-lightning-30b-a3b
+[06:41:32.752337 INF] (Continuum.Models.Runtime.ModelLoadPlan) Load settings for extraction from the database (extraction v1).
+[06:41:32.753515 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 7 load settings for nvidia-nemotron-3.5-lightning-30b-a3b.
+[06:41:32.753600 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading extraction: nvidia-nemotron-3.5-lightning-30b-a3b
+[06:41:32.753619 INF] (Continuum.Models.Runtime.LmsCli) lms load nvidia-nemotron-3.5-lightning-30b-a3b --yes --gpu max --context-length 32768 --identifier nvidia-nemotron-3.5-lightning-30b-a3b --parallel 1
+[06:41:43.332534 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model nvidia-nemotron-3.5-lightning-30b-a3b' loaded. Verifying.
+[06:41:43.334342 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK nvidia-nemotron-3.5-lightning-30b-a3b context 32768 quant Q4_K_S (verified against the request)
+[06:41:43.393769 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:41:43.979576 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3.5-lightning-30b-a3b: 64 tokens at 417.0 tok/s (LM Studio), time to first token 0.42716899999999997s
+[06:41:43.979837 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:41:44.161497 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3.5-lightning-30b-a3b: 64 tokens at 428.1 tok/s (LM Studio), time to first token 0.020492s
+[06:41:44.518856 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"nvidia-nemotron-3.5-lightning-30b-a3b"}
+[06:41:44.591103 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":16384,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0.01,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[06:41:45.039054 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.chat.thinking.answer...
+[06:44:19.665853 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.chat.thinking.answer: done in 155 s.
+[06:44:19.666141 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading nvidia-nemotron-3.5-lightning-30b-a3b at 36864, llm.load.llama.speculativeDecoding.draftMtp=true for 1 step(s).
+[06:44:20.027981 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading nvidia-nemotron-3.5-lightning-30b-a3b (reloading with the table's settings).
+[06:44:20.028022 INF] (Continuum.Models.Runtime.LmsCli) lms unload nvidia-nemotron-3.5-lightning-30b-a3b
+[06:44:22.837536 INF] (Continuum.Models.Runtime.ModelLoadPlan) Load settings for extraction from the database (extraction v1).
+[06:44:22.838700 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 7 load settings for nvidia-nemotron-3.5-lightning-30b-a3b.
+[06:44:22.838783 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading extraction: nvidia-nemotron-3.5-lightning-30b-a3b
+[06:44:22.838792 INF] (Continuum.Models.Runtime.LmsCli) lms load nvidia-nemotron-3.5-lightning-30b-a3b --yes --gpu max --context-length 36864 --identifier nvidia-nemotron-3.5-lightning-30b-a3b --parallel 1
+[06:44:33.340860 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model nvidia-nemotron-3.5-lightning-30b-a3b' loaded. Verifying.
+[06:44:33.345340 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK nvidia-nemotron-3.5-lightning-30b-a3b context 36864 quant Q4_K_S (verified against the request)
+[06:44:33.388469 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:44:33.966544 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3.5-lightning-30b-a3b: 64 tokens at 416.1 tok/s (LM Studio), time to first token 0.419319s
+[06:44:33.966828 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:44:34.148943 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3.5-lightning-30b-a3b: 64 tokens at 427.7 tok/s (LM Studio), time to first token 0.019642s
+[06:44:34.493600 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"nvidia-nemotron-3.5-lightning-30b-a3b"}
+[06:44:34.565918 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":24576,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0.01,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[06:44:35.010060 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.write-code.adapted.write...
+[07:28:17.653004 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3.5-lightning-30b-a3b.write-code.adapted.write: done in 2623 s.
+── Run 20261231-5, the models' work ──
+╭────────────────────────────────────────────────────────────────────────┬───────┬────────┬─────────────────────────────────╮
+│ Step                                                                   │ State │ Time   │ What was lost, or why it failed │
+├────────────────────────────────────────────────────────────────────────┼───────┼────────┼─────────────────────────────────┤
+│ nemotron-3.5-lightning-30b-a3b.extract-prose.adapted.extract           │ Done  │ 87 s   │                                 │
+│ nemotron-3.5-lightning-30b-a3b.extract-code.adapted.extract            │ Done  │ 244 s  │                                 │
+│ nemotron-3.5-lightning-30b-a3b.chat.adapted.answer                     │ Done  │ 57 s   │                                 │
+│ nemotron-3.5-lightning-30b-a3b.chat.thinking.answer                    │ Done  │ 155 s  │                                 │
+│ write-code.cases                                                       │ Done  │ 8 s    │                                 │
+│ nemotron-3.5-lightning-30b-a3b.write-code.adapted.write                │ Done  │ 2623 s │                                 │
+│ nemotron-3.5-lightning-30b-a3b.durability.no-thinking.short            │ Done  │ 32 s   │                                 │
+│ nemotron-3.5-lightning-30b-a3b.durability.no-thinking.context-heavy-4k │ Done  │ 75 s   │                                 │
+╰────────────────────────────────────────────────────────────────────────┴───────┴────────┴─────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────────────┬─────────────┬────────────┬───────────┬───────────────╮
+│ Loaded                                                                                           │ Card before │ After      │ Warmup    │ First answers │
+├──────────────────────────────────────────────────────────────────────────────────────────────────┼─────────────┼────────────┼───────────┼───────────────┤
+│ nvidia-nemotron-3.5-lightning-30b-a3b at 16384, llm.load.llama.speculativeDecoding.draftMtp=true │ 30,028 MiB  │ 27,848 MiB │ 388 tok/s │ right         │
+│ nvidia-nemotron-3.5-lightning-30b-a3b at 28672, llm.load.llama.speculativeDecoding.draftMtp=true │ 28,312 MiB  │ 28,724 MiB │ 435 tok/s │ right         │
+│ nvidia-nemotron-3.5-lightning-30b-a3b at 20480, llm.load.llama.speculativeDecoding.draftMtp=true │ 29,104 MiB  │ 28,140 MiB │ 428 tok/s │ right         │
+│ nvidia-nemotron-3.5-lightning-30b-a3b at 32768, llm.load.llama.speculativeDecoding.draftMtp=true │ 28,668 MiB  │ 29,016 MiB │ 428 tok/s │ right         │
+│ nvidia-nemotron-3.5-lightning-30b-a3b at 36864, llm.load.llama.speculativeDecoding.draftMtp=true │ 29,544 MiB  │ 29,308 MiB │ 428 tok/s │ right         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────┴─────────────┴────────────┴───────────┴───────────────╯
+✓ 8 done, 0 with items lost, 0 failed, 0 left.
+Next: continuum model-eval grade 20261231-5

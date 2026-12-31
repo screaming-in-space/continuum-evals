@@ -1,0 +1,1502 @@
+{
+  "benchmark": "durable-inference",
+  "runId": "durability-nemotron-3.5-lightning-30b-a3b-20261231-5-no-thinking-short",
+  "startedAt": "2026-12-31T06:34:12.0797202Z",
+  "finishedAt": "2026-12-31T06:34:40.6261481Z",
+  "provenance": {
+    "code": {
+      "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+      "source": "as committed"
+    },
+    "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+    "model": {
+      "servedAs": "nvidia-nemotron-3.5-lightning-30b-a3b",
+      "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "name": "Nemotron 3.5 Lightning 30B-A3B",
+      "developer": "NVIDIA",
+      "quantization": "UD-Q4_K_S",
+      "weights": "unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+      "files": [
+        {
+          "file": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_S.gguf",
+          "sha256": "98f35cfb211ee7e777f3d2625ba78931b1df870395b175ec98d775caf15705c6"
+        }
+      ]
+    },
+    "engine": {
+      "name": "llama.cpp",
+      "version": "2.91.0",
+      "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+      "readFrom": "the answer to a one-token request made before the run",
+      "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+    },
+    "load": {
+      "contextLength": 16384,
+      "slots": 1,
+      "fields": {
+        "llm.load.contextLength": "16384",
+        "llm.load.numParallelSessions": "1",
+        "llm.load.llama.flashAttention": "false",
+        "llm.load.llama.keepModelInMemory": "true",
+        "llm.load.offloadKVCacheToGpu": "true",
+        "llm.load.seed": "{\"checked\":true,\"value\":42}",
+        "llm.load.llama.speculativeDecoding.draftMtp": "true"
+      }
+    }
+  },
+  "requestBody": "{\"temperature\":0.2,\"top_p\":0.95,\"messages\":[{\"role\":\"user\",\"content\":\"Run id: run 0000-dbc7ae31\\r\\nCount from 1 to 20, separated by spaces. Nothing else.\"}],\"model\":\"nvidia-nemotron-3.5-lightning-30b-a3b\",\"max_completion_tokens\":256,\"stream\":true,\"seed\":42,\"stream_options\":{\"include_usage\":true},\"top_k\":0,\"min_p\":0.01,\"repeat_penalty\":1,\"reasoning_effort\":\"none\"}",
+  "promptName": "short",
+  "userTemplate": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else.",
+  "design": "direct, and in a Temporal workflow, alternating; one request at a time",
+  "warmup": 5,
+  "details": {
+    "prompt_file": "short.txt"
+  },
+  "calls": [
+    {
+      "arm": "direct",
+      "index": 0,
+      "totalMs": 175.8474,
+      "firstTokenMs": 66.5,
+      "timing": {
+        "firstTokenMs": 66.5,
+        "firstAnswerTokenMs": 66.5,
+        "lastTokenMs": 175.2,
+        "responseMs": 108.7
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 0,
+      "totalMs": 218.6341,
+      "timing": {
+        "firstTokenMs": 67.1,
+        "firstAnswerTokenMs": 67.1,
+        "lastTokenMs": 179.2,
+        "responseMs": 112.1
+      },
+      "activityMs": 183.0786,
+      "inputTokens": 50,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 1,
+      "totalMs": 197.8093,
+      "timing": {
+        "firstTokenMs": 66.8,
+        "firstAnswerTokenMs": 66.8,
+        "lastTokenMs": 179.5,
+        "responseMs": 112.6
+      },
+      "activityMs": 183.5182,
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 1,
+      "totalMs": 185.0275,
+      "firstTokenMs": 73.6,
+      "timing": {
+        "firstTokenMs": 73.6,
+        "firstAnswerTokenMs": 73.6,
+        "lastTokenMs": 184.1,
+        "responseMs": 110.4
+      },
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 2,
+      "totalMs": 181.8268,
+      "firstTokenMs": 68.5,
+      "timing": {
+        "firstTokenMs": 68.5,
+        "firstAnswerTokenMs": 68.5,
+        "lastTokenMs": 181.1,
+        "responseMs": 112.6
+      },
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 2,
+      "totalMs": 208.914,
+      "timing": {
+        "firstTokenMs": 74.3,
+        "firstAnswerTokenMs": 74.3,
+        "lastTokenMs": 186.7,
+        "responseMs": 112.4
+      },
+      "activityMs": 190.8177,
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 3,
+      "totalMs": 210.1191,
+      "timing": {
+        "firstTokenMs": 77,
+        "firstAnswerTokenMs": 77,
+        "lastTokenMs": 187.3,
+        "responseMs": 110.3
+      },
+      "activityMs": 191.5262,
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 3,
+      "totalMs": 182.1206,
+      "firstTokenMs": 69.1,
+      "timing": {
+        "firstTokenMs": 69.1,
+        "firstAnswerTokenMs": 69.1,
+        "lastTokenMs": 181.4,
+        "responseMs": 112.3
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 4,
+      "totalMs": 175.0161,
+      "firstTokenMs": 61.4,
+      "timing": {
+        "firstTokenMs": 61.4,
+        "firstAnswerTokenMs": 61.4,
+        "lastTokenMs": 173.9,
+        "responseMs": 112.5
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 4,
+      "totalMs": 235.7561,
+      "timing": {
+        "firstTokenMs": 66.2,
+        "firstAnswerTokenMs": 66.2,
+        "lastTokenMs": 178.9,
+        "responseMs": 112.7
+      },
+      "activityMs": 183.1121,
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 5,
+      "totalMs": 206.3681,
+      "timing": {
+        "firstTokenMs": 64.4,
+        "firstAnswerTokenMs": 64.4,
+        "lastTokenMs": 176,
+        "responseMs": 111.6
+      },
+      "activityMs": 179.7406,
+      "inputTokens": 50,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 5,
+      "totalMs": 185.0379,
+      "firstTokenMs": 69.1,
+      "timing": {
+        "firstTokenMs": 69.1,
+        "firstAnswerTokenMs": 69.1,
+        "lastTokenMs": 184.2,
+        "responseMs": 115.1
+      },
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 6,
+      "totalMs": 190.1934,
+      "firstTokenMs": 79.7,
+      "timing": {
+        "firstTokenMs": 79.7,
+        "firstAnswerTokenMs": 79.7,
+        "lastTokenMs": 189.5,
+        "responseMs": 109.7
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 6,
+      "totalMs": 202.343,
+      "timing": {
+        "firstTokenMs": 62.4,
+        "firstAnswerTokenMs": 62.4,
+        "lastTokenMs": 170.4,
+        "responseMs": 108
+      },
+      "activityMs": 174.4497,
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 7,
+      "totalMs": 203.3195,
+      "timing": {
+        "firstTokenMs": 62.1,
+        "firstAnswerTokenMs": 62.1,
+        "lastTokenMs": 171.1,
+        "responseMs": 109
+      },
+      "activityMs": 174.9622,
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 7,
+      "totalMs": 169.6166,
+      "firstTokenMs": 59,
+      "timing": {
+        "firstTokenMs": 59,
+        "firstAnswerTokenMs": 59,
+        "lastTokenMs": 168.8,
+        "responseMs": 109.9
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 8,
+      "totalMs": 172.8561,
+      "firstTokenMs": 63.2,
+      "timing": {
+        "firstTokenMs": 63.2,
+        "firstAnswerTokenMs": 63.2,
+        "lastTokenMs": 172,
+        "responseMs": 108.9
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 8,
+      "totalMs": 188.9663,
+      "timing": {
+        "firstTokenMs": 55,
+        "firstAnswerTokenMs": 55,
+        "lastTokenMs": 166,
+        "responseMs": 111
+      },
+      "activityMs": 169.9929,
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 9,
+      "totalMs": 191.4231,
+      "timing": {
+        "firstTokenMs": 65.1,
+        "firstAnswerTokenMs": 65.1,
+        "lastTokenMs": 173.6,
+        "responseMs": 108.5
+      },
+      "activityMs": 177.1927,
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 9,
+      "totalMs": 170.3526,
+      "firstTokenMs": 60.4,
+      "timing": {
+        "firstTokenMs": 60.4,
+        "firstAnswerTokenMs": 60.4,
+        "lastTokenMs": 169.6,
+        "responseMs": 109.2
+      },
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 10,
+      "totalMs": 171.2459,
+      "firstTokenMs": 62.7,
+      "timing": {
+        "firstTokenMs": 62.7,
+        "firstAnswerTokenMs": 62.7,
+        "lastTokenMs": 170.1,
+        "responseMs": 107.5
+      },
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 10,
+      "totalMs": 197.0959,
+      "timing": {
+        "firstTokenMs": 67.2,
+        "firstAnswerTokenMs": 67.2,
+        "lastTokenMs": 176.4,
+        "responseMs": 109.3
+      },
+      "activityMs": 180.1075,
+      "inputTokens": 50,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 11,
+      "totalMs": 196.1879,
+      "timing": {
+        "firstTokenMs": 69.8,
+        "firstAnswerTokenMs": 69.8,
+        "lastTokenMs": 177.8,
+        "responseMs": 108
+      },
+      "activityMs": 181.6021,
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 11,
+      "totalMs": 172.9048,
+      "firstTokenMs": 62.4,
+      "timing": {
+        "firstTokenMs": 62.4,
+        "firstAnswerTokenMs": 62.4,
+        "lastTokenMs": 172.1,
+        "responseMs": 109.7
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 12,
+      "totalMs": 173.3174,
+      "firstTokenMs": 65.4,
+      "timing": {
+        "firstTokenMs": 65.4,
+        "firstAnswerTokenMs": 65.4,
+        "lastTokenMs": 172.6,
+        "responseMs": 107.2
+      },
+      "inputTokens": 50,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 12,
+      "totalMs": 187.6836,
+      "timing": {
+        "firstTokenMs": 62.4,
+        "firstAnswerTokenMs": 62.4,
+        "lastTokenMs": 169.5,
+        "responseMs": 107.1
+      },
+      "activityMs": 172.8683,
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 13,
+      "totalMs": 200.3741,
+      "timing": {
+        "firstTokenMs": 61.4,
+        "firstAnswerTokenMs": 61.4,
+        "lastTokenMs": 169.1,
+        "responseMs": 107.7
+      },
+      "activityMs": 172.4365,
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 13,
+      "totalMs": 168.3605,
+      "firstTokenMs": 60.3,
+      "timing": {
+        "firstTokenMs": 60.3,
+        "firstAnswerTokenMs": 60.3,
+        "lastTokenMs": 167.6,
+        "responseMs": 107.3
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 14,
+      "totalMs": 165.5046,
+      "firstTokenMs": 58.5,
+      "timing": {
+        "firstTokenMs": 58.5,
+        "firstAnswerTokenMs": 58.5,
+        "lastTokenMs": 164.8,
+        "responseMs": 106.3
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 14,
+      "totalMs": 195.5633,
+      "timing": {
+        "firstTokenMs": 66.5,
+        "firstAnswerTokenMs": 66.5,
+        "lastTokenMs": 175.4,
+        "responseMs": 108.9
+      },
+      "activityMs": 178.9766,
+      "inputTokens": 50,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 15,
+      "totalMs": 194.4024,
+      "timing": {
+        "firstTokenMs": 68,
+        "firstAnswerTokenMs": 68,
+        "lastTokenMs": 177.4,
+        "responseMs": 109.5
+      },
+      "activityMs": 181.1024,
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 15,
+      "totalMs": 186.6313,
+      "firstTokenMs": 76.3,
+      "timing": {
+        "firstTokenMs": 76.3,
+        "firstAnswerTokenMs": 76.3,
+        "lastTokenMs": 185.8,
+        "responseMs": 109.5
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 16,
+      "totalMs": 185.1307,
+      "firstTokenMs": 73.9,
+      "timing": {
+        "firstTokenMs": 73.9,
+        "firstAnswerTokenMs": 73.9,
+        "lastTokenMs": 184.4,
+        "responseMs": 110.4
+      },
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 16,
+      "totalMs": 229.0958,
+      "timing": {
+        "firstTokenMs": 78.2,
+        "firstAnswerTokenMs": 78.2,
+        "lastTokenMs": 186.5,
+        "responseMs": 108.3
+      },
+      "activityMs": 190.3112,
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 17,
+      "totalMs": 197.0732,
+      "timing": {
+        "firstTokenMs": 71.3,
+        "firstAnswerTokenMs": 71.3,
+        "lastTokenMs": 180.6,
+        "responseMs": 109.3
+      },
+      "activityMs": 183.975,
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 17,
+      "totalMs": 175.6907,
+      "firstTokenMs": 66.7,
+      "timing": {
+        "firstTokenMs": 66.7,
+        "firstAnswerTokenMs": 66.7,
+        "lastTokenMs": 175.6,
+        "responseMs": 108.9
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 18,
+      "totalMs": 180.7532,
+      "firstTokenMs": 72.4,
+      "timing": {
+        "firstTokenMs": 72.4,
+        "firstAnswerTokenMs": 72.4,
+        "lastTokenMs": 180.1,
+        "responseMs": 107.6
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 18,
+      "totalMs": 204.9855,
+      "timing": {
+        "firstTokenMs": 78.1,
+        "firstAnswerTokenMs": 78.1,
+        "lastTokenMs": 185.8,
+        "responseMs": 107.6
+      },
+      "activityMs": 189.4352,
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 19,
+      "totalMs": 204.1153,
+      "timing": {
+        "firstTokenMs": 74.1,
+        "firstAnswerTokenMs": 74.1,
+        "lastTokenMs": 183.2,
+        "responseMs": 109.1
+      },
+      "activityMs": 186.5842,
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 19,
+      "totalMs": 190.2461,
+      "firstTokenMs": 81.6,
+      "timing": {
+        "firstTokenMs": 81.6,
+        "firstAnswerTokenMs": 81.6,
+        "lastTokenMs": 189.4,
+        "responseMs": 107.9
+      },
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 20,
+      "totalMs": 178.7599,
+      "firstTokenMs": 67.8,
+      "timing": {
+        "firstTokenMs": 67.8,
+        "firstAnswerTokenMs": 67.8,
+        "lastTokenMs": 178.1,
+        "responseMs": 110.3
+      },
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 20,
+      "totalMs": 205.457,
+      "timing": {
+        "firstTokenMs": 74.8,
+        "firstAnswerTokenMs": 74.8,
+        "lastTokenMs": 181.9,
+        "responseMs": 107.2
+      },
+      "activityMs": 185.3256,
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 21,
+      "totalMs": 203.5405,
+      "timing": {
+        "firstTokenMs": 74.2,
+        "firstAnswerTokenMs": 74.2,
+        "lastTokenMs": 182,
+        "responseMs": 107.8
+      },
+      "activityMs": 185.5499,
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 21,
+      "totalMs": 173.5885,
+      "firstTokenMs": 65.6,
+      "timing": {
+        "firstTokenMs": 65.6,
+        "firstAnswerTokenMs": 65.6,
+        "lastTokenMs": 172.9,
+        "responseMs": 107.3
+      },
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 22,
+      "totalMs": 184.7013,
+      "firstTokenMs": 76.3,
+      "timing": {
+        "firstTokenMs": 76.3,
+        "firstAnswerTokenMs": 76.3,
+        "lastTokenMs": 184,
+        "responseMs": 107.7
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 22,
+      "totalMs": 198.3623,
+      "timing": {
+        "firstTokenMs": 69.8,
+        "firstAnswerTokenMs": 69.8,
+        "lastTokenMs": 178.9,
+        "responseMs": 109.1
+      },
+      "activityMs": 182.816,
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 23,
+      "totalMs": 201.7548,
+      "timing": {
+        "firstTokenMs": 65.4,
+        "firstAnswerTokenMs": 65.4,
+        "lastTokenMs": 175.5,
+        "responseMs": 110
+      },
+      "activityMs": 178.4626,
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 23,
+      "totalMs": 172.8839,
+      "firstTokenMs": 63.6,
+      "timing": {
+        "firstTokenMs": 63.6,
+        "firstAnswerTokenMs": 63.6,
+        "lastTokenMs": 172.2,
+        "responseMs": 108.6
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 24,
+      "totalMs": 177.0911,
+      "firstTokenMs": 66.1,
+      "timing": {
+        "firstTokenMs": 66.1,
+        "firstAnswerTokenMs": 66.1,
+        "lastTokenMs": 176.2,
+        "responseMs": 110.1
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 24,
+      "totalMs": 188.713,
+      "timing": {
+        "firstTokenMs": 58.1,
+        "firstAnswerTokenMs": 58.1,
+        "lastTokenMs": 167.9,
+        "responseMs": 109.8
+      },
+      "activityMs": 171.5433,
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 25,
+      "totalMs": 193.7484,
+      "timing": {
+        "firstTokenMs": 63.7,
+        "firstAnswerTokenMs": 63.7,
+        "lastTokenMs": 174.6,
+        "responseMs": 110.9
+      },
+      "activityMs": 178.3432,
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 25,
+      "totalMs": 185.3708,
+      "firstTokenMs": 73.9,
+      "timing": {
+        "firstTokenMs": 73.9,
+        "firstAnswerTokenMs": 73.9,
+        "lastTokenMs": 184.7,
+        "responseMs": 110.8
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 26,
+      "totalMs": 193.0354,
+      "firstTokenMs": 80.9,
+      "timing": {
+        "firstTokenMs": 80.9,
+        "firstAnswerTokenMs": 80.9,
+        "lastTokenMs": 192.1,
+        "responseMs": 111.2
+      },
+      "inputTokens": 50,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 26,
+      "totalMs": 218.4869,
+      "timing": {
+        "firstTokenMs": 79.6,
+        "firstAnswerTokenMs": 79.6,
+        "lastTokenMs": 188.7,
+        "responseMs": 109.1
+      },
+      "activityMs": 192.4789,
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 27,
+      "totalMs": 196.5639,
+      "timing": {
+        "firstTokenMs": 70.2,
+        "firstAnswerTokenMs": 70.2,
+        "lastTokenMs": 177.9,
+        "responseMs": 107.7
+      },
+      "activityMs": 181.6084,
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 27,
+      "totalMs": 180.9412,
+      "firstTokenMs": 71.8,
+      "timing": {
+        "firstTokenMs": 71.8,
+        "firstAnswerTokenMs": 71.8,
+        "lastTokenMs": 180.3,
+        "responseMs": 108.4
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 28,
+      "totalMs": 183.7037,
+      "firstTokenMs": 73.7,
+      "timing": {
+        "firstTokenMs": 73.7,
+        "firstAnswerTokenMs": 73.7,
+        "lastTokenMs": 182.7,
+        "responseMs": 109.1
+      },
+      "inputTokens": 50,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 28,
+      "totalMs": 206.7594,
+      "timing": {
+        "firstTokenMs": 78.9,
+        "firstAnswerTokenMs": 78.9,
+        "lastTokenMs": 188,
+        "responseMs": 109.1
+      },
+      "activityMs": 191.8066,
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 29,
+      "totalMs": 214.2717,
+      "timing": {
+        "firstTokenMs": 75.8,
+        "firstAnswerTokenMs": 75.8,
+        "lastTokenMs": 184,
+        "responseMs": 108.2
+      },
+      "activityMs": 187.657,
+      "inputTokens": 49,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 29,
+      "totalMs": 184.8291,
+      "firstTokenMs": 74.7,
+      "timing": {
+        "firstTokenMs": 74.7,
+        "firstAnswerTokenMs": 74.7,
+        "lastTokenMs": 184.2,
+        "responseMs": 109.5
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 30,
+      "totalMs": 176.8685,
+      "firstTokenMs": 68.4,
+      "timing": {
+        "firstTokenMs": 68.4,
+        "firstAnswerTokenMs": 68.4,
+        "lastTokenMs": 176.2,
+        "responseMs": 107.8
+      },
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 30,
+      "totalMs": 198.6789,
+      "timing": {
+        "firstTokenMs": 71.5,
+        "firstAnswerTokenMs": 71.5,
+        "lastTokenMs": 181.1,
+        "responseMs": 109.6
+      },
+      "activityMs": 184.1172,
+      "inputTokens": 50,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 31,
+      "totalMs": 208.626,
+      "timing": {
+        "firstTokenMs": 71.7,
+        "firstAnswerTokenMs": 71.7,
+        "lastTokenMs": 180.7,
+        "responseMs": 109
+      },
+      "activityMs": 184.1316,
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 31,
+      "totalMs": 187.1349,
+      "firstTokenMs": 77.2,
+      "timing": {
+        "firstTokenMs": 77.2,
+        "firstAnswerTokenMs": 77.2,
+        "lastTokenMs": 186.5,
+        "responseMs": 109.3
+      },
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 32,
+      "totalMs": 190.3332,
+      "firstTokenMs": 76.9,
+      "timing": {
+        "firstTokenMs": 76.9,
+        "firstAnswerTokenMs": 76.9,
+        "lastTokenMs": 189.6,
+        "responseMs": 112.7
+      },
+      "inputTokens": 50,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 32,
+      "totalMs": 201.3226,
+      "timing": {
+        "firstTokenMs": 70.4,
+        "firstAnswerTokenMs": 70.4,
+        "lastTokenMs": 180,
+        "responseMs": 109.6
+      },
+      "activityMs": 183.6304,
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 33,
+      "totalMs": 187.2854,
+      "timing": {
+        "firstTokenMs": 61.2,
+        "firstAnswerTokenMs": 61.2,
+        "lastTokenMs": 168.8,
+        "responseMs": 107.6
+      },
+      "activityMs": 172.2365,
+      "inputTokens": 50,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 33,
+      "totalMs": 171.6234,
+      "firstTokenMs": 62.1,
+      "timing": {
+        "firstTokenMs": 62.1,
+        "firstAnswerTokenMs": 62.1,
+        "lastTokenMs": 171,
+        "responseMs": 108.8
+      },
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 34,
+      "totalMs": 169.8129,
+      "firstTokenMs": 60.3,
+      "timing": {
+        "firstTokenMs": 60.3,
+        "firstAnswerTokenMs": 60.3,
+        "lastTokenMs": 169.2,
+        "responseMs": 108.9
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 34,
+      "totalMs": 209.5621,
+      "timing": {
+        "firstTokenMs": 69.6,
+        "firstAnswerTokenMs": 69.6,
+        "lastTokenMs": 177.3,
+        "responseMs": 107.7
+      },
+      "activityMs": 180.9688,
+      "inputTokens": 52,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 35,
+      "totalMs": 193.9294,
+      "timing": {
+        "firstTokenMs": 69.7,
+        "firstAnswerTokenMs": 69.7,
+        "lastTokenMs": 178.5,
+        "responseMs": 108.8
+      },
+      "activityMs": 181.986,
+      "inputTokens": 49,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 35,
+      "totalMs": 170.8202,
+      "firstTokenMs": 61,
+      "timing": {
+        "firstTokenMs": 61,
+        "firstAnswerTokenMs": 61,
+        "lastTokenMs": 170.2,
+        "responseMs": 109.1
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 36,
+      "totalMs": 173.2092,
+      "firstTokenMs": 61.6,
+      "timing": {
+        "firstTokenMs": 61.6,
+        "firstAnswerTokenMs": 61.6,
+        "lastTokenMs": 172.2,
+        "responseMs": 110.7
+      },
+      "inputTokens": 50,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 36,
+      "totalMs": 194.8262,
+      "timing": {
+        "firstTokenMs": 66.2,
+        "firstAnswerTokenMs": 66.2,
+        "lastTokenMs": 175.9,
+        "responseMs": 109.7
+      },
+      "activityMs": 179.6447,
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 37,
+      "totalMs": 208.0234,
+      "timing": {
+        "firstTokenMs": 64.5,
+        "firstAnswerTokenMs": 64.5,
+        "lastTokenMs": 176.8,
+        "responseMs": 112.3
+      },
+      "activityMs": 180.935,
+      "inputTokens": 49,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 37,
+      "totalMs": 176.4514,
+      "firstTokenMs": 67.1,
+      "timing": {
+        "firstTokenMs": 67.1,
+        "firstAnswerTokenMs": 67.1,
+        "lastTokenMs": 175.7,
+        "responseMs": 108.6
+      },
+      "inputTokens": 50,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 38,
+      "totalMs": 171.4534,
+      "firstTokenMs": 61.9,
+      "timing": {
+        "firstTokenMs": 61.9,
+        "firstAnswerTokenMs": 61.9,
+        "lastTokenMs": 170.8,
+        "responseMs": 108.9
+      },
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 38,
+      "totalMs": 190.8193,
+      "timing": {
+        "firstTokenMs": 64,
+        "firstAnswerTokenMs": 64,
+        "lastTokenMs": 171.4,
+        "responseMs": 107.4
+      },
+      "activityMs": 175.0671,
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 39,
+      "totalMs": 191.3398,
+      "timing": {
+        "firstTokenMs": 61.3,
+        "firstAnswerTokenMs": 61.3,
+        "lastTokenMs": 173,
+        "responseMs": 111.7
+      },
+      "activityMs": 176.7845,
+      "inputTokens": 51,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 39,
+      "totalMs": 180.4283,
+      "firstTokenMs": 71.3,
+      "timing": {
+        "firstTokenMs": 71.3,
+        "firstAnswerTokenMs": 71.3,
+        "lastTokenMs": 179.7,
+        "responseMs": 108.4
+      },
+      "inputTokens": 50,
+      "outputTokens": 51,
+      "reasoningTokens": 0,
+      "answerSha256": "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b"
+    }
+  ],
+  "passes": [],
+  "answers": {
+    "8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20"
+  }
+}

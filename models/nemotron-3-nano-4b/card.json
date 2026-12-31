@@ -19,7 +19,23 @@
       "measuredWeight": 85,
       "verdict": "Not for this",
       "reason": "fails sections-lost",
-      "difference": null,
+      "difference": {
+        "points": -12.57,
+        "interval": {
+          "low": -25.46,
+          "high": 0.23
+        },
+        "toldApart": false,
+        "sharedClusters": 20,
+        "components": [
+          "supported-faithful",
+          "reads-alone",
+          "one-answer",
+          "right-kind",
+          "accepted"
+        ],
+        "noInterval": null
+      },
       "components": [
         {
           "id": "supported-faithful",
@@ -114,15 +130,33 @@
           "description": "fewer than half the incumbent's facts on the same files",
           "threshold": 0.5,
           "fails": "below",
-          "value": null,
-          "count": null,
-          "of": null,
+          "value": 0.9241,
+          "count": 146,
+          "of": 158,
           "failed": false,
-          "note": "not checked"
+          "note": "accepted facts, over the 20 clusters both hold"
         }
       ],
       "strengths": [],
       "weaknesses": [
+        {
+          "id": "supported-faithful",
+          "text": "Supported and faithful: 13.6 points below the incumbent (95% -29.8 to -3.0)",
+          "difference": -0.1359,
+          "interval": {
+            "low": -0.2979,
+            "high": -0.0297
+          }
+        },
+        {
+          "id": "right-kind",
+          "text": "Right kind: 31.8 points below the incumbent (95% -54.6 to -7.4)",
+          "difference": -0.3181,
+          "interval": {
+            "low": -0.5455,
+            "high": -0.0743
+          }
+        },
         {
           "id": "sections-lost",
           "text": "fails its gate: sections lost to truncation or a loop, more than 2%, at 5.0%",
@@ -155,6 +189,11 @@
           "tag": "over-claims",
           "count": 19,
           "text": "facts judged supported and not faithful"
+        },
+        {
+          "tag": "slow-tail",
+          "count": null,
+          "text": "an item takes 25.4 s at p95, against the incumbent's 11.2 s"
         },
         {
           "tag": "wrong-kind",

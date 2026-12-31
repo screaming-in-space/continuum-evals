@@ -18,8 +18,24 @@
       "provisional": true,
       "measuredWeight": 85,
       "verdict": "Could take it",
-      "reason": "the incumbent, nemotron-3.5-lightning-30b-a3b (adapted), isn't measured",
-      "difference": null,
+      "reason": "not told apart from the incumbent; the cost decides",
+      "difference": {
+        "points": 1.65,
+        "interval": {
+          "low": -4.84,
+          "high": 8.24
+        },
+        "toldApart": false,
+        "sharedClusters": 20,
+        "components": [
+          "supported-faithful",
+          "reads-alone",
+          "one-answer",
+          "right-kind",
+          "accepted"
+        ],
+        "noInterval": null
+      },
       "components": [
         {
           "id": "supported-faithful",
@@ -114,14 +130,24 @@
           "description": "fewer than half the incumbent's facts on the same files",
           "threshold": 0.5,
           "fails": "below",
-          "value": null,
-          "count": null,
-          "of": null,
+          "value": 1.3101,
+          "count": 207,
+          "of": 158,
           "failed": false,
-          "note": "not checked"
+          "note": "accepted facts, over the 20 clusters both hold"
         }
       ],
-      "strengths": [],
+      "strengths": [
+        {
+          "id": "reads-alone",
+          "text": "Reads alone: 2.5 points above the incumbent (95% 0.6 to 5.1)",
+          "difference": 0.0253,
+          "interval": {
+            "low": 0.0059,
+            "high": 0.051
+          }
+        }
+      ],
       "weaknesses": [],
       "anomalies": [
         {

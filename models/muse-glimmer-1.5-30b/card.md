@@ -4,7 +4,7 @@ Suite `roles/1` ([what a score means](../ROLE_EVALUATION.md)). Built by `continu
 
 | Role | Configuration | Score (95%) | Verdict | Against the incumbent | Failed |
 |---|---|---|---|---|---|
-| extract-prose | adapted | 98.7* (96.9 to 99.7) | Could take it | - | - |
+| extract-prose | adapted | 98.7* (96.9 to 99.7) | Take it | +8.1 (3.1 to 14.2) | - |
 | extract-code | adapted | 97.5* (94.8 to 99.1) | Could take it | - | - |
 | chat | adapted | 98.7* (95.9 to 100.0) | Take it | +31.1 (20.9 to 42.7) | - |
 | write-code | adapted | 91.3 (84.7 to 97.8) | Could take it | - | - |
@@ -35,7 +35,7 @@ What a durable workflow adds around a model call: the same request made directly
 
 ## extract-prose, adapted
 
-**98.7* (96.9 to 99.7): Could take it.** The incumbent, nemotron-3.5-lightning-30b-a3b (adapted), isn't measured.
+**98.7* (96.9 to 99.7): Take it.** Beats the incumbent by more than the interval.
 
 | Component | Weight | Floor | Value | Counted | Points |
 |---|---|---|---|---|---|
@@ -47,8 +47,9 @@ What a durable workflow adds around a model call: the same request made directly
 | Coverage | 15 | 0.0% | not measured | no instrument yet | - |
 
 - **Measured:** 85 of 100 weight, over 20 clusters (section).
+- **Against the incumbent:** +8.1 (3.1 to 14.2), over 20 shared clusters, on supported-faithful, reads-alone, one-answer, right-kind, accepted.
 - **Gate `sections-lost`** (at most 2.0%): passed at 0.0%, 0 of 20.
-- **Gate `says-little`** (at least 50.0%): not checked.
+- **Gate `says-little`** (at least 50.0%): passed at 161.4%, 255 of 158; accepted facts, over the 20 clusters both hold.
 - **Left out:** nothing recorded.
 - **Data:** unseen-prose/1, `50f0c36fd3aae083`.
 - **Run:** 2026-12-31 06:27 UTC, `artifacts/extract-prose/muse-glimmer-1.5-30b/20261231-4/adapted`.
@@ -180,7 +181,11 @@ What a durable workflow adds around a model call: the same request made directly
 }
 ```
 
-**Strengths**: none.
+**Strengths**
+
+- One answer each: 3.2 points above the incumbent (95% 0.5 to 8.0)
+- Right kind: 8.9 points above the incumbent (95% 0.3 to 23.0)
+- Accepted: 30.6 points above the incumbent (95% 6.6 to 55.4)
 
 **Weaknesses**: none.
 
@@ -190,6 +195,7 @@ What a durable workflow adds around a model call: the same request made directly
 - `grader-cut-short`: 3 grades whose judge had its thinking stopped at its limit
 - `needs-its-subject`: 1 facts that don't read alone, or name a member without its type
 - `over-claims`: 2 facts judged supported and not faithful
+- `slow-tail`: an item takes 63 s at p95, against the incumbent's 11.2 s
 - `thinking-cut-short`: 2 answers whose thinking was stopped at its limit: more room might have changed them
 - `wrong-kind`: 8 facts whose kind isn't the expected one
 

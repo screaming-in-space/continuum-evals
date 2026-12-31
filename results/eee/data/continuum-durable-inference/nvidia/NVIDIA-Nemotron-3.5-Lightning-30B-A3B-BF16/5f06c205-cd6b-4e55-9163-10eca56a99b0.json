@@ -1,0 +1,404 @@
+{
+  "schema_version": "0.3.0",
+  "evaluation_id": "continuum-durable-inference/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/durability-nemotron-3.5-lightning-30b-a3b-20261231-5-no-thinking-short",
+  "evaluation_timestamp": "2026-12-31T06:34:12Z",
+  "retrieved_timestamp": "1798698880",
+  "source_metadata": {
+    "source_name": "Continuum Engine benchmarks",
+    "source_type": "evaluation_run",
+    "source_organization_name": "screaming-in-space",
+    "source_organization_url": "https://threadunsafe.dev",
+    "evaluator_relationship": "third_party",
+    "additional_details": {
+      "raw_files_sha256_over_lf": "{\"run-durability-nemotron-3.5-lightning-30b-a3b-20261231-5-no-thinking-short.json\":\"2e412f955a69c717d8bc4a5502076a52fdcdd1ecb1579250344235e1f8ab8e54\"}",
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300"
+    }
+  },
+  "eval_library": {
+    "name": "continuum",
+    "version": "781064cd1d47977fd18040577ead22e0dbaed855",
+    "additional_details": {
+      "harness": "benchmark durable-inference",
+      "arms": "direct, and in a Temporal workflow, alternating; one request at a time",
+      "warmup": "5 untimed calls an arm",
+      "answered_by": "nvidia-nemotron-3.5-lightning-30b-a3b",
+      "input_tokens": "49 to 52, mean 51",
+      "output_tokens": "51",
+      "distinct_answers": "1",
+      "answers_sha256": "{\"8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0\":80}",
+      "source": "as committed"
+    }
+  },
+  "model_info": {
+    "name": "Nemotron 3.5 Lightning 30B-A3B",
+    "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+    "developer": "NVIDIA",
+    "inference_engine": {
+      "name": "llama.cpp",
+      "version": "2.91.0"
+    },
+    "additional_details": {
+      "deployment_type": "self_deployed",
+      "model_availability": "open_weights",
+      "quantization": "UD-Q4_K_S",
+      "weights": "unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+      "weights_sha256": "98f35cfb211ee7e777f3d2625ba78931b1df870395b175ec98d775caf15705c6",
+      "weights_files": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_S.gguf",
+      "served_as": "nvidia-nemotron-3.5-lightning-30b-a3b",
+      "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+      "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_read_from": "the answer to a one-token request made before the run"
+    }
+  },
+  "evaluation_results": [
+    {
+      "evaluation_result_id": "continuum-durable-inference/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/durability-nemotron-3.5-lightning-30b-a3b-20261231-5-no-thinking-short#call_time_p95",
+      "evaluation_name": "continuum.durable-inference.short",
+      "source_data": {
+        "dataset_name": "continuum-durable-inference",
+        "additional_details": {
+          "prompt": "short",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e",
+          "prompt_file": "short.txt"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "The whole model call, made directly. Nearest rank over 40 runs.",
+        "metric_id": "continuum.call_time_p95",
+        "metric_name": "Direct model call, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 190.2,
+        "details": {
+          "p50": "176.9",
+          "slowest": "193"
+        },
+        "uncertainty": {
+          "num_samples": 40
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.2,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 256,
+          "reasoning": false,
+          "prompt_template": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else."
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0.01",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"false\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding prompt_template; no system message",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-durable-inference/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/durability-nemotron-3.5-lightning-30b-a3b-20261231-5-no-thinking-short#first_token_p95",
+      "evaluation_name": "continuum.durable-inference.short",
+      "source_data": {
+        "dataset_name": "continuum-durable-inference",
+        "additional_details": {
+          "prompt": "short",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e",
+          "prompt_file": "short.txt"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "The direct call's first token. A prompt the runtime has seen may be served from its cache. Nearest rank over 40 runs.",
+        "metric_id": "continuum.first_token_p95",
+        "metric_name": "First token, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 79.7,
+        "details": {
+          "p50": "67.1",
+          "slowest": "81.6"
+        },
+        "uncertainty": {
+          "num_samples": 40
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.2,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 256,
+          "reasoning": false,
+          "prompt_template": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else."
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0.01",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"false\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding prompt_template; no system message",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-durable-inference/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/durability-nemotron-3.5-lightning-30b-a3b-20261231-5-no-thinking-short#ms_per_token_p95",
+      "evaluation_name": "continuum.durable-inference.short",
+      "source_data": {
+        "dataset_name": "continuum-durable-inference",
+        "additional_details": {
+          "prompt": "short",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e",
+          "prompt_file": "short.txt"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "The direct call after its first token, over the tokens that followed. Nearest rank over 40 runs.",
+        "metric_id": "continuum.ms_per_token_p95",
+        "metric_name": "Time per output token, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms per token",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 2.269,
+        "details": {
+          "p50": "2.196",
+          "slowest": "2.319"
+        },
+        "uncertainty": {
+          "num_samples": 40
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.2,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 256,
+          "reasoning": false,
+          "prompt_template": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else."
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0.01",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"false\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding prompt_template; no system message",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-durable-inference/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/durability-nemotron-3.5-lightning-30b-a3b-20261231-5-no-thinking-short#last_token_p95",
+      "evaluation_name": "continuum.durable-inference.short",
+      "source_data": {
+        "dataset_name": "continuum-durable-inference",
+        "additional_details": {
+          "prompt": "short",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e",
+          "prompt_file": "short.txt"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the request to the last token, by the client's clock. Nearest rank over 40 runs.",
+        "metric_id": "continuum.last_token_p95",
+        "metric_name": "Last token, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 189.5,
+        "details": {
+          "p50": "176.2",
+          "slowest": "192.1"
+        },
+        "uncertainty": {
+          "num_samples": 40
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.2,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 256,
+          "reasoning": false,
+          "prompt_template": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else."
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0.01",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"false\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding prompt_template; no system message",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-durable-inference/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/durability-nemotron-3.5-lightning-30b-a3b-20261231-5-no-thinking-short#response_time_p95",
+      "evaluation_name": "continuum.durable-inference.short",
+      "source_data": {
+        "dataset_name": "continuum-durable-inference",
+        "additional_details": {
+          "prompt": "short",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e",
+          "prompt_file": "short.txt"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the answer's own first token to its last. Nearest rank over 40 runs.",
+        "metric_id": "continuum.response_time_p95",
+        "metric_name": "Response, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 112.6,
+        "details": {
+          "p50": "109.1",
+          "slowest": "115.1"
+        },
+        "uncertainty": {
+          "num_samples": 40
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.2,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 256,
+          "reasoning": false,
+          "prompt_template": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else."
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0.01",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"false\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding prompt_template; no system message",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-durable-inference/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/durability-nemotron-3.5-lightning-30b-a3b-20261231-5-no-thinking-short#durability_p95",
+      "evaluation_name": "continuum.durable-inference.short",
+      "source_data": {
+        "dataset_name": "continuum-durable-inference",
+        "additional_details": {
+          "prompt": "short",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e",
+          "prompt_file": "short.txt"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "The workflow's time outside the model call: client total less the activity. Nearest rank over 40 runs.",
+        "metric_id": "continuum.durability_p95",
+        "metric_name": "Durability's own time, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 35.6,
+        "details": {
+          "p50": "17.2",
+          "slowest": "52.6"
+        },
+        "uncertainty": {
+          "num_samples": 40
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.2,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 256,
+          "reasoning": false,
+          "prompt_template": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else."
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0.01",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"false\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding prompt_template; no system message",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e"
+        }
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@ Suite `roles/1` ([what a score means](../ROLE_EVALUATION.md)). Built by `continu
 
 | Role | Configuration | Score (95%) | Verdict | Against the incumbent | Failed |
 |---|---|---|---|---|---|
-| extract-prose | adapted | 49.0*, capped from 78.1 (66.4 to 89.0) | Not for this | - | sections-lost (5.0%, at most 2.0%) |
+| extract-prose | adapted | 49.0*, capped from 78.1 (66.4 to 89.0) | Not for this | -12.6 (-25.5 to 0.2), not told apart | sections-lost (5.0%, at most 2.0%) |
 | extract-code | adapted | 64.8* (54.3 to 71.1) | Could take it | - | - |
 | chat | adapted | 67.7* (55.8 to 78.0) | Holds it | - | - |
 | chat | thinking | 84.5* (74.8 to 93.1) | Take it | +16.8 (8.2 to 25.7) | - |
@@ -49,8 +49,9 @@ What a durable workflow adds around a model call: the same request made directly
 | Coverage | 15 | 0.0% | not measured | no instrument yet | - |
 
 - **Measured:** 85 of 100 weight, over 20 clusters (section).
+- **Against the incumbent:** -12.6 (-25.5 to 0.2), not told apart, over 20 shared clusters, on supported-faithful, reads-alone, one-answer, right-kind, accepted.
 - **Gate `sections-lost`** (at most 2.0%): failed at 5.0%, 1 of 20.
-- **Gate `says-little`** (at least 50.0%): not checked.
+- **Gate `says-little`** (at least 50.0%): passed at 92.4%, 146 of 158; accepted facts, over the 20 clusters both hold.
 - **Left out:** nothing recorded.
 - **Data:** unseen-prose/1, `50f0c36fd3aae083`.
 - **Run:** 2026-12-31 01:45 UTC, `artifacts/extract-prose/nemotron-3-nano-4b/20261231-2/adapted`.
@@ -183,6 +184,8 @@ What a durable workflow adds around a model call: the same request made directly
 
 **Weaknesses**
 
+- Supported and faithful: 13.6 points below the incumbent (95% -29.8 to -3.0)
+- Right kind: 31.8 points below the incumbent (95% -54.6 to -7.4)
 - fails its gate: sections lost to truncation or a loop, more than 2%, at 5.0%
 
 **Anomalies**
@@ -192,6 +195,7 @@ What a durable workflow adds around a model call: the same request made directly
 - `loops`: 1 answers that ran to the output cap
 - `needs-its-subject`: 2 facts that don't read alone, or name a member without its type
 - `over-claims`: 19 facts judged supported and not faithful
+- `slow-tail`: an item takes 25.4 s at p95, against the incumbent's 11.2 s
 - `wrong-kind`: 64 facts whose kind isn't the expected one
 
 ## extract-code, adapted
