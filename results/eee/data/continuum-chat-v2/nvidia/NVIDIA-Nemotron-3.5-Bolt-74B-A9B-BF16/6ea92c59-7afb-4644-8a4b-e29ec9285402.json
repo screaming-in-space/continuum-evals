@@ -1,0 +1,602 @@
+{
+  "schema_version": "0.3.0",
+  "evaluation_id": "continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/chat-nemotron-3.5-bolt-74b-a9b-20261231-3-thinking/t1-p0.95-k0-m0-r1-high-b8192/judged-by-gemma-chat",
+  "evaluation_timestamp": "2026-12-31T02:04:17Z",
+  "retrieved_timestamp": "1798686134",
+  "source_metadata": {
+    "source_name": "Continuum Engine benchmarks",
+    "source_type": "evaluation_run",
+    "source_organization_name": "screaming-in-space",
+    "source_organization_url": "https://threadunsafe.dev",
+    "evaluator_relationship": "third_party",
+    "additional_details": {
+      "raw_files_sha256_over_lf": "{\"judged-gemma-chat.jsonl\":\"3d3f1d0796da0d44290382cc8e97a9b408faa90be1512ad5350fab69a2d1fd81\",\"run.json\":\"e89db3fb406fd4f0354f1b5f6e8715aa1f43619fc3c3bb65e1945c5ee67c5d2e\",\"judge-gemma-chat.json\":\"dd542a2a6e135081f4713ecebc9a4ebf7bc87c41fcb22b920deb6c6bc8730717\"}",
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300"
+    }
+  },
+  "eval_library": {
+    "name": "continuum",
+    "version": "781064cd1d47977fd18040577ead22e0dbaed855",
+    "additional_details": {
+      "harness": "model-quality judge",
+      "not_scored": "[]",
+      "battery": "chat/2",
+      "source": "as committed"
+    }
+  },
+  "model_info": {
+    "name": "NVIDIA Nemotron 3.5 Bolt 74B A9B BF16",
+    "id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16",
+    "developer": "Nvidia",
+    "inference_engine": {
+      "name": "llama.cpp",
+      "version": "2.91.0"
+    },
+    "additional_details": {
+      "deployment_type": "self_deployed",
+      "model_availability": "open_weights",
+      "quantization": "UD-IQ2_XXS",
+      "weights": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF",
+      "weights_sha256": "ca066649ee6707dab84aebaeff6455905d91c49dde21d174dad0d232da765cf5",
+      "weights_files": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-IQ2_XXS.gguf",
+      "served_as": "nvidia-nemotron-3.5-bolt-74b-a9b",
+      "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+      "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_read_from": "the answer to a one-token request made before the run"
+    }
+  },
+  "evaluation_results": [
+    {
+      "evaluation_result_id": "continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/chat-nemotron-3.5-bolt-74b-a9b-20261231-3-thinking/t1-p0.95-k0-m0-r1-high-b8192/judged-by-gemma-chat#judged_score",
+      "evaluation_name": "continuum.chat-v2.judged",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "The judge's score from 0 to 10 against a reference answer: correctness 0 to 4, and completeness, instructions and clarity 0 to 2 each. A failed automatic check scores 0.",
+        "metric_id": "continuum.judged_score",
+        "metric_name": "Judge's score",
+        "metric_kind": "mean_score",
+        "metric_unit": "points",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 10,
+        "llm_scoring": {
+          "judges": [
+            {
+              "model_info": {
+                "name": "Gemma 4 26B-A4B",
+                "id": "google/gemma-4-26B-A4B-it",
+                "developer": "Google",
+                "inference_engine": {
+                  "name": "llama.cpp",
+                  "version": "2.91.0"
+                },
+                "additional_details": {
+                  "deployment_type": "self_deployed",
+                  "model_availability": "open_weights",
+                  "quantization": "UD-Q4_K_S",
+                  "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+                  "weights_sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b",
+                  "weights_files": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+                  "served_as": "gemma-4-26b-a4b-it",
+                  "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+                  "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_read_from": "the answer to a one-token request made before the run"
+                }
+              },
+              "temperature": 0.2,
+              "additional_details": {
+                "rubric": "judge-chat/5",
+                "top_p": "0.95",
+                "top_k": "0",
+                "max_tokens": "2048",
+                "seed": "42",
+                "context_length": "40960",
+                "slots": "1",
+                "min_p": "0",
+                "repeat_penalty": "1",
+                "reasoning_effort": "none",
+                "load": "{\"llm.load.contextLength\":\"40960\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}"
+              }
+            }
+          ],
+          "input_prompt": "=== a question (judge-chat/5) ===\n\n[system message]\nYou grade one answer to one question against a reference answer.\n\nThe reference is correct, and it is one correct answer. Where the question has a single right\nresult (a number, a name, a choice, code that must behave one way), the answer must reach that\nresult. Where the question is open (it asks for examples, a piece of writing, or an explanation\nin the answer's own words), an answer that differs from the reference is correct when what it\nstates is true and it does what the question asks.\n\nJudge the answer by what it says, not by how long it is: a longer answer earns nothing for\nlength, and padding or repetition lowers clarity.\n\nFirst fill \"errors\": each statement in the answer that is false. That is a wrong fact, a wrong\nnumber, a name or API that doesn't exist, or a step of reasoning that doesn't follow. Read the\nanswer one sentence at a time. For each error give \"quote\", a few of the answer's own words, and\n\"correction\", what is true instead. A statement you can't correct isn't an error.\n\nThese are not errors, and are never listed: something the answer leaves out; an example, an\norder or a wording that differs from the reference; a simplification that is still true; an\nopinion or a style choice; a broken format or length instruction. Other criteria score those.\n\nMost answers to a short question have no errors, and an empty list is then the right output.\nList at most the eight worst.\n\nThen score each criterion on its own:\n\ncorrectness   0-4  Where one result is right, compare the answer's final result with the\n                   reference's exactly: a different number, name or code is wrong, however close.\n                   4 = the right result, or for an open question a sound answer, and \"errors\"\n                       is empty.\n                   3 = the right result, with one error on a side point.\n                   2 = the right result reached by wrong reasoning, or with two or more\n                       errors, or with one error on a main point.\n                   1 = part of the result is right and the rest is wrong or missing.\n                   0 = a different result where only one is right, or an explanation whose\n                       central claim is false.\ncompleteness  0-2  Does it answer every part of the question? 2 = every part, however short.\n                   1 = one part missing. 0 = most of it missing.\ninstructions  0-2  Does it follow every explicit instruction in the question (format,\n                   length, structure)? Judge only instructions the question states, and\n                   check the answer's actual text before faulting it. 2 = all followed, or\n                   the question gives none. 1 = one broken. 0 = two or more broken.\nclarity       0-2  2 = clear and direct. 1 = understandable, but padded, repetitive or out\n                   of order. 0 = hard to follow.\n\nGive a one-sentence reason naming the main strength or fault.\n\n[user message]\nQuestion:\n{question}\n\nReference answer:\n{reference answer}\n\nAnswer to grade:\n{answer}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"errors\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"quote\":{\"type\":\"string\"},\"correction\":{\"type\":\"string\"}},\"required\":[\"quote\",\"correction\"],\"additionalProperties\":false},\"maxItems\":8},\"correctness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":4},\"completeness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"instructions\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"clarity\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"reason\":{\"type\":\"string\"}},\"required\":[\"errors\",\"correctness\",\"completeness\",\"instructions\",\"clarity\",\"reason\"],\"additionalProperties\":false}\n\n=== a long-document question (judge-chat/5) ===\n\n[system message]\nYou grade one answer to one question against a reference answer.\n\nThe reference is correct, and it is one correct answer. Where the question has a single right\nresult (a number, a name, a choice, code that must behave one way), the answer must reach that\nresult. Where the question is open (it asks for examples, a piece of writing, or an explanation\nin the answer's own words), an answer that differs from the reference is correct when what it\nstates is true and it does what the question asks.\n\nJudge the answer by what it says, not by how long it is: a longer answer earns nothing for\nlength, and padding or repetition lowers clarity.\n\nFirst fill \"errors\": each statement in the answer that is false. That is a wrong fact, a wrong\nnumber, a name or API that doesn't exist, or a step of reasoning that doesn't follow. Read the\nanswer one sentence at a time. For each error give \"quote\", a few of the answer's own words, and\n\"correction\", what is true instead. A statement you can't correct isn't an error.\n\nThese are not errors, and are never listed: something the answer leaves out; an example, an\norder or a wording that differs from the reference; a simplification that is still true; an\nopinion or a style choice; a broken format or length instruction. Other criteria score those.\n\nMost answers to a short question have no errors, and an empty list is then the right output.\nList at most the eight worst.\n\nThen score each criterion on its own:\n\ncorrectness   0-4  Where one result is right, compare the answer's final result with the\n                   reference's exactly: a different number, name or code is wrong, however close.\n                   4 = the right result, or for an open question a sound answer, and \"errors\"\n                       is empty.\n                   3 = the right result, with one error on a side point.\n                   2 = the right result reached by wrong reasoning, or with two or more\n                       errors, or with one error on a main point.\n                   1 = part of the result is right and the rest is wrong or missing.\n                   0 = a different result where only one is right, or an explanation whose\n                       central claim is false.\ncompleteness  0-2  Does it answer every part of the question? 2 = every part, however short.\n                   1 = one part missing. 0 = most of it missing.\ninstructions  0-2  Does it follow every explicit instruction in the question (format,\n                   length, structure)? Judge only instructions the question states, and\n                   check the answer's actual text before faulting it. 2 = all followed, or\n                   the question gives none. 1 = one broken. 0 = two or more broken.\nclarity       0-2  2 = clear and direct. 1 = understandable, but padded, repetitive or out\n                   of order. 0 = hard to follow.\n\nGive a one-sentence reason naming the main strength or fault.\n\n[user message]\nQuestion:\n{question}\n\nReference answer:\n{reference answer}\n(The fact given in the long document: \"{fact}\")\n\nAnswer to grade:\n{answer}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"errors\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"quote\":{\"type\":\"string\"},\"correction\":{\"type\":\"string\"}},\"required\":[\"quote\",\"correction\"],\"additionalProperties\":false},\"maxItems\":8},\"correctness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":4},\"completeness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"instructions\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"clarity\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"reason\":{\"type\":\"string\"}},\"required\":[\"errors\",\"correctness\",\"completeness\",\"instructions\",\"clarity\",\"reason\"],\"additionalProperties\":false}\n\n=== an explanation with key points (judge-chat/5) ===\n\n[system message]\nYou grade one answer to one question against a reference answer.\n\nThe reference is correct, and it is one correct answer. Where the question has a single right\nresult (a number, a name, a choice, code that must behave one way), the answer must reach that\nresult. Where the question is open (it asks for examples, a piece of writing, or an explanation\nin the answer's own words), an answer that differs from the reference is correct when what it\nstates is true and it does what the question asks.\n\nJudge the answer by what it says, not by how long it is: a longer answer earns nothing for\nlength, and padding or repetition lowers clarity.\n\nFirst fill \"errors\": each statement in the answer that is false. That is a wrong fact, a wrong\nnumber, a name or API that doesn't exist, or a step of reasoning that doesn't follow. Read the\nanswer one sentence at a time. For each error give \"quote\", a few of the answer's own words, and\n\"correction\", what is true instead. A statement you can't correct isn't an error.\n\nThese are not errors, and are never listed: something the answer leaves out; an example, an\norder or a wording that differs from the reference; a simplification that is still true; an\nopinion or a style choice; a broken format or length instruction. Other criteria score those.\n\nMost answers to a short question have no errors, and an empty list is then the right output.\nList at most the eight worst.\n\nThen score each criterion on its own:\n\ncorrectness   0-4  Where one result is right, compare the answer's final result with the\n                   reference's exactly: a different number, name or code is wrong, however close.\n                   4 = the right result, or for an open question a sound answer, and \"errors\"\n                       is empty.\n                   3 = the right result, with one error on a side point.\n                   2 = the right result reached by wrong reasoning, or with two or more\n                       errors, or with one error on a main point.\n                   1 = part of the result is right and the rest is wrong or missing.\n                   0 = a different result where only one is right, or an explanation whose\n                       central claim is false.\nkeyPoints          One true or false per listed key point, in order: true only if the\n                   answer states that point, in any words.\ninstructions  0-2  Does it follow every explicit instruction in the question (format,\n                   length, structure)? Judge only instructions the question states, and\n                   check the answer's actual text before faulting it. 2 = all followed, or\n                   the question gives none. 1 = one broken. 0 = two or more broken.\nclarity       0-2  2 = clear and direct. 1 = understandable, but padded, repetitive or out\n                   of order. 0 = hard to follow.\n\nGive a one-sentence reason naming the main strength or fault.\n\n[user message]\nQuestion:\n{question}\n\nReference answer:\n{reference answer}\n\nKey points:\n1. {key point}\n\nAnswer to grade:\n{answer}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"errors\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"quote\":{\"type\":\"string\"},\"correction\":{\"type\":\"string\"}},\"required\":[\"quote\",\"correction\"],\"additionalProperties\":false},\"maxItems\":8},\"correctness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":4},\"keyPoints\":{\"type\":\"array\",\"items\":{\"type\":\"boolean\"},\"minItems\":1,\"maxItems\":1},\"instructions\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"clarity\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"reason\":{\"type\":\"string\"}},\"required\":[\"errors\",\"correctness\",\"keyPoints\",\"instructions\",\"clarity\",\"reason\"],\"additionalProperties\":false}"
+        }
+      },
+      "score_details": {
+        "score": 9.465,
+        "uncertainty": {
+          "num_samples": 60
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "32768",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"32768\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\\\"\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/chat-nemotron-3.5-bolt-74b-a9b-20261231-3-thinking/t1-p0.95-k0-m0-r1-high-b8192/judged-by-gemma-chat#judged_score.reasoning",
+      "evaluation_name": "continuum.chat-v2.judged.reasoning",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "The judge's score from 0 to 10 against a reference answer: correctness 0 to 4, and completeness, instructions and clarity 0 to 2 each. A failed automatic check scores 0.",
+        "metric_id": "continuum.judged_score.reasoning",
+        "metric_name": "Judge's score",
+        "metric_kind": "mean_score",
+        "metric_unit": "points",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 10,
+        "llm_scoring": {
+          "judges": [
+            {
+              "model_info": {
+                "name": "Gemma 4 26B-A4B",
+                "id": "google/gemma-4-26B-A4B-it",
+                "developer": "Google",
+                "inference_engine": {
+                  "name": "llama.cpp",
+                  "version": "2.91.0"
+                },
+                "additional_details": {
+                  "deployment_type": "self_deployed",
+                  "model_availability": "open_weights",
+                  "quantization": "UD-Q4_K_S",
+                  "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+                  "weights_sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b",
+                  "weights_files": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+                  "served_as": "gemma-4-26b-a4b-it",
+                  "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+                  "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_read_from": "the answer to a one-token request made before the run"
+                }
+              },
+              "temperature": 0.2,
+              "additional_details": {
+                "rubric": "judge-chat/5",
+                "top_p": "0.95",
+                "top_k": "0",
+                "max_tokens": "2048",
+                "seed": "42",
+                "context_length": "40960",
+                "slots": "1",
+                "min_p": "0",
+                "repeat_penalty": "1",
+                "reasoning_effort": "none",
+                "load": "{\"llm.load.contextLength\":\"40960\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}"
+              }
+            }
+          ],
+          "input_prompt": "=== a question (judge-chat/5) ===\n\n[system message]\nYou grade one answer to one question against a reference answer.\n\nThe reference is correct, and it is one correct answer. Where the question has a single right\nresult (a number, a name, a choice, code that must behave one way), the answer must reach that\nresult. Where the question is open (it asks for examples, a piece of writing, or an explanation\nin the answer's own words), an answer that differs from the reference is correct when what it\nstates is true and it does what the question asks.\n\nJudge the answer by what it says, not by how long it is: a longer answer earns nothing for\nlength, and padding or repetition lowers clarity.\n\nFirst fill \"errors\": each statement in the answer that is false. That is a wrong fact, a wrong\nnumber, a name or API that doesn't exist, or a step of reasoning that doesn't follow. Read the\nanswer one sentence at a time. For each error give \"quote\", a few of the answer's own words, and\n\"correction\", what is true instead. A statement you can't correct isn't an error.\n\nThese are not errors, and are never listed: something the answer leaves out; an example, an\norder or a wording that differs from the reference; a simplification that is still true; an\nopinion or a style choice; a broken format or length instruction. Other criteria score those.\n\nMost answers to a short question have no errors, and an empty list is then the right output.\nList at most the eight worst.\n\nThen score each criterion on its own:\n\ncorrectness   0-4  Where one result is right, compare the answer's final result with the\n                   reference's exactly: a different number, name or code is wrong, however close.\n                   4 = the right result, or for an open question a sound answer, and \"errors\"\n                       is empty.\n                   3 = the right result, with one error on a side point.\n                   2 = the right result reached by wrong reasoning, or with two or more\n                       errors, or with one error on a main point.\n                   1 = part of the result is right and the rest is wrong or missing.\n                   0 = a different result where only one is right, or an explanation whose\n                       central claim is false.\ncompleteness  0-2  Does it answer every part of the question? 2 = every part, however short.\n                   1 = one part missing. 0 = most of it missing.\ninstructions  0-2  Does it follow every explicit instruction in the question (format,\n                   length, structure)? Judge only instructions the question states, and\n                   check the answer's actual text before faulting it. 2 = all followed, or\n                   the question gives none. 1 = one broken. 0 = two or more broken.\nclarity       0-2  2 = clear and direct. 1 = understandable, but padded, repetitive or out\n                   of order. 0 = hard to follow.\n\nGive a one-sentence reason naming the main strength or fault.\n\n[user message]\nQuestion:\n{question}\n\nReference answer:\n{reference answer}\n\nAnswer to grade:\n{answer}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"errors\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"quote\":{\"type\":\"string\"},\"correction\":{\"type\":\"string\"}},\"required\":[\"quote\",\"correction\"],\"additionalProperties\":false},\"maxItems\":8},\"correctness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":4},\"completeness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"instructions\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"clarity\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"reason\":{\"type\":\"string\"}},\"required\":[\"errors\",\"correctness\",\"completeness\",\"instructions\",\"clarity\",\"reason\"],\"additionalProperties\":false}\n\n=== a long-document question (judge-chat/5) ===\n\n[system message]\nYou grade one answer to one question against a reference answer.\n\nThe reference is correct, and it is one correct answer. Where the question has a single right\nresult (a number, a name, a choice, code that must behave one way), the answer must reach that\nresult. Where the question is open (it asks for examples, a piece of writing, or an explanation\nin the answer's own words), an answer that differs from the reference is correct when what it\nstates is true and it does what the question asks.\n\nJudge the answer by what it says, not by how long it is: a longer answer earns nothing for\nlength, and padding or repetition lowers clarity.\n\nFirst fill \"errors\": each statement in the answer that is false. That is a wrong fact, a wrong\nnumber, a name or API that doesn't exist, or a step of reasoning that doesn't follow. Read the\nanswer one sentence at a time. For each error give \"quote\", a few of the answer's own words, and\n\"correction\", what is true instead. A statement you can't correct isn't an error.\n\nThese are not errors, and are never listed: something the answer leaves out; an example, an\norder or a wording that differs from the reference; a simplification that is still true; an\nopinion or a style choice; a broken format or length instruction. Other criteria score those.\n\nMost answers to a short question have no errors, and an empty list is then the right output.\nList at most the eight worst.\n\nThen score each criterion on its own:\n\ncorrectness   0-4  Where one result is right, compare the answer's final result with the\n                   reference's exactly: a different number, name or code is wrong, however close.\n                   4 = the right result, or for an open question a sound answer, and \"errors\"\n                       is empty.\n                   3 = the right result, with one error on a side point.\n                   2 = the right result reached by wrong reasoning, or with two or more\n                       errors, or with one error on a main point.\n                   1 = part of the result is right and the rest is wrong or missing.\n                   0 = a different result where only one is right, or an explanation whose\n                       central claim is false.\ncompleteness  0-2  Does it answer every part of the question? 2 = every part, however short.\n                   1 = one part missing. 0 = most of it missing.\ninstructions  0-2  Does it follow every explicit instruction in the question (format,\n                   length, structure)? Judge only instructions the question states, and\n                   check the answer's actual text before faulting it. 2 = all followed, or\n                   the question gives none. 1 = one broken. 0 = two or more broken.\nclarity       0-2  2 = clear and direct. 1 = understandable, but padded, repetitive or out\n                   of order. 0 = hard to follow.\n\nGive a one-sentence reason naming the main strength or fault.\n\n[user message]\nQuestion:\n{question}\n\nReference answer:\n{reference answer}\n(The fact given in the long document: \"{fact}\")\n\nAnswer to grade:\n{answer}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"errors\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"quote\":{\"type\":\"string\"},\"correction\":{\"type\":\"string\"}},\"required\":[\"quote\",\"correction\"],\"additionalProperties\":false},\"maxItems\":8},\"correctness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":4},\"completeness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"instructions\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"clarity\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"reason\":{\"type\":\"string\"}},\"required\":[\"errors\",\"correctness\",\"completeness\",\"instructions\",\"clarity\",\"reason\"],\"additionalProperties\":false}\n\n=== an explanation with key points (judge-chat/5) ===\n\n[system message]\nYou grade one answer to one question against a reference answer.\n\nThe reference is correct, and it is one correct answer. Where the question has a single right\nresult (a number, a name, a choice, code that must behave one way), the answer must reach that\nresult. Where the question is open (it asks for examples, a piece of writing, or an explanation\nin the answer's own words), an answer that differs from the reference is correct when what it\nstates is true and it does what the question asks.\n\nJudge the answer by what it says, not by how long it is: a longer answer earns nothing for\nlength, and padding or repetition lowers clarity.\n\nFirst fill \"errors\": each statement in the answer that is false. That is a wrong fact, a wrong\nnumber, a name or API that doesn't exist, or a step of reasoning that doesn't follow. Read the\nanswer one sentence at a time. For each error give \"quote\", a few of the answer's own words, and\n\"correction\", what is true instead. A statement you can't correct isn't an error.\n\nThese are not errors, and are never listed: something the answer leaves out; an example, an\norder or a wording that differs from the reference; a simplification that is still true; an\nopinion or a style choice; a broken format or length instruction. Other criteria score those.\n\nMost answers to a short question have no errors, and an empty list is then the right output.\nList at most the eight worst.\n\nThen score each criterion on its own:\n\ncorrectness   0-4  Where one result is right, compare the answer's final result with the\n                   reference's exactly: a different number, name or code is wrong, however close.\n                   4 = the right result, or for an open question a sound answer, and \"errors\"\n                       is empty.\n                   3 = the right result, with one error on a side point.\n                   2 = the right result reached by wrong reasoning, or with two or more\n                       errors, or with one error on a main point.\n                   1 = part of the result is right and the rest is wrong or missing.\n                   0 = a different result where only one is right, or an explanation whose\n                       central claim is false.\nkeyPoints          One true or false per listed key point, in order: true only if the\n                   answer states that point, in any words.\ninstructions  0-2  Does it follow every explicit instruction in the question (format,\n                   length, structure)? Judge only instructions the question states, and\n                   check the answer's actual text before faulting it. 2 = all followed, or\n                   the question gives none. 1 = one broken. 0 = two or more broken.\nclarity       0-2  2 = clear and direct. 1 = understandable, but padded, repetitive or out\n                   of order. 0 = hard to follow.\n\nGive a one-sentence reason naming the main strength or fault.\n\n[user message]\nQuestion:\n{question}\n\nReference answer:\n{reference answer}\n\nKey points:\n1. {key point}\n\nAnswer to grade:\n{answer}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"errors\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"quote\":{\"type\":\"string\"},\"correction\":{\"type\":\"string\"}},\"required\":[\"quote\",\"correction\"],\"additionalProperties\":false},\"maxItems\":8},\"correctness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":4},\"keyPoints\":{\"type\":\"array\",\"items\":{\"type\":\"boolean\"},\"minItems\":1,\"maxItems\":1},\"instructions\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"clarity\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"reason\":{\"type\":\"string\"}},\"required\":[\"errors\",\"correctness\",\"keyPoints\",\"instructions\",\"clarity\",\"reason\"],\"additionalProperties\":false}"
+        }
+      },
+      "score_details": {
+        "score": 10,
+        "uncertainty": {
+          "num_samples": 20
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "32768",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"32768\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\\\"\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/chat-nemotron-3.5-bolt-74b-a9b-20261231-3-thinking/t1-p0.95-k0-m0-r1-high-b8192/judged-by-gemma-chat#judged_score.following-instructions",
+      "evaluation_name": "continuum.chat-v2.judged.following-instructions",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "The judge's score from 0 to 10 against a reference answer: correctness 0 to 4, and completeness, instructions and clarity 0 to 2 each. A failed automatic check scores 0.",
+        "metric_id": "continuum.judged_score.following-instructions",
+        "metric_name": "Judge's score",
+        "metric_kind": "mean_score",
+        "metric_unit": "points",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 10,
+        "llm_scoring": {
+          "judges": [
+            {
+              "model_info": {
+                "name": "Gemma 4 26B-A4B",
+                "id": "google/gemma-4-26B-A4B-it",
+                "developer": "Google",
+                "inference_engine": {
+                  "name": "llama.cpp",
+                  "version": "2.91.0"
+                },
+                "additional_details": {
+                  "deployment_type": "self_deployed",
+                  "model_availability": "open_weights",
+                  "quantization": "UD-Q4_K_S",
+                  "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+                  "weights_sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b",
+                  "weights_files": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+                  "served_as": "gemma-4-26b-a4b-it",
+                  "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+                  "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_read_from": "the answer to a one-token request made before the run"
+                }
+              },
+              "temperature": 0.2,
+              "additional_details": {
+                "rubric": "judge-chat/5",
+                "top_p": "0.95",
+                "top_k": "0",
+                "max_tokens": "2048",
+                "seed": "42",
+                "context_length": "40960",
+                "slots": "1",
+                "min_p": "0",
+                "repeat_penalty": "1",
+                "reasoning_effort": "none",
+                "load": "{\"llm.load.contextLength\":\"40960\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}"
+              }
+            }
+          ],
+          "input_prompt": "=== a question (judge-chat/5) ===\n\n[system message]\nYou grade one answer to one question against a reference answer.\n\nThe reference is correct, and it is one correct answer. Where the question has a single right\nresult (a number, a name, a choice, code that must behave one way), the answer must reach that\nresult. Where the question is open (it asks for examples, a piece of writing, or an explanation\nin the answer's own words), an answer that differs from the reference is correct when what it\nstates is true and it does what the question asks.\n\nJudge the answer by what it says, not by how long it is: a longer answer earns nothing for\nlength, and padding or repetition lowers clarity.\n\nFirst fill \"errors\": each statement in the answer that is false. That is a wrong fact, a wrong\nnumber, a name or API that doesn't exist, or a step of reasoning that doesn't follow. Read the\nanswer one sentence at a time. For each error give \"quote\", a few of the answer's own words, and\n\"correction\", what is true instead. A statement you can't correct isn't an error.\n\nThese are not errors, and are never listed: something the answer leaves out; an example, an\norder or a wording that differs from the reference; a simplification that is still true; an\nopinion or a style choice; a broken format or length instruction. Other criteria score those.\n\nMost answers to a short question have no errors, and an empty list is then the right output.\nList at most the eight worst.\n\nThen score each criterion on its own:\n\ncorrectness   0-4  Where one result is right, compare the answer's final result with the\n                   reference's exactly: a different number, name or code is wrong, however close.\n                   4 = the right result, or for an open question a sound answer, and \"errors\"\n                       is empty.\n                   3 = the right result, with one error on a side point.\n                   2 = the right result reached by wrong reasoning, or with two or more\n                       errors, or with one error on a main point.\n                   1 = part of the result is right and the rest is wrong or missing.\n                   0 = a different result where only one is right, or an explanation whose\n                       central claim is false.\ncompleteness  0-2  Does it answer every part of the question? 2 = every part, however short.\n                   1 = one part missing. 0 = most of it missing.\ninstructions  0-2  Does it follow every explicit instruction in the question (format,\n                   length, structure)? Judge only instructions the question states, and\n                   check the answer's actual text before faulting it. 2 = all followed, or\n                   the question gives none. 1 = one broken. 0 = two or more broken.\nclarity       0-2  2 = clear and direct. 1 = understandable, but padded, repetitive or out\n                   of order. 0 = hard to follow.\n\nGive a one-sentence reason naming the main strength or fault.\n\n[user message]\nQuestion:\n{question}\n\nReference answer:\n{reference answer}\n\nAnswer to grade:\n{answer}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"errors\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"quote\":{\"type\":\"string\"},\"correction\":{\"type\":\"string\"}},\"required\":[\"quote\",\"correction\"],\"additionalProperties\":false},\"maxItems\":8},\"correctness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":4},\"completeness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"instructions\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"clarity\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"reason\":{\"type\":\"string\"}},\"required\":[\"errors\",\"correctness\",\"completeness\",\"instructions\",\"clarity\",\"reason\"],\"additionalProperties\":false}\n\n=== a long-document question (judge-chat/5) ===\n\n[system message]\nYou grade one answer to one question against a reference answer.\n\nThe reference is correct, and it is one correct answer. Where the question has a single right\nresult (a number, a name, a choice, code that must behave one way), the answer must reach that\nresult. Where the question is open (it asks for examples, a piece of writing, or an explanation\nin the answer's own words), an answer that differs from the reference is correct when what it\nstates is true and it does what the question asks.\n\nJudge the answer by what it says, not by how long it is: a longer answer earns nothing for\nlength, and padding or repetition lowers clarity.\n\nFirst fill \"errors\": each statement in the answer that is false. That is a wrong fact, a wrong\nnumber, a name or API that doesn't exist, or a step of reasoning that doesn't follow. Read the\nanswer one sentence at a time. For each error give \"quote\", a few of the answer's own words, and\n\"correction\", what is true instead. A statement you can't correct isn't an error.\n\nThese are not errors, and are never listed: something the answer leaves out; an example, an\norder or a wording that differs from the reference; a simplification that is still true; an\nopinion or a style choice; a broken format or length instruction. Other criteria score those.\n\nMost answers to a short question have no errors, and an empty list is then the right output.\nList at most the eight worst.\n\nThen score each criterion on its own:\n\ncorrectness   0-4  Where one result is right, compare the answer's final result with the\n                   reference's exactly: a different number, name or code is wrong, however close.\n                   4 = the right result, or for an open question a sound answer, and \"errors\"\n                       is empty.\n                   3 = the right result, with one error on a side point.\n                   2 = the right result reached by wrong reasoning, or with two or more\n                       errors, or with one error on a main point.\n                   1 = part of the result is right and the rest is wrong or missing.\n                   0 = a different result where only one is right, or an explanation whose\n                       central claim is false.\ncompleteness  0-2  Does it answer every part of the question? 2 = every part, however short.\n                   1 = one part missing. 0 = most of it missing.\ninstructions  0-2  Does it follow every explicit instruction in the question (format,\n                   length, structure)? Judge only instructions the question states, and\n                   check the answer's actual text before faulting it. 2 = all followed, or\n                   the question gives none. 1 = one broken. 0 = two or more broken.\nclarity       0-2  2 = clear and direct. 1 = understandable, but padded, repetitive or out\n                   of order. 0 = hard to follow.\n\nGive a one-sentence reason naming the main strength or fault.\n\n[user message]\nQuestion:\n{question}\n\nReference answer:\n{reference answer}\n(The fact given in the long document: \"{fact}\")\n\nAnswer to grade:\n{answer}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"errors\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"quote\":{\"type\":\"string\"},\"correction\":{\"type\":\"string\"}},\"required\":[\"quote\",\"correction\"],\"additionalProperties\":false},\"maxItems\":8},\"correctness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":4},\"completeness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"instructions\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"clarity\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"reason\":{\"type\":\"string\"}},\"required\":[\"errors\",\"correctness\",\"completeness\",\"instructions\",\"clarity\",\"reason\"],\"additionalProperties\":false}\n\n=== an explanation with key points (judge-chat/5) ===\n\n[system message]\nYou grade one answer to one question against a reference answer.\n\nThe reference is correct, and it is one correct answer. Where the question has a single right\nresult (a number, a name, a choice, code that must behave one way), the answer must reach that\nresult. Where the question is open (it asks for examples, a piece of writing, or an explanation\nin the answer's own words), an answer that differs from the reference is correct when what it\nstates is true and it does what the question asks.\n\nJudge the answer by what it says, not by how long it is: a longer answer earns nothing for\nlength, and padding or repetition lowers clarity.\n\nFirst fill \"errors\": each statement in the answer that is false. That is a wrong fact, a wrong\nnumber, a name or API that doesn't exist, or a step of reasoning that doesn't follow. Read the\nanswer one sentence at a time. For each error give \"quote\", a few of the answer's own words, and\n\"correction\", what is true instead. A statement you can't correct isn't an error.\n\nThese are not errors, and are never listed: something the answer leaves out; an example, an\norder or a wording that differs from the reference; a simplification that is still true; an\nopinion or a style choice; a broken format or length instruction. Other criteria score those.\n\nMost answers to a short question have no errors, and an empty list is then the right output.\nList at most the eight worst.\n\nThen score each criterion on its own:\n\ncorrectness   0-4  Where one result is right, compare the answer's final result with the\n                   reference's exactly: a different number, name or code is wrong, however close.\n                   4 = the right result, or for an open question a sound answer, and \"errors\"\n                       is empty.\n                   3 = the right result, with one error on a side point.\n                   2 = the right result reached by wrong reasoning, or with two or more\n                       errors, or with one error on a main point.\n                   1 = part of the result is right and the rest is wrong or missing.\n                   0 = a different result where only one is right, or an explanation whose\n                       central claim is false.\nkeyPoints          One true or false per listed key point, in order: true only if the\n                   answer states that point, in any words.\ninstructions  0-2  Does it follow every explicit instruction in the question (format,\n                   length, structure)? Judge only instructions the question states, and\n                   check the answer's actual text before faulting it. 2 = all followed, or\n                   the question gives none. 1 = one broken. 0 = two or more broken.\nclarity       0-2  2 = clear and direct. 1 = understandable, but padded, repetitive or out\n                   of order. 0 = hard to follow.\n\nGive a one-sentence reason naming the main strength or fault.\n\n[user message]\nQuestion:\n{question}\n\nReference answer:\n{reference answer}\n\nKey points:\n1. {key point}\n\nAnswer to grade:\n{answer}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"errors\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"quote\":{\"type\":\"string\"},\"correction\":{\"type\":\"string\"}},\"required\":[\"quote\",\"correction\"],\"additionalProperties\":false},\"maxItems\":8},\"correctness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":4},\"keyPoints\":{\"type\":\"array\",\"items\":{\"type\":\"boolean\"},\"minItems\":1,\"maxItems\":1},\"instructions\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"clarity\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"reason\":{\"type\":\"string\"}},\"required\":[\"errors\",\"correctness\",\"keyPoints\",\"instructions\",\"clarity\",\"reason\"],\"additionalProperties\":false}"
+        }
+      },
+      "score_details": {
+        "score": 9.5,
+        "uncertainty": {
+          "num_samples": 20
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "32768",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"32768\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\\\"\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/chat-nemotron-3.5-bolt-74b-a9b-20261231-3-thinking/t1-p0.95-k0-m0-r1-high-b8192/judged-by-gemma-chat#judged_score.long-documents",
+      "evaluation_name": "continuum.chat-v2.judged.long-documents",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "The judge's score from 0 to 10 against a reference answer: correctness 0 to 4, and completeness, instructions and clarity 0 to 2 each. A failed automatic check scores 0.",
+        "metric_id": "continuum.judged_score.long-documents",
+        "metric_name": "Judge's score",
+        "metric_kind": "mean_score",
+        "metric_unit": "points",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 10,
+        "llm_scoring": {
+          "judges": [
+            {
+              "model_info": {
+                "name": "Gemma 4 26B-A4B",
+                "id": "google/gemma-4-26B-A4B-it",
+                "developer": "Google",
+                "inference_engine": {
+                  "name": "llama.cpp",
+                  "version": "2.91.0"
+                },
+                "additional_details": {
+                  "deployment_type": "self_deployed",
+                  "model_availability": "open_weights",
+                  "quantization": "UD-Q4_K_S",
+                  "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+                  "weights_sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b",
+                  "weights_files": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+                  "served_as": "gemma-4-26b-a4b-it",
+                  "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+                  "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_read_from": "the answer to a one-token request made before the run"
+                }
+              },
+              "temperature": 0.2,
+              "additional_details": {
+                "rubric": "judge-chat/5",
+                "top_p": "0.95",
+                "top_k": "0",
+                "max_tokens": "2048",
+                "seed": "42",
+                "context_length": "40960",
+                "slots": "1",
+                "min_p": "0",
+                "repeat_penalty": "1",
+                "reasoning_effort": "none",
+                "load": "{\"llm.load.contextLength\":\"40960\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}"
+              }
+            }
+          ],
+          "input_prompt": "=== a question (judge-chat/5) ===\n\n[system message]\nYou grade one answer to one question against a reference answer.\n\nThe reference is correct, and it is one correct answer. Where the question has a single right\nresult (a number, a name, a choice, code that must behave one way), the answer must reach that\nresult. Where the question is open (it asks for examples, a piece of writing, or an explanation\nin the answer's own words), an answer that differs from the reference is correct when what it\nstates is true and it does what the question asks.\n\nJudge the answer by what it says, not by how long it is: a longer answer earns nothing for\nlength, and padding or repetition lowers clarity.\n\nFirst fill \"errors\": each statement in the answer that is false. That is a wrong fact, a wrong\nnumber, a name or API that doesn't exist, or a step of reasoning that doesn't follow. Read the\nanswer one sentence at a time. For each error give \"quote\", a few of the answer's own words, and\n\"correction\", what is true instead. A statement you can't correct isn't an error.\n\nThese are not errors, and are never listed: something the answer leaves out; an example, an\norder or a wording that differs from the reference; a simplification that is still true; an\nopinion or a style choice; a broken format or length instruction. Other criteria score those.\n\nMost answers to a short question have no errors, and an empty list is then the right output.\nList at most the eight worst.\n\nThen score each criterion on its own:\n\ncorrectness   0-4  Where one result is right, compare the answer's final result with the\n                   reference's exactly: a different number, name or code is wrong, however close.\n                   4 = the right result, or for an open question a sound answer, and \"errors\"\n                       is empty.\n                   3 = the right result, with one error on a side point.\n                   2 = the right result reached by wrong reasoning, or with two or more\n                       errors, or with one error on a main point.\n                   1 = part of the result is right and the rest is wrong or missing.\n                   0 = a different result where only one is right, or an explanation whose\n                       central claim is false.\ncompleteness  0-2  Does it answer every part of the question? 2 = every part, however short.\n                   1 = one part missing. 0 = most of it missing.\ninstructions  0-2  Does it follow every explicit instruction in the question (format,\n                   length, structure)? Judge only instructions the question states, and\n                   check the answer's actual text before faulting it. 2 = all followed, or\n                   the question gives none. 1 = one broken. 0 = two or more broken.\nclarity       0-2  2 = clear and direct. 1 = understandable, but padded, repetitive or out\n                   of order. 0 = hard to follow.\n\nGive a one-sentence reason naming the main strength or fault.\n\n[user message]\nQuestion:\n{question}\n\nReference answer:\n{reference answer}\n\nAnswer to grade:\n{answer}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"errors\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"quote\":{\"type\":\"string\"},\"correction\":{\"type\":\"string\"}},\"required\":[\"quote\",\"correction\"],\"additionalProperties\":false},\"maxItems\":8},\"correctness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":4},\"completeness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"instructions\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"clarity\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"reason\":{\"type\":\"string\"}},\"required\":[\"errors\",\"correctness\",\"completeness\",\"instructions\",\"clarity\",\"reason\"],\"additionalProperties\":false}\n\n=== a long-document question (judge-chat/5) ===\n\n[system message]\nYou grade one answer to one question against a reference answer.\n\nThe reference is correct, and it is one correct answer. Where the question has a single right\nresult (a number, a name, a choice, code that must behave one way), the answer must reach that\nresult. Where the question is open (it asks for examples, a piece of writing, or an explanation\nin the answer's own words), an answer that differs from the reference is correct when what it\nstates is true and it does what the question asks.\n\nJudge the answer by what it says, not by how long it is: a longer answer earns nothing for\nlength, and padding or repetition lowers clarity.\n\nFirst fill \"errors\": each statement in the answer that is false. That is a wrong fact, a wrong\nnumber, a name or API that doesn't exist, or a step of reasoning that doesn't follow. Read the\nanswer one sentence at a time. For each error give \"quote\", a few of the answer's own words, and\n\"correction\", what is true instead. A statement you can't correct isn't an error.\n\nThese are not errors, and are never listed: something the answer leaves out; an example, an\norder or a wording that differs from the reference; a simplification that is still true; an\nopinion or a style choice; a broken format or length instruction. Other criteria score those.\n\nMost answers to a short question have no errors, and an empty list is then the right output.\nList at most the eight worst.\n\nThen score each criterion on its own:\n\ncorrectness   0-4  Where one result is right, compare the answer's final result with the\n                   reference's exactly: a different number, name or code is wrong, however close.\n                   4 = the right result, or for an open question a sound answer, and \"errors\"\n                       is empty.\n                   3 = the right result, with one error on a side point.\n                   2 = the right result reached by wrong reasoning, or with two or more\n                       errors, or with one error on a main point.\n                   1 = part of the result is right and the rest is wrong or missing.\n                   0 = a different result where only one is right, or an explanation whose\n                       central claim is false.\ncompleteness  0-2  Does it answer every part of the question? 2 = every part, however short.\n                   1 = one part missing. 0 = most of it missing.\ninstructions  0-2  Does it follow every explicit instruction in the question (format,\n                   length, structure)? Judge only instructions the question states, and\n                   check the answer's actual text before faulting it. 2 = all followed, or\n                   the question gives none. 1 = one broken. 0 = two or more broken.\nclarity       0-2  2 = clear and direct. 1 = understandable, but padded, repetitive or out\n                   of order. 0 = hard to follow.\n\nGive a one-sentence reason naming the main strength or fault.\n\n[user message]\nQuestion:\n{question}\n\nReference answer:\n{reference answer}\n(The fact given in the long document: \"{fact}\")\n\nAnswer to grade:\n{answer}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"errors\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"quote\":{\"type\":\"string\"},\"correction\":{\"type\":\"string\"}},\"required\":[\"quote\",\"correction\"],\"additionalProperties\":false},\"maxItems\":8},\"correctness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":4},\"completeness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"instructions\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"clarity\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"reason\":{\"type\":\"string\"}},\"required\":[\"errors\",\"correctness\",\"completeness\",\"instructions\",\"clarity\",\"reason\"],\"additionalProperties\":false}\n\n=== an explanation with key points (judge-chat/5) ===\n\n[system message]\nYou grade one answer to one question against a reference answer.\n\nThe reference is correct, and it is one correct answer. Where the question has a single right\nresult (a number, a name, a choice, code that must behave one way), the answer must reach that\nresult. Where the question is open (it asks for examples, a piece of writing, or an explanation\nin the answer's own words), an answer that differs from the reference is correct when what it\nstates is true and it does what the question asks.\n\nJudge the answer by what it says, not by how long it is: a longer answer earns nothing for\nlength, and padding or repetition lowers clarity.\n\nFirst fill \"errors\": each statement in the answer that is false. That is a wrong fact, a wrong\nnumber, a name or API that doesn't exist, or a step of reasoning that doesn't follow. Read the\nanswer one sentence at a time. For each error give \"quote\", a few of the answer's own words, and\n\"correction\", what is true instead. A statement you can't correct isn't an error.\n\nThese are not errors, and are never listed: something the answer leaves out; an example, an\norder or a wording that differs from the reference; a simplification that is still true; an\nopinion or a style choice; a broken format or length instruction. Other criteria score those.\n\nMost answers to a short question have no errors, and an empty list is then the right output.\nList at most the eight worst.\n\nThen score each criterion on its own:\n\ncorrectness   0-4  Where one result is right, compare the answer's final result with the\n                   reference's exactly: a different number, name or code is wrong, however close.\n                   4 = the right result, or for an open question a sound answer, and \"errors\"\n                       is empty.\n                   3 = the right result, with one error on a side point.\n                   2 = the right result reached by wrong reasoning, or with two or more\n                       errors, or with one error on a main point.\n                   1 = part of the result is right and the rest is wrong or missing.\n                   0 = a different result where only one is right, or an explanation whose\n                       central claim is false.\nkeyPoints          One true or false per listed key point, in order: true only if the\n                   answer states that point, in any words.\ninstructions  0-2  Does it follow every explicit instruction in the question (format,\n                   length, structure)? Judge only instructions the question states, and\n                   check the answer's actual text before faulting it. 2 = all followed, or\n                   the question gives none. 1 = one broken. 0 = two or more broken.\nclarity       0-2  2 = clear and direct. 1 = understandable, but padded, repetitive or out\n                   of order. 0 = hard to follow.\n\nGive a one-sentence reason naming the main strength or fault.\n\n[user message]\nQuestion:\n{question}\n\nReference answer:\n{reference answer}\n\nKey points:\n1. {key point}\n\nAnswer to grade:\n{answer}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"errors\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"quote\":{\"type\":\"string\"},\"correction\":{\"type\":\"string\"}},\"required\":[\"quote\",\"correction\"],\"additionalProperties\":false},\"maxItems\":8},\"correctness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":4},\"keyPoints\":{\"type\":\"array\",\"items\":{\"type\":\"boolean\"},\"minItems\":1,\"maxItems\":1},\"instructions\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"clarity\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"reason\":{\"type\":\"string\"}},\"required\":[\"errors\",\"correctness\",\"keyPoints\",\"instructions\",\"clarity\",\"reason\"],\"additionalProperties\":false}"
+        }
+      },
+      "score_details": {
+        "score": 9,
+        "uncertainty": {
+          "num_samples": 10
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "32768",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"32768\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\\\"\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/chat-nemotron-3.5-bolt-74b-a9b-20261231-3-thinking/t1-p0.95-k0-m0-r1-high-b8192/judged-by-gemma-chat#judged_score.writing",
+      "evaluation_name": "continuum.chat-v2.judged.writing",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "The judge's score from 0 to 10 against a reference answer: correctness 0 to 4, and completeness, instructions and clarity 0 to 2 each. A failed automatic check scores 0.",
+        "metric_id": "continuum.judged_score.writing",
+        "metric_name": "Judge's score",
+        "metric_kind": "mean_score",
+        "metric_unit": "points",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 10,
+        "llm_scoring": {
+          "judges": [
+            {
+              "model_info": {
+                "name": "Gemma 4 26B-A4B",
+                "id": "google/gemma-4-26B-A4B-it",
+                "developer": "Google",
+                "inference_engine": {
+                  "name": "llama.cpp",
+                  "version": "2.91.0"
+                },
+                "additional_details": {
+                  "deployment_type": "self_deployed",
+                  "model_availability": "open_weights",
+                  "quantization": "UD-Q4_K_S",
+                  "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+                  "weights_sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b",
+                  "weights_files": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+                  "served_as": "gemma-4-26b-a4b-it",
+                  "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+                  "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_read_from": "the answer to a one-token request made before the run"
+                }
+              },
+              "temperature": 0.2,
+              "additional_details": {
+                "rubric": "judge-chat/5",
+                "top_p": "0.95",
+                "top_k": "0",
+                "max_tokens": "2048",
+                "seed": "42",
+                "context_length": "40960",
+                "slots": "1",
+                "min_p": "0",
+                "repeat_penalty": "1",
+                "reasoning_effort": "none",
+                "load": "{\"llm.load.contextLength\":\"40960\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}"
+              }
+            }
+          ],
+          "input_prompt": "=== a question (judge-chat/5) ===\n\n[system message]\nYou grade one answer to one question against a reference answer.\n\nThe reference is correct, and it is one correct answer. Where the question has a single right\nresult (a number, a name, a choice, code that must behave one way), the answer must reach that\nresult. Where the question is open (it asks for examples, a piece of writing, or an explanation\nin the answer's own words), an answer that differs from the reference is correct when what it\nstates is true and it does what the question asks.\n\nJudge the answer by what it says, not by how long it is: a longer answer earns nothing for\nlength, and padding or repetition lowers clarity.\n\nFirst fill \"errors\": each statement in the answer that is false. That is a wrong fact, a wrong\nnumber, a name or API that doesn't exist, or a step of reasoning that doesn't follow. Read the\nanswer one sentence at a time. For each error give \"quote\", a few of the answer's own words, and\n\"correction\", what is true instead. A statement you can't correct isn't an error.\n\nThese are not errors, and are never listed: something the answer leaves out; an example, an\norder or a wording that differs from the reference; a simplification that is still true; an\nopinion or a style choice; a broken format or length instruction. Other criteria score those.\n\nMost answers to a short question have no errors, and an empty list is then the right output.\nList at most the eight worst.\n\nThen score each criterion on its own:\n\ncorrectness   0-4  Where one result is right, compare the answer's final result with the\n                   reference's exactly: a different number, name or code is wrong, however close.\n                   4 = the right result, or for an open question a sound answer, and \"errors\"\n                       is empty.\n                   3 = the right result, with one error on a side point.\n                   2 = the right result reached by wrong reasoning, or with two or more\n                       errors, or with one error on a main point.\n                   1 = part of the result is right and the rest is wrong or missing.\n                   0 = a different result where only one is right, or an explanation whose\n                       central claim is false.\ncompleteness  0-2  Does it answer every part of the question? 2 = every part, however short.\n                   1 = one part missing. 0 = most of it missing.\ninstructions  0-2  Does it follow every explicit instruction in the question (format,\n                   length, structure)? Judge only instructions the question states, and\n                   check the answer's actual text before faulting it. 2 = all followed, or\n                   the question gives none. 1 = one broken. 0 = two or more broken.\nclarity       0-2  2 = clear and direct. 1 = understandable, but padded, repetitive or out\n                   of order. 0 = hard to follow.\n\nGive a one-sentence reason naming the main strength or fault.\n\n[user message]\nQuestion:\n{question}\n\nReference answer:\n{reference answer}\n\nAnswer to grade:\n{answer}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"errors\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"quote\":{\"type\":\"string\"},\"correction\":{\"type\":\"string\"}},\"required\":[\"quote\",\"correction\"],\"additionalProperties\":false},\"maxItems\":8},\"correctness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":4},\"completeness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"instructions\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"clarity\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"reason\":{\"type\":\"string\"}},\"required\":[\"errors\",\"correctness\",\"completeness\",\"instructions\",\"clarity\",\"reason\"],\"additionalProperties\":false}\n\n=== a long-document question (judge-chat/5) ===\n\n[system message]\nYou grade one answer to one question against a reference answer.\n\nThe reference is correct, and it is one correct answer. Where the question has a single right\nresult (a number, a name, a choice, code that must behave one way), the answer must reach that\nresult. Where the question is open (it asks for examples, a piece of writing, or an explanation\nin the answer's own words), an answer that differs from the reference is correct when what it\nstates is true and it does what the question asks.\n\nJudge the answer by what it says, not by how long it is: a longer answer earns nothing for\nlength, and padding or repetition lowers clarity.\n\nFirst fill \"errors\": each statement in the answer that is false. That is a wrong fact, a wrong\nnumber, a name or API that doesn't exist, or a step of reasoning that doesn't follow. Read the\nanswer one sentence at a time. For each error give \"quote\", a few of the answer's own words, and\n\"correction\", what is true instead. A statement you can't correct isn't an error.\n\nThese are not errors, and are never listed: something the answer leaves out; an example, an\norder or a wording that differs from the reference; a simplification that is still true; an\nopinion or a style choice; a broken format or length instruction. Other criteria score those.\n\nMost answers to a short question have no errors, and an empty list is then the right output.\nList at most the eight worst.\n\nThen score each criterion on its own:\n\ncorrectness   0-4  Where one result is right, compare the answer's final result with the\n                   reference's exactly: a different number, name or code is wrong, however close.\n                   4 = the right result, or for an open question a sound answer, and \"errors\"\n                       is empty.\n                   3 = the right result, with one error on a side point.\n                   2 = the right result reached by wrong reasoning, or with two or more\n                       errors, or with one error on a main point.\n                   1 = part of the result is right and the rest is wrong or missing.\n                   0 = a different result where only one is right, or an explanation whose\n                       central claim is false.\ncompleteness  0-2  Does it answer every part of the question? 2 = every part, however short.\n                   1 = one part missing. 0 = most of it missing.\ninstructions  0-2  Does it follow every explicit instruction in the question (format,\n                   length, structure)? Judge only instructions the question states, and\n                   check the answer's actual text before faulting it. 2 = all followed, or\n                   the question gives none. 1 = one broken. 0 = two or more broken.\nclarity       0-2  2 = clear and direct. 1 = understandable, but padded, repetitive or out\n                   of order. 0 = hard to follow.\n\nGive a one-sentence reason naming the main strength or fault.\n\n[user message]\nQuestion:\n{question}\n\nReference answer:\n{reference answer}\n(The fact given in the long document: \"{fact}\")\n\nAnswer to grade:\n{answer}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"errors\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"quote\":{\"type\":\"string\"},\"correction\":{\"type\":\"string\"}},\"required\":[\"quote\",\"correction\"],\"additionalProperties\":false},\"maxItems\":8},\"correctness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":4},\"completeness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"instructions\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"clarity\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"reason\":{\"type\":\"string\"}},\"required\":[\"errors\",\"correctness\",\"completeness\",\"instructions\",\"clarity\",\"reason\"],\"additionalProperties\":false}\n\n=== an explanation with key points (judge-chat/5) ===\n\n[system message]\nYou grade one answer to one question against a reference answer.\n\nThe reference is correct, and it is one correct answer. Where the question has a single right\nresult (a number, a name, a choice, code that must behave one way), the answer must reach that\nresult. Where the question is open (it asks for examples, a piece of writing, or an explanation\nin the answer's own words), an answer that differs from the reference is correct when what it\nstates is true and it does what the question asks.\n\nJudge the answer by what it says, not by how long it is: a longer answer earns nothing for\nlength, and padding or repetition lowers clarity.\n\nFirst fill \"errors\": each statement in the answer that is false. That is a wrong fact, a wrong\nnumber, a name or API that doesn't exist, or a step of reasoning that doesn't follow. Read the\nanswer one sentence at a time. For each error give \"quote\", a few of the answer's own words, and\n\"correction\", what is true instead. A statement you can't correct isn't an error.\n\nThese are not errors, and are never listed: something the answer leaves out; an example, an\norder or a wording that differs from the reference; a simplification that is still true; an\nopinion or a style choice; a broken format or length instruction. Other criteria score those.\n\nMost answers to a short question have no errors, and an empty list is then the right output.\nList at most the eight worst.\n\nThen score each criterion on its own:\n\ncorrectness   0-4  Where one result is right, compare the answer's final result with the\n                   reference's exactly: a different number, name or code is wrong, however close.\n                   4 = the right result, or for an open question a sound answer, and \"errors\"\n                       is empty.\n                   3 = the right result, with one error on a side point.\n                   2 = the right result reached by wrong reasoning, or with two or more\n                       errors, or with one error on a main point.\n                   1 = part of the result is right and the rest is wrong or missing.\n                   0 = a different result where only one is right, or an explanation whose\n                       central claim is false.\nkeyPoints          One true or false per listed key point, in order: true only if the\n                   answer states that point, in any words.\ninstructions  0-2  Does it follow every explicit instruction in the question (format,\n                   length, structure)? Judge only instructions the question states, and\n                   check the answer's actual text before faulting it. 2 = all followed, or\n                   the question gives none. 1 = one broken. 0 = two or more broken.\nclarity       0-2  2 = clear and direct. 1 = understandable, but padded, repetitive or out\n                   of order. 0 = hard to follow.\n\nGive a one-sentence reason naming the main strength or fault.\n\n[user message]\nQuestion:\n{question}\n\nReference answer:\n{reference answer}\n\nKey points:\n1. {key point}\n\nAnswer to grade:\n{answer}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"errors\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"quote\":{\"type\":\"string\"},\"correction\":{\"type\":\"string\"}},\"required\":[\"quote\",\"correction\"],\"additionalProperties\":false},\"maxItems\":8},\"correctness\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":4},\"keyPoints\":{\"type\":\"array\",\"items\":{\"type\":\"boolean\"},\"minItems\":1,\"maxItems\":1},\"instructions\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"clarity\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2},\"reason\":{\"type\":\"string\"}},\"required\":[\"errors\",\"correctness\",\"keyPoints\",\"instructions\",\"clarity\",\"reason\"],\"additionalProperties\":false}"
+        }
+      },
+      "score_details": {
+        "score": 8.79,
+        "uncertainty": {
+          "num_samples": 10
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "32768",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"32768\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\\\"\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/chat-nemotron-3.5-bolt-74b-a9b-20261231-3-thinking/t1-p0.95-k0-m0-r1-high-b8192/judged-by-gemma-chat#answers_not_scored",
+      "evaluation_name": "continuum.chat-v2.judged",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Answers cut off at the token cap, empty or failed, and any the judge gave no verdict on, of every question. The judge's score is over the rest.",
+        "metric_id": "continuum.answers_not_scored",
+        "metric_name": "Answers with no score",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0,
+        "details": {
+          "count": "0",
+          "of": "60",
+          "questions": "[]"
+        },
+        "uncertainty": {
+          "num_samples": 60,
+          "confidence_interval": {
+            "lower": 0,
+            "upper": 0.0602,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "32768",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"32768\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\\\"\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    }
+  ],
+  "detailed_evaluation_results": {
+    "format": "jsonl",
+    "file_path": "data/continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/6ea92c59-7afb-4644-8a4b-e29ec9285402_samples.jsonl",
+    "hash_algorithm": "sha256",
+    "checksum": "26971add0b31e3ad155e9fc0fd58d847859b21b6b69010baf69af52cc61e1152",
+    "total_rows": 60
+  }
+}

@@ -1,0 +1,666 @@
+{
+  "schema_version": "0.3.0",
+  "evaluation_id": "continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/chat-nemotron-3.5-bolt-74b-a9b-20261231-3-adapted/t1-p0.95-k0-m0-r1-none",
+  "evaluation_timestamp": "2026-12-31T02:02:41Z",
+  "retrieved_timestamp": "1798682641",
+  "source_metadata": {
+    "source_name": "Continuum Engine benchmarks",
+    "source_type": "evaluation_run",
+    "source_organization_name": "screaming-in-space",
+    "source_organization_url": "https://threadunsafe.dev",
+    "evaluator_relationship": "third_party",
+    "additional_details": {
+      "raw_files_sha256_over_lf": "{\"answers.jsonl\":\"83904438fdf0c5aae91ae1f8d8aeea97c23bf963f7ce8a7b3cd267f03ea1be4e\",\"run.json\":\"ae4ef647f53f084df3cf0a9c06a1fd899526b5d5a2ef5531849af2e0b1c96aa5\"}",
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300"
+    }
+  },
+  "eval_library": {
+    "name": "continuum",
+    "version": "781064cd1d47977fd18040577ead22e0dbaed855",
+    "additional_details": {
+      "harness": "model-quality answer",
+      "grader": "automatic checks, by code",
+      "battery": "chat/2",
+      "source": "as committed"
+    }
+  },
+  "model_info": {
+    "name": "NVIDIA Nemotron 3.5 Bolt 74B A9B BF16",
+    "id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16",
+    "developer": "Nvidia",
+    "inference_engine": {
+      "name": "llama.cpp",
+      "version": "2.91.0"
+    },
+    "additional_details": {
+      "deployment_type": "self_deployed",
+      "model_availability": "open_weights",
+      "quantization": "UD-IQ2_XXS",
+      "weights": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF",
+      "weights_sha256": "ca066649ee6707dab84aebaeff6455905d91c49dde21d174dad0d232da765cf5",
+      "weights_files": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-IQ2_XXS.gguf",
+      "served_as": "nvidia-nemotron-3.5-bolt-74b-a9b",
+      "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+      "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_read_from": "the answer to a one-token request made before the run"
+    }
+  },
+  "evaluation_results": [
+    {
+      "evaluation_result_id": "continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/chat-nemotron-3.5-bolt-74b-a9b-20261231-3-adapted/t1-p0.95-k0-m0-r1-none#continuum.chat-v2",
+      "evaluation_name": "continuum.chat-v2",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Questions whose answer passed an automatic check. An answer cut off at the token cap fails.",
+        "metric_id": "accuracy",
+        "metric_name": "Checks passed",
+        "metric_kind": "accuracy",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.9388,
+        "details": {
+          "passed": "46",
+          "of": "49",
+          "level": "overall, every checked question alike; the rows link to its parts",
+          "not_graded": "[\"i06-one-sentence\",\"w01-cap\",\"w02-exactly-once\",\"w03-btree-hash\",\"w04-bloom-filter\",\"w05-concurrency-control\",\"w06-more-threads\",\"w07-embeddings\",\"w08-latency-throughput\",\"w09-write-skew\",\"w10-actr-base-level\"]"
+        },
+        "uncertainty": {
+          "num_samples": 49,
+          "confidence_interval": {
+            "lower": 0.8348,
+            "upper": 0.979,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "20480",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\\\"\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/chat-nemotron-3.5-bolt-74b-a9b-20261231-3-adapted/t1-p0.95-k0-m0-r1-none#continuum.chat-v2.reasoning",
+      "evaluation_name": "continuum.chat-v2.reasoning",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Questions whose answer passed an automatic check. An answer cut off at the token cap fails.",
+        "metric_id": "accuracy",
+        "metric_name": "Checks passed",
+        "metric_kind": "accuracy",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.95,
+        "details": {
+          "passed": "19",
+          "of": "20",
+          "level": "part"
+        },
+        "uncertainty": {
+          "num_samples": 20,
+          "confidence_interval": {
+            "lower": 0.7639,
+            "upper": 0.9911,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "20480",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\\\"\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/chat-nemotron-3.5-bolt-74b-a9b-20261231-3-adapted/t1-p0.95-k0-m0-r1-none#continuum.chat-v2.following-instructions",
+      "evaluation_name": "continuum.chat-v2.following-instructions",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Questions whose answer passed an automatic check. An answer cut off at the token cap fails.",
+        "metric_id": "accuracy",
+        "metric_name": "Checks passed",
+        "metric_kind": "accuracy",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.9474,
+        "details": {
+          "passed": "18",
+          "of": "19",
+          "level": "part"
+        },
+        "uncertainty": {
+          "num_samples": 19,
+          "confidence_interval": {
+            "lower": 0.7536,
+            "upper": 0.9906,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "20480",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\\\"\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/chat-nemotron-3.5-bolt-74b-a9b-20261231-3-adapted/t1-p0.95-k0-m0-r1-none#continuum.chat-v2.long-documents",
+      "evaluation_name": "continuum.chat-v2.long-documents",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Questions whose answer passed an automatic check. An answer cut off at the token cap fails.",
+        "metric_id": "accuracy",
+        "metric_name": "Checks passed",
+        "metric_kind": "accuracy",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.9,
+        "details": {
+          "passed": "9",
+          "of": "10",
+          "level": "part"
+        },
+        "uncertainty": {
+          "num_samples": 10,
+          "confidence_interval": {
+            "lower": 0.5958,
+            "upper": 0.9821,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "20480",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\\\"\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/chat-nemotron-3.5-bolt-74b-a9b-20261231-3-adapted/t1-p0.95-k0-m0-r1-none#answer_time_p95",
+      "evaluation_name": "continuum.chat-v2",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "The client's wall time for a whole answer, one request at a time, over every question. Nearest rank over 60 runs.",
+        "metric_id": "continuum.answer_time_p95",
+        "metric_name": "Time per answer, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 4560.9,
+        "details": {
+          "p50": "811.8",
+          "slowest": "4886.3"
+        },
+        "uncertainty": {
+          "num_samples": 60
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "20480",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\\\"\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/chat-nemotron-3.5-bolt-74b-a9b-20261231-3-adapted/t1-p0.95-k0-m0-r1-none#first_token_p95",
+      "evaluation_name": "continuum.chat-v2",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the request to the first token of any kind, by the client's clock. Nearest rank over 60 runs.",
+        "metric_id": "continuum.first_token_p95",
+        "metric_name": "First token, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 1348.3,
+        "details": {
+          "p50": "144.1",
+          "slowest": "1395"
+        },
+        "uncertainty": {
+          "num_samples": 60
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "20480",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\\\"\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/chat-nemotron-3.5-bolt-74b-a9b-20261231-3-adapted/t1-p0.95-k0-m0-r1-none#last_token_p95",
+      "evaluation_name": "continuum.chat-v2",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the request to the last token, by the client's clock. Nearest rank over 60 runs.",
+        "metric_id": "continuum.last_token_p95",
+        "metric_name": "Last token, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 4559.7,
+        "details": {
+          "p50": "811",
+          "slowest": "4874.4"
+        },
+        "uncertainty": {
+          "num_samples": 60
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "20480",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\\\"\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/chat-nemotron-3.5-bolt-74b-a9b-20261231-3-adapted/t1-p0.95-k0-m0-r1-none#ms_per_token_slowest",
+      "evaluation_name": "continuum.chat-v2",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "After the first token, over the answers of more than 32 tokens. The slowest of 37 runs.",
+        "metric_id": "continuum.ms_per_token_slowest",
+        "metric_name": "Time per output token, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms per token",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 5.426,
+        "details": {
+          "p50": "3.932",
+          "slowest": "5.426"
+        },
+        "uncertainty": {
+          "num_samples": 37
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "20480",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\\\"\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/chat-nemotron-3.5-bolt-74b-a9b-20261231-3-adapted/t1-p0.95-k0-m0-r1-none#response_time_p95",
+      "evaluation_name": "continuum.chat-v2",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the answer's own first token to its last. Nearest rank over 60 runs.",
+        "metric_id": "continuum.response_time_p95",
+        "metric_name": "Response, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 4418.6,
+        "details": {
+          "p50": "287.4",
+          "slowest": "4722.6"
+        },
+        "uncertainty": {
+          "num_samples": 60
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "20480",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\\\"\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/chat-nemotron-3.5-bolt-74b-a9b-20261231-3-adapted/t1-p0.95-k0-m0-r1-none#truncation_rate",
+      "evaluation_name": "continuum.chat-v2",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Answers cut off at the token cap, empty or failed, of every question.",
+        "metric_id": "continuum.truncation_rate",
+        "metric_name": "Answers that couldn't be graded",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0,
+        "details": {
+          "count": "0",
+          "of": "60",
+          "questions": "[]"
+        },
+        "uncertainty": {
+          "num_samples": 60,
+          "confidence_interval": {
+            "lower": 0,
+            "upper": 0.0602,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "20480",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\\\"\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    }
+  ],
+  "detailed_evaluation_results": {
+    "format": "jsonl",
+    "file_path": "data/continuum-chat-v2/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/161eeda6-c323-4399-aacf-0d82304ce020_samples.jsonl",
+    "hash_algorithm": "sha256",
+    "checksum": "d000745e2f483725783cac882ba9596707101be799d4b86da9271eaf1b0fa841",
+    "total_rows": 49
+  }
+}

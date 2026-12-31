@@ -1,0 +1,61 @@
+02:08:53 cache csharp first: 41 s, 9332 tokens (8190 thinking), stop, NO CODE
+02:09:37 cache go first: 44 s, 9995 tokens (8147 thinking), stop
+02:10:16 cache java first: 38 s, 9063 tokens (8167 thinking), stop
+02:10:58 cache rust first: 43 s, 9999 tokens (8173 thinking), stop
+02:11:39 expr csharp first: 41 s, 9564 tokens (8186 thinking), stop
+02:12:21 expr go first: 41 s, 10207 tokens (8120 thinking), stop
+02:13:02 expr java first: 41 s, 10030 tokens (8156 thinking), stop
+02:13:48 expr rust first: 46 s, 11174 tokens (8168 thinking), stop
+02:14:29 csv csharp first: 41 s, 9643 tokens (8153 thinking), stop
+02:15:04 csv go first: 35 s, 8894 tokens (8017 thinking), stop
+02:15:44 csv java first: 40 s, 9684 tokens (8139 thinking), stop
+02:16:21 csv rust first: 38 s, 9564 tokens (8047 thinking), stop
+02:17:03 bookings csharp first: 41 s, 9822 tokens (8189 thinking), stop, NO CODE
+02:17:47 bookings go first: 44 s, 10597 tokens (8115 thinking), stop
+02:18:26 bookings java first: 40 s, 9597 tokens (8189 thinking), stop
+02:19:05 bookings rust first: 38 s, 9486 tokens (8117 thinking), stop
+02:19:43 limiter csharp first: 38 s, 9052 tokens (8187 thinking), stop, NO CODE
+02:20:19 limiter go first: 36 s, 9027 tokens (8150 thinking), stop
+02:20:57 limiter java first: 38 s, 9296 tokens (8188 thinking), stop
+02:21:32 limiter rust first: 35 s, 8886 tokens (8169 thinking), stop
+02:22:13 build csharp first: 41 s, 9817 tokens (8179 thinking), stop
+02:22:52 build go first: 39 s, 10014 tokens (7975 thinking), stop
+02:23:32 build java first: 40 s, 9430 tokens (8177 thinking), stop
+02:24:11 build rust first: 39 s, 9529 tokens (8165 thinking), stop
+02:24:52 semver csharp first: 40 s, 9878 tokens (8100 thinking), stop
+02:25:30 semver go first: 38 s, 9618 tokens (8027 thinking), stop
+02:26:13 semver java first: 43 s, 10515 tokens (8122 thinking), stop
+02:26:54 semver rust first: 41 s, 10017 tokens (8167 thinking), stop
+02:27:32 pool csharp first: 38 s, 8721 tokens (8176 thinking), stop, NO CODE
+02:28:10 pool go first: 37 s, 8803 tokens (8128 thinking), stop
+02:28:45 pool java first: 35 s, 8446 tokens (7944 thinking), stop
+02:29:22 pool rust first: 37 s, 9087 tokens (8056 thinking), stop
+02:30:07 cache csharp repair: 21 s, 5231 tokens (4066 thinking), stop
+02:30:48 cache go repair: 41 s, 9697 tokens (8100 thinking), stop
+02:31:28 cache rust repair: 40 s, 9733 tokens (8134 thinking), stop
+02:32:04 expr csharp repair: 36 s, 8891 tokens (7513 thinking), stop
+02:32:46 expr go repair: 41 s, 10409 tokens (8121 thinking), stop
+02:33:13 expr java repair: 27 s, 6867 tokens (5030 thinking), stop
+02:33:55 expr rust repair: 42 s, 10646 tokens (8144 thinking), stop
+02:34:33 csv csharp repair: 38 s, 9571 tokens (8059 thinking), stop
+02:35:09 csv go repair: 37 s, 8962 tokens (8124 thinking), stop
+02:35:48 csv java repair: 39 s, 9682 tokens (8164 thinking), stop
+02:36:27 csv rust repair: 39 s, 9621 tokens (8109 thinking), stop
+02:37:07 bookings csharp repair: 40 s, 9565 tokens (8157 thinking), stop, NO CODE
+02:37:47 bookings go repair: 40 s, 9951 tokens (8002 thinking), stop
+02:37:57 bookings java repair: 10 s, 2530 tokens (1061 thinking), stop
+02:38:35 bookings rust repair: 38 s, 9603 tokens (8120 thinking), stop
+02:39:12 limiter csharp repair: 37 s, 8991 tokens (8147 thinking), stop
+02:39:15 limiter go repair: 3 s, 812 tokens (119 thinking), stop
+02:39:55 limiter java repair: 40 s, 9062 tokens (8182 thinking), stop
+02:40:21 limiter rust repair: 26 s, 6403 tokens (5796 thinking), stop
+02:40:44 build csharp repair: 23 s, 5852 tokens (4213 thinking), stop
+02:41:21 build rust repair: 37 s, 9546 tokens (8161 thinking), stop
+02:41:46 semver csharp repair: 26 s, 6424 tokens (4801 thinking), stop
+02:42:26 semver go repair: 39 s, 9883 tokens (8113 thinking), stop
+02:43:04 semver java repair: 38 s, 9870 tokens (8152 thinking), stop
+02:43:43 semver rust repair: 39 s, 10079 tokens (8176 thinking), stop
+02:44:09 pool csharp repair: 26 s, 6405 tokens (5843 thinking), stop
+02:44:11 pool java repair: 2 s, 578 tokens (94 thinking), stop
+02:44:38 pool rust repair: 27 s, 6449 tokens (5511 thinking), stop
+== adapted: first try 4 of 32, after one repair 9; csharp 0/2, go 2/2, java 2/5, rust 0/0; 2408 s

@@ -1,0 +1,104 @@
+{
+  "model": "nemotron-3.5-bolt-74b-a9b",
+  "configuration": "no-thinking",
+  "prompts": [
+    {
+      "prompt": "short",
+      "runs": 40,
+      "answerMsP95": 355.6,
+      "answerMsP99": null,
+      "firstTokenMsP95": 175.4,
+      "firstTokenMsP99": null,
+      "msPerTokenP95": 3.687,
+      "msPerTokenP99": null,
+      "tokensPerSecondP95": 271.2,
+      "durabilityMsP95": 39.8,
+      "durabilityMsP99": null,
+      "outputTokensMost": 51,
+      "distinctAnswers": 1,
+      "reasoned": false,
+      "path": "artifacts/durability/nemotron-3.5-bolt-74b-a9b/20261231-3/no-thinking/short/run-durability-nemotron-3.5-bolt-74b-a9b-20261231-3-no-thinking-short.json"
+    },
+    {
+      "prompt": "4k-document",
+      "runs": 40,
+      "answerMsP95": 1619.2,
+      "answerMsP99": null,
+      "firstTokenMsP95": 1161.5,
+      "firstTokenMsP99": null,
+      "msPerTokenP95": 6.009,
+      "msPerTokenP99": null,
+      "tokensPerSecondP95": 166.4,
+      "durabilityMsP95": 31.8,
+      "durabilityMsP99": null,
+      "outputTokensMost": 101,
+      "distinctAnswers": 70,
+      "reasoned": false,
+      "path": "artifacts/durability/nemotron-3.5-bolt-74b-a9b/20261231-3/no-thinking/context-heavy-4k/run-durability-nemotron-3.5-bolt-74b-a9b-20261231-3-no-thinking-context-heavy-4k.json"
+    }
+  ],
+  "memoryMiB": 28202,
+  "settings": {
+    "requestedId": "nvidia-nemotron-3.5-bolt-74b-a9b",
+    "sampling": {
+      "temperature": 1,
+      "top_p": 0.95,
+      "top_k": 0,
+      "min_p": 0,
+      "repeat_penalty": 1,
+      "max_output_tokens": 256,
+      "seed": 42,
+      "reasoning_effort": "none"
+    },
+    "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3.5-bolt, read 2026-12-31), top_k and min_p neutral, since it names none, without its medium thinking effort, which LM Studio drops for its weights, not thinking",
+    "instruments": "instruments/1",
+    "data": "durability-prompts/1, 40 runs, so no p99",
+    "warmupTokensPerSecond": 277.3,
+    "producedBy": {
+      "code": {
+        "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+        "source": "as committed"
+      },
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+      "model": {
+        "servedAs": "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16",
+        "name": "NVIDIA Nemotron 3.5 Bolt 74B A9B BF16",
+        "developer": "Nvidia",
+        "quantization": "UD-IQ2_XXS",
+        "weights": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF",
+        "files": [
+          {
+            "file": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-IQ2_XXS.gguf",
+            "sha256": "ca066649ee6707dab84aebaeff6455905d91c49dde21d174dad0d232da765cf5"
+          }
+        ],
+        "virtualModel": null
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "version": "2.91.0",
+        "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+        "readFrom": "the answer to a one-token request made before the run",
+        "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+      },
+      "load": {
+        "contextLength": 16384,
+        "slots": 1,
+        "fields": {
+          "llm.load.contextLength": "16384",
+          "llm.load.numParallelSessions": "1",
+          "llm.load.llama.flashAttention": "true",
+          "llm.load.llama.keepModelInMemory": "true",
+          "llm.load.offloadKVCacheToGpu": "true",
+          "llm.load.seed": "{\"checked\":true,\"value\":42}",
+          "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+          "llm.load.speculativeDecoding.draftModel": "\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\""
+        }
+      }
+    }
+  },
+  "run": "20261231-3",
+  "at": "2026-12-31T01:56:04.9258543Z"
+}

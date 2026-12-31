@@ -1,0 +1,1572 @@
+{
+  "benchmark": "durable-inference",
+  "runId": "durability-nemotron-3.5-bolt-74b-a9b-20261231-3-no-thinking-context-heavy-4k",
+  "startedAt": "2026-12-31T01:53:39.7946256Z",
+  "finishedAt": "2026-12-31T01:56:04.9258543Z",
+  "provenance": {
+    "code": {
+      "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+      "source": "as committed"
+    },
+    "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+    "model": {
+      "servedAs": "nvidia-nemotron-3.5-bolt-74b-a9b",
+      "id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16",
+      "name": "NVIDIA Nemotron 3.5 Bolt 74B A9B BF16",
+      "developer": "Nvidia",
+      "quantization": "UD-IQ2_XXS",
+      "weights": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF",
+      "files": [
+        {
+          "file": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-IQ2_XXS.gguf",
+          "sha256": "ca066649ee6707dab84aebaeff6455905d91c49dde21d174dad0d232da765cf5"
+        }
+      ]
+    },
+    "engine": {
+      "name": "llama.cpp",
+      "version": "2.91.0",
+      "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+      "readFrom": "the answer to a one-token request made before the run",
+      "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+    },
+    "load": {
+      "contextLength": 16384,
+      "slots": 1,
+      "fields": {
+        "llm.load.contextLength": "16384",
+        "llm.load.numParallelSessions": "1",
+        "llm.load.llama.flashAttention": "true",
+        "llm.load.llama.keepModelInMemory": "true",
+        "llm.load.offloadKVCacheToGpu": "true",
+        "llm.load.seed": "{\"checked\":true,\"value\":42}",
+        "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+        "llm.load.speculativeDecoding.draftModel": "\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\""
+      }
+    }
+  },
+  "requestBody": "{\"temperature\":1,\"top_p\":0.95,\"messages\":[{\"role\":\"user\",\"content\":\"Run id: run 0000-eb4bc68b\\r\\n# 09 \\u2014 Facts: what a fact is, and a store that survives our mistakes\\n\\n\\u003E **Status:** Designed and built 2026-09-24, with the user, and proven end to end: a document\\n\\u003E ingested through Cortex is extracted by the worker\\u0027s two activities into the fact store, on the\\n\\u003E real extraction model. Resolution and the projections are not built (see *Deliberately\\n\\u003E deferred* and *Projections*).\\n\\u003E\\n\\u003E The design conversation, and every source behind it, is in\\n\\u003E [\\u00602026-09-24_00\\u0060](../../journal/milestone_02/2026-09-24_00.md) and\\n\\u003E [\\u0060docs/research/facts/\\u0060](../../research/facts/README.md).\\n\\n---\\n\\n## The question this answers\\n\\nFact resolution decides, for each new fact, whether it repeats, changes, corrects, contradicts or\\nexplains something the store already holds. Graphiti does this with two outcomes and a clock: a\\nduplicate merges, a contradiction expires the older fact. Reading its code showed what that\\ncosts: a contradiction with no dates does nothing, a correction is recorded as a change, two\\nobservers disagreeing at the same time resolve silently to the newer, and a reason has nowhere to\\ngo. The Third Law forbids the silent resolution outright.\\n\\nResolving better needs a better answer to the prior question: **what is a fact?** And because\\nthis goes deep into cognitive science, we will get the answer wrong several times. So the store\\nhas to let the definition change without losing what it knows.\\n\\n## What a fact is\\n\\n**A fact is an idea, standing on grounds, read through an interpretation.**\\n\\n\\u0022Fact\\u0022 names what someone holds to be true, never what the store vouches for: a fact can be false,\\nand the store never asserts that one is true. \\u0022Claim\\u0022 stays the Laws\\u0027 general word for anything the\\nstore holds, a document section included, so every fact is a claim, and not every claim is a fact.\\n\\n| Part | What it is | Tier ([Laws](../CONTEXT_LAWS.md#the-adjudication-record)) | Lifetime |\\n|---|---|---|---|\\n| **Observation** | an observer said these exact words, then, there | witnessed | permanent |\\n| **Posit** | an observer holds this without evidence: a definition, an assumption, a premise | witnessed | permanent |\\n| **Fact** | the identity of one idea | adjudicated | permanent |\\n| **Ground** | \\u0022this observation, posit or fact supports that idea\\u0022 | adjudicated or resolved | permanent, retractable by a later row |\\n| **Interpretation** | what the idea says, under fact model \\u0060fact/N\\u0060 | derived | rebuildable |\\n| **Judgement** | how two facts relate, or that an observer is unreliable | adjudicated or resolved | permanent |\\n\\n**A fact needn\\u0027t be observed.** Gravity is gravity unwatched. But nothing enters the store\\nunattributed (Fourth Law), so a fact gets in one of three ways: **observed**, **inferred** from\\nother facts, or **posited**. A posit is what an assumption-based truth-maintenance system calls an\\nassumption, and it isn\\u0027t automatically an axiom. Promoting one to foundational is a judgement.\\n\\n**One idea, many grounds.** A hypothesis is posited, then observed, then observed again\\nindependently; it\\u0027s the same idea throughout, and what grows is its grounds. Its standing\\n(assumption, tested, corroborated, foundational) is computed from them when read, never stored.\\n\\n**Attaching a ground is a judgement,** attributed to whoever made it, so a wrong attachment is\\nundone by another row. Facts are never merged. \\u0022These two are the same\\u0022 is a judgement.\\n\\n## Why identity and interpretation are separate\\n\\nThe interpretation is where we\\u0027ll be wrong: which coordinates a fact has, and what they mean. The\\nidentity and its grounds are where the expensive work lives: deciding which observations report\\nthe same idea.\\n\\nKeeping them apart means **changing the fact model rebuilds only interpretations**, each\\nre-derived from its fact\\u0027s grounds. The resolution work survives. Graphiti re-extracts from\\nscratch and loses it.\\n\\n## The fact model\\n\\n\\u0060fact/1\\u0060 is the first definition of an interpretation\\u0027s coordinates:\\n\\n| Coordinate | Meaning | Rule |\\n|---|---|---|\\n| \\u0060subject\\u0060 | who or what it\\u0027s about | required |\\n| \\u0060predicate\\u0060 | what\\u0027s asserted of it | required |\\n| \\u0060object\\u0060 | what it\\u0027s asserted about, when there is one | optional |\\n| \\u0060valid_from\\u0060, \\u0060valid_until\\u0060 | when it was true in the world | **only when the words state it**; never inferred |\\n| \\u0060kind\\u0060 | \\u0060EntryKind\\u0060: decision, pattern, constraint, task, observation, synthesis, correction | required |\\n| \\u0060statement\\u0060 | the idea in one sentence, for reading and embedding | required |\\n\\n**The fact model is the extractor\\u0027s output schema.** \\u0060fact/N\\u0060 is a readable name pinned to that\\nschema, and the schema\\u0027s hash is checked when facts are written, so a silent edit is caught the\\nway config drift is.\\n\\nIt moves independently of the **derivation**, how one interpretation was produced: the\\nextractor\\u0027s model, prompt and settings, already recorded as \\u0060model_config_id\\u0060 and the prompt\\nversion. The same \\u0060fact/1\\u0060 can be re-derived with a better prompt, or the model can move to\\n\\u0060fact/2\\u0060.\\n\\n**Experiments earn a column.** A candidate coordinate (setting, stance, valence) is stored as a\\n\\u0060fact_coordinate\\u0060 row first. One that proves itself becomes a column in the next fact model; one\\nthat fails stops being derived.\\n\\n## Schema\\n\\nAll in \\u0060continuum\\u0060, created by \\u0060019\\u0060 to \\u0060024\\u0060 in \\u0060Continuum.PostgreSql/Scripts/00_init/\\u0060.\\nEvery table carries \\u0060user_id\\u0060, directly or through its parent, and every write checks it in the\\nsame statement as the insert.\\n\\n\\u0060\\u0060\\u0060\\nfact_observers          who can observe, posit, derive or judge\\n  observer_id, user_id, kind (Human | Agent | System), name,\\n  model_id?, model_config_id?            an agent\\u0027s configuration; both or neither\\n  unique on (user_id, kind, name, model_config_id)\\n\\nfact_observations       WITNESSED\\n  observation_id, user_id, observer_id, said (the exact words), content_hash,\\n  said_at, recorded_at, method (Typed | Spoken | Written | Extracted),\\n  source_id?, locator?,                  the document and where in it\\n  replies_to?,                           the observation this one answers\\n  forum_kind?, forum_id?,                where it was said: thread, channel, DM\\n  recorded_by                            the observer that put it in the store (an extractor,\\n                                         an importer, or the person typing)\\n\\nfact_observation_audience   who it was said to\\n  observation_id, observer_id\\n\\nfact_posits             WITNESSED\\n  posit_id, user_id, observer_id, statement, content_hash, posited_at\\n\\nfacts                   the idea\\u0027s identity\\n  fact_id, user_id, created_at\\n\\nfact_grounds            what an idea stands on\\n  ground_id, fact_id,\\n  observation_id? | posit_id? | source_fact_id?    exactly one, unless the row retracts\\n  retracts?,                             a later row retracting an earlier ground\\n  grounded_by (observer_id), reasoning?, grounded_at\\n\\nfact_interpretations    DERIVED\\n  interpretation_id, fact_id, fact_model, schema_hash,\\n  derived_by (observer_id), kind, subject, predicate, object?,\\n  valid_from?, valid_until?, statement, derived_at\\n\\nfact_coordinates        DERIVED, experiments\\n  interpretation_id, name, value\\n\\nfact_judgements\\n  judgement_id, user_id,\\n  kind (Same | Change | Correction | Contradiction | Reason | Axiom | Unreliable | Retraction),\\n  left_fact_id?, right_fact_id?, observer_id?,     the shape each kind needs, checked in SQL\\n  retracts?, judge_id (observer_id), reasoning, judged_at\\n\\u0060\\u0060\\u0060\\n\\n- **Ids are derived, so every write is idempotent.** \\u0060FactIds.From\\u0060 hashes the parts that make a\\n  row what it is (an extracted observation: user, source, locator and the hash of its words), so a\\n  retried write finds its row and inserts nothing. Each repository write returns \\u0060Inserted\\u0060,\\n  \\u0060Existing\\u0060 or \\u0060Rejected\\u0060, the last when the row would reach another tenant\\u0027s data.\\n- **Judgements name facts, not content hashes.** The design had judgements anchor on an\\n  observation\\u0027s \\u0060content_hash\\u0060; the build points them at fact ids, which never change. What a\\n  fact model change can move is the interpretation, and judgements don\\u0027t reference it.\\n- **Observations own their words.** \\u0060said\\u0060 holds the span a fact came from, never only a pointer:\\n  a pointer into a re-ingestable document dangles when the document is revised, and a chat\\n  message has no other copy. The source and locator give context.\\n- **The surface is witnessed, not inferred.** Who said it, to whom, where, when, and in reply to\\n  what are given by the medium: a Slack message in a thread to a manager, a reply on Reddit, an\\n  alert in an alerts channel. They cost no model call and carry no model error, so they\\u0027re\\n  recorded on the observation, never derived. The audience matters to trust: an informant can be\\n  benevolent \\u0022towards one audience in certain circumstances, but not to another\\u0022 (Sperber et al.,\\n  2010), and a report to a manager is not a post in an alerts channel. A reply is a collision the\\n  medium has already paired.\\n- **Nothing is deleted or updated.** A retracted ground or judgement is a later row that names it.\\n- **Judgements come from two kinds of judge.** A person or the neuromancer is adjudicating, and\\n  that can never be regenerated (the Laws\\u0027 adjudication record, realised for facts). A resolving\\n  model is resolving: recorded the same way, attributed to its configuration, and re-runnable under\\n  a new resolver version.\\n\\n## Support and retraction\\n\\nSupport is computed when a fact is read, from its grounds that aren\\u0027t retracted. A truth-maintenance\\nsystem keeps a belief *in* while any valid justification remains, so losing one ground doesn\\u0027t\\ntopple a fact standing on others; its ceiling just drops.\\n\\n**A fact that loses its last ground is flagged** for re-examination and reported as ungrounded\\n(R7). Nothing is removed (First Law).\\n\\n## Rebuilding after a mistake\\n\\n1. Write the new output schema, and name it \\u0060fact/N\\u002B1\\u0060.\\n2. Re-derive an interpretation for every fact, from its grounds.\\n3. Leave observations, posits, facts, grounds and judgements untouched.\\n\\n\\u0060IFactService.ReinterpretAsync\\u0060 does steps 2 and 3: it reads each fact with its grounds and asks a\\ncaller-supplied function for the new interpretation.\\n\\n## The extractor, repurposed\\n\\n\\u0060ClaimExtractor\\u0060 (\\u0060Continuum.Models.Extraction\\u0060) already did most of this. Its output has a\\nverbatim \\u0060evidence\\u0060 quote, validated against the source, which becomes the observation\\u0027s \\u0060said\\u0060,\\nand a one-line \\u0060claim\\u0060, which becomes the interpretation\\u0027s \\u0060statement\\u0060. It already records the model\\nand configuration, and refuses output from a substituted model.\\n\\nWhat changed:\\n- **It was renamed from claim to fact:** \\u0060ClaimExtractor\\u0060 becomes \\u0060FactExtractor\\u0060, and likewise\\n  \\u0060ExtractedClaim\\u0060, \\u0060ClaimValidator\\u0060, \\u0060ClaimExtractionWorkflow\\u0060 and the rest, with workflow ids\\n  \\u0060facts-{entryId}\\u0060. The rename is targeted: \\u0060ContinuumClaims\\u0060 is authentication, and stays.\\n- The output schema gains \\u0060subject\\u0060, \\u0060predicate\\u0060, \\u0060object\\u0060, \\u0060valid_from\\u0060 and \\u0060valid_until\\u0060, and\\n  becomes \\u0060fact/1\\u0060. The prompt version moves from \\u0060extract-claims/2\\u0060 to \\u0060extract-facts/1\\u0060.\\n- It writes through \\u0060IFactService\\u0060, not the context repository: one observation per evidence\\n  span, one fact and one ground per extracted fact, and an interpretation. That settles\\n  CU-extraction-003. The writing is \\u0060FactRecorder\\u0060, which needs no model.\\n- Resolution is not in it yet. Each extracted claim is a new fact until the resolver exists.\\n\\n**The extractor is an observer, but not of the words.** Lightning selects the span, derives the\\ninterpretation and, until the resolver exists, grounds the fact: it is \\u0060recorded_by\\u0060,\\n\\u0060derived_by\\u0060 and \\u0060grounded_by\\u0060, with its model configuration. The observation\\u0027s observer is whoever\\nwrote the words. Recording the model as their observer would have the ceiling score a model for\\nwhat a person wrote, the chain problem in the journal.\\n\\n## Through Temporal\\n\\nExtraction runs on the worker, the only place a model is called, as it does today:\\n\\u0060FactExtractionWorkflow\\u0060, one per section, started by Cortex ingest. It was one activity doing the\\nmodel call, validation and persistence together. It is now two:\\n\\n1. **Extract:** the model call and validation, returning the validated facts. Temporal records the\\n   result in the workflow\\u0027s history, so the model\\u0027s answer is kept exactly once.\\n2. **Record:** writes the observations, facts, grounds and interpretations from that result.\\n\\nA retried write then never calls the model again. With one activity, a retry after a partial write\\nwould call the model again, get a different answer (sampling), and leave the first attempt\\u0027s rows\\nbehind as orphans.\\n\\n- **Both activities are thin wrappers over the same class the Console calls** (RULES, *Building\\n  features*): \\u0060FactExtractor.ExtractAsync\\u0060 and \\u0060FactRecorder.RecordAsync\\u0060, which the Console runs\\n  in sequence (\\u0060FactExtractor.ExtractFactsAsync\\u0060).\\n- **Writes are idempotent:** an observation\\u0027s id is derived from its user, source, locator and\\n  content hash, and facts, grounds and interpretations take ids derived from the observation, the\\n  config hash and the fact\\u0027s position, so a retried record inserts nothing twice.\\n- **The extract activity heartbeats every ten seconds while the model runs,** with a thirty-second\\n  heartbeat timeout, so a cancel reaches a running model and a dead worker is noticed in thirty\\n  seconds rather than five minutes. A slow model still heartbeats; throughput is watched separately\\n  (LOCAL_LLM U6).\\n- **The type crossing between the two activities is the extractor\\u0027s own record,**\\n  \\u0060FactExtraction\\u0060, in \\u0060Continuum.Models.Extraction\\u0060, which the workflow project references.\\n  \\u0060Continuum.Facts.Contracts\\u0060 is still not needed.\\n\\n## Projects\\n\\n| Project | Holds |\\n|---|---|\\n| \\u0060Continuum.Repos.Facts\\u0060 (\\u0060Core/Repos\\u0060) | Dapper over the nine tables, every write tenant-checked in its own statement |\\n| \\u0060Continuum.Services.Facts\\u0060 (\\u0060Core/Services\\u0060) | \\u0060IFactService\\u0060: observe, posit, create a fact, ground, retract, interpret, judge, read a fact with its support, reinterpret |\\n| \\u0060Continuum.Facts.Contracts\\u0060 (\\u0060Core/Contracts\\u0060) | only when the first Temporal workflow passes fact types; not before |\\n\\n\\u0060Continuum.Models\\u0060 gains a reference to \\u0060Continuum.Services.Facts\\u0060, as it has to\\n\\u0060Continuum.Services.Context\\u0060. The fact store is built **beside** the context store, not in place\\nof it: ingest works end to end today, and the fact model will be wrong a few times before it\\nholds. Whether context entries later become interpretations is decided once it does.\\n\\n## Projections\\n\\nPostgres holds the truth; Qdrant and FalkorDB hold projections, rebuilt from it (PURPOSE: four\\nplanes). **Built 2026-09-25**, at parity with the context store\\u0027s projections, and proven end to end.\\n- **Qdrant: what is like what.** One vector per interpretation, embedding its \\u0060statement\\u0060, in a\\n  \\u0060facts\\u0060 collection keyed by interpretation id, with fact, owner, fact model and kind as payload.\\n  A vector belongs to the derived tier, so a new fact model re-embeds.\\n- **FalkorDB: what connects to what.** \\u0060:Fact\\u0060 nodes in the same graph as \\u0060:Entry\\u0060, with the\\n  judgements that relate two facts as typed edges (\\u0060SAME\\u0060, \\u0060CHANGE\\u0060, \\u0060CORRECTION\\u0060,\\n  \\u0060CONTRADICTION\\u0060, \\u0060REASON\\u0060) and fact grounds as \\u0060GROUNDED_ON\\u0060. What spreading activation walks.\\n  An edge belongs to the fact it leaves, so a retraction disappears when that fact is projected again.\\n- **The ledger,** \\u0060fact_projections\\u0060, records each target as of the fact\\u0027s latest change *as the\\n  projection read it*, so a change landing mid-projection leaves the copy stale, not falsely current.\\n- **\\u0060FactProjectionWorkflow\\u0060** takes a batch of fact ids (only ids cross Temporal), runs the two\\n  targets concurrently, embeds a batch in one request, and refuses embeddings from a substituted\\n  model. \\u0060FactExtractionWorkflow\\u0060 starts it once a section\\u0027s facts are recorded; a reconcile sweep\\n  on a 15-minute schedule projects anything missed, including facts written outside Temporal.\\n- **Reach is a capability, not a constraint.** Searches filter by the owners the caller can reach,\\n  decided in one place (\\u0060FactReach\\u0060); only the caller today, since Postgres has no sharing yet.\\n  Widening it changes the policy, never the vectors.\\n\\n**Resolution is Qdrant\\u0027s first consumer**: finding candidate facts for a new observation is\\nfull-text search in Postgres plus cosine search in Qdrant, fused.\\n\\n## Deliberately deferred\\n\\n- **Resolution**, the collision processor: its own document, designed with the user. It starts\\n  from the geometry in the journal (duplicate, change, correction, contradiction, reason).\\n- **Reported speech:** a document quoting the Cat quoting Alice.\\n- **Stance, valence, standing and truthiness:** each is a coordinate, a judgement kind or a\\n  read-time computation, and none needs an observation to change.\\n- **Entities.** Until they exist, \\u0022same subject\\u0022 is judged by the resolving model from the text.\\n\\n\\n---\\n\\nQuestion: Using only the document above, answer in exactly two sentences: why does the fact store keep a fact\\u0027s identity separate from its interpretation, and what happens when the fact model changes?\\n\"}],\"model\":\"nvidia-nemotron-3.5-bolt-74b-a9b\",\"max_completion_tokens\":256,\"stream\":true,\"seed\":42,\"stream_options\":{\"include_usage\":true},\"top_k\":0,\"min_p\":0,\"repeat_penalty\":1,\"reasoning_effort\":\"none\"}",
+  "promptName": "4k-document",
+  "userTemplate": "Run id: {run id, its own for each run}\r\n# 09 — Facts: what a fact is, and a store that survives our mistakes\n\n> **Status:** Designed and built 2026-09-24, with the user, and proven end to end: a document\n> ingested through Cortex is extracted by the worker's two activities into the fact store, on the\n> real extraction model. Resolution and the projections are not built (see *Deliberately\n> deferred* and *Projections*).\n>\n> The design conversation, and every source behind it, is in\n> [`2026-09-24_00`](../../journal/milestone_02/2026-09-24_00.md) and\n> [`docs/research/facts/`](../../research/facts/README.md).\n\n---\n\n## The question this answers\n\nFact resolution decides, for each new fact, whether it repeats, changes, corrects, contradicts or\nexplains something the store already holds. Graphiti does this with two outcomes and a clock: a\nduplicate merges, a contradiction expires the older fact. Reading its code showed what that\ncosts: a contradiction with no dates does nothing, a correction is recorded as a change, two\nobservers disagreeing at the same time resolve silently to the newer, and a reason has nowhere to\ngo. The Third Law forbids the silent resolution outright.\n\nResolving better needs a better answer to the prior question: **what is a fact?** And because\nthis goes deep into cognitive science, we will get the answer wrong several times. So the store\nhas to let the definition change without losing what it knows.\n\n## What a fact is\n\n**A fact is an idea, standing on grounds, read through an interpretation.**\n\n\"Fact\" names what someone holds to be true, never what the store vouches for: a fact can be false,\nand the store never asserts that one is true. \"Claim\" stays the Laws' general word for anything the\nstore holds, a document section included, so every fact is a claim, and not every claim is a fact.\n\n| Part | What it is | Tier ([Laws](../CONTEXT_LAWS.md#the-adjudication-record)) | Lifetime |\n|---|---|---|---|\n| **Observation** | an observer said these exact words, then, there | witnessed | permanent |\n| **Posit** | an observer holds this without evidence: a definition, an assumption, a premise | witnessed | permanent |\n| **Fact** | the identity of one idea | adjudicated | permanent |\n| **Ground** | \"this observation, posit or fact supports that idea\" | adjudicated or resolved | permanent, retractable by a later row |\n| **Interpretation** | what the idea says, under fact model `fact/N` | derived | rebuildable |\n| **Judgement** | how two facts relate, or that an observer is unreliable | adjudicated or resolved | permanent |\n\n**A fact needn't be observed.** Gravity is gravity unwatched. But nothing enters the store\nunattributed (Fourth Law), so a fact gets in one of three ways: **observed**, **inferred** from\nother facts, or **posited**. A posit is what an assumption-based truth-maintenance system calls an\nassumption, and it isn't automatically an axiom. Promoting one to foundational is a judgement.\n\n**One idea, many grounds.** A hypothesis is posited, then observed, then observed again\nindependently; it's the same idea throughout, and what grows is its grounds. Its standing\n(assumption, tested, corroborated, foundational) is computed from them when read, never stored.\n\n**Attaching a ground is a judgement,** attributed to whoever made it, so a wrong attachment is\nundone by another row. Facts are never merged. \"These two are the same\" is a judgement.\n\n## Why identity and interpretation are separate\n\nThe interpretation is where we'll be wrong: which coordinates a fact has, and what they mean. The\nidentity and its grounds are where the expensive work lives: deciding which observations report\nthe same idea.\n\nKeeping them apart means **changing the fact model rebuilds only interpretations**, each\nre-derived from its fact's grounds. The resolution work survives. Graphiti re-extracts from\nscratch and loses it.\n\n## The fact model\n\n`fact/1` is the first definition of an interpretation's coordinates:\n\n| Coordinate | Meaning | Rule |\n|---|---|---|\n| `subject` | who or what it's about | required |\n| `predicate` | what's asserted of it | required |\n| `object` | what it's asserted about, when there is one | optional |\n| `valid_from`, `valid_until` | when it was true in the world | **only when the words state it**; never inferred |\n| `kind` | `EntryKind`: decision, pattern, constraint, task, observation, synthesis, correction | required |\n| `statement` | the idea in one sentence, for reading and embedding | required |\n\n**The fact model is the extractor's output schema.** `fact/N` is a readable name pinned to that\nschema, and the schema's hash is checked when facts are written, so a silent edit is caught the\nway config drift is.\n\nIt moves independently of the **derivation**, how one interpretation was produced: the\nextractor's model, prompt and settings, already recorded as `model_config_id` and the prompt\nversion. The same `fact/1` can be re-derived with a better prompt, or the model can move to\n`fact/2`.\n\n**Experiments earn a column.** A candidate coordinate (setting, stance, valence) is stored as a\n`fact_coordinate` row first. One that proves itself becomes a column in the next fact model; one\nthat fails stops being derived.\n\n## Schema\n\nAll in `continuum`, created by `019` to `024` in `Continuum.PostgreSql/Scripts/00_init/`.\nEvery table carries `user_id`, directly or through its parent, and every write checks it in the\nsame statement as the insert.\n\n```\nfact_observers          who can observe, posit, derive or judge\n  observer_id, user_id, kind (Human | Agent | System), name,\n  model_id?, model_config_id?            an agent's configuration; both or neither\n  unique on (user_id, kind, name, model_config_id)\n\nfact_observations       WITNESSED\n  observation_id, user_id, observer_id, said (the exact words), content_hash,\n  said_at, recorded_at, method (Typed | Spoken | Written | Extracted),\n  source_id?, locator?,                  the document and where in it\n  replies_to?,                           the observation this one answers\n  forum_kind?, forum_id?,                where it was said: thread, channel, DM\n  recorded_by                            the observer that put it in the store (an extractor,\n                                         an importer, or the person typing)\n\nfact_observation_audience   who it was said to\n  observation_id, observer_id\n\nfact_posits             WITNESSED\n  posit_id, user_id, observer_id, statement, content_hash, posited_at\n\nfacts                   the idea's identity\n  fact_id, user_id, created_at\n\nfact_grounds            what an idea stands on\n  ground_id, fact_id,\n  observation_id? | posit_id? | source_fact_id?    exactly one, unless the row retracts\n  retracts?,                             a later row retracting an earlier ground\n  grounded_by (observer_id), reasoning?, grounded_at\n\nfact_interpretations    DERIVED\n  interpretation_id, fact_id, fact_model, schema_hash,\n  derived_by (observer_id), kind, subject, predicate, object?,\n  valid_from?, valid_until?, statement, derived_at\n\nfact_coordinates        DERIVED, experiments\n  interpretation_id, name, value\n\nfact_judgements\n  judgement_id, user_id,\n  kind (Same | Change | Correction | Contradiction | Reason | Axiom | Unreliable | Retraction),\n  left_fact_id?, right_fact_id?, observer_id?,     the shape each kind needs, checked in SQL\n  retracts?, judge_id (observer_id), reasoning, judged_at\n```\n\n- **Ids are derived, so every write is idempotent.** `FactIds.From` hashes the parts that make a\n  row what it is (an extracted observation: user, source, locator and the hash of its words), so a\n  retried write finds its row and inserts nothing. Each repository write returns `Inserted`,\n  `Existing` or `Rejected`, the last when the row would reach another tenant's data.\n- **Judgements name facts, not content hashes.** The design had judgements anchor on an\n  observation's `content_hash`; the build points them at fact ids, which never change. What a\n  fact model change can move is the interpretation, and judgements don't reference it.\n- **Observations own their words.** `said` holds the span a fact came from, never only a pointer:\n  a pointer into a re-ingestable document dangles when the document is revised, and a chat\n  message has no other copy. The source and locator give context.\n- **The surface is witnessed, not inferred.** Who said it, to whom, where, when, and in reply to\n  what are given by the medium: a Slack message in a thread to a manager, a reply on Reddit, an\n  alert in an alerts channel. They cost no model call and carry no model error, so they're\n  recorded on the observation, never derived. The audience matters to trust: an informant can be\n  benevolent \"towards one audience in certain circumstances, but not to another\" (Sperber et al.,\n  2010), and a report to a manager is not a post in an alerts channel. A reply is a collision the\n  medium has already paired.\n- **Nothing is deleted or updated.** A retracted ground or judgement is a later row that names it.\n- **Judgements come from two kinds of judge.** A person or the neuromancer is adjudicating, and\n  that can never be regenerated (the Laws' adjudication record, realised for facts). A resolving\n  model is resolving: recorded the same way, attributed to its configuration, and re-runnable under\n  a new resolver version.\n\n## Support and retraction\n\nSupport is computed when a fact is read, from its grounds that aren't retracted. A truth-maintenance\nsystem keeps a belief *in* while any valid justification remains, so losing one ground doesn't\ntopple a fact standing on others; its ceiling just drops.\n\n**A fact that loses its last ground is flagged** for re-examination and reported as ungrounded\n(R7). Nothing is removed (First Law).\n\n## Rebuilding after a mistake\n\n1. Write the new output schema, and name it `fact/N+1`.\n2. Re-derive an interpretation for every fact, from its grounds.\n3. Leave observations, posits, facts, grounds and judgements untouched.\n\n`IFactService.ReinterpretAsync` does steps 2 and 3: it reads each fact with its grounds and asks a\ncaller-supplied function for the new interpretation.\n\n## The extractor, repurposed\n\n`ClaimExtractor` (`Continuum.Models.Extraction`) already did most of this. Its output has a\nverbatim `evidence` quote, validated against the source, which becomes the observation's `said`,\nand a one-line `claim`, which becomes the interpretation's `statement`. It already records the model\nand configuration, and refuses output from a substituted model.\n\nWhat changed:\n- **It was renamed from claim to fact:** `ClaimExtractor` becomes `FactExtractor`, and likewise\n  `ExtractedClaim`, `ClaimValidator`, `ClaimExtractionWorkflow` and the rest, with workflow ids\n  `facts-{entryId}`. The rename is targeted: `ContinuumClaims` is authentication, and stays.\n- The output schema gains `subject`, `predicate`, `object`, `valid_from` and `valid_until`, and\n  becomes `fact/1`. The prompt version moves from `extract-claims/2` to `extract-facts/1`.\n- It writes through `IFactService`, not the context repository: one observation per evidence\n  span, one fact and one ground per extracted fact, and an interpretation. That settles\n  CU-extraction-003. The writing is `FactRecorder`, which needs no model.\n- Resolution is not in it yet. Each extracted claim is a new fact until the resolver exists.\n\n**The extractor is an observer, but not of the words.** Lightning selects the span, derives the\ninterpretation and, until the resolver exists, grounds the fact: it is `recorded_by`,\n`derived_by` and `grounded_by`, with its model configuration. The observation's observer is whoever\nwrote the words. Recording the model as their observer would have the ceiling score a model for\nwhat a person wrote, the chain problem in the journal.\n\n## Through Temporal\n\nExtraction runs on the worker, the only place a model is called, as it does today:\n`FactExtractionWorkflow`, one per section, started by Cortex ingest. It was one activity doing the\nmodel call, validation and persistence together. It is now two:\n\n1. **Extract:** the model call and validation, returning the validated facts. Temporal records the\n   result in the workflow's history, so the model's answer is kept exactly once.\n2. **Record:** writes the observations, facts, grounds and interpretations from that result.\n\nA retried write then never calls the model again. With one activity, a retry after a partial write\nwould call the model again, get a different answer (sampling), and leave the first attempt's rows\nbehind as orphans.\n\n- **Both activities are thin wrappers over the same class the Console calls** (RULES, *Building\n  features*): `FactExtractor.ExtractAsync` and `FactRecorder.RecordAsync`, which the Console runs\n  in sequence (`FactExtractor.ExtractFactsAsync`).\n- **Writes are idempotent:** an observation's id is derived from its user, source, locator and\n  content hash, and facts, grounds and interpretations take ids derived from the observation, the\n  config hash and the fact's position, so a retried record inserts nothing twice.\n- **The extract activity heartbeats every ten seconds while the model runs,** with a thirty-second\n  heartbeat timeout, so a cancel reaches a running model and a dead worker is noticed in thirty\n  seconds rather than five minutes. A slow model still heartbeats; throughput is watched separately\n  (LOCAL_LLM U6).\n- **The type crossing between the two activities is the extractor's own record,**\n  `FactExtraction`, in `Continuum.Models.Extraction`, which the workflow project references.\n  `Continuum.Facts.Contracts` is still not needed.\n\n## Projects\n\n| Project | Holds |\n|---|---|\n| `Continuum.Repos.Facts` (`Core/Repos`) | Dapper over the nine tables, every write tenant-checked in its own statement |\n| `Continuum.Services.Facts` (`Core/Services`) | `IFactService`: observe, posit, create a fact, ground, retract, interpret, judge, read a fact with its support, reinterpret |\n| `Continuum.Facts.Contracts` (`Core/Contracts`) | only when the first Temporal workflow passes fact types; not before |\n\n`Continuum.Models` gains a reference to `Continuum.Services.Facts`, as it has to\n`Continuum.Services.Context`. The fact store is built **beside** the context store, not in place\nof it: ingest works end to end today, and the fact model will be wrong a few times before it\nholds. Whether context entries later become interpretations is decided once it does.\n\n## Projections\n\nPostgres holds the truth; Qdrant and FalkorDB hold projections, rebuilt from it (PURPOSE: four\nplanes). **Built 2026-09-25**, at parity with the context store's projections, and proven end to end.\n- **Qdrant: what is like what.** One vector per interpretation, embedding its `statement`, in a\n  `facts` collection keyed by interpretation id, with fact, owner, fact model and kind as payload.\n  A vector belongs to the derived tier, so a new fact model re-embeds.\n- **FalkorDB: what connects to what.** `:Fact` nodes in the same graph as `:Entry`, with the\n  judgements that relate two facts as typed edges (`SAME`, `CHANGE`, `CORRECTION`,\n  `CONTRADICTION`, `REASON`) and fact grounds as `GROUNDED_ON`. What spreading activation walks.\n  An edge belongs to the fact it leaves, so a retraction disappears when that fact is projected again.\n- **The ledger,** `fact_projections`, records each target as of the fact's latest change *as the\n  projection read it*, so a change landing mid-projection leaves the copy stale, not falsely current.\n- **`FactProjectionWorkflow`** takes a batch of fact ids (only ids cross Temporal), runs the two\n  targets concurrently, embeds a batch in one request, and refuses embeddings from a substituted\n  model. `FactExtractionWorkflow` starts it once a section's facts are recorded; a reconcile sweep\n  on a 15-minute schedule projects anything missed, including facts written outside Temporal.\n- **Reach is a capability, not a constraint.** Searches filter by the owners the caller can reach,\n  decided in one place (`FactReach`); only the caller today, since Postgres has no sharing yet.\n  Widening it changes the policy, never the vectors.\n\n**Resolution is Qdrant's first consumer**: finding candidate facts for a new observation is\nfull-text search in Postgres plus cosine search in Qdrant, fused.\n\n## Deliberately deferred\n\n- **Resolution**, the collision processor: its own document, designed with the user. It starts\n  from the geometry in the journal (duplicate, change, correction, contradiction, reason).\n- **Reported speech:** a document quoting the Cat quoting Alice.\n- **Stance, valence, standing and truthiness:** each is a coordinate, a judgement kind or a\n  read-time computation, and none needs an observation to change.\n- **Entities.** Until they exist, \"same subject\" is judged by the resolving model from the text.\n\n\n---\n\nQuestion: Using only the document above, answer in exactly two sentences: why does the fact store keep a fact's identity separate from its interpretation, and what happens when the fact model changes?\n",
+  "design": "direct, and in a Temporal workflow, alternating; one request at a time",
+  "warmup": 5,
+  "details": {
+    "prompt_file": "context-heavy-4k.md"
+  },
+  "calls": [
+    {
+      "arm": "direct",
+      "index": 0,
+      "totalMs": 1504.7077,
+      "firstTokenMs": 1153.2,
+      "timing": {
+        "firstTokenMs": 1153.2,
+        "firstAnswerTokenMs": 1153.2,
+        "lastTokenMs": 1503.9,
+        "responseMs": 350.7
+      },
+      "inputTokens": 4092,
+      "outputTokens": 68,
+      "reasoningTokens": 0,
+      "answerSha256": "90c97c5f9e4c337732ec248e23cbc3f668abfc9e77da7a66270e12e8e793d4fb",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 0,
+      "totalMs": 1589.2484,
+      "timing": {
+        "firstTokenMs": 1134,
+        "firstAnswerTokenMs": 1134,
+        "lastTokenMs": 1553.8,
+        "responseMs": 419.8
+      },
+      "activityMs": 1568.87,
+      "inputTokens": 4091,
+      "outputTokens": 76,
+      "reasoningTokens": 0,
+      "answerSha256": "03fd5e7381183de25a0ba6fbd9d0175a86a8575c8e662f7928cf842a6652ceb7",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 1,
+      "totalMs": 1491.8051,
+      "timing": {
+        "firstTokenMs": 1127.9,
+        "firstAnswerTokenMs": 1127.9,
+        "lastTokenMs": 1468.1,
+        "responseMs": 340.2
+      },
+      "activityMs": 1472.9331,
+      "inputTokens": 4091,
+      "outputTokens": 67,
+      "reasoningTokens": 0,
+      "answerSha256": "63c17b36fbe21a764dbef6bf679cacf04e480904ddf9188d3e2da0c3a519a2cd",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 1,
+      "totalMs": 1644.2334,
+      "firstTokenMs": 1148.2,
+      "timing": {
+        "firstTokenMs": 1148.2,
+        "firstAnswerTokenMs": 1148.2,
+        "lastTokenMs": 1631.7,
+        "responseMs": 483.6
+      },
+      "inputTokens": 4091,
+      "outputTokens": 85,
+      "reasoningTokens": 0,
+      "answerSha256": "8c7b384fb5dcee4785cca97b794fb1c0dad3b7c6ba17721301be9fbbbf0c7ab3",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 2,
+      "totalMs": 1557.0136,
+      "firstTokenMs": 1152.4,
+      "timing": {
+        "firstTokenMs": 1152.4,
+        "firstAnswerTokenMs": 1152.4,
+        "lastTokenMs": 1545.5,
+        "responseMs": 393.1
+      },
+      "inputTokens": 4090,
+      "outputTokens": 75,
+      "reasoningTokens": 0,
+      "answerSha256": "a5072e3d2bbb4deb24242fd7070b6a52bab4cf3bda887f0b298a11db32d0efdb",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 2,
+      "totalMs": 1587.8001,
+      "timing": {
+        "firstTokenMs": 1138.3,
+        "firstAnswerTokenMs": 1138.3,
+        "lastTokenMs": 1548.3,
+        "responseMs": 409.9
+      },
+      "activityMs": 1553.722,
+      "inputTokens": 4091,
+      "outputTokens": 88,
+      "reasoningTokens": 0,
+      "answerSha256": "a9dd4fb94aecc26ca028c573aa52fb3a3681985941ae175ec814081423c98fd8",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 3,
+      "totalMs": 1577.9524,
+      "timing": {
+        "firstTokenMs": 1138.5,
+        "firstAnswerTokenMs": 1138.5,
+        "lastTokenMs": 1551.6,
+        "responseMs": 413.1
+      },
+      "activityMs": 1556.4931,
+      "inputTokens": 4092,
+      "outputTokens": 78,
+      "reasoningTokens": 0,
+      "answerSha256": "1e64a02c78b230f45464f54de0b1ac0a3a2282c013f07ec22b9c44c5eba2bf74",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 3,
+      "totalMs": 1494.7942,
+      "firstTokenMs": 1153.3,
+      "timing": {
+        "firstTokenMs": 1153.3,
+        "firstAnswerTokenMs": 1153.3,
+        "lastTokenMs": 1493.9,
+        "responseMs": 340.6
+      },
+      "inputTokens": 4092,
+      "outputTokens": 73,
+      "reasoningTokens": 0,
+      "answerSha256": "fbfdb0241910e18cefb03d5c4c47e3e120ba4e10cd7034f2600af74ca5849cba",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 4,
+      "totalMs": 1577.841,
+      "firstTokenMs": 1144.6,
+      "timing": {
+        "firstTokenMs": 1144.6,
+        "firstAnswerTokenMs": 1144.6,
+        "lastTokenMs": 1576.9,
+        "responseMs": 432.3
+      },
+      "inputTokens": 4090,
+      "outputTokens": 80,
+      "reasoningTokens": 0,
+      "answerSha256": "d232dbf47d316d97973a101bcaf82d0a359f368b186ec919fd976acb97a6efd1",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 4,
+      "totalMs": 1743.3461,
+      "timing": {
+        "firstTokenMs": 1158.7,
+        "firstAnswerTokenMs": 1158.7,
+        "lastTokenMs": 1706.4,
+        "responseMs": 547.7
+      },
+      "activityMs": 1711.5538,
+      "inputTokens": 4090,
+      "outputTokens": 101,
+      "reasoningTokens": 0,
+      "answerSha256": "459fc83e4c7f75c93f8accdabd8f71c5e0c5f2c20753a4abb0297d6735bb49fa",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 5,
+      "totalMs": 1668.0554,
+      "timing": {
+        "firstTokenMs": 1212.6,
+        "firstAnswerTokenMs": 1212.6,
+        "lastTokenMs": 1641.8,
+        "responseMs": 429.1
+      },
+      "activityMs": 1646.1469,
+      "inputTokens": 4090,
+      "outputTokens": 75,
+      "reasoningTokens": 0,
+      "answerSha256": "7e946dfb8b47ee137f7e24406db82a512abf2107c056feac927b1c9807ab4c02",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 5,
+      "totalMs": 1576.0144,
+      "firstTokenMs": 1155.7,
+      "timing": {
+        "firstTokenMs": 1155.7,
+        "firstAnswerTokenMs": 1155.7,
+        "lastTokenMs": 1575.2,
+        "responseMs": 419.5
+      },
+      "inputTokens": 4089,
+      "outputTokens": 82,
+      "reasoningTokens": 0,
+      "answerSha256": "070ffd85c0e4102e4e385947c3c8ce3440105c1600ada47cef0f6a9094b5e805",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 6,
+      "totalMs": 1619.1908,
+      "firstTokenMs": 1169.4,
+      "timing": {
+        "firstTokenMs": 1169.4,
+        "firstAnswerTokenMs": 1169.4,
+        "lastTokenMs": 1607.2,
+        "responseMs": 437.7
+      },
+      "inputTokens": 4091,
+      "outputTokens": 85,
+      "reasoningTokens": 0,
+      "answerSha256": "bb6f4e2c63b0ac3ca6f0b13eb4148f4b55411c078f0ea8892d31f423d11806f8",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 6,
+      "totalMs": 1635.3396,
+      "timing": {
+        "firstTokenMs": 1137.9,
+        "firstAnswerTokenMs": 1137.9,
+        "lastTokenMs": 1601,
+        "responseMs": 463.1
+      },
+      "activityMs": 1616.0346,
+      "inputTokens": 4091,
+      "outputTokens": 89,
+      "reasoningTokens": 0,
+      "answerSha256": "797a34391d71254d401f1f27d2ce81300d4527922ae515d6a96999bedefbd1e9",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 7,
+      "totalMs": 1566.8171,
+      "timing": {
+        "firstTokenMs": 1128.6,
+        "firstAnswerTokenMs": 1128.6,
+        "lastTokenMs": 1518.5,
+        "responseMs": 389.9
+      },
+      "activityMs": 1523.1988,
+      "inputTokens": 4092,
+      "outputTokens": 72,
+      "reasoningTokens": 0,
+      "answerSha256": "e8e729e56f22db834c9be4d24487962fa3e71909b86572c5e6211553407d199c",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 7,
+      "totalMs": 1579.7807,
+      "firstTokenMs": 1154.4,
+      "timing": {
+        "firstTokenMs": 1154.4,
+        "firstAnswerTokenMs": 1154.4,
+        "lastTokenMs": 1578.9,
+        "responseMs": 424.5
+      },
+      "inputTokens": 4092,
+      "outputTokens": 81,
+      "reasoningTokens": 0,
+      "answerSha256": "392d3e7fc315fdd2fff35e0416baa8794ab1d5b8cc8cb7cd8db485231381b626",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 8,
+      "totalMs": 1566.5036,
+      "firstTokenMs": 1144.8,
+      "timing": {
+        "firstTokenMs": 1144.8,
+        "firstAnswerTokenMs": 1144.8,
+        "lastTokenMs": 1565.5,
+        "responseMs": 420.6
+      },
+      "inputTokens": 4090,
+      "outputTokens": 82,
+      "reasoningTokens": 0,
+      "answerSha256": "0b85a65068c200291ccdaf4e3b894adbb2258d73d164f661c9ce84c354d2542c",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 8,
+      "totalMs": 1531.8624,
+      "timing": {
+        "firstTokenMs": 1145.7,
+        "firstAnswerTokenMs": 1145.7,
+        "lastTokenMs": 1507.6,
+        "responseMs": 361.9
+      },
+      "activityMs": 1511.7515,
+      "inputTokens": 4091,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "09b2d69d1add164fc50e598d93d325b6c80ef13562a38c2fcfa6c524e7ed8788",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 9,
+      "totalMs": 1639.9008,
+      "timing": {
+        "firstTokenMs": 1160.4,
+        "firstAnswerTokenMs": 1160.4,
+        "lastTokenMs": 1607.6,
+        "responseMs": 447.1
+      },
+      "activityMs": 1623.6324,
+      "inputTokens": 4090,
+      "outputTokens": 81,
+      "reasoningTokens": 0,
+      "answerSha256": "3827b621f947ba90ae7016059491bd154c1ceabb7ef4b813e15346e2b973226b",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 9,
+      "totalMs": 1538.1262,
+      "firstTokenMs": 1142.1,
+      "timing": {
+        "firstTokenMs": 1142.1,
+        "firstAnswerTokenMs": 1142.1,
+        "lastTokenMs": 1537.2,
+        "responseMs": 395
+      },
+      "inputTokens": 4092,
+      "outputTokens": 80,
+      "reasoningTokens": 0,
+      "answerSha256": "867537e9e75e75788bcd6514537513ea1c9aff22eab89485de7d7a5587725f9d",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 10,
+      "totalMs": 1553.8327,
+      "firstTokenMs": 1128,
+      "timing": {
+        "firstTokenMs": 1128,
+        "firstAnswerTokenMs": 1128,
+        "lastTokenMs": 1542.1,
+        "responseMs": 414.1
+      },
+      "inputTokens": 4090,
+      "outputTokens": 79,
+      "reasoningTokens": 0,
+      "answerSha256": "f41b422f255a0357675c91be5f22da60af4d4260da9f0dba0a8d00821f29c087",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 10,
+      "totalMs": 1547.0644,
+      "timing": {
+        "firstTokenMs": 1147.5,
+        "firstAnswerTokenMs": 1147.5,
+        "lastTokenMs": 1512.4,
+        "responseMs": 364.9
+      },
+      "activityMs": 1517.3166,
+      "inputTokens": 4091,
+      "outputTokens": 71,
+      "reasoningTokens": 0,
+      "answerSha256": "1c40f394e7e90261bb86eefec7b43d3f7db806ac704b456754039dbbbf6387a2",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 11,
+      "totalMs": 1592.0732,
+      "timing": {
+        "firstTokenMs": 1141.1,
+        "firstAnswerTokenMs": 1141.1,
+        "lastTokenMs": 1570.7,
+        "responseMs": 429.6
+      },
+      "activityMs": 1575.3229,
+      "inputTokens": 4092,
+      "outputTokens": 82,
+      "reasoningTokens": 0,
+      "answerSha256": "6ce12992a58d9c1f203a997046b32bc463a4d97916e5aa60ab92c481141cb2dc",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 11,
+      "totalMs": 1560.5325,
+      "firstTokenMs": 1136.9,
+      "timing": {
+        "firstTokenMs": 1136.9,
+        "firstAnswerTokenMs": 1136.9,
+        "lastTokenMs": 1559.7,
+        "responseMs": 422.9
+      },
+      "inputTokens": 4092,
+      "outputTokens": 86,
+      "reasoningTokens": 0,
+      "answerSha256": "6bb4c39b548a0ff44a9413bea7772b9b6ab7f8ba783606a22310dcc4b97862cf",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 12,
+      "totalMs": 1496.996,
+      "firstTokenMs": 1144.3,
+      "timing": {
+        "firstTokenMs": 1144.3,
+        "firstAnswerTokenMs": 1144.3,
+        "lastTokenMs": 1496.2,
+        "responseMs": 351.9
+      },
+      "inputTokens": 4092,
+      "outputTokens": 67,
+      "reasoningTokens": 0,
+      "answerSha256": "74fe1919236eaabe9a8c75edb2b9b05c6a029359c01aa269c39228d1fbf66091",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 12,
+      "totalMs": 1550.2963,
+      "timing": {
+        "firstTokenMs": 1133.2,
+        "firstAnswerTokenMs": 1133.2,
+        "lastTokenMs": 1527.2,
+        "responseMs": 394
+      },
+      "activityMs": 1531.6038,
+      "inputTokens": 4090,
+      "outputTokens": 72,
+      "reasoningTokens": 0,
+      "answerSha256": "4a7f30d70731a675966691d289e04bd370ef2c292a9d9427e2a47361e341cbfc",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 13,
+      "totalMs": 1565.6441,
+      "timing": {
+        "firstTokenMs": 1138,
+        "firstAnswerTokenMs": 1138,
+        "lastTokenMs": 1532.7,
+        "responseMs": 394.7
+      },
+      "activityMs": 1537.0575,
+      "inputTokens": 4092,
+      "outputTokens": 84,
+      "reasoningTokens": 0,
+      "answerSha256": "5f2fc5b692e8b6f7a8993f2d3b511f7343e5aedfeecf49ffaa6402b7fb235600",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 13,
+      "totalMs": 1479.8697,
+      "firstTokenMs": 1150.1,
+      "timing": {
+        "firstTokenMs": 1150.1,
+        "firstAnswerTokenMs": 1150.1,
+        "lastTokenMs": 1468.3,
+        "responseMs": 318.2
+      },
+      "inputTokens": 4090,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "f889090877beb7355aa867f7722272745ec106d43c5a5b834fbcec53752881be",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 14,
+      "totalMs": 1532.3498,
+      "firstTokenMs": 1152.9,
+      "timing": {
+        "firstTokenMs": 1152.9,
+        "firstAnswerTokenMs": 1152.9,
+        "lastTokenMs": 1531.6,
+        "responseMs": 378.8
+      },
+      "inputTokens": 4092,
+      "outputTokens": 68,
+      "reasoningTokens": 0,
+      "answerSha256": "8a80854a95d718762aaf7e4686ce37828e804397188cf36b8275ab37860e2603",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 14,
+      "totalMs": 1513.1935,
+      "timing": {
+        "firstTokenMs": 1131.1,
+        "firstAnswerTokenMs": 1131.1,
+        "lastTokenMs": 1482.3,
+        "responseMs": 351.3
+      },
+      "activityMs": 1487.2995,
+      "inputTokens": 4092,
+      "outputTokens": 70,
+      "reasoningTokens": 0,
+      "answerSha256": "7900854d4c05b5c34a951d3da4433303c9976e73921cfb47c24fd305e2f14e77",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 15,
+      "totalMs": 1469.826,
+      "timing": {
+        "firstTokenMs": 1136.8,
+        "firstAnswerTokenMs": 1136.8,
+        "lastTokenMs": 1430.9,
+        "responseMs": 294.1
+      },
+      "activityMs": 1446.1939,
+      "inputTokens": 4091,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "68d2befda1eaaf204d9f0d359b4afcf922766c387075cbac84b47c0cca8b5446",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 15,
+      "totalMs": 1422.6198,
+      "firstTokenMs": 1128.4,
+      "timing": {
+        "firstTokenMs": 1128.4,
+        "firstAnswerTokenMs": 1128.4,
+        "lastTokenMs": 1410.9,
+        "responseMs": 282.6
+      },
+      "inputTokens": 4091,
+      "outputTokens": 56,
+      "reasoningTokens": 0,
+      "answerSha256": "28c60c45e864ed7944b0908e884bf18d63573bb63e5b7ad269fc2d45b97fa454",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 16,
+      "totalMs": 1506.7091,
+      "firstTokenMs": 1129.9,
+      "timing": {
+        "firstTokenMs": 1129.9,
+        "firstAnswerTokenMs": 1129.9,
+        "lastTokenMs": 1505.8,
+        "responseMs": 376
+      },
+      "inputTokens": 4091,
+      "outputTokens": 78,
+      "reasoningTokens": 0,
+      "answerSha256": "2d69cf916f9677ea11339c746c8fd9894022e7d958d67668ceb4d8c0a2ddf408",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 16,
+      "totalMs": 1511.1541,
+      "timing": {
+        "firstTokenMs": 1134.5,
+        "firstAnswerTokenMs": 1134.5,
+        "lastTokenMs": 1465.9,
+        "responseMs": 331.3
+      },
+      "activityMs": 1480.5143,
+      "inputTokens": 4090,
+      "outputTokens": 69,
+      "reasoningTokens": 0,
+      "answerSha256": "a22e14370e29872465b81e537c7767b6fc1ae0041275ac3bca83951bf1a6623a",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 17,
+      "totalMs": 1569.9184,
+      "timing": {
+        "firstTokenMs": 1135.4,
+        "firstAnswerTokenMs": 1135.4,
+        "lastTokenMs": 1547.3,
+        "responseMs": 411.9
+      },
+      "activityMs": 1551.7249,
+      "inputTokens": 4091,
+      "outputTokens": 79,
+      "reasoningTokens": 0,
+      "answerSha256": "9840a1ae926fd6b5f9a81a4dece298d1c3d1e974009c8ffbc23daf98153406f0",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 17,
+      "totalMs": 1551.2302,
+      "firstTokenMs": 1142,
+      "timing": {
+        "firstTokenMs": 1142,
+        "firstAnswerTokenMs": 1142,
+        "lastTokenMs": 1550.4,
+        "responseMs": 408.4
+      },
+      "inputTokens": 4091,
+      "outputTokens": 79,
+      "reasoningTokens": 0,
+      "answerSha256": "065d0c45c9bfeeb61ef370c9ac61c3ec8a6946313a5a4bedfa73d3d644a03061",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 18,
+      "totalMs": 1452.1632,
+      "firstTokenMs": 1142.3,
+      "timing": {
+        "firstTokenMs": 1142.3,
+        "firstAnswerTokenMs": 1142.3,
+        "lastTokenMs": 1440.4,
+        "responseMs": 298.2
+      },
+      "inputTokens": 4092,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "5dbfbddcb09a8973807ad3b59792c0c2519be5805eab24880614676e2629a49f",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 18,
+      "totalMs": 1523.4282,
+      "timing": {
+        "firstTokenMs": 1152.6,
+        "firstAnswerTokenMs": 1152.6,
+        "lastTokenMs": 1491,
+        "responseMs": 338.4
+      },
+      "activityMs": 1506.1392,
+      "inputTokens": 4092,
+      "outputTokens": 69,
+      "reasoningTokens": 0,
+      "answerSha256": "b89f1e94d9b56298f005ca1d5931024cf77707364bfaf5415c7893d4a2953bed",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 19,
+      "totalMs": 1503.4993,
+      "timing": {
+        "firstTokenMs": 1130.9,
+        "firstAnswerTokenMs": 1130.9,
+        "lastTokenMs": 1480.8,
+        "responseMs": 349.9
+      },
+      "activityMs": 1484.4484,
+      "inputTokens": 4091,
+      "outputTokens": 65,
+      "reasoningTokens": 0,
+      "answerSha256": "b694b87ea7493c2c9de81676e9a44778d170ee24e5b17404bf4188f6db4d4a1b",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 19,
+      "totalMs": 1498.5121,
+      "firstTokenMs": 1147.8,
+      "timing": {
+        "firstTokenMs": 1147.8,
+        "firstAnswerTokenMs": 1147.8,
+        "lastTokenMs": 1497.7,
+        "responseMs": 349.9
+      },
+      "inputTokens": 4090,
+      "outputTokens": 80,
+      "reasoningTokens": 0,
+      "answerSha256": "a56a89e9858eea1dff3d79850507325b0fd4eb3be9264bd53bec7c71335ba000",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 20,
+      "totalMs": 1499.4294,
+      "firstTokenMs": 1144.7,
+      "timing": {
+        "firstTokenMs": 1144.7,
+        "firstAnswerTokenMs": 1144.7,
+        "lastTokenMs": 1498.5,
+        "responseMs": 353.8
+      },
+      "inputTokens": 4090,
+      "outputTokens": 68,
+      "reasoningTokens": 0,
+      "answerSha256": "dce2a9141ee5549cfb5898dc04e985da2f7b1c66f91b17f2407958d52ab41339",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 20,
+      "totalMs": 1473.4713,
+      "timing": {
+        "firstTokenMs": 1131,
+        "firstAnswerTokenMs": 1131,
+        "lastTokenMs": 1438.9,
+        "responseMs": 307.9
+      },
+      "activityMs": 1454.1759,
+      "inputTokens": 4091,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "5dbfbddcb09a8973807ad3b59792c0c2519be5805eab24880614676e2629a49f",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 21,
+      "totalMs": 1623.0605,
+      "timing": {
+        "firstTokenMs": 1133.1,
+        "firstAnswerTokenMs": 1133.1,
+        "lastTokenMs": 1588.8,
+        "responseMs": 455.7
+      },
+      "activityMs": 1591.4602,
+      "inputTokens": 4092,
+      "outputTokens": 84,
+      "reasoningTokens": 0,
+      "answerSha256": "3924c31898420bf5205b6381ffe055a5130c575ef4d14ad1f557d32115162328",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 21,
+      "totalMs": 1467.1561,
+      "firstTokenMs": 1137.8,
+      "timing": {
+        "firstTokenMs": 1137.8,
+        "firstAnswerTokenMs": 1137.8,
+        "lastTokenMs": 1466.4,
+        "responseMs": 328.5
+      },
+      "inputTokens": 4092,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "9a1c08acc80fdab606dfd5c5a62b582f52d27a8f4880cd011d9cb2d21d19954a",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 22,
+      "totalMs": 1451.7345,
+      "firstTokenMs": 1133.9,
+      "timing": {
+        "firstTokenMs": 1133.9,
+        "firstAnswerTokenMs": 1133.9,
+        "lastTokenMs": 1440.2,
+        "responseMs": 306.3
+      },
+      "inputTokens": 4088,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "173fe12f33d13284e09e6d98387495b242561bf282fe8c5ea86dcd1a698069d7",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 22,
+      "totalMs": 1491.7528,
+      "timing": {
+        "firstTokenMs": 1140.4,
+        "firstAnswerTokenMs": 1140.4,
+        "lastTokenMs": 1468.6,
+        "responseMs": 328.3
+      },
+      "activityMs": 1472.8443,
+      "inputTokens": 4092,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "1bd7f8742c547889d431f1858881c7f6997edbd9c895c5cc59b212dce52bf47e",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 23,
+      "totalMs": 1662.2106,
+      "timing": {
+        "firstTokenMs": 1141.4,
+        "firstAnswerTokenMs": 1141.4,
+        "lastTokenMs": 1640.7,
+        "responseMs": 499.4
+      },
+      "activityMs": 1645.2643,
+      "inputTokens": 4091,
+      "outputTokens": 87,
+      "reasoningTokens": 0,
+      "answerSha256": "d9ede594e70983109378611d78f10f4a2fc6d42c15ebc05af9486dae853cb454",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 23,
+      "totalMs": 1605.537,
+      "firstTokenMs": 1139.9,
+      "timing": {
+        "firstTokenMs": 1139.9,
+        "firstAnswerTokenMs": 1139.9,
+        "lastTokenMs": 1593.8,
+        "responseMs": 453.9
+      },
+      "inputTokens": 4090,
+      "outputTokens": 82,
+      "reasoningTokens": 0,
+      "answerSha256": "dd086787130b25d9c9e2b074e6bf81c1a74e4e0f1b799eb41495a2c89384d196",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 24,
+      "totalMs": 1482.3214,
+      "firstTokenMs": 1161.6,
+      "timing": {
+        "firstTokenMs": 1161.6,
+        "firstAnswerTokenMs": 1161.6,
+        "lastTokenMs": 1481.3,
+        "responseMs": 319.7
+      },
+      "inputTokens": 4091,
+      "outputTokens": 68,
+      "reasoningTokens": 0,
+      "answerSha256": "5b3d150a911565084a89fe271017977ce9a18de7b8e204d9b80465c95c473b99",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 24,
+      "totalMs": 1527.4746,
+      "timing": {
+        "firstTokenMs": 1146.9,
+        "firstAnswerTokenMs": 1146.9,
+        "lastTokenMs": 1491.8,
+        "responseMs": 345
+      },
+      "activityMs": 1496.3528,
+      "inputTokens": 4091,
+      "outputTokens": 71,
+      "reasoningTokens": 0,
+      "answerSha256": "f35a4b167dc0c94b35cb0f664dd4b7095083159eff7f53f50e71bffd3056d0f7",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 25,
+      "totalMs": 1504.6836,
+      "timing": {
+        "firstTokenMs": 1131.1,
+        "firstAnswerTokenMs": 1131.1,
+        "lastTokenMs": 1484,
+        "responseMs": 352.9
+      },
+      "activityMs": 1488.3165,
+      "inputTokens": 4092,
+      "outputTokens": 67,
+      "reasoningTokens": 0,
+      "answerSha256": "a72af83164ae81d9fdec3b1624f2ac84608be937fb7e32345945dede0aeaa7dd",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 25,
+      "totalMs": 1489.9682,
+      "firstTokenMs": 1161.5,
+      "timing": {
+        "firstTokenMs": 1161.5,
+        "firstAnswerTokenMs": 1161.5,
+        "lastTokenMs": 1489,
+        "responseMs": 327.5
+      },
+      "inputTokens": 4090,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "09b2d69d1add164fc50e598d93d325b6c80ef13562a38c2fcfa6c524e7ed8788",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 26,
+      "totalMs": 1596.0794,
+      "firstTokenMs": 1144.6,
+      "timing": {
+        "firstTokenMs": 1144.6,
+        "firstAnswerTokenMs": 1144.6,
+        "lastTokenMs": 1595.3,
+        "responseMs": 450.7
+      },
+      "inputTokens": 4091,
+      "outputTokens": 92,
+      "reasoningTokens": 0,
+      "answerSha256": "107caca4b96c676dfe78af6c9a0ecb65f7587d6808e448f227beb35fa9d0744f",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 26,
+      "totalMs": 1523.4089,
+      "timing": {
+        "firstTokenMs": 1133.1,
+        "firstAnswerTokenMs": 1133.1,
+        "lastTokenMs": 1500.1,
+        "responseMs": 367
+      },
+      "activityMs": 1504.7211,
+      "inputTokens": 4092,
+      "outputTokens": 67,
+      "reasoningTokens": 0,
+      "answerSha256": "a80381e6435a326aca3addeea051cf1e1f50d172b9a3e8ac71076bcf2f95f17b",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 27,
+      "totalMs": 1567.4083,
+      "timing": {
+        "firstTokenMs": 1150.7,
+        "firstAnswerTokenMs": 1150.7,
+        "lastTokenMs": 1535.7,
+        "responseMs": 385
+      },
+      "activityMs": 1539.9459,
+      "inputTokens": 4090,
+      "outputTokens": 70,
+      "reasoningTokens": 0,
+      "answerSha256": "f5940688775242f951a6f03075f4aac63900ec83d08a1351d0fae3b46621e3bb",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 27,
+      "totalMs": 1494.7581,
+      "firstTokenMs": 1137.6,
+      "timing": {
+        "firstTokenMs": 1137.6,
+        "firstAnswerTokenMs": 1137.6,
+        "lastTokenMs": 1494,
+        "responseMs": 356.4
+      },
+      "inputTokens": 4090,
+      "outputTokens": 71,
+      "reasoningTokens": 0,
+      "answerSha256": "98d93e14b65cae024ba1e14362b4b695e690482ee3ade43edf1712918152d779",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 28,
+      "totalMs": 1560.8606,
+      "firstTokenMs": 1132.2,
+      "timing": {
+        "firstTokenMs": 1132.2,
+        "firstAnswerTokenMs": 1132.2,
+        "lastTokenMs": 1548.9,
+        "responseMs": 416.7
+      },
+      "inputTokens": 4089,
+      "outputTokens": 72,
+      "reasoningTokens": 0,
+      "answerSha256": "2fb96d514f2b7979e5e94363a4461b5b0001115dc29598556c38fa5393f6230f",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 28,
+      "totalMs": 1486.8483,
+      "timing": {
+        "firstTokenMs": 1141,
+        "firstAnswerTokenMs": 1141,
+        "lastTokenMs": 1453.2,
+        "responseMs": 312.2
+      },
+      "activityMs": 1468.1881,
+      "inputTokens": 4091,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "5dbfbddcb09a8973807ad3b59792c0c2519be5805eab24880614676e2629a49f",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 29,
+      "totalMs": 1506.1259,
+      "timing": {
+        "firstTokenMs": 1145.1,
+        "firstAnswerTokenMs": 1145.1,
+        "lastTokenMs": 1488.2,
+        "responseMs": 343.1
+      },
+      "activityMs": 1492.153,
+      "inputTokens": 4089,
+      "outputTokens": 69,
+      "reasoningTokens": 0,
+      "answerSha256": "b3a16d6b91b361eb0adce5be6f9c4f6c2d02a258cb75bc6457cd6e1897479c06",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 29,
+      "totalMs": 1443.8498,
+      "firstTokenMs": 1135,
+      "timing": {
+        "firstTokenMs": 1135,
+        "firstAnswerTokenMs": 1135,
+        "lastTokenMs": 1432.2,
+        "responseMs": 297.2
+      },
+      "inputTokens": 4091,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "5dbfbddcb09a8973807ad3b59792c0c2519be5805eab24880614676e2629a49f",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 30,
+      "totalMs": 1464.1693,
+      "firstTokenMs": 1144.6,
+      "timing": {
+        "firstTokenMs": 1144.6,
+        "firstAnswerTokenMs": 1144.6,
+        "lastTokenMs": 1452.7,
+        "responseMs": 308.2
+      },
+      "inputTokens": 4092,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "5dbfbddcb09a8973807ad3b59792c0c2519be5805eab24880614676e2629a49f",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 30,
+      "totalMs": 1483.4123,
+      "timing": {
+        "firstTokenMs": 1142.2,
+        "firstAnswerTokenMs": 1142.2,
+        "lastTokenMs": 1459.2,
+        "responseMs": 317
+      },
+      "activityMs": 1463.0664,
+      "inputTokens": 4092,
+      "outputTokens": 68,
+      "reasoningTokens": 0,
+      "answerSha256": "e42f5885656717bfdd118cd45596fa9e29337cf46d6259d3040d5aa6a4532afe",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 31,
+      "totalMs": 1561.1313,
+      "timing": {
+        "firstTokenMs": 1154.7,
+        "firstAnswerTokenMs": 1154.7,
+        "lastTokenMs": 1541.7,
+        "responseMs": 387
+      },
+      "activityMs": 1544.9546,
+      "inputTokens": 4092,
+      "outputTokens": 73,
+      "reasoningTokens": 0,
+      "answerSha256": "a09efc51fe0943e16075295ba02b77b43932efcc8043c4f709fdde424bf80505",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 31,
+      "totalMs": 1481.3492,
+      "firstTokenMs": 1139,
+      "timing": {
+        "firstTokenMs": 1139,
+        "firstAnswerTokenMs": 1139,
+        "lastTokenMs": 1480.2,
+        "responseMs": 341.2
+      },
+      "inputTokens": 4092,
+      "outputTokens": 63,
+      "reasoningTokens": 0,
+      "answerSha256": "9d9d195c595517c815b29eb7a060f1a97261e436cc958dabd25cc0be0433b31f",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 32,
+      "totalMs": 1460.3706,
+      "firstTokenMs": 1146.1,
+      "timing": {
+        "firstTokenMs": 1146.1,
+        "firstAnswerTokenMs": 1146.1,
+        "lastTokenMs": 1459.5,
+        "responseMs": 313.4
+      },
+      "inputTokens": 4092,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "4538cfb2031d8990a8fa2f9ea1c24906ec4203fc402c2321baf404c241726c09",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 32,
+      "totalMs": 1469.4838,
+      "timing": {
+        "firstTokenMs": 1129.2,
+        "firstAnswerTokenMs": 1129.2,
+        "lastTokenMs": 1433.8,
+        "responseMs": 304.6
+      },
+      "activityMs": 1438.1487,
+      "inputTokens": 4090,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "9cf86207fef12c80169efa8c89a5391cfc1ca3750ef4d85ab517467700fd305d",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 33,
+      "totalMs": 1564.7133,
+      "timing": {
+        "firstTokenMs": 1134.4,
+        "firstAnswerTokenMs": 1134.4,
+        "lastTokenMs": 1542.7,
+        "responseMs": 408.3
+      },
+      "activityMs": 1547.1516,
+      "inputTokens": 4091,
+      "outputTokens": 85,
+      "reasoningTokens": 0,
+      "answerSha256": "cc150b4c165c25508e34af4258c83225cabd259f33a896b38a1e4a8b3f88e204",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 33,
+      "totalMs": 1445.0128,
+      "firstTokenMs": 1136,
+      "timing": {
+        "firstTokenMs": 1136,
+        "firstAnswerTokenMs": 1136,
+        "lastTokenMs": 1433.2,
+        "responseMs": 297.2
+      },
+      "inputTokens": 4090,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "5dbfbddcb09a8973807ad3b59792c0c2519be5805eab24880614676e2629a49f",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 34,
+      "totalMs": 1447.6741,
+      "firstTokenMs": 1144.1,
+      "timing": {
+        "firstTokenMs": 1144.1,
+        "firstAnswerTokenMs": 1144.1,
+        "lastTokenMs": 1436.2,
+        "responseMs": 292.2
+      },
+      "inputTokens": 4090,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "68d2befda1eaaf204d9f0d359b4afcf922766c387075cbac84b47c0cca8b5446",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 34,
+      "totalMs": 1508.764,
+      "timing": {
+        "firstTokenMs": 1138.9,
+        "firstAnswerTokenMs": 1138.9,
+        "lastTokenMs": 1488.3,
+        "responseMs": 349.5
+      },
+      "activityMs": 1492.466,
+      "inputTokens": 4092,
+      "outputTokens": 69,
+      "reasoningTokens": 0,
+      "answerSha256": "036825dc486be9c4d3737aee317d59169db494b9b6be5b457348c1956e8b07f4",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 35,
+      "totalMs": 1523.2004,
+      "timing": {
+        "firstTokenMs": 1135.3,
+        "firstAnswerTokenMs": 1135.3,
+        "lastTokenMs": 1499.3,
+        "responseMs": 364
+      },
+      "activityMs": 1503.7148,
+      "inputTokens": 4090,
+      "outputTokens": 72,
+      "reasoningTokens": 0,
+      "answerSha256": "e9d134adf0231059ef099e9cbc64ea854fad3ca80a0fad0e45179facb8ba8d66",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 35,
+      "totalMs": 1475.9683,
+      "firstTokenMs": 1146.7,
+      "timing": {
+        "firstTokenMs": 1146.7,
+        "firstAnswerTokenMs": 1146.7,
+        "lastTokenMs": 1475.2,
+        "responseMs": 328.5
+      },
+      "inputTokens": 4090,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "09b2d69d1add164fc50e598d93d325b6c80ef13562a38c2fcfa6c524e7ed8788",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 36,
+      "totalMs": 1483.0235,
+      "firstTokenMs": 1148,
+      "timing": {
+        "firstTokenMs": 1148,
+        "firstAnswerTokenMs": 1148,
+        "lastTokenMs": 1482.1,
+        "responseMs": 334.1
+      },
+      "inputTokens": 4092,
+      "outputTokens": 69,
+      "reasoningTokens": 0,
+      "answerSha256": "3c651012c766bb4e747ce91457f41fccc11b46e14c00c50067cbd7c8bb0a5033",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 36,
+      "totalMs": 1492.7913,
+      "timing": {
+        "firstTokenMs": 1134.7,
+        "firstAnswerTokenMs": 1134.7,
+        "lastTokenMs": 1470.2,
+        "responseMs": 335.6
+      },
+      "activityMs": 1474.3647,
+      "inputTokens": 4091,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "acfb83c21aee83c31e87c2b2880dcbc1069c394c59fa8f5cabb4b68cc28cdab8",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 37,
+      "totalMs": 1480.6444,
+      "timing": {
+        "firstTokenMs": 1142.7,
+        "firstAnswerTokenMs": 1142.7,
+        "lastTokenMs": 1456.5,
+        "responseMs": 313.8
+      },
+      "activityMs": 1460.9545,
+      "inputTokens": 4091,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "4538cfb2031d8990a8fa2f9ea1c24906ec4203fc402c2321baf404c241726c09",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 37,
+      "totalMs": 1735.4208,
+      "firstTokenMs": 1141.6,
+      "timing": {
+        "firstTokenMs": 1141.6,
+        "firstAnswerTokenMs": 1141.6,
+        "lastTokenMs": 1734.6,
+        "responseMs": 593.1
+      },
+      "inputTokens": 4091,
+      "outputTokens": 99,
+      "reasoningTokens": 0,
+      "answerSha256": "7366cacf737911f460b57845e8cab1533f49d2b0d296c614e0b16ffada62e9da",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 38,
+      "totalMs": 1451.3899,
+      "firstTokenMs": 1137.1,
+      "timing": {
+        "firstTokenMs": 1137.1,
+        "firstAnswerTokenMs": 1137.1,
+        "lastTokenMs": 1451.3,
+        "responseMs": 314.2
+      },
+      "inputTokens": 4092,
+      "outputTokens": 64,
+      "reasoningTokens": 0,
+      "answerSha256": "eb10fd2cb1937b6abcba43a735c974c7cf27eb101ddbb7b4682c27e2d2a1015b",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 38,
+      "totalMs": 1587.464,
+      "timing": {
+        "firstTokenMs": 1128.2,
+        "firstAnswerTokenMs": 1128.2,
+        "lastTokenMs": 1548.8,
+        "responseMs": 420.6
+      },
+      "activityMs": 1564.3517,
+      "inputTokens": 4091,
+      "outputTokens": 82,
+      "reasoningTokens": 0,
+      "answerSha256": "ff4ad92ebd51f2cfdf5669a23f7510f50a0085e5b7bc8c18caf3f7fd9d8c954f",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "durable",
+      "index": 39,
+      "totalMs": 1524.1785,
+      "timing": {
+        "firstTokenMs": 1144.4,
+        "firstAnswerTokenMs": 1144.4,
+        "lastTokenMs": 1495.3,
+        "responseMs": 350.9
+      },
+      "activityMs": 1510.3425,
+      "inputTokens": 4091,
+      "outputTokens": 69,
+      "reasoningTokens": 0,
+      "answerSha256": "b89f1e94d9b56298f005ca1d5931024cf77707364bfaf5415c7893d4a2953bed",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    },
+    {
+      "arm": "direct",
+      "index": 39,
+      "totalMs": 1504.8301,
+      "firstTokenMs": 1132.3,
+      "timing": {
+        "firstTokenMs": 1132.3,
+        "firstAnswerTokenMs": 1132.3,
+        "lastTokenMs": 1504,
+        "responseMs": 371.8
+      },
+      "inputTokens": 4090,
+      "outputTokens": 63,
+      "reasoningTokens": 0,
+      "answerSha256": "ce7506f034aac9d36d96cc9b067f9da0b0fb3928cc9356a61a7a8f51cd539c18",
+      "reasoned": false,
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b"
+    }
+  ],
+  "passes": [],
+  "answers": {
+    "90c97c5f9e4c337732ec248e23cbc3f668abfc9e77da7a66270e12e8e793d4fb": "Keeping a fact's identity separate from its interpretation means that resolution work over the expensive identity and grounds survives changes, while only the interpretation has to be rebuilt. When the fact model changes, every fact is re-derived from its existing grounds, so interpretations are rebuilt without touching observations, posits, facts, grounds, or judgements.",
+    "03fd5e7381183de25a0ba6fbd9d0175a86a8575c8e662f7928cf842a6652ceb7": "Keeping a fact's identity separate from its interpretation means that observations, facts, grounds, and judgements survive indefinitely while only the derived coordinate view needs rebuilding, so resolving the same idea across observations remains valid. When the fact model changes, `IFactService.ReinterpretAsync` re-derives every interpretation from its fact's grounds, leaving the permanent rows untouched.",
+    "63c17b36fbe21a764dbef6bf679cacf04e480904ddf9188d3e2da0c3a519a2cd": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives any change to what a fact's coordinates are. When the fact model changes, only interpretations are rebuilt: each fact's new interpretation is re-derived from its grounds, while its identity, grounds, observations and judgements remain untouched.",
+    "8c7b384fb5dcee4785cca97b794fb1c0dad3b7c6ba17721301be9fbbbf0c7ab3": "Keeping a fact's identity separate from its interpretation means that resolution work — deciding which observations report the same idea and what grounds the idea — survives while only the interpretation layer is rebuilt when the definition of what the coordinates mean changes. When the fact model changes, every fact is re-derived from its grounds to produce a new interpretation, while observations, posits, facts, grounds, and judgements are left untouched.",
+    "a5072e3d2bbb4deb24242fd7070b6a52bab4cf3bda887f0b298a11db32d0efdb": "Keeping a fact's identity separate from its interpretation means that resolution work depends on the stable identity and its grounds, while only the interpretation defines how the idea is read and where it stands in the world. When the fact model changes, every interpretation is rebuilt from the same grounds using the new coordinates, leaving the facts, grounds, observations, and judgements untouched.",
+    "a9dd4fb94aecc26ca028c573aa52fb3a3681985941ae175ec814081423c98fd8": "Keeping identity separate from interpretation means the expensive work of deciding which observations report the same idea survives any change to what a fact says, whereas Graphiti loses that resolution when it re-extracts from scratch. When the fact model changes, only interpretations are rebuilt—each is re-derived from the fact's existing grounds and recorded under the new model name and schema hash, while observations, grounds, facts and judgements remain untouched.",
+    "1e64a02c78b230f45464f54de0b1ac0a3a2282c013f07ec22b9c44c5eba2bf74": "Keeping a fact's identity separate from its interpretation means that decisions about whether two observations report the same idea survive definition changes, while only interpretations are rebuilt when the model evolves. When the fact model changes, every interpretation is re-derived from each fact's existing grounds by IFactService.ReinterpretAsync, leaving observations, posits, facts, grounds, and judgements untouched.",
+    "fbfdb0241910e18cefb03d5c4c47e3e120ba4e10cd7034f2600af74ca5849cba": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives, while only interpretations are rebuilt when the coordinate model changes. When the fact model changes, every fact's interpretation is re-derived from its existing grounds by `IFactService.ReinterpretAsync`, leaving observations, posits, facts, grounds and judgements untouched.",
+    "d232dbf47d316d97973a101bcaf82d0a359f368b186ec919fd976acb97a6efd1": "Keeping a fact's identity separate from its interpretation means that decisions about whether observations report the same idea survive changes in how that idea is defined, whereas interpretations are cheaply rebuilt from the fact's grounds. When the fact model changes, every interpretation is re-derived from its fact's grounds using the new schema, while observations, posits, facts, grounds, and judgements remain untouched.",
+    "459fc83e4c7f75c93f8accdabd8f71c5e0c5f2c20753a4abb0297d6735bb49fa": "Separating a fact's identity from its interpretation keeps the expensive identity and resolution work—grounds and judgements that decide whether facts repeat or contradict—preserved across different understandings of what the fact means, while Graphiti would lose that work by re-extracting from scratch. When the fact model changes, `IFactService.ReinterpretAsync` re-derives each fact's interpretation solely from its existing grounds, leaving observations, posits, facts, grounds and judgements untouched.",
+    "7e946dfb8b47ee137f7e24406db82a512abf2107c056feac927b1c9807ab4c02": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives any change to what a fact says, so only interpretations need to be re-derived. When the fact model changes, every interpretation is re-derived from the fact's existing grounds by the reinterpret service, leaving observations, posits, facts, grounds, and judgements untouched.",
+    "070ffd85c0e4102e4e385947c3c8ce3440105c1600ada47cef0f6a9094b5e805": "Keeping a fact's identity separate from its interpretation means that changes to coordinates or statement meaning only affect the derived, rebuildable interpretation, leaving the permanent fact identity and its expensive grounds untouched. When the fact model changes, `IFactService.ReinterpretAsync` re-derives every fact's interpretation from its grounds, while observations, posits, facts, grounds and judgements remain untouched.",
+    "bb6f4e2c63b0ac3ca6f0b13eb4148f4b55411c078f0ea8892d31f423d11806f8": "Keeping a fact's identity separate from its interpretation means that changes to interpretation—such as coordinates, meaning, or statement—only require rebuilding the derived view from the existing grounds, while the expensive resolution work tied to the fact's identity and grounds survives. When the fact model changes, each interpretation is re-derived from its fact's grounds, leaving observations, posits, facts, grounds, and judgements untouched.",
+    "797a34391d71254d401f1f27d2ce81300d4527922ae515d6a96999bedefbd1e9": "Keeping a fact's identity separate from its interpretation means the interpretation—its coordinates and meaning—can be revised after the fact is recorded while the fact itself and its witnessing grounds remain unchanged. When the fact model changes, each fact's interpretation is simply re-derived from its existing grounds by calling a supplied function, and only the derived interpretations are rebuilt; the observations, posits, facts, grounds and judgements are left untouched.",
+    "e8e729e56f22db834c9be4d24487962fa3e71909b86572c5e6211553407d199c": "Keeping a fact's identity separate from its interpretation means that observations, facts, grounds, and judgements survive indefinitely while only the derived representation of a fact's meaning needs to change. When the fact model changes, every interpretation is re-derived from the same fact's existing grounds, so the underlying identity and resolution work persist while only the interpretation is rebuilt.",
+    "392d3e7fc315fdd2fff35e0416baa8794ab1d5b8cc8cb7cd8db485231381b626": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives any change to what a fact says, whereas Graphiti loses that resolution when it re-extracts from scratch. When the fact model changes, only interpretations are rebuilt—each re-derived from its fact's grounds—while the observations, posits, facts, grounds, and judgements remain untouched.",
+    "0b85a65068c200291ccdaf4e3b894adbb2258d73d164f661c9ce84c354d2542c": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives while only the mutable meaning of a fact—its coordinates and statement—needs to be rebuilt. When the fact model changes, each fact's interpretation is re-derived from its grounds, so changing the model rebuilds only interpretations and leaves observations, posits, facts, grounds, and judgements untouched.",
+    "09b2d69d1add164fc50e598d93d325b6c80ef13562a38c2fcfa6c524e7ed8788": "Keeping identity separate from interpretation means the expensive work of deciding which observations report the same idea survives any change to what a fact says, so only interpretations are rebuilt. When the fact model changes, each fact is re-derived from its grounds, leaving observations, posits, facts, grounds and judgements untouched.",
+    "3827b621f947ba90ae7016059491bd154c1ceabb7ef4b813e15346e2b973226b": "Keeping a fact's identity separate from its interpretation means that observations, facts, grounds, and judgements survive, while only the derived coordinate view of a fact is re-derived from its grounds when the model is wrong. When the fact model changes, each fact's new interpretation is rebuilt from its grounds and re-embeded in Qdrant, while the permanent record beneath it remains untouched.",
+    "867537e9e75e75788bcd6514537513ea1c9aff22eab89485de7d7a5587725f9d": "Separating identity from interpretation means the expensive work of deciding which observations report the same idea survives changes to how a fact is read, while an interpretation's coordinates and meaning are what we will get wrong several times. When the fact model changes, each fact is re-derived from its grounds so only the interpretations are rebuilt, with observations, posits, facts, grounds and judgements left untouched.",
+    "f41b422f255a0357675c91be5f22da60af4d4260da9f0dba0a8d00821f29c087": "Keeping a fact's identity separate from its interpretation means that changes to coordinates, meaning, or kind only require rebuilding the derived interpretation from stored grounds rather than redoing resolution work. When the fact model changes, every fact's interpretation is re-derived from its grounds through IFactService.ReinterpretAsync, while observations, posits, facts, grounds, and judgements remain untouched.",
+    "1c40f394e7e90261bb86eefec7b43d3f7db806ac704b456754039dbbbf6387a2": "Keeping identity and interpretation separate means the expensive work of deciding which observations report the same idea survives any change to what a fact says, and only interpretations need to be re-derived. When the fact model changes, every fact's interpretation is rebuilt from its unchanged grounds, while observations, posits, facts, grounds, and judgements remain untouched.",
+    "6ce12992a58d9c1f203a997046b32bc463a4d97916e5aa60ab92c481141cb2dc": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives while only the easy part—the meaning assigned through coordinates and statements—is ever rebuilt. When the fact model changes, every interpretation is re-derived from each fact's existing grounds and written as a new version under the new model name, while observations, posits, facts, grounds and judgements remain untouched.",
+    "6bb4c39b548a0ff44a9413bea7772b9b6ab7f8ba783606a22310dcc4b97862cf": "Keeping a fact's identity separate from its interpretation means that changes to coordinates and meaning only require re-derivation, while the expensive resolution work—the observations, grounds, and judgements that establish identity—remains intact. When the fact model changes, every fact is re-interpreted from its existing grounds and embedded under the new schema, leaving observations, posits, facts, grounds, and judgements untouched.",
+    "74fe1919236eaabe9a8c75edb2b9b05c6a029359c01aa269c39228d1fbf66091": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives any change to what a fact says, so only interpretations need to be re-derived. When the fact model changes, every fact's interpretation is rebuilt from its existing grounds while the facts, grounds, observations and judgements remain untouched.",
+    "4a7f30d70731a675966691d289e04bd370ef2c292a9d9427e2a47361e341cbfc": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives while only the easy part—the meaning of what the fact says—is wrong when the definition changes. When the fact model changes, each fact's interpretation is rebuilt from its unchanged grounds, leaving observations, posits, facts, grounds and judgements untouched.",
+    "5f2fc5b692e8b6f7a8993f2d3b511f7343e5aedfeecf49ffaa6402b7fb235600": "Keeping a fact's identity and its grounds separate from its interpretation means changing how a fact is read requires only rebuilding the interpretation from those enduring grounds, rather than re-running resolution or re-extracting from scratch. When the fact model changes, every interpretation is re-derived for each fact using `IFactService.ReinterpretAsync`, while observations, posits, facts, grounds, and judgements remain untouched.",
+    "f889090877beb7355aa867f7722272745ec106d43c5a5b834fbcec53752881be": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives, while only interpretations are rebuilt when the cognitive model changes. When the fact model changes, every fact is re-derived from its grounds to produce new interpretations, while observations, facts, grounds, and judgments remain untouched.",
+    "8a80854a95d718762aaf7e4686ce37828e804397188cf36b8275ab37860e2603": "Keeping a fact's identity separate from its interpretation means that decisions about whether two observations report the same idea survive permanently, while only the derivable view of what the fact says needs to change. When the fact model changes, each fact's interpretation is rebuilt from its unchanged grounds, so the interpretation updates while the resolution history remains intact.",
+    "7900854d4c05b5c34a951d3da4433303c9976e73921cfb47c24fd305e2f14e77": "Separating a fact's identity from its interpretation keeps the expensive work of establishing what observations report the same idea intact even when the understanding of a fact changes. When the fact model changes, only interpretations are rebuilt: each is re-derived from its fact's existing grounds, leaving observations, posits, facts, grounds, and judgements untouched.",
+    "68d2befda1eaaf204d9f0d359b4afcf922766c387075cbac84b47c0cca8b5446": "Keeping identity and interpretation separate means the expensive work of deciding which observations report the same idea survives, while only interpretations are rebuilt when the understanding of an idea changes. When the fact model changes, each fact is re-derived from its grounds, leaving observations, posits, facts, grounds and judgements untouched.",
+    "28c60c45e864ed7944b0908e884bf18d63573bb63e5b7ad269fc2d45b97fa454": "Keeping identity and interpretation separate means the expensive work of deciding which observations report the same idea survives, while only interpretations are rebuilt when the understanding of an idea changes. When the fact model changes, each fact is re-derived from its grounds, and only its interpretation is replaced.",
+    "2d69cf916f9677ea11339c746c8fd9894022e7d958d67668ceb4d8c0a2ddf408": "Keeping a fact's identity separate from its interpretation means the resolution work tied to observations, posits, facts and grounds survives when the schema is wrong, while only the interpretation is rebuilt. When the fact model changes, every fact is re-derived from its grounds using `IFactService.ReinterpretAsync`, and observations, posits, facts, grounds and judgements remain untouched.",
+    "a22e14370e29872465b81e537c7767b6fc1ae0041275ac3bca83951bf1a6623a": "Keeping identity and interpretation separate means the expensive work of deciding which observations report the same idea survives any change to what a fact says, and changing the interpretation does not redo that resolution. When the fact model changes, every fact's interpretation is re-derived from its unchanged grounds, while observations, facts, grounds and judgments remain untouched.",
+    "9840a1ae926fd6b5f9a81a4dece298d1c3d1e974009c8ffbc23daf98153406f0": "Keeping a fact's identity separate from its interpretation means that resolution work — deciding which observations report the same idea and what grounds the idea — survives because only the interpretation needs to be rebuilt when the model of the idea changes. When the fact model changes, every interpretation is re-derived from the fact's grounds, while observations, posits, facts, grounds and judgements remain untouched.",
+    "065d0c45c9bfeeb61ef370c9ac61c3ec8a6946313a5a4bedfa73d3d644a03061": "Keeping a fact's identity separate from its interpretation means that decisions about whether observations report the same idea survive changes in how that idea is represented, whereas interpretations are where we expect to be wrong. When the fact model changes, only interpretations are rebuilt—each is re-derived from its fact's existing grounds, while observations, posits, facts, grounds, and judgements remain untouched.",
+    "5dbfbddcb09a8973807ad3b59792c0c2519be5805eab24880614676e2629a49f": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives any change to what a fact's coordinates are. When the fact model changes, only interpretations are rebuilt by re-deriving each from its fact's grounds; observations, facts, grounds, and judgments remain untouched.",
+    "b89f1e94d9b56298f005ca1d5931024cf77707364bfaf5415c7893d4a2953bed": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives any change to what a fact's coordinates are. When the fact model changes, only interpretations are rebuilt: each fact's new interpretation is re-derived from its unchanged grounds, so observations, posits, facts, grounds and judgments remain untouched.",
+    "b694b87ea7493c2c9de81676e9a44778d170ee24e5b17404bf4188f6db4d4a1b": "Keeping a fact's identity separate from its interpretation means that resolution work based on which observations report the same idea persists, while the interpretation itself can change. When the fact model changes, every fact is re-interpreted from its existing grounds, and the observations, facts, grounds, and judgements remain untouched.",
+    "a56a89e9858eea1dff3d79850507325b0fd4eb3be9264bd53bec7c71335ba000": "Keeping identity and interpretation separate means the expensive work of deciding which observations report the same idea survives, while only interpretations are rebuilt when the cognitive model of what a fact says is wrong. When the fact model changes, every interpretation is re-derived from each fact's existing grounds by `IFactService.ReinterpretAsync`, while observations, posits, facts, grounds and judgements remain untouched.",
+    "dce2a9141ee5549cfb5898dc04e985da2f7b1c66f91b17f2407958d52ab41339": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives while only the reinterpretation of coordinates is at risk of error. When the fact model changes, every fact is re-derived from its grounds under the new schema, leaving observations, posits, facts, grounds, and judgements untouched.",
+    "3924c31898420bf5205b6381ffe055a5130c575ef4d14ad1f557d32115162328": "Keeping a fact's identity separate from its interpretation means that interpretation errors and coordinate revisions can be corrected without re-establishing which observations belong to the same idea, and it allows the expensive resolution work to survive while only the readable meaning is rebuilt. When the fact model changes, every interpretation is re-derived from the existing fact's grounds, leaving observations, posits, facts, grounds and judgements untouched.",
+    "9a1c08acc80fdab606dfd5c5a62b582f52d27a8f4880cd011d9cb2d21d19954a": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives while only the derivation of what the idea asserts is re-derived. When the fact model changes, every interpretation is re-derived from each fact's existing grounds, while observations, facts, grounds and judgements remain untouched.",
+    "173fe12f33d13284e09e6d98387495b242561bf282fe8c5ea86dcd1a698069d7": "Keeping a fact's identity separate from its interpretation means the resolution work identifying which observations report the same idea survives forever, while only the reinterpretation must be redone. When the fact model changes, every fact's interpretation is rebuilt from its grounds, while observations, facts, grounds, and judgments remain untouched.",
+    "1bd7f8742c547889d431f1858881c7f6997edbd9c895c5cc59b212dce52bf47e": "Keeping identity separate from interpretation means the expensive work of deciding which observations report the same idea survives any change to what a fact says, so only interpretations need rebuilding. When the fact model changes, each fact is re-derived from its grounds, leaving observations, posits, facts, grounds and judgements untouched.",
+    "d9ede594e70983109378611d78f10f4a2fc6d42c15ebc05af9486dae853cb454": "Keeping a fact's identity separate from its interpretation means that decisions about whether two observations report the same idea survive as permanent grounds, while an interpretation is merely derived from them and can be rebuilt without losing the resolution work. When the fact model changes, the store re-derives each interpretation for every fact from its grounds, leaving observations, posits, facts, grounds and judgements untouched, so only the interpretations change.",
+    "dd086787130b25d9c9e2b074e6bf81c1a74e4e0f1b799eb41495a2c89384d196": "Keeping a fact's identity separate from its interpretation means that decisions about whether observations report the same idea survive changes in how that idea is represented, whereas the interpretation is what gets rebuilt when the fact model is wrong. When the fact model changes, every interpretation is re-derived from the fact's grounds under the new schema—leaving observations, posits, facts, grounds, and judgements untouched.",
+    "5b3d150a911565084a89fe271017977ce9a18de7b8e204d9b80465c95c473b99": "Keeping identity and interpretation separate means the expensive work of deciding which observations report the same idea survives, while only interpretations are rebuilt when the understanding of an idea changes. When the fact model changes, each fact is re-derived from its grounds, and only its interpretation is replaced—observations, grounds, and judgements remain untouched.",
+    "f35a4b167dc0c94b35cb0f664dd4b7095083159eff7f53f50e71bffd3056d0f7": "Separating a fact's identity from its interpretation keeps the expensive resolution work grounded in observations and grounds, so changing what a fact means does not require re-adjudicating its relationships. When the fact model changes, every interpretation is re-derived from the same fact's grounds while the facts, observations, posits, and judgements remain untouched.",
+    "a72af83164ae81d9fdec3b1624f2ac84608be937fb7e32345945dede0aeaa7dd": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives while only the easy part—the meaning of what the fact says—is updated. When the fact model changes, each fact's interpretation is re-derived from its grounds, while its identity, grounds, observations and judgements remain untouched.",
+    "107caca4b96c676dfe78af6c9a0ecb65f7587d6808e448f227beb35fa9d0744f": "Keeping a fact's identity separate from its interpretation means the resolution work identifying which observations report the same idea survives reinterpretation, since changing a fact's meaning only requires rebuilding its interpretation from existing grounds. When the fact model changes, every fact is re-interpreted through `IFactService.ReinterpretAsync` by reading each fact with its grounds and deriving a new interpretation, while observations, posits, facts, grounds and judgements remain untouched.",
+    "a80381e6435a326aca3addeea051cf1e1f50d172b9a3e8ac71076bcf2f95f17b": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives while only the reinterpretation of what a fact means needs to be redone. When the fact model changes, each fact's interpretation is re-derived from its grounds, while its identity, grounds, observations and judgements remain untouched.",
+    "f5940688775242f951a6f03075f4aac63900ec83d08a1351d0fae3b46621e3bb": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives while only the mutable, error-prone interpretations are recomputed. When the fact model changes, every fact is re-derived from its grounds and its interpretation is rebuilt, while the observations, posits, facts, grounds and judgements remain untouched.",
+    "98d93e14b65cae024ba1e14362b4b695e690482ee3ade43edf1712918152d779": "Keeping identity and interpretation separate means the expensive work of deciding which observations report the same idea survives any change to what a fact says, and only interpretations need to be re-derived. When the fact model changes, every fact's interpretation is rebuilt from its existing grounds while the observations, posits, facts, grounds, and judgements remain untouched.",
+    "2fb96d514f2b7979e5e94363a4461b5b0001115dc29598556c38fa5393f6230f": "Keeping a fact's identity separate from its interpretation means that changes to coordinates or statement meaning only affect the derived, rebuildable tier, leaving the fact, its grounds, and its resolution history intact. When the fact model changes, every interpretation is re-derived from the same grounds using the new model—no observations, grounds, or judgements are touched.",
+    "b3a16d6b91b361eb0adce5be6f9c4f6c2d02a258cb75bc6457cd6e1897479c06": "Keeping a fact's identity separate from its interpretation means the resolution work over grounds survives while only the interpretation is regenerated when the model definition changes. When the fact model changes, every fact's interpretation is re-derived from its grounds by `IFactService.ReinterpretAsync`, while observations, facts, grounds and judgements remain untouched.",
+    "e42f5885656717bfdd118cd45596fa9e29337cf46d6259d3040d5aa6a4532afe": "Keeping identity and interpretation separate means the expensive work of deciding which observations report the same idea survives, while only interpretations are rebuilt when the cognitive model of what a fact says changes. When the fact model changes, every interpretation is re-derived from the fact's existing grounds without touching observations, posits, facts, grounds or judgements.",
+    "a09efc51fe0943e16075295ba02b77b43932efcc8043c4f709fdde424bf80505": "Keeping a fact's identity separate from its interpretation means that interpretation errors and coordinate revisions can be corrected without re-running the expensive work of deciding which observations report the same idea. When the fact model changes, the store re-derives every interpretation from each fact's unchanged grounds, leaving observations, posits, facts, grounds, and judgements untouched.",
+    "9d9d195c595517c815b29eb7a060f1a97261e436cc958dabd25cc0be0433b31f": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives while only the understanding of what the idea asserts is changed. When the fact model changes, every interpretation is re-derived from the fact's existing grounds, leaving the observations, facts, grounds and judgements untouched.",
+    "4538cfb2031d8990a8fa2f9ea1c24906ec4203fc402c2321baf404c241726c09": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives any change to what a fact's coordinates are. When the fact model changes, only interpretations are rebuilt by re-deriving each from its fact's grounds; observations, facts, grounds and judgements remain untouched.",
+    "9cf86207fef12c80169efa8c89a5391cfc1ca3750ef4d85ab517467700fd305d": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives, while only interpretations are rebuilt when the coordinate model changes. When the fact model changes, every fact is re-derived from its grounds under the new schema, but observations, facts, grounds and judgements remain untouched.",
+    "cc150b4c165c25508e34af4258c83225cabd259f33a896b38a1e4a8b3f88e204": "Keeping identity separate from interpretation means the expensive work of deciding which observations report the same idea survives, while only interpretations are rebuilt when the coordinate model changes. When the fact model changes, every fact is re-derived from its grounds by the caller-supplied function, observations, posits, facts, grounds and judgements remain untouched, and each interpretation is re-embedded into Qdrant for the new model.",
+    "036825dc486be9c4d3737aee317d59169db494b9b6be5b457348c1956e8b07f4": "Keeping identity separate from interpretation means the expensive work of deciding whether observations report the same idea survives any change to what a fact says, so only interpretations are rebuilt. When the fact model changes, each fact is re-derived from its grounds using the new schema, while its observations, posits, grounds, and judgements remain untouched.",
+    "e9d134adf0231059ef099e9cbc64ea854fad3ca80a0fad0e45179facb8ba8d66": "Keeping a fact's identity separate from its interpretation means that decisions about whether two observations report the same idea survive interpretation changes, because the facts and grounds remain untouched when only the interpretation is rebuilt. When the fact model changes, every interpretation is re-derived from each fact's existing grounds, rebuilding only the derived tier and leaving the expensive resolution work intact.",
+    "3c651012c766bb4e747ce91457f41fccc11b46e14c00c50067cbd7c8bb0a5033": "Keeping identity separate from interpretation means the expensive work of deciding which observations report the same idea survives, while only interpretations are rebuilt when the meaning of an idea changes. When the fact model changes, each fact is re-derived from its grounds, so interpretations are rebuilt while observations, posits, facts, grounds and judgements remain untouched.",
+    "acfb83c21aee83c31e87c2b2880dcbc1069c394c59fa8f5cabb4b68cc28cdab8": "Keeping a fact's identity separate from its interpretation means that interpretation errors or coordinate mistakes can be corrected without re-resolving the facts. When the fact model changes, every interpretation is re-derived from the fact's existing grounds while the observations, posits, facts, grounds, and judgements remain untouched.",
+    "7366cacf737911f460b57845e8cab1533f49d2b0d296c614e0b16ffada62e9da": "Keeping a fact's identity separate from its interpretation means the resolution work tied to an idea's grounds survives even if the idea's coordinates and meaning change, because interpretations can be rebuilt from the grounds while observations, posits, facts, grounds and judgements remain untouched. When the fact model changes, each fact is re-derived from its grounds under the new schema, rebuilding only interpretations, so prior interpretations are not lost but replaced by the new derivation without any rewrite of the underlying evidence.",
+    "eb10fd2cb1937b6abcba43a735c974c7cf27eb101ddbb7b4682c27e2d2a1015b": "Keeping a fact's identity separate from its interpretation means the resolution work lives with the fact and its grounds, and survives changes to how an idea is described. When the fact model changes, every fact is re-derived from its grounds into the new interpretation while observations, facts, grounds and judgements remain untouched.",
+    "ff4ad92ebd51f2cfdf5669a23f7510f50a0085e5b7bc8c18caf3f7fd9d8c954f": "Keeping identity and interpretation separate means the expensive work of deciding which observations report the same idea survives any change to what a fact means, whereas Graphiti loses that resolution when it re-extracts from scratch. When the fact model changes, every interpretation is re-derived from each fact's existing grounds without touching observations, facts, grounds, or judgements, so the resolution work endures through repeated revisions.",
+    "ce7506f034aac9d36d96cc9b067f9da0b0fb3928cc9356a61a7a8f51cd539c18": "Keeping a fact's identity separate from its interpretation means that observations, facts, and grounds survive changes to how a fact is understood, and the resolution work is not lost. When the fact model changes, each fact's interpretation is re-derived from its grounds while the expensive identity and groundwork remains untouched."
+  }
+}

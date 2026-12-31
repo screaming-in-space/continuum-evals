@@ -1,0 +1,805 @@
+{
+  "run": "20261231-3",
+  "plannedAt": "2026-12-31T01:50:06.8679998Z",
+  "code": {
+    "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+    "source": "as committed"
+  },
+  "engine": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+  "suite": "roles/1",
+  "suitePath": "C:\\GitHub\\screaming-in-space\\continuum-engine\\context\\models\\suites\\roles-1.json",
+  "instruments": "instruments/1",
+  "instrumentsPath": "C:\\GitHub\\screaming-in-space\\continuum-engine\\context\\models\\suites\\instruments-1.json",
+  "modelsDirectory": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models",
+  "reportsDirectory": "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+  "items": [
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.extract-prose.adapted",
+      "model": "nemotron-3.5-bolt-74b-a9b",
+      "role": "extract-prose",
+      "configuration": "adapted",
+      "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3.5-bolt, read 2026-12-31), top_k and min_p neutral, since it names none, without its medium thinking effort, which LM Studio drops for its weights, not thinking, room for 4,174 tokens in, 8,192 out",
+      "sampling": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 0,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "none",
+        "max_output_tokens": 8192,
+        "seed": 42
+      },
+      "load": {
+        "model": "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "contextLength": 16384,
+        "slots": null,
+        "set": {
+          "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+          "llm.load.speculativeDecoding.draftModel": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf"
+        },
+        "floor": 190
+      },
+      "data": "unseen-prose/1",
+      "judge": "gemma-facts",
+      "addedAsIncumbent": false,
+      "notes": []
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.extract-code.adapted",
+      "model": "nemotron-3.5-bolt-74b-a9b",
+      "role": "extract-code",
+      "configuration": "adapted",
+      "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3.5-bolt, read 2026-12-31), top_k and min_p neutral, since it names none, without its medium thinking effort, which LM Studio drops for its weights, thinking, room for 8,962 tokens in, 8,192 out and 8,192 to think",
+      "sampling": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 0,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "high",
+        "max_output_tokens": 16384,
+        "seed": 42,
+        "thinking_budget_tokens": 8192
+      },
+      "load": {
+        "model": "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "contextLength": 28672,
+        "slots": null,
+        "set": {
+          "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+          "llm.load.speculativeDecoding.draftModel": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf"
+        },
+        "floor": 190
+      },
+      "data": "unseen-code/1",
+      "judge": "gemma-facts",
+      "addedAsIncumbent": false,
+      "notes": []
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.chat.adapted",
+      "model": "nemotron-3.5-bolt-74b-a9b",
+      "role": "chat",
+      "configuration": "adapted",
+      "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3.5-bolt, read 2026-12-31), top_k and min_p neutral, since it names none, without its medium thinking effort, which LM Studio drops for its weights, not thinking, room for 8,527 tokens in, 8,192 out",
+      "sampling": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 0,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "none",
+        "max_output_tokens": 8192,
+        "seed": 42
+      },
+      "load": {
+        "model": "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "contextLength": 20480,
+        "slots": null,
+        "set": {
+          "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+          "llm.load.speculativeDecoding.draftModel": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf"
+        },
+        "floor": 190
+      },
+      "data": "chat-v2",
+      "judge": "gemma-chat",
+      "addedAsIncumbent": false,
+      "notes": []
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.chat.thinking",
+      "model": "nemotron-3.5-bolt-74b-a9b",
+      "role": "chat",
+      "configuration": "thinking",
+      "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3.5-bolt, read 2026-12-31), top_k and min_p neutral, since it names none, without its medium thinking effort, which LM Studio drops for its weights, thinking, room for 8,527 tokens in, 8,192 out and 8,192 to think",
+      "sampling": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 0,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "high",
+        "max_output_tokens": 16384,
+        "seed": 42,
+        "thinking_budget_tokens": 8192
+      },
+      "load": {
+        "model": "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "contextLength": 32768,
+        "slots": null,
+        "set": {
+          "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+          "llm.load.speculativeDecoding.draftModel": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf"
+        },
+        "floor": 190
+      },
+      "data": "chat-v2",
+      "judge": "gemma-chat",
+      "addedAsIncumbent": false,
+      "notes": []
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.write-code.adapted",
+      "model": "nemotron-3.5-bolt-74b-a9b",
+      "role": "write-code",
+      "configuration": "adapted",
+      "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3.5-bolt, read 2026-12-31), top_k and min_p neutral, since it names none, without its medium thinking effort, which LM Studio drops for its weights, thinking, room for 8,962 tokens in, 16,384 out and 8,192 to think",
+      "sampling": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 0,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "high",
+        "max_output_tokens": 24576,
+        "seed": 42,
+        "thinking_budget_tokens": 8192
+      },
+      "load": {
+        "model": "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "contextLength": 36864,
+        "slots": null,
+        "set": {
+          "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+          "llm.load.speculativeDecoding.draftModel": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf"
+        },
+        "floor": 190
+      },
+      "data": "coding challenge",
+      "judge": null,
+      "addedAsIncumbent": false,
+      "notes": []
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.durability.no-thinking",
+      "model": "nemotron-3.5-bolt-74b-a9b",
+      "role": "durability",
+      "configuration": "no-thinking",
+      "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3.5-bolt, read 2026-12-31), top_k and min_p neutral, since it names none, without its medium thinking effort, which LM Studio drops for its weights, not thinking",
+      "sampling": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 0,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "max_output_tokens": 256,
+        "seed": 42,
+        "reasoning_effort": "none"
+      },
+      "load": {
+        "model": "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "contextLength": 16384,
+        "slots": null,
+        "set": {
+          "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+          "llm.load.speculativeDecoding.draftModel": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf"
+        },
+        "floor": 190
+      },
+      "data": "durability-prompts/1, 40 runs, so no p99",
+      "judge": null,
+      "addedAsIncumbent": false,
+      "notes": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.extract-prose.adapted.extract",
+      "item": "nemotron-3.5-bolt-74b-a9b.extract-prose.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "extract",
+        "--dry-run",
+        "--model",
+        "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42",
+        "--run",
+        "{artifact}",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-prose/TASK_QUEUES.md",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-prose/ax/README.md"
+      ],
+      "load": {
+        "model": "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "contextLength": 16384,
+        "slots": null,
+        "set": {
+          "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+          "llm.load.speculativeDecoding.draftModel": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf"
+        },
+        "floor": 190
+      },
+      "artifact": "artifacts/extract-prose/nemotron-3.5-bolt-74b-a9b/20261231-3/adapted",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "extract | nvidia-nemotron-3.5-bolt-74b-a9b at 16384, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf | temperature=1,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42 | unseen-prose/1",
+      "estimatedSeconds": 332,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.extract-prose.adapted.grade",
+      "item": "nemotron-3.5-bolt-74b-a9b.extract-prose.adapted",
+      "phase": "grade",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact:nemotron-3.5-bolt-74b-a9b.extract-prose.adapted.extract}",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "gemma-facts",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,thinking_budget_tokens=8192,max_output_tokens=17408,seed=42",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "gemma-4-26b-a4b-it",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {},
+        "floor": 80
+      },
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "grade by gemma-facts | extract | nvidia-nemotron-3.5-bolt-74b-a9b at 16384, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf | temperature=1,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42 | unseen-prose/1",
+      "estimatedSeconds": 472,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.extract-prose.adapted.score",
+      "item": "nemotron-3.5-bolt-74b-a9b.extract-prose.adapted",
+      "phase": "score",
+      "program": "collector",
+      "arguments": [],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "score | unseen-prose/1",
+      "estimatedSeconds": 0.1060648,
+      "estimatedFrom": "20261231-2"
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.extract-code.adapted.extract",
+      "item": "nemotron-3.5-bolt-74b-a9b.extract-code.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "extract",
+        "--dry-run",
+        "--model",
+        "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=16384,seed=42,thinking_budget_tokens=8192",
+        "--run",
+        "{artifact}",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/StreamAccumulatorContext.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/StreamAccumulatorResult.cs"
+      ],
+      "load": {
+        "model": "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "contextLength": 28672,
+        "slots": null,
+        "set": {
+          "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+          "llm.load.speculativeDecoding.draftModel": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf"
+        },
+        "floor": 190
+      },
+      "artifact": "artifacts/extract-code/nemotron-3.5-bolt-74b-a9b/20261231-3/adapted",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "extract | nvidia-nemotron-3.5-bolt-74b-a9b at 28672, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf | temperature=1,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=16384,seed=42,thinking_budget_tokens=8192 | unseen-code/1",
+      "estimatedSeconds": 161,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.extract-code.adapted.grade",
+      "item": "nemotron-3.5-bolt-74b-a9b.extract-code.adapted",
+      "phase": "grade",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact:nemotron-3.5-bolt-74b-a9b.extract-code.adapted.extract}",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "gemma-facts",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,thinking_budget_tokens=8192,max_output_tokens=17408,seed=42",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "gemma-4-26b-a4b-it",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {},
+        "floor": 80
+      },
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "grade by gemma-facts | extract | nvidia-nemotron-3.5-bolt-74b-a9b at 28672, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf | temperature=1,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=16384,seed=42,thinking_budget_tokens=8192 | unseen-code/1",
+      "estimatedSeconds": 155,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.extract-code.adapted.score",
+      "item": "nemotron-3.5-bolt-74b-a9b.extract-code.adapted",
+      "phase": "score",
+      "program": "collector",
+      "arguments": [],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "score | unseen-code/1",
+      "estimatedSeconds": 0.0919541,
+      "estimatedFrom": "20261231-2"
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.chat.adapted.answer",
+      "item": "nemotron-3.5-bolt-74b-a9b.chat.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "model-quality",
+        "answer",
+        "--battery",
+        "chat-v2",
+        "--instances",
+        "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42",
+        "--seeds",
+        "42",
+        "--run",
+        "{artifact}",
+        "--role",
+        "chat",
+        "--documents-for",
+        "16384/8192",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "contextLength": 20480,
+        "slots": null,
+        "set": {
+          "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+          "llm.load.speculativeDecoding.draftModel": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf"
+        },
+        "floor": 190
+      },
+      "artifact": "artifacts/chat/nemotron-3.5-bolt-74b-a9b/20261231-3/adapted",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "answer | nvidia-nemotron-3.5-bolt-74b-a9b at 20480, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf | temperature=1,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42 | chat-v2",
+      "estimatedSeconds": 142,
+      "estimatedFrom": "one timed answer a prompt"
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.chat.adapted.grade",
+      "item": "nemotron-3.5-bolt-74b-a9b.chat.adapted",
+      "phase": "grade",
+      "program": "terminal",
+      "arguments": [
+        "model-quality",
+        "judge",
+        "--run",
+        "{artifact:nemotron-3.5-bolt-74b-a9b.chat.adapted.answer}",
+        "--judge",
+        "gemma-4-26b-a4b-it",
+        "--as",
+        "gemma-chat",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "gemma-4-26b-a4b-it",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {},
+        "floor": 80
+      },
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "grade by gemma-chat | answer | nvidia-nemotron-3.5-bolt-74b-a9b at 20480, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf | temperature=1,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42 | chat-v2",
+      "estimatedSeconds": 49,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.chat.adapted.score",
+      "item": "nemotron-3.5-bolt-74b-a9b.chat.adapted",
+      "phase": "score",
+      "program": "collector",
+      "arguments": [],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "score | chat-v2",
+      "estimatedSeconds": 0.0194359,
+      "estimatedFrom": "20261231-2"
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.chat.thinking.answer",
+      "item": "nemotron-3.5-bolt-74b-a9b.chat.thinking",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "model-quality",
+        "answer",
+        "--battery",
+        "chat-v2",
+        "--instances",
+        "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=16384,seed=42,thinking_budget_tokens=8192",
+        "--seeds",
+        "42",
+        "--run",
+        "{artifact}",
+        "--role",
+        "chat",
+        "--documents-for",
+        "16384/8192",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "contextLength": 32768,
+        "slots": null,
+        "set": {
+          "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+          "llm.load.speculativeDecoding.draftModel": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf"
+        },
+        "floor": 190
+      },
+      "artifact": "artifacts/chat/nemotron-3.5-bolt-74b-a9b/20261231-3/thinking",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "answer | nvidia-nemotron-3.5-bolt-74b-a9b at 32768, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf | temperature=1,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=16384,seed=42,thinking_budget_tokens=8192 | chat-v2",
+      "estimatedSeconds": 196,
+      "estimatedFrom": "one timed answer a prompt"
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.chat.thinking.grade",
+      "item": "nemotron-3.5-bolt-74b-a9b.chat.thinking",
+      "phase": "grade",
+      "program": "terminal",
+      "arguments": [
+        "model-quality",
+        "judge",
+        "--run",
+        "{artifact:nemotron-3.5-bolt-74b-a9b.chat.thinking.answer}",
+        "--judge",
+        "gemma-4-26b-a4b-it",
+        "--as",
+        "gemma-chat",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "gemma-4-26b-a4b-it",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {},
+        "floor": 80
+      },
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "grade by gemma-chat | answer | nvidia-nemotron-3.5-bolt-74b-a9b at 32768, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf | temperature=1,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=16384,seed=42,thinking_budget_tokens=8192 | chat-v2",
+      "estimatedSeconds": 49,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.chat.thinking.score",
+      "item": "nemotron-3.5-bolt-74b-a9b.chat.thinking",
+      "phase": "score",
+      "program": "collector",
+      "arguments": [],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "score | chat-v2",
+      "estimatedSeconds": 0.0194359,
+      "estimatedFrom": "20261231-2"
+    },
+    {
+      "id": "write-code.cases",
+      "item": null,
+      "phase": "run",
+      "program": "node",
+      "arguments": [
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/experiments/code-generation/harness\\cases.mjs",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20261231-3\\cases"
+      ],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "the challenge's hidden cases",
+      "estimatedSeconds": 8.5016856,
+      "estimatedFrom": "20261231-2"
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.write-code.adapted.write",
+      "item": "nemotron-3.5-bolt-74b-a9b.write-code.adapted",
+      "phase": "run",
+      "program": "node",
+      "arguments": [
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/experiments/code-generation/harness\\arm.mjs",
+        "--continuum",
+        "{continuum}",
+        "--url",
+        "http://127.0.0.1:1234",
+        "--model",
+        "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "--arm",
+        "adapted",
+        "--settings",
+        "{\"temperature\":1,\"top_p\":0.95,\"top_k\":0,\"min_p\":0,\"repeat_penalty\":1,\"reasoning_effort\":\"high\",\"max_tokens\":24576,\"seed\":42,\"thinking_budget_tokens\":8192}",
+        "--out",
+        "artifacts/write-code/nemotron-3.5-bolt-74b-a9b/20261231-3",
+        "--cases",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20261231-3\\cases",
+        "--work",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20261231-3\\work\\nemotron-3.5-bolt-74b-a9b"
+      ],
+      "load": {
+        "model": "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "contextLength": 36864,
+        "slots": null,
+        "set": {
+          "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+          "llm.load.speculativeDecoding.draftModel": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf"
+        },
+        "floor": 190
+      },
+      "artifact": "artifacts/write-code/nemotron-3.5-bolt-74b-a9b/20261231-3/adapted",
+      "carriesOn": true,
+      "after": "write-code.cases",
+      "copyOf": null,
+      "reference": null,
+      "work": "write | nvidia-nemotron-3.5-bolt-74b-a9b at 36864, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf | temperature=1,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=24576,seed=42,thinking_budget_tokens=8192 | coding challenge",
+      "estimatedSeconds": 1851,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.write-code.adapted.score",
+      "item": "nemotron-3.5-bolt-74b-a9b.write-code.adapted",
+      "phase": "score",
+      "program": "collector",
+      "arguments": [],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "score | coding challenge",
+      "estimatedSeconds": 0.1213873,
+      "estimatedFrom": "20261231-2"
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.durability.no-thinking.short",
+      "item": "nemotron-3.5-bolt-74b-a9b.durability.no-thinking",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "benchmark",
+        "durable-inference",
+        "--run",
+        "{artifact}",
+        "--as-loaded",
+        "--run-id",
+        "--model",
+        "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,max_output_tokens=256,seed=42,reasoning_effort=none",
+        "--prompt-file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\src/Core/Utilities/Continuum.Benchmarks/Models/Prompts/short.txt",
+        "--runs",
+        "40",
+        "--warmup",
+        "5",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "contextLength": 16384,
+        "slots": null,
+        "set": {
+          "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+          "llm.load.speculativeDecoding.draftModel": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf"
+        },
+        "floor": 190
+      },
+      "artifact": "artifacts/durability/nemotron-3.5-bolt-74b-a9b/20261231-3/no-thinking/short",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "short | nvidia-nemotron-3.5-bolt-74b-a9b at 16384, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf | temperature=1,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,max_output_tokens=256,seed=42,reasoning_effort=none | durability-prompts/1, 40 runs, so no p99",
+      "estimatedSeconds": 48,
+      "estimatedFrom": "one timed answer a prompt"
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.durability.no-thinking.context-heavy-4k",
+      "item": "nemotron-3.5-bolt-74b-a9b.durability.no-thinking",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "benchmark",
+        "durable-inference",
+        "--run",
+        "{artifact}",
+        "--as-loaded",
+        "--run-id",
+        "--model",
+        "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,max_output_tokens=256,seed=42,reasoning_effort=none",
+        "--prompt-file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\src/Core/Utilities/Continuum.Benchmarks/Models/Prompts/context-heavy-4k.md",
+        "--runs",
+        "40",
+        "--warmup",
+        "5",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "contextLength": 16384,
+        "slots": null,
+        "set": {
+          "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+          "llm.load.speculativeDecoding.draftModel": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf"
+        },
+        "floor": 190
+      },
+      "artifact": "artifacts/durability/nemotron-3.5-bolt-74b-a9b/20261231-3/no-thinking/context-heavy-4k",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "context-heavy-4k | nvidia-nemotron-3.5-bolt-74b-a9b at 16384, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf | temperature=1,top_p=0.95,top_k=0,min_p=0,repeat_penalty=1,max_output_tokens=256,seed=42,reasoning_effort=none | durability-prompts/1, 40 runs, so no p99",
+      "estimatedSeconds": 169,
+      "estimatedFrom": "one timed answer a prompt"
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b.durability.no-thinking.score",
+      "item": "nemotron-3.5-bolt-74b-a9b.durability.no-thinking",
+      "phase": "score",
+      "program": "collector",
+      "arguments": [],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "score | durability-prompts/1, 40 runs, so no p99",
+      "estimatedSeconds": null,
+      "estimatedFrom": null
+    }
+  ],
+  "notPlanned": [
+    {
+      "model": "nemotron-3.5-bolt-74b-a9b",
+      "role": "resolve",
+      "configuration": "base",
+      "why": "nothing here can score it yet: it has no collector"
+    },
+    {
+      "model": "nemotron-3.5-bolt-74b-a9b",
+      "role": "judge-prose-facts",
+      "configuration": "adapted",
+      "why": "its reference has too few failures to score a judge (6 on supported-faithful, 0 on one-answer, and an axis needs 10), so 45 of 100 weight could be measured and a score needs 50"
+    },
+    {
+      "model": "nemotron-3.5-bolt-74b-a9b",
+      "role": "judge-code-facts",
+      "configuration": "adapted",
+      "why": "its reference has too few failures to score a judge (3 on supported-faithful, 6 on reads-alone, 4 on one-answer, and an axis needs 10), so 25 of 100 weight could be measured and a score needs 50"
+    },
+    {
+      "model": "nemotron-3.5-bolt-74b-a9b",
+      "role": "judge-chat",
+      "configuration": "base",
+      "why": "nothing here can score it yet: it has no collector"
+    },
+    {
+      "model": "nemotron-3.5-bolt-74b-a9b",
+      "role": "judge-recall",
+      "configuration": "base",
+      "why": "nothing here can score it yet: it has no collector"
+    },
+    {
+      "model": "nemotron-3.5-bolt-74b-a9b",
+      "role": "judge-code",
+      "configuration": "base",
+      "why": "nothing here can score it yet: it has no collector"
+    }
+  ],
+  "needs": [
+    "LM Studio open, and the gpu lease free",
+    "the stack's Postgres, where extraction reads its prompt notes",
+    "Temporal, which the stack's container gives, and nothing else asking LM Studio for answers while it times",
+    "Docker and Node: the challenge's programs run in containers"
+  ],
+  "warnings": []
+}
