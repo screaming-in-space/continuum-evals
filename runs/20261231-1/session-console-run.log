@@ -1,0 +1,126 @@
+[00:12:58.311478 INF] (Continuum.Models.ModelRegistry) Registered model capability 'chat': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[00:12:58.317752 INF] (Continuum.Models.ModelRegistry) Registered model capability 'embedding': text-embedding-qwen3-embedding-0.6b @ http://127.0.0.1:1234 (OpenAICompatible)
+[00:12:58.317825 INF] (Continuum.Models.ModelRegistry) Registered model capability 'extraction': nvidia-nemotron-3.5-lightning-30b-a3b @ http://127.0.0.1:1234 (OpenAICompatible)
+[00:12:58.317841 INF] (Continuum.Models.ModelRegistry) Registered model capability 'inference': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[00:12:58.318597 INF] (Continuum.Models.ModelRegistry) Registered model capability 'judge': qwen3.8-27b @ http://127.0.0.1:1234 (OpenAICompatible)
+[00:12:58.318677 INF] (Continuum.Models.ModelRegistry) ModelRegistry initialized — 5 capabilities registered
+[00:12:58.324298 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[00:12:58.326634 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[00:12:58.406836 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) write-code.cases...
+[00:13:06.102119 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) write-code.cases: done in 8 s.
+[00:13:06.102391 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading nvidia-nemotron-3-nano-4b at 16384 for 3 step(s).
+[00:13:06.568771 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading nvidia-nemotron-3-nano-4b (reloading with the table's settings).
+[00:13:06.569126 INF] (Continuum.Models.Runtime.LmsCli) lms unload nvidia-nemotron-3-nano-4b
+[00:13:07.686808 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading text-embedding-qwen3-embedding-0.6b (not in this profile).
+[00:13:07.687138 INF] (Continuum.Models.Runtime.LmsCli) lms unload text-embedding-qwen3-embedding-0.6b
+[00:13:08.334233 INF] (Continuum.Models.Runtime.ModelLoadPlan) Load settings for subject from the database (chat v1).
+[00:13:08.338343 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 6 load settings for nvidia-nemotron-3-nano-4b.
+[00:13:08.338951 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading subject: nvidia-nemotron-3-nano-4b
+[00:13:08.339312 INF] (Continuum.Models.Runtime.LmsCli) lms load nvidia-nemotron-3-nano-4b --yes --gpu max --context-length 16384 --identifier nvidia-nemotron-3-nano-4b --parallel 1
+[00:13:11.049352 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model nvidia-nemotron-3-nano-4b' loaded. Verifying.
+[00:13:11.080813 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK nvidia-nemotron-3-nano-4b context 16384 quant Q4_K_S (verified against the request)
+[00:13:11.209223 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3-nano-4b","top_k":0,"min_p":0,"repeat_penalty":1}
+[00:13:11.566515 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3-nano-4b: 64 tokens at 271.7 tok/s (LM Studio), time to first token 0.075988s
+[00:13:11.567689 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3-nano-4b","top_k":0,"min_p":0,"repeat_penalty":1}
+[00:13:11.826858 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3-nano-4b: 64 tokens at 295.3 tok/s (LM Studio), time to first token 0.026369s
+[00:13:12.204823 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"nvidia-nemotron-3-nano-4b"}
+[00:13:12.322475 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":8192,"seed":42,"model":"nvidia-nemotron-3-nano-4b","top_k":0,"min_p":0,"repeat_penalty":1,"reasoning_effort":"none"}
+[00:13:12.397100 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":1,"top_p":1,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":256,"seed":42,"model":"nvidia-nemotron-3-nano-4b","top_k":0,"min_p":0,"repeat_penalty":1,"reasoning_effort":"none"}
+[00:13:12.451174 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3-nano-4b.extract-prose.adapted.extract...
+[00:15:52.905952 WRN] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3-nano-4b.extract-prose.adapted.extract: Incomplete, exit 2. No facts from README.md > README.md > CLI usage > Everyday commands: The extraction of 'README.md > README.md > CLI usage > Everyday commands' reached the token cap (8192 output tokens) and was cut off. Raise the extraction capability's max output tokens, or split the section.
+[00:15:52.908350 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3-nano-4b.durability.no-thinking.short...
+[00:17:35.478395 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3-nano-4b.durability.no-thinking.short: done in 103 s.
+[00:17:35.481035 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3-nano-4b.durability.no-thinking.context-heavy-4k...
+[00:21:00.832087 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3-nano-4b.durability.no-thinking.context-heavy-4k: done in 205 s.
+[00:21:00.832269 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading nvidia-nemotron-3-nano-4b at 28672 for 1 step(s).
+[00:21:01.255623 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading nvidia-nemotron-3-nano-4b (reloading with the table's settings).
+[00:21:01.255706 INF] (Continuum.Models.Runtime.LmsCli) lms unload nvidia-nemotron-3-nano-4b
+[00:21:02.213643 INF] (Continuum.Models.Runtime.ModelLoadPlan) Load settings for subject from the database (chat v1).
+[00:21:02.215048 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 6 load settings for nvidia-nemotron-3-nano-4b.
+[00:21:02.215235 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading subject: nvidia-nemotron-3-nano-4b
+[00:21:02.215266 INF] (Continuum.Models.Runtime.LmsCli) lms load nvidia-nemotron-3-nano-4b --yes --gpu max --context-length 28672 --identifier nvidia-nemotron-3-nano-4b --parallel 1
+[00:21:04.694713 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model nvidia-nemotron-3-nano-4b' loaded. Verifying.
+[00:21:04.696973 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK nvidia-nemotron-3-nano-4b context 28672 quant Q4_K_S (verified against the request)
+[00:21:04.750957 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3-nano-4b","top_k":0,"min_p":0,"repeat_penalty":1}
+[00:21:05.026493 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3-nano-4b: 64 tokens at 314.6 tok/s (LM Studio), time to first token 0.068089s
+[00:21:05.026859 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3-nano-4b","top_k":0,"min_p":0,"repeat_penalty":1}
+[00:21:05.257788 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3-nano-4b: 64 tokens at 335.6 tok/s (LM Studio), time to first token 0.023323s
+[00:21:05.603623 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"nvidia-nemotron-3-nano-4b"}
+[00:21:05.680792 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":16384,"seed":42,"model":"nvidia-nemotron-3-nano-4b","top_k":0,"min_p":0,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[00:21:05.868759 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3-nano-4b.extract-code.adapted.extract...
+[00:22:25.364576 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3-nano-4b.extract-code.adapted.extract: done in 79 s.
+[00:22:25.364679 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading nvidia-nemotron-3-nano-4b at 20480 for 1 step(s).
+[00:22:25.699295 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading nvidia-nemotron-3-nano-4b (reloading with the table's settings).
+[00:22:25.699346 INF] (Continuum.Models.Runtime.LmsCli) lms unload nvidia-nemotron-3-nano-4b
+[00:22:26.462126 INF] (Continuum.Models.Runtime.ModelLoadPlan) Load settings for subject from the database (chat v1).
+[00:22:26.463449 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 6 load settings for nvidia-nemotron-3-nano-4b.
+[00:22:26.463565 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading subject: nvidia-nemotron-3-nano-4b
+[00:22:26.463582 INF] (Continuum.Models.Runtime.LmsCli) lms load nvidia-nemotron-3-nano-4b --yes --gpu max --context-length 20480 --identifier nvidia-nemotron-3-nano-4b --parallel 1
+[00:22:28.824607 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model nvidia-nemotron-3-nano-4b' loaded. Verifying.
+[00:22:28.826553 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK nvidia-nemotron-3-nano-4b context 20480 quant Q4_K_S (verified against the request)
+[00:22:28.881648 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3-nano-4b","top_k":0,"min_p":0,"repeat_penalty":1}
+[00:22:29.156678 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3-nano-4b: 64 tokens at 314.1 tok/s (LM Studio), time to first token 0.067302s
+[00:22:29.157025 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3-nano-4b","top_k":0,"min_p":0,"repeat_penalty":1}
+[00:22:29.386056 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3-nano-4b: 64 tokens at 336.6 tok/s (LM Studio), time to first token 0.023623s
+[00:22:29.727559 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"nvidia-nemotron-3-nano-4b"}
+[00:22:29.799460 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":1,"top_p":1,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":8192,"seed":42,"model":"nvidia-nemotron-3-nano-4b","top_k":0,"min_p":0,"repeat_penalty":1,"reasoning_effort":"none"}
+[00:22:29.866090 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3-nano-4b.chat.adapted.answer...
+[00:23:16.452288 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3-nano-4b.chat.adapted.answer: done in 47 s.
+[00:23:16.452436 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading nvidia-nemotron-3-nano-4b at 32768 for 1 step(s).
+[00:23:16.816012 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading nvidia-nemotron-3-nano-4b (reloading with the table's settings).
+[00:23:16.816070 INF] (Continuum.Models.Runtime.LmsCli) lms unload nvidia-nemotron-3-nano-4b
+[00:23:17.713837 INF] (Continuum.Models.Runtime.ModelLoadPlan) Load settings for subject from the database (chat v1).
+[00:23:17.714989 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 6 load settings for nvidia-nemotron-3-nano-4b.
+[00:23:17.715086 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading subject: nvidia-nemotron-3-nano-4b
+[00:23:17.715105 INF] (Continuum.Models.Runtime.LmsCli) lms load nvidia-nemotron-3-nano-4b --yes --gpu max --context-length 32768 --identifier nvidia-nemotron-3-nano-4b --parallel 1
+[00:23:20.139789 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model nvidia-nemotron-3-nano-4b' loaded. Verifying.
+[00:23:20.142370 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK nvidia-nemotron-3-nano-4b context 32768 quant Q4_K_S (verified against the request)
+[00:23:20.195470 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3-nano-4b","top_k":0,"min_p":0,"repeat_penalty":1}
+[00:23:20.472066 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3-nano-4b: 64 tokens at 310.0 tok/s (LM Studio), time to first token 0.06615399999999999s
+[00:23:20.472361 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3-nano-4b","top_k":0,"min_p":0,"repeat_penalty":1}
+[00:23:20.700941 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3-nano-4b: 64 tokens at 332.9 tok/s (LM Studio), time to first token 0.022507000000000003s
+[00:23:21.038193 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"nvidia-nemotron-3-nano-4b"}
+[00:23:21.114871 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":16384,"seed":42,"model":"nvidia-nemotron-3-nano-4b","top_k":0,"min_p":0,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[00:23:21.226017 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3-nano-4b.chat.thinking.answer...
+[00:24:58.866111 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3-nano-4b.chat.thinking.answer: done in 98 s.
+[00:24:58.866303 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading nvidia-nemotron-3-nano-4b at 36864 for 1 step(s).
+[00:24:59.205356 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading nvidia-nemotron-3-nano-4b (reloading with the table's settings).
+[00:24:59.205387 INF] (Continuum.Models.Runtime.LmsCli) lms unload nvidia-nemotron-3-nano-4b
+[00:25:00.338477 INF] (Continuum.Models.Runtime.ModelLoadPlan) Load settings for subject from the database (chat v1).
+[00:25:00.340613 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 6 load settings for nvidia-nemotron-3-nano-4b.
+[00:25:00.340795 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading subject: nvidia-nemotron-3-nano-4b
+[00:25:00.340823 INF] (Continuum.Models.Runtime.LmsCli) lms load nvidia-nemotron-3-nano-4b --yes --gpu max --context-length 36864 --identifier nvidia-nemotron-3-nano-4b --parallel 1
+[00:25:02.718701 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model nvidia-nemotron-3-nano-4b' loaded. Verifying.
+[00:25:02.720620 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK nvidia-nemotron-3-nano-4b context 36864 quant Q4_K_S (verified against the request)
+[00:25:02.773852 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3-nano-4b","top_k":0,"min_p":0,"repeat_penalty":1}
+[00:25:03.052955 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3-nano-4b: 64 tokens at 310.4 tok/s (LM Studio), time to first token 0.06894199999999999s
+[00:25:03.053199 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3-nano-4b","top_k":0,"min_p":0,"repeat_penalty":1}
+[00:25:03.280223 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3-nano-4b: 64 tokens at 337.5 tok/s (LM Studio), time to first token 0.02348s
+[00:25:03.632517 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"nvidia-nemotron-3-nano-4b"}
+[00:25:03.706526 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3-nano-4b) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":24576,"seed":42,"model":"nvidia-nemotron-3-nano-4b","top_k":0,"min_p":0,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[00:25:03.818728 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3-nano-4b.write-code.adapted.write...
+[00:40:06.453507 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) nemotron-3-nano-4b.write-code.adapted.write: done in 903 s.
+── Run 20261231-1, the models' work ──
+╭────────────────────────────────────────────────────────────┬────────────┬───────┬───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Step                                                       │ State      │ Time  │ What was lost, or why it failed                                                                                                                                                                                                                                                       │
+├────────────────────────────────────────────────────────────┼────────────┼───────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ nemotron-3-nano-4b.extract-prose.adapted.extract           │ Incomplete │ 160 s │ No facts from README.md > README.md > CLI usage > Everyday commands: The extraction of 'README.md > README.md > CLI usage > Everyday commands' reached the token cap (8192 output tokens) and was cut off. Raise the extraction capability's max output tokens, or split the section. │
+│ nemotron-3-nano-4b.extract-code.adapted.extract            │ Done       │ 79 s  │                                                                                                                                                                                                                                                                                       │
+│ nemotron-3-nano-4b.chat.adapted.answer                     │ Done       │ 47 s  │                                                                                                                                                                                                                                                                                       │
+│ nemotron-3-nano-4b.chat.thinking.answer                    │ Done       │ 98 s  │                                                                                                                                                                                                                                                                                       │
+│ write-code.cases                                           │ Done       │ 8 s   │                                                                                                                                                                                                                                                                                       │
+│ nemotron-3-nano-4b.write-code.adapted.write                │ Done       │ 903 s │                                                                                                                                                                                                                                                                                       │
+│ nemotron-3-nano-4b.durability.no-thinking.short            │ Done       │ 103 s │                                                                                                                                                                                                                                                                                       │
+│ nemotron-3-nano-4b.durability.no-thinking.context-heavy-4k │ Done       │ 205 s │                                                                                                                                                                                                                                                                                       │
+╰────────────────────────────────────────────────────────────┴────────────┴───────┴───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭────────────────────────────────────┬─────────────┬───────────┬───────────┬───────────────╮
+│ Loaded                             │ Card before │ After     │ Warmup    │ First answers │
+├────────────────────────────────────┼─────────────┼───────────┼───────────┼───────────────┤
+│ nvidia-nemotron-3-nano-4b at 16384 │ 9,049 MiB   │ 6,433 MiB │ 295 tok/s │ right         │
+│ nvidia-nemotron-3-nano-4b at 28672 │ 6,652 MiB   │ 6,736 MiB │ 336 tok/s │ right         │
+│ nvidia-nemotron-3-nano-4b at 20480 │ 6,879 MiB   │ 6,603 MiB │ 337 tok/s │ right         │
+│ nvidia-nemotron-3-nano-4b at 32768 │ 6,762 MiB   │ 6,818 MiB │ 333 tok/s │ right         │
+│ nvidia-nemotron-3-nano-4b at 36864 │ 6,859 MiB   │ 6,770 MiB │ 338 tok/s │ right         │
+╰────────────────────────────────────┴─────────────┴───────────┴───────────┴───────────────╯
+✗ 7 done, 1 with items lost, 0 failed, 0 left. The ledger is C:\GitHub\screaming-in-space\continuum-evals\runs\20261231-1\ledger.json.
+Next: continuum model-eval grade 20261231-1

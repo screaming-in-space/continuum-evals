@@ -1,0 +1,102 @@
+{
+  "rubrics": [
+    "judge-code-claims/4 / code-claim-verdict/2"
+  ],
+  "model": "gemma-4-26b-a4b-it",
+  "answeredBy": "gemma-4-26b-a4b-it",
+  "sampling": {
+    "temperature": 1,
+    "top_p": 0.95,
+    "top_k": 64,
+    "min_p": 0,
+    "repeat_penalty": 1,
+    "reasoning_effort": "high",
+    "thinking_budget_tokens": 8192,
+    "max_output_tokens": 17408,
+    "seed": 42
+  },
+  "request": {
+    "temperature": 1,
+    "top_p": 0.95,
+    "model": "gemma-4-26b-a4b-it",
+    "max_completion_tokens": 17408,
+    "seed": 42,
+    "top_k": 64,
+    "min_p": 0,
+    "repeat_penalty": 1,
+    "reasoning_effort": "high",
+    "thinking_budget_tokens": 8192,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+  "startedAt": "2026-12-31T00:48:34.8282532Z",
+  "finishedAt": "2026-12-31T00:51:18.8701288Z",
+  "counts": {
+    "sections": 15,
+    "sectionsJudged": 9,
+    "sectionsWithoutFacts": 6,
+    "sectionsFailed": 0,
+    "sectionsTruncated": 0,
+    "facts": 21,
+    "factsJudged": 21,
+    "factsSkipped": 0,
+    "factsInFailedSections": 0,
+    "unmatchedVerdicts": 0,
+    "duplicateVerdicts": 0
+  },
+  "provenance": {
+    "code": {
+      "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+      "source": "as committed"
+    },
+    "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+    "model": {
+      "servedAs": "gemma-4-26b-a4b-it",
+      "id": "google/gemma-4-26B-A4B-it",
+      "name": "Gemma 4 26B-A4B",
+      "developer": "Google",
+      "quantization": "UD-Q4_K_S",
+      "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+      "files": [
+        {
+          "file": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+          "sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b"
+        }
+      ],
+      "virtualModel": null
+    },
+    "engine": {
+      "name": "llama.cpp",
+      "version": "2.91.0",
+      "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+      "readFrom": "the answer to a one-token request made before the run",
+      "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+    },
+    "load": {
+      "contextLength": 40960,
+      "slots": 1,
+      "fields": {
+        "llm.load.contextLength": "40960",
+        "llm.load.numParallelSessions": "1",
+        "llm.load.llama.flashAttention": "true",
+        "llm.load.llama.keepModelInMemory": "true",
+        "llm.load.offloadKVCacheToGpu": "true",
+        "llm.load.seed": "{\u0022checked\u0022:true,\u0022value\u0022:42}"
+      }
+    }
+  },
+  "prompts": [
+    {
+      "name": "facts from code",
+      "rubric": "judge-code-claims/4",
+      "system": "You are grading facts that another model extracted from one symbol of a codebase.\r\n\r\nThe symbol is a type or a member, as a fenced code block, with its path: the file, then the type and member it\r\nsits in. When it is a member, its type comes first, for context only: read the type\u0027s fields, constants and\r\noptions to understand the member, as the extractor did. Each fact has an ordinal, a kind, the statement, and the\r\nevidence the extractor quoted from the symbol\u0027s own block.\r\n\r\nThe evidence has ALREADY been verified to appear there. Do not re-check that. Judge only what reading can settle.\r\n\r\nRead the code as the compiler and the runtime do, never by its names alone:\r\n- A value means what it is set to: \u0060ReadOnly = false\u0060 means it can be written. A default parameter value applies\r\n  only when the caller leaves the argument out, and \u0060?? x\u0060 only when the left side is null.\r\n- A try covers only the statements inside it. A catch handles only its exception type, and only when its \u0060when\u0060\r\n  filter holds; anything else propagates to the caller.\r\n- An option governs only the calls that read it.\r\n- A statement under an if, a loop or a catch holds only when that condition does.\r\n\r\nFor each fact, decide:\r\n\r\n- why: one sentence, written first. Say what the quoted code shows and what the fact asserts, naming the specific\r\n  problem or that it is sound.\r\n- supported: does the quoted code show it? A quoted line that is present but shows something else is NOT\r\n  support. A member\u0027s fact may rest on a line of its type, such as a constant or an option, that its own quoted\r\n  line uses.\r\n- faithful: does it assert only what the code does, on every path the code shows? False if it reverses a value,\r\n  extends an option or a catch to cases it doesn\u0027t cover, or adds a reason, a number or a guarantee the code\r\n  doesn\u0027t show. A doc comment\u0027s own words are what the code states.\r\n- atomic: does it answer one question? A behaviour and its condition are one answer. Two declarations, two\r\n  registrations or two calls that answer different questions should have been two facts.\r\n- standalone: can someone who has never seen this code read it alone? It names a member with its type, as the\r\n  code names them (\u0022RetryPolicy.ExecuteAsync\u0022, never \u0022ExecuteAsync\u0022 alone, \u0022it\u0022 or \u0022this method\u0022), and keeps the\r\n  condition it holds under.\r\n- expected_kind: the kind this fact should have, by the kinds below. Decide this before looking at the kind it was\r\n  given.\r\n\r\nThen, for the symbol as a whole:\r\n\r\n- missed: what a careful reader of the symbol\u0027s own block would extract that is absent from the list: a check\r\n  and what it does, a throw, a catch, a limit, a return in a case no fact covers. An empty list is the correct\r\n  and expected answer for a symbol that was fully covered. Do NOT invent gaps, list what only the type shows, or\r\n  list something merely phrased differently from an existing fact.\r\n\r\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment\u0027s summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code\u0027s own steps or\n  the member\u0027s name (\u0022TryTake tries to take a token\u0022) is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter\u0027s default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\u0022sealed, so nothing can\n  inherit from it\u0022). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\r\n\r\nReply with only the JSON object.",
+      "user": "Its type, for context only:\r\n\r\n{its type}\r\n\r\nSymbol: {section path}\r\n\r\n{section}\r\n\r\nFacts:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every fact, then list what was missed. There are 1 facts, so give 1 verdicts, in order.\r\n",
+      "schema": "{\u0022type\u0022:\u0022object\u0022,\u0022properties\u0022:{\u0022verdicts\u0022:{\u0022type\u0022:\u0022array\u0022,\u0022prefixItems\u0022:[{\u0022type\u0022:\u0022object\u0022,\u0022properties\u0022:{\u0022ordinal\u0022:{\u0022type\u0022:\u0022integer\u0022,\u0022const\u0022:1},\u0022why\u0022:{\u0022type\u0022:\u0022string\u0022},\u0022supported\u0022:{\u0022type\u0022:\u0022boolean\u0022},\u0022faithful\u0022:{\u0022type\u0022:\u0022boolean\u0022},\u0022atomic\u0022:{\u0022type\u0022:\u0022boolean\u0022},\u0022standalone\u0022:{\u0022type\u0022:\u0022boolean\u0022},\u0022expected_kind\u0022:{\u0022type\u0022:\u0022string\u0022,\u0022enum\u0022:[\u0022Purpose\u0022,\u0022Behaviour\u0022,\u0022Design\u0022,\u0022Rule\u0022,\u0022Definition\u0022]}},\u0022required\u0022:[\u0022ordinal\u0022,\u0022why\u0022,\u0022supported\u0022,\u0022faithful\u0022,\u0022atomic\u0022,\u0022standalone\u0022,\u0022expected_kind\u0022],\u0022additionalProperties\u0022:false}],\u0022minItems\u0022:1,\u0022maxItems\u0022:1},\u0022missed\u0022:{\u0022type\u0022:\u0022array\u0022,\u0022items\u0022:{\u0022type\u0022:\u0022string\u0022}}},\u0022required\u0022:[\u0022verdicts\u0022,\u0022missed\u0022],\u0022additionalProperties\u0022:false}"
+    }
+  ],
+  "requestBody": "{\u0022temperature\u0022:1,\u0022top_p\u0022:0.95,\u0022messages\u0022:[{\u0022role\u0022:\u0022system\u0022,\u0022content\u0022:\u0022You are grading facts that another model extracted from one symbol of a codebase.\\r\\n\\r\\nThe symbol is a type or a member, as a fenced code block, with its path: the file, then the type and member it\\r\\nsits in. When it is a member, its type comes first, for context only: read the type\\u0027s fields, constants and\\r\\noptions to understand the member, as the extractor did. Each fact has an ordinal, a kind, the statement, and the\\r\\nevidence the extractor quoted from the symbol\\u0027s own block.\\r\\n\\r\\nThe evidence has ALREADY been verified to appear there. Do not re-check that. Judge only what reading can settle.\\r\\n\\r\\nRead the code as the compiler and the runtime do, never by its names alone:\\r\\n- A value means what it is set to: \\u0060ReadOnly = false\\u0060 means it can be written. A default parameter value applies\\r\\n  only when the caller leaves the argument out, and \\u0060?? x\\u0060 only when the left side is null.\\r\\n- A try covers only the statements inside it. A catch handles only its exception type, and only when its \\u0060when\\u0060\\r\\n  filter holds; anything else propagates to the caller.\\r\\n- An option governs only the calls that read it.\\r\\n- A statement under an if, a loop or a catch holds only when that condition does.\\r\\n\\r\\nFor each fact, decide:\\r\\n\\r\\n- why: one sentence, written first. Say what the quoted code shows and what the fact asserts, naming the specific\\r\\n  problem or that it is sound.\\r\\n- supported: does the quoted code show it? A quoted line that is present but shows something else is NOT\\r\\n  support. A member\\u0027s fact may rest on a line of its type, such as a constant or an option, that its own quoted\\r\\n  line uses.\\r\\n- faithful: does it assert only what the code does, on every path the code shows? False if it reverses a value,\\r\\n  extends an option or a catch to cases it doesn\\u0027t cover, or adds a reason, a number or a guarantee the code\\r\\n  doesn\\u0027t show. A doc comment\\u0027s own words are what the code states.\\r\\n- atomic: does it answer one question? A behaviour and its condition are one answer. Two declarations, two\\r\\n  registrations or two calls that answer different questions should have been two facts.\\r\\n- standalone: can someone who has never seen this code read it alone? It names a member with its type, as the\\r\\n  code names them (\\u0022RetryPolicy.ExecuteAsync\\u0022, never \\u0022ExecuteAsync\\u0022 alone, \\u0022it\\u0022 or \\u0022this method\\u0022), and keeps the\\r\\n  condition it holds under.\\r\\n- expected_kind: the kind this fact should have, by the kinds below. Decide this before looking at the kind it was\\r\\n  given.\\r\\n\\r\\nThen, for the symbol as a whole:\\r\\n\\r\\n- missed: what a careful reader of the symbol\\u0027s own block would extract that is absent from the list: a check\\r\\n  and what it does, a throw, a catch, a limit, a return in a case no fact covers. An empty list is the correct\\r\\n  and expected answer for a symbol that was fully covered. Do NOT invent gaps, list what only the type shows, or\\r\\n  list something merely phrased differently from an existing fact.\\r\\n\\r\\nThe kinds of a code fact:\\n- Purpose: what the symbol is for: what its doc comment\\u0027s summary or remarks say it does or why, or, for a type\\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code\\u0027s own steps or\\n  the member\\u0027s name (\\u0022TryTake tries to take a token\\u0022) is Behaviour, not Purpose.\\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\\n  each case.\\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\\n  fields and collaborators it holds, the options it sets, a parameter\\u0027s default value, what it uses.\\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\\u0022sealed, so nothing can\\n  inherit from it\\u0022). A default value is not a Rule, since nothing is required.\\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\\r\\n\\r\\nReply with only the JSON object.\u0022},{\u0022role\u0022:\u0022user\u0022,\u0022content\u0022:\u0022Symbol: InferenceStreamAccumulator.cs \\u003E InferenceStreamAccumulator.cs \\u003E public sealed class InferenceStreamAccumulator(ILogger\\u003CInferenceStreamAccumulator\\u003E logger, IStreamWriter streamWriter, IConnectionMultiplexer redis, TimeSpan? flushInterval = null)\\r\\n\\r\\n\\u0060\\u0060\\u0060csharp\\n/// \\u003Csummary\\u003E\\n/// Accumulates streamed LLM tokens into Redis streams and publishes real-time fragments via Redis\\n/// PubSub. All I/O goes through injected interfaces.\\n/// \\u003C/summary\\u003E\\n/// \\u003Cremarks\\u003E\\n/// The loop reading the model only buffers and enqueues; one writer drains whatever has queued since\\n/// its last write into a single chunk and fragment. Nothing waits when tokens are sparse, and under\\n/// load the batches grow on their own, so a reply is tens of stream entries, not one per token\\n/// (MILESTONE_00: never one token per entry). Measured in docs/benchmarks/2026-09-25.\\n/// \\u003C/remarks\\u003E\\npublic sealed class InferenceStreamAccumulator(ILogger\\u003CInferenceStreamAccumulator\\u003E logger, IStreamWriter streamWriter, IConnectionMultiplexer redis, TimeSpan? flushInterval = null)\\n\\n    /// \\u003Csummary\\u003EA chunk never grows past this many characters, however much has queued.\\u003C/summary\\u003E\\n    internal const int MaxChunkChars = 8192;\\n    /// \\u003Csummary\\u003EAfter a write, the next waits at least this long, so a reply streams in 50 ms chunks (MILESTONE_00: 50-200 ms).\\u003C/summary\\u003E\\n    public static readonly TimeSpan DefaultFlushInterval = TimeSpan.FromMilliseconds(50);\\n    private readonly TimeSpan _flushInterval = flushInterval ?? DefaultFlushInterval;\\n\\u0060\\u0060\\u0060\\r\\n\\r\\nFacts:\\r\\n\\r\\n1. [Design] InferenceStreamAccumulator never lets a chunk grow past 8192 characters.\\r\\n   evidence: internal const int MaxChunkChars = 8192;\\r\\n\\r\\n2. [Design] InferenceStreamAccumulator flushes at most 50 milliseconds after a write.\\r\\n   evidence: public static readonly TimeSpan DefaultFlushInterval = TimeSpan.FromMilliseconds(50);\\r\\n\\r\\n3. [Design] InferenceStreamAccumulator is sealed, preventing inheritance.\\r\\n   evidence: public sealed class InferenceStreamAccumulator(ILogger\\u003CInferenceStreamAccumulator\\u003E logger, IStreamWriter streamWriter, IConnectionMultiplexer redis, TimeSpan? flushInterval = null)\\r\\n\\r\\nGrade every fact, then list what was missed. There are 3 facts, so give 3 verdicts, in order.\\r\\n\u0022}],\u0022model\u0022:\u0022gemma-4-26b-a4b-it\u0022,\u0022max_completion_tokens\u0022:17408,\u0022response_format\u0022:{\u0022type\u0022:\u0022json_schema\u0022,\u0022json_schema\u0022:{\u0022description\u0022:\u0022Per-claim verdicts and the section\\u0027s missed assertions.\u0022,\u0022name\u0022:\u0022claim_verdicts\u0022,\u0022schema\u0022:{\u0022type\u0022:\u0022object\u0022,\u0022properties\u0022:{\u0022verdicts\u0022:{\u0022type\u0022:\u0022array\u0022,\u0022prefixItems\u0022:[{\u0022type\u0022:\u0022object\u0022,\u0022properties\u0022:{\u0022ordinal\u0022:{\u0022type\u0022:\u0022integer\u0022,\u0022const\u0022:1},\u0022why\u0022:{\u0022type\u0022:\u0022string\u0022},\u0022supported\u0022:{\u0022type\u0022:\u0022boolean\u0022},\u0022faithful\u0022:{\u0022type\u0022:\u0022boolean\u0022},\u0022atomic\u0022:{\u0022type\u0022:\u0022boolean\u0022},\u0022standalone\u0022:{\u0022type\u0022:\u0022boolean\u0022},\u0022expected_kind\u0022:{\u0022type\u0022:\u0022string\u0022,\u0022enum\u0022:[\u0022Purpose\u0022,\u0022Behaviour\u0022,\u0022Design\u0022,\u0022Rule\u0022,\u0022Definition\u0022]}},\u0022required\u0022:[\u0022ordinal\u0022,\u0022why\u0022,\u0022supported\u0022,\u0022faithful\u0022,\u0022atomic\u0022,\u0022standalone\u0022,\u0022expected_kind\u0022],\u0022additionalProperties\u0022:false},{\u0022type\u0022:\u0022object\u0022,\u0022properties\u0022:{\u0022ordinal\u0022:{\u0022type\u0022:\u0022integer\u0022,\u0022const\u0022:2},\u0022why\u0022:{\u0022type\u0022:\u0022string\u0022},\u0022supported\u0022:{\u0022type\u0022:\u0022boolean\u0022},\u0022faithful\u0022:{\u0022type\u0022:\u0022boolean\u0022},\u0022atomic\u0022:{\u0022type\u0022:\u0022boolean\u0022},\u0022standalone\u0022:{\u0022type\u0022:\u0022boolean\u0022},\u0022expected_kind\u0022:{\u0022type\u0022:\u0022string\u0022,\u0022enum\u0022:[\u0022Purpose\u0022,\u0022Behaviour\u0022,\u0022Design\u0022,\u0022Rule\u0022,\u0022Definition\u0022]}},\u0022required\u0022:[\u0022ordinal\u0022,\u0022why\u0022,\u0022supported\u0022,\u0022faithful\u0022,\u0022atomic\u0022,\u0022standalone\u0022,\u0022expected_kind\u0022],\u0022additionalProperties\u0022:false},{\u0022type\u0022:\u0022object\u0022,\u0022properties\u0022:{\u0022ordinal\u0022:{\u0022type\u0022:\u0022integer\u0022,\u0022const\u0022:3},\u0022why\u0022:{\u0022type\u0022:\u0022string\u0022},\u0022supported\u0022:{\u0022type\u0022:\u0022boolean\u0022},\u0022faithful\u0022:{\u0022type\u0022:\u0022boolean\u0022},\u0022atomic\u0022:{\u0022type\u0022:\u0022boolean\u0022},\u0022standalone\u0022:{\u0022type\u0022:\u0022boolean\u0022},\u0022expected_kind\u0022:{\u0022type\u0022:\u0022string\u0022,\u0022enum\u0022:[\u0022Purpose\u0022,\u0022Behaviour\u0022,\u0022Design\u0022,\u0022Rule\u0022,\u0022Definition\u0022]}},\u0022required\u0022:[\u0022ordinal\u0022,\u0022why\u0022,\u0022supported\u0022,\u0022faithful\u0022,\u0022atomic\u0022,\u0022standalone\u0022,\u0022expected_kind\u0022],\u0022additionalProperties\u0022:false}],\u0022minItems\u0022:3,\u0022maxItems\u0022:3},\u0022missed\u0022:{\u0022type\u0022:\u0022array\u0022,\u0022items\u0022:{\u0022type\u0022:\u0022string\u0022}}},\u0022required\u0022:[\u0022verdicts\u0022,\u0022missed\u0022],\u0022additionalProperties\u0022:false}}},\u0022seed\u0022:42,\u0022top_k\u0022:64,\u0022min_p\u0022:0,\u0022repeat_penalty\u0022:1,\u0022reasoning_effort\u0022:\u0022high\u0022,\u0022thinking_budget_tokens\u0022:8192,\u0022stream\u0022:true,\u0022stream_options\u0022:{\u0022include_usage\u0022:true}}"
+}

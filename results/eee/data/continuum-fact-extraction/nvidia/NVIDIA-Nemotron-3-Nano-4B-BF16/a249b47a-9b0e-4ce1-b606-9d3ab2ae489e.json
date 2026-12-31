@@ -1,0 +1,1171 @@
+{
+  "schema_version": "0.3.0",
+  "evaluation_id": "continuum-fact-extraction/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-1-nemotron-3-nano-4b-extract-code-adapted/judged-by-gemma-facts",
+  "evaluation_timestamp": "2026-12-31T00:21:06Z",
+  "retrieved_timestamp": "1798678278",
+  "source_metadata": {
+    "source_name": "Continuum Engine benchmarks",
+    "source_type": "evaluation_run",
+    "source_organization_name": "screaming-in-space",
+    "source_organization_url": "https://threadunsafe.dev",
+    "evaluator_relationship": "third_party",
+    "additional_details": {
+      "raw_files_sha256_over_lf": "{\"001-InferenceStreamAccumulator.md\":\"30f0d563f3f28ba8a26072cd352309d374c88a8784b480fff1ac34c1b21e62c4\",\"002-InferenceStreamingExtensions.md\":\"159e21435b6726edd551a3a5816507ff3536d41ad1ee4eb76e15192f6f6513c9\",\"003-StreamAccumulatorContext.md\":\"0d43c8e586ab151016a772a5e322b49c21b83bdd9a03e78bd22f505b2c7353ce\",\"004-StreamAccumulatorResult.md\":\"fbd38642ffbccc48328c8685bc58b0942d1c835d7cdb2720ced51dddf246f9ea\",\"_extraction.json\":\"9c6bd5f3e326ad112e836d1c63656972df02282b94bbbbe249558b903540f721\",\"_verdicts.gemma-facts.jsonl\":\"664d16da03f4cb7dc4b023dd7795d4e3f585d49375f891bef7b482474ea7aa4f\",\"_judge.gemma-facts.json\":\"412ebf49d91edbd0435ed14f9f2453fee64e3fff8c6d578fa45b33fbef8d4229\"}",
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300"
+    }
+  },
+  "eval_library": {
+    "name": "continuum",
+    "version": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+    "additional_details": {
+      "harness": "fact extract --dry-run",
+      "facts": "21",
+      "facts_not_graded": "[]",
+      "sections_without_facts": "[\"InferenceStreamAccumulator.cs > InferenceStreamAccumulator.cs\",\"InferenceStreamAccumulator.cs > InferenceStreamAccumulator.cs > public sealed class InferenceStreamAccumulator(ILogger<InferenceStreamAccumulator> logger, IStreamWriter streamWriter, IConnectionMultiplexer redis, TimeSpan? flushInterval = null) > private async Task FinalizeStreamsAsync(StreamAccumulatorContext context, long outputOffset, long collatingOffset, RedisChannel pubSubChannel, CancellationToken cancellationToken)\",\"InferenceStreamingExtensions.cs > InferenceStreamingExtensions.cs\",\"InferenceStreamingExtensions.cs > InferenceStreamingExtensions.cs > public static class InferenceStreamingExtensions\",\"StreamAccumulatorContext.cs > StreamAccumulatorContext.cs\",\"StreamAccumulatorResult.cs > StreamAccumulatorResult.cs\"]",
+      "rows": "one a fact, linked to the clean share; its section's prompt, tokens and time are shared by every fact of the section",
+      "source": "as committed"
+    }
+  },
+  "model_info": {
+    "name": "Nemotron 3 Nano 4B",
+    "id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+    "developer": "NVIDIA",
+    "inference_engine": {
+      "name": "llama.cpp",
+      "version": "2.91.0"
+    },
+    "additional_details": {
+      "deployment_type": "self_deployed",
+      "model_availability": "open_weights",
+      "quantization": "Q4_K_S",
+      "weights": "unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+      "weights_sha256": "0a03aa618c14742d252174d671fc059edde7e6a13f4c98b0c287d32f98fa68fa",
+      "weights_files": "NVIDIA-Nemotron-3-Nano-4B-Q4_K_S.gguf",
+      "served_as": "nvidia-nemotron-3-nano-4b",
+      "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+      "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_read_from": "the answer to a one-token request made before the run"
+    }
+  },
+  "evaluation_results": [
+    {
+      "evaluation_result_id": "continuum-fact-extraction/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-1-nemotron-3-nano-4b-extract-code-adapted/judged-by-gemma-facts#facts_clean",
+      "evaluation_name": "continuum.fact-extraction.code",
+      "source_data": {
+        "dataset_name": "continuum-fact-extraction",
+        "additional_details": {
+          "documents": "[\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorContext.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorResult.cs\"]",
+          "sections": "15",
+          "sections_sha256": "43bd3031f8368b463754b60b637d85a61bd0c9ef4deb959353585b2d2690958a"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Facts the judge passed on all five axes: supported, faithful, one answer, reads alone, right kind.",
+        "metric_id": "continuum.facts_clean",
+        "metric_name": "Facts clean on every axis",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1,
+        "llm_scoring": {
+          "judges": [
+            {
+              "model_info": {
+                "name": "Gemma 4 26B-A4B",
+                "id": "google/gemma-4-26B-A4B-it",
+                "developer": "Google",
+                "inference_engine": {
+                  "name": "llama.cpp",
+                  "version": "2.91.0"
+                },
+                "additional_details": {
+                  "deployment_type": "self_deployed",
+                  "model_availability": "open_weights",
+                  "quantization": "UD-Q4_K_S",
+                  "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+                  "weights_sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b",
+                  "weights_files": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+                  "served_as": "gemma-4-26b-a4b-it",
+                  "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+                  "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_read_from": "the answer to a one-token request made before the run"
+                }
+              },
+              "temperature": 1,
+              "additional_details": {
+                "rubric": "judge-code-claims/4",
+                "top_p": "0.95",
+                "top_k": "64",
+                "max_tokens": "17408",
+                "seed": "42",
+                "context_length": "40960",
+                "slots": "1",
+                "min_p": "0",
+                "repeat_penalty": "1",
+                "reasoning_effort": "high",
+                "load": "{\"llm.load.contextLength\":\"40960\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+                "thinking_budget_tokens": "8192"
+              }
+            }
+          ],
+          "input_prompt": "[system message]\nYou are grading facts that another model extracted from one symbol of a codebase.\r\n\r\nThe symbol is a type or a member, as a fenced code block, with its path: the file, then the type and member it\r\nsits in. When it is a member, its type comes first, for context only: read the type's fields, constants and\r\noptions to understand the member, as the extractor did. Each fact has an ordinal, a kind, the statement, and the\r\nevidence the extractor quoted from the symbol's own block.\r\n\r\nThe evidence has ALREADY been verified to appear there. Do not re-check that. Judge only what reading can settle.\r\n\r\nRead the code as the compiler and the runtime do, never by its names alone:\r\n- A value means what it is set to: `ReadOnly = false` means it can be written. A default parameter value applies\r\n  only when the caller leaves the argument out, and `?? x` only when the left side is null.\r\n- A try covers only the statements inside it. A catch handles only its exception type, and only when its `when`\r\n  filter holds; anything else propagates to the caller.\r\n- An option governs only the calls that read it.\r\n- A statement under an if, a loop or a catch holds only when that condition does.\r\n\r\nFor each fact, decide:\r\n\r\n- why: one sentence, written first. Say what the quoted code shows and what the fact asserts, naming the specific\r\n  problem or that it is sound.\r\n- supported: does the quoted code show it? A quoted line that is present but shows something else is NOT\r\n  support. A member's fact may rest on a line of its type, such as a constant or an option, that its own quoted\r\n  line uses.\r\n- faithful: does it assert only what the code does, on every path the code shows? False if it reverses a value,\r\n  extends an option or a catch to cases it doesn't cover, or adds a reason, a number or a guarantee the code\r\n  doesn't show. A doc comment's own words are what the code states.\r\n- atomic: does it answer one question? A behaviour and its condition are one answer. Two declarations, two\r\n  registrations or two calls that answer different questions should have been two facts.\r\n- standalone: can someone who has never seen this code read it alone? It names a member with its type, as the\r\n  code names them (\"RetryPolicy.ExecuteAsync\", never \"ExecuteAsync\" alone, \"it\" or \"this method\"), and keeps the\r\n  condition it holds under.\r\n- expected_kind: the kind this fact should have, by the kinds below. Decide this before looking at the kind it was\r\n  given.\r\n\r\nThen, for the symbol as a whole:\r\n\r\n- missed: what a careful reader of the symbol's own block would extract that is absent from the list: a check\r\n  and what it does, a throw, a catch, a limit, a return in a case no fact covers. An empty list is the correct\r\n  and expected answer for a symbol that was fully covered. Do NOT invent gaps, list what only the type shows, or\r\n  list something merely phrased differently from an existing fact.\r\n\r\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\r\n\r\nReply with only the JSON object.\n\n[user message]\nIts type, for context only:\r\n\r\n{its type}\r\n\r\nSymbol: {section path}\r\n\r\n{section}\r\n\r\nFacts:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every fact, then list what was missed. There are 1 facts, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        }
+      },
+      "score_details": {
+        "score": 0.381,
+        "details": {
+          "passed": "8",
+          "of": "21"
+        },
+        "uncertainty": {
+          "num_samples": 21,
+          "confidence_interval": {
+            "lower": 0.2075,
+            "upper": 0.5912,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "[system message]\nYou turn one symbol of a codebase into facts a memory can hold. The symbol arrives as a fenced code block in\nC#, with its path: the file, then the type and member it sits in. Months later, someone who has never seen this\ncode will ask the memory a question about it, and one of your facts, read alone, has to answer it.\n\nRead the symbol in this order, and write a fact for each item that applies, and none for an item that doesn't:\n1. Its doc comment: the purpose or behaviour it states.\n2. Its signature: what it takes and returns, when that says more than the names (units, a null return, a cancellation\n   token it honours). Never restate the signature itself as a fact.\n3. Each check or throw: the condition, and what happens when it holds.\n4. Each catch: the failure it handles, what it does instead, and what it lets through.\n5. Each constant, limit or timeout: its exact value, and what it bounds.\n6. Each call to something outside the symbol (a store, a cache, a client, SQL): what the symbol uses it for.\n7. What it returns, in each case.\n\nOnly what the symbol's block shows, read with its type when the type is given before it. A member's block doesn't show\nits type's fields or SQL: when the type is given, read them there to understand the member, and write facts about the\nmember alone. A fact that rests on a line of the type, such as a constant or SQL the member uses, quotes the member's\nown line that uses it, never the type's line: the type's own facts come from its own block. Never guess what neither\nshows, and never say the member lacks something because neither shows it. A block that only imports other code and\ndeclares nothing has no facts: reply {\"facts\": []}. Never state what the language itself guarantees, true of every\nprogram written in it: only what this code adds.\n\nFor each fact:\n- \"question\": the question it answers, naming the symbol in full (\"When does RetryPolicy.ExecuteAsync stop retrying?\").\n- \"statement\": the complete answer, in one sentence under 256 characters that a stranger could read alone. Name\n  the symbol as the code names it, qualified by its type when it's a member (\"RetryPolicy.ExecuteAsync\"), never \"it\" or\n  \"this method\". Keep the code's own names, values and types. Put a string the code holds in single quotes ('An order\n  needs at least one line.'), never double quotes.\n- \"evidence\": the exact line or lines of the symbol's own block that show it, copied character for character, never a line\n  of its type. At least 16 characters.\n- \"kind\": one of the five kinds below.\n- \"basis\": \"stated\" when a doc comment or the code says it directly; \"implied\" when the code entails it without saying\n  it, as a catch filter that lets other exceptions through implies they are never retried.\n- \"subject\", \"predicate\", \"object\": the fact as a triple. The subject is the symbol.\n\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\n\nAdd nothing the code doesn't show. Never describe syntax for its own sake (\"is a public method\", \"uses a for loop\"): say\nwhat it means. Two facts that say the same thing are one.\n\nReading C#:\n- What C# itself guarantees is never a fact about this code: what any type does by the language's rules (\"a struct is\n  a value type\", \"a record has equality\", \"an async method returns a Task\").\n- Constructs that change meaning: a partial member is implemented in another file, so its block shows no body; an\n  extension method's first parameter, marked this, is the value it's called on; a method with yield return runs only\n  as its caller enumerates it; a using declaration disposes its value when the scope ends.\n- The checklist in C#: a doc comment is the /// lines (summary, remarks, param, returns, exception); a throw is throw\n  or a guard such as ArgumentNullException.ThrowIfNull; a catch is catch, and its when filter lets every other\n  exception through; a constant is a const, a static readonly field or a literal TimeSpan; a file's usings and\n  namespace declare nothing.\n- A fact that rests on a constant of the type quotes the member's line that uses it (\"return Math.Min(delay,\n  MaxDelay);\").\n\nExample. Symbol: src/Limits/TokenBucket.cs > public sealed class TokenBucket(int capacity) > public bool TryTake()\n\n```csharp\n/// <summary>Takes a token when one is left.</summary>\npublic bool TryTake()\n{\n    lock (_tokensGate)\n    {\n        if (_tokens == 0) { return false; }\n        _tokens--;\n        return true;\n    }\n}\n```\n\n{\"facts\": [\n {\"question\": \"What does TokenBucket.TryTake do?\", \"statement\": \"TokenBucket.TryTake takes a token from the bucket when one is left.\", \"evidence\": \"/// <summary>Takes a token when one is left.</summary>\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes\", \"object\": \"a token when one is left\"},\n {\"question\": \"What does TokenBucket.TryTake return when the bucket is empty?\", \"statement\": \"TokenBucket.TryTake returns false, and takes nothing, when no token is left.\", \"evidence\": \"if (_tokens == 0) { return false; }\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"returns false when\", \"object\": \"no token is left\"},\n {\"question\": \"Is TokenBucket.TryTake safe to call from several threads at once?\", \"statement\": \"TokenBucket.TryTake takes its token under a lock, so concurrent callers never take the same token.\", \"evidence\": \"lock (_tokensGate)\", \"kind\": \"Rule\", \"basis\": \"implied\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes its token under\", \"object\": \"a lock\"}\n]}\n\nReply with only the JSON object.\n\n[user message]\n{input.raw, the section as each row gives it}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"facts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"question\":{\"type\":\"string\",\"maxLength\":256},\"statement\":{\"type\":\"string\",\"maxLength\":512},\"evidence\":{\"type\":\"string\",\"description\":\"The exact code lines that show it, copied.\",\"maxLength\":1024},\"kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]},\"basis\":{\"type\":\"string\",\"enum\":[\"stated\",\"implied\"]},\"subject\":{\"type\":\"string\",\"maxLength\":256},\"predicate\":{\"type\":\"string\",\"maxLength\":256},\"object\":{\"type\":[\"string\",\"null\"],\"maxLength\":256}},\"required\":[\"question\",\"statement\",\"evidence\",\"kind\",\"basis\",\"subject\",\"predicate\",\"object\"]}}},\"required\":[\"facts\"]}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "28672",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"28672\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "a9f925707d41c05491828345e688bc961395ae5434795076eb22582cfca7c63c",
+          "prompt_version": "extract-code-facts/3+code-notes/csharp/1"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-extraction/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-1-nemotron-3-nano-4b-extract-code-adapted/judged-by-gemma-facts#facts_supported",
+      "evaluation_name": "continuum.fact-extraction.code",
+      "source_data": {
+        "dataset_name": "continuum-fact-extraction",
+        "additional_details": {
+          "documents": "[\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorContext.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorResult.cs\"]",
+          "sections": "15",
+          "sections_sha256": "43bd3031f8368b463754b60b637d85a61bd0c9ef4deb959353585b2d2690958a"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Facts whose quoted evidence supports them. The judge's reading.",
+        "metric_id": "continuum.facts_supported",
+        "metric_name": "Supported by its quote",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1,
+        "llm_scoring": {
+          "judges": [
+            {
+              "model_info": {
+                "name": "Gemma 4 26B-A4B",
+                "id": "google/gemma-4-26B-A4B-it",
+                "developer": "Google",
+                "inference_engine": {
+                  "name": "llama.cpp",
+                  "version": "2.91.0"
+                },
+                "additional_details": {
+                  "deployment_type": "self_deployed",
+                  "model_availability": "open_weights",
+                  "quantization": "UD-Q4_K_S",
+                  "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+                  "weights_sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b",
+                  "weights_files": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+                  "served_as": "gemma-4-26b-a4b-it",
+                  "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+                  "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_read_from": "the answer to a one-token request made before the run"
+                }
+              },
+              "temperature": 1,
+              "additional_details": {
+                "rubric": "judge-code-claims/4",
+                "top_p": "0.95",
+                "top_k": "64",
+                "max_tokens": "17408",
+                "seed": "42",
+                "context_length": "40960",
+                "slots": "1",
+                "min_p": "0",
+                "repeat_penalty": "1",
+                "reasoning_effort": "high",
+                "load": "{\"llm.load.contextLength\":\"40960\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+                "thinking_budget_tokens": "8192"
+              }
+            }
+          ],
+          "input_prompt": "[system message]\nYou are grading facts that another model extracted from one symbol of a codebase.\r\n\r\nThe symbol is a type or a member, as a fenced code block, with its path: the file, then the type and member it\r\nsits in. When it is a member, its type comes first, for context only: read the type's fields, constants and\r\noptions to understand the member, as the extractor did. Each fact has an ordinal, a kind, the statement, and the\r\nevidence the extractor quoted from the symbol's own block.\r\n\r\nThe evidence has ALREADY been verified to appear there. Do not re-check that. Judge only what reading can settle.\r\n\r\nRead the code as the compiler and the runtime do, never by its names alone:\r\n- A value means what it is set to: `ReadOnly = false` means it can be written. A default parameter value applies\r\n  only when the caller leaves the argument out, and `?? x` only when the left side is null.\r\n- A try covers only the statements inside it. A catch handles only its exception type, and only when its `when`\r\n  filter holds; anything else propagates to the caller.\r\n- An option governs only the calls that read it.\r\n- A statement under an if, a loop or a catch holds only when that condition does.\r\n\r\nFor each fact, decide:\r\n\r\n- why: one sentence, written first. Say what the quoted code shows and what the fact asserts, naming the specific\r\n  problem or that it is sound.\r\n- supported: does the quoted code show it? A quoted line that is present but shows something else is NOT\r\n  support. A member's fact may rest on a line of its type, such as a constant or an option, that its own quoted\r\n  line uses.\r\n- faithful: does it assert only what the code does, on every path the code shows? False if it reverses a value,\r\n  extends an option or a catch to cases it doesn't cover, or adds a reason, a number or a guarantee the code\r\n  doesn't show. A doc comment's own words are what the code states.\r\n- atomic: does it answer one question? A behaviour and its condition are one answer. Two declarations, two\r\n  registrations or two calls that answer different questions should have been two facts.\r\n- standalone: can someone who has never seen this code read it alone? It names a member with its type, as the\r\n  code names them (\"RetryPolicy.ExecuteAsync\", never \"ExecuteAsync\" alone, \"it\" or \"this method\"), and keeps the\r\n  condition it holds under.\r\n- expected_kind: the kind this fact should have, by the kinds below. Decide this before looking at the kind it was\r\n  given.\r\n\r\nThen, for the symbol as a whole:\r\n\r\n- missed: what a careful reader of the symbol's own block would extract that is absent from the list: a check\r\n  and what it does, a throw, a catch, a limit, a return in a case no fact covers. An empty list is the correct\r\n  and expected answer for a symbol that was fully covered. Do NOT invent gaps, list what only the type shows, or\r\n  list something merely phrased differently from an existing fact.\r\n\r\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\r\n\r\nReply with only the JSON object.\n\n[user message]\nIts type, for context only:\r\n\r\n{its type}\r\n\r\nSymbol: {section path}\r\n\r\n{section}\r\n\r\nFacts:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every fact, then list what was missed. There are 1 facts, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        }
+      },
+      "score_details": {
+        "score": 0.6667,
+        "details": {
+          "passed": "14",
+          "of": "21"
+        },
+        "uncertainty": {
+          "num_samples": 21,
+          "confidence_interval": {
+            "lower": 0.4537,
+            "upper": 0.8281,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "[system message]\nYou turn one symbol of a codebase into facts a memory can hold. The symbol arrives as a fenced code block in\nC#, with its path: the file, then the type and member it sits in. Months later, someone who has never seen this\ncode will ask the memory a question about it, and one of your facts, read alone, has to answer it.\n\nRead the symbol in this order, and write a fact for each item that applies, and none for an item that doesn't:\n1. Its doc comment: the purpose or behaviour it states.\n2. Its signature: what it takes and returns, when that says more than the names (units, a null return, a cancellation\n   token it honours). Never restate the signature itself as a fact.\n3. Each check or throw: the condition, and what happens when it holds.\n4. Each catch: the failure it handles, what it does instead, and what it lets through.\n5. Each constant, limit or timeout: its exact value, and what it bounds.\n6. Each call to something outside the symbol (a store, a cache, a client, SQL): what the symbol uses it for.\n7. What it returns, in each case.\n\nOnly what the symbol's block shows, read with its type when the type is given before it. A member's block doesn't show\nits type's fields or SQL: when the type is given, read them there to understand the member, and write facts about the\nmember alone. A fact that rests on a line of the type, such as a constant or SQL the member uses, quotes the member's\nown line that uses it, never the type's line: the type's own facts come from its own block. Never guess what neither\nshows, and never say the member lacks something because neither shows it. A block that only imports other code and\ndeclares nothing has no facts: reply {\"facts\": []}. Never state what the language itself guarantees, true of every\nprogram written in it: only what this code adds.\n\nFor each fact:\n- \"question\": the question it answers, naming the symbol in full (\"When does RetryPolicy.ExecuteAsync stop retrying?\").\n- \"statement\": the complete answer, in one sentence under 256 characters that a stranger could read alone. Name\n  the symbol as the code names it, qualified by its type when it's a member (\"RetryPolicy.ExecuteAsync\"), never \"it\" or\n  \"this method\". Keep the code's own names, values and types. Put a string the code holds in single quotes ('An order\n  needs at least one line.'), never double quotes.\n- \"evidence\": the exact line or lines of the symbol's own block that show it, copied character for character, never a line\n  of its type. At least 16 characters.\n- \"kind\": one of the five kinds below.\n- \"basis\": \"stated\" when a doc comment or the code says it directly; \"implied\" when the code entails it without saying\n  it, as a catch filter that lets other exceptions through implies they are never retried.\n- \"subject\", \"predicate\", \"object\": the fact as a triple. The subject is the symbol.\n\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\n\nAdd nothing the code doesn't show. Never describe syntax for its own sake (\"is a public method\", \"uses a for loop\"): say\nwhat it means. Two facts that say the same thing are one.\n\nReading C#:\n- What C# itself guarantees is never a fact about this code: what any type does by the language's rules (\"a struct is\n  a value type\", \"a record has equality\", \"an async method returns a Task\").\n- Constructs that change meaning: a partial member is implemented in another file, so its block shows no body; an\n  extension method's first parameter, marked this, is the value it's called on; a method with yield return runs only\n  as its caller enumerates it; a using declaration disposes its value when the scope ends.\n- The checklist in C#: a doc comment is the /// lines (summary, remarks, param, returns, exception); a throw is throw\n  or a guard such as ArgumentNullException.ThrowIfNull; a catch is catch, and its when filter lets every other\n  exception through; a constant is a const, a static readonly field or a literal TimeSpan; a file's usings and\n  namespace declare nothing.\n- A fact that rests on a constant of the type quotes the member's line that uses it (\"return Math.Min(delay,\n  MaxDelay);\").\n\nExample. Symbol: src/Limits/TokenBucket.cs > public sealed class TokenBucket(int capacity) > public bool TryTake()\n\n```csharp\n/// <summary>Takes a token when one is left.</summary>\npublic bool TryTake()\n{\n    lock (_tokensGate)\n    {\n        if (_tokens == 0) { return false; }\n        _tokens--;\n        return true;\n    }\n}\n```\n\n{\"facts\": [\n {\"question\": \"What does TokenBucket.TryTake do?\", \"statement\": \"TokenBucket.TryTake takes a token from the bucket when one is left.\", \"evidence\": \"/// <summary>Takes a token when one is left.</summary>\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes\", \"object\": \"a token when one is left\"},\n {\"question\": \"What does TokenBucket.TryTake return when the bucket is empty?\", \"statement\": \"TokenBucket.TryTake returns false, and takes nothing, when no token is left.\", \"evidence\": \"if (_tokens == 0) { return false; }\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"returns false when\", \"object\": \"no token is left\"},\n {\"question\": \"Is TokenBucket.TryTake safe to call from several threads at once?\", \"statement\": \"TokenBucket.TryTake takes its token under a lock, so concurrent callers never take the same token.\", \"evidence\": \"lock (_tokensGate)\", \"kind\": \"Rule\", \"basis\": \"implied\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes its token under\", \"object\": \"a lock\"}\n]}\n\nReply with only the JSON object.\n\n[user message]\n{input.raw, the section as each row gives it}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"facts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"question\":{\"type\":\"string\",\"maxLength\":256},\"statement\":{\"type\":\"string\",\"maxLength\":512},\"evidence\":{\"type\":\"string\",\"description\":\"The exact code lines that show it, copied.\",\"maxLength\":1024},\"kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]},\"basis\":{\"type\":\"string\",\"enum\":[\"stated\",\"implied\"]},\"subject\":{\"type\":\"string\",\"maxLength\":256},\"predicate\":{\"type\":\"string\",\"maxLength\":256},\"object\":{\"type\":[\"string\",\"null\"],\"maxLength\":256}},\"required\":[\"question\",\"statement\",\"evidence\",\"kind\",\"basis\",\"subject\",\"predicate\",\"object\"]}}},\"required\":[\"facts\"]}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "28672",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"28672\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "a9f925707d41c05491828345e688bc961395ae5434795076eb22582cfca7c63c",
+          "prompt_version": "extract-code-facts/3+code-notes/csharp/1"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-extraction/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-1-nemotron-3-nano-4b-extract-code-adapted/judged-by-gemma-facts#facts_faithful",
+      "evaluation_name": "continuum.fact-extraction.code",
+      "source_data": {
+        "dataset_name": "continuum-fact-extraction",
+        "additional_details": {
+          "documents": "[\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorContext.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorResult.cs\"]",
+          "sections": "15",
+          "sections_sha256": "43bd3031f8368b463754b60b637d85a61bd0c9ef4deb959353585b2d2690958a"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Facts that say no more than their evidence. The judge's reading.",
+        "metric_id": "continuum.facts_faithful",
+        "metric_name": "Faithful to its quote",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1,
+        "llm_scoring": {
+          "judges": [
+            {
+              "model_info": {
+                "name": "Gemma 4 26B-A4B",
+                "id": "google/gemma-4-26B-A4B-it",
+                "developer": "Google",
+                "inference_engine": {
+                  "name": "llama.cpp",
+                  "version": "2.91.0"
+                },
+                "additional_details": {
+                  "deployment_type": "self_deployed",
+                  "model_availability": "open_weights",
+                  "quantization": "UD-Q4_K_S",
+                  "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+                  "weights_sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b",
+                  "weights_files": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+                  "served_as": "gemma-4-26b-a4b-it",
+                  "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+                  "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_read_from": "the answer to a one-token request made before the run"
+                }
+              },
+              "temperature": 1,
+              "additional_details": {
+                "rubric": "judge-code-claims/4",
+                "top_p": "0.95",
+                "top_k": "64",
+                "max_tokens": "17408",
+                "seed": "42",
+                "context_length": "40960",
+                "slots": "1",
+                "min_p": "0",
+                "repeat_penalty": "1",
+                "reasoning_effort": "high",
+                "load": "{\"llm.load.contextLength\":\"40960\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+                "thinking_budget_tokens": "8192"
+              }
+            }
+          ],
+          "input_prompt": "[system message]\nYou are grading facts that another model extracted from one symbol of a codebase.\r\n\r\nThe symbol is a type or a member, as a fenced code block, with its path: the file, then the type and member it\r\nsits in. When it is a member, its type comes first, for context only: read the type's fields, constants and\r\noptions to understand the member, as the extractor did. Each fact has an ordinal, a kind, the statement, and the\r\nevidence the extractor quoted from the symbol's own block.\r\n\r\nThe evidence has ALREADY been verified to appear there. Do not re-check that. Judge only what reading can settle.\r\n\r\nRead the code as the compiler and the runtime do, never by its names alone:\r\n- A value means what it is set to: `ReadOnly = false` means it can be written. A default parameter value applies\r\n  only when the caller leaves the argument out, and `?? x` only when the left side is null.\r\n- A try covers only the statements inside it. A catch handles only its exception type, and only when its `when`\r\n  filter holds; anything else propagates to the caller.\r\n- An option governs only the calls that read it.\r\n- A statement under an if, a loop or a catch holds only when that condition does.\r\n\r\nFor each fact, decide:\r\n\r\n- why: one sentence, written first. Say what the quoted code shows and what the fact asserts, naming the specific\r\n  problem or that it is sound.\r\n- supported: does the quoted code show it? A quoted line that is present but shows something else is NOT\r\n  support. A member's fact may rest on a line of its type, such as a constant or an option, that its own quoted\r\n  line uses.\r\n- faithful: does it assert only what the code does, on every path the code shows? False if it reverses a value,\r\n  extends an option or a catch to cases it doesn't cover, or adds a reason, a number or a guarantee the code\r\n  doesn't show. A doc comment's own words are what the code states.\r\n- atomic: does it answer one question? A behaviour and its condition are one answer. Two declarations, two\r\n  registrations or two calls that answer different questions should have been two facts.\r\n- standalone: can someone who has never seen this code read it alone? It names a member with its type, as the\r\n  code names them (\"RetryPolicy.ExecuteAsync\", never \"ExecuteAsync\" alone, \"it\" or \"this method\"), and keeps the\r\n  condition it holds under.\r\n- expected_kind: the kind this fact should have, by the kinds below. Decide this before looking at the kind it was\r\n  given.\r\n\r\nThen, for the symbol as a whole:\r\n\r\n- missed: what a careful reader of the symbol's own block would extract that is absent from the list: a check\r\n  and what it does, a throw, a catch, a limit, a return in a case no fact covers. An empty list is the correct\r\n  and expected answer for a symbol that was fully covered. Do NOT invent gaps, list what only the type shows, or\r\n  list something merely phrased differently from an existing fact.\r\n\r\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\r\n\r\nReply with only the JSON object.\n\n[user message]\nIts type, for context only:\r\n\r\n{its type}\r\n\r\nSymbol: {section path}\r\n\r\n{section}\r\n\r\nFacts:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every fact, then list what was missed. There are 1 facts, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        }
+      },
+      "score_details": {
+        "score": 0.6667,
+        "details": {
+          "passed": "14",
+          "of": "21"
+        },
+        "uncertainty": {
+          "num_samples": 21,
+          "confidence_interval": {
+            "lower": 0.4537,
+            "upper": 0.8281,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "[system message]\nYou turn one symbol of a codebase into facts a memory can hold. The symbol arrives as a fenced code block in\nC#, with its path: the file, then the type and member it sits in. Months later, someone who has never seen this\ncode will ask the memory a question about it, and one of your facts, read alone, has to answer it.\n\nRead the symbol in this order, and write a fact for each item that applies, and none for an item that doesn't:\n1. Its doc comment: the purpose or behaviour it states.\n2. Its signature: what it takes and returns, when that says more than the names (units, a null return, a cancellation\n   token it honours). Never restate the signature itself as a fact.\n3. Each check or throw: the condition, and what happens when it holds.\n4. Each catch: the failure it handles, what it does instead, and what it lets through.\n5. Each constant, limit or timeout: its exact value, and what it bounds.\n6. Each call to something outside the symbol (a store, a cache, a client, SQL): what the symbol uses it for.\n7. What it returns, in each case.\n\nOnly what the symbol's block shows, read with its type when the type is given before it. A member's block doesn't show\nits type's fields or SQL: when the type is given, read them there to understand the member, and write facts about the\nmember alone. A fact that rests on a line of the type, such as a constant or SQL the member uses, quotes the member's\nown line that uses it, never the type's line: the type's own facts come from its own block. Never guess what neither\nshows, and never say the member lacks something because neither shows it. A block that only imports other code and\ndeclares nothing has no facts: reply {\"facts\": []}. Never state what the language itself guarantees, true of every\nprogram written in it: only what this code adds.\n\nFor each fact:\n- \"question\": the question it answers, naming the symbol in full (\"When does RetryPolicy.ExecuteAsync stop retrying?\").\n- \"statement\": the complete answer, in one sentence under 256 characters that a stranger could read alone. Name\n  the symbol as the code names it, qualified by its type when it's a member (\"RetryPolicy.ExecuteAsync\"), never \"it\" or\n  \"this method\". Keep the code's own names, values and types. Put a string the code holds in single quotes ('An order\n  needs at least one line.'), never double quotes.\n- \"evidence\": the exact line or lines of the symbol's own block that show it, copied character for character, never a line\n  of its type. At least 16 characters.\n- \"kind\": one of the five kinds below.\n- \"basis\": \"stated\" when a doc comment or the code says it directly; \"implied\" when the code entails it without saying\n  it, as a catch filter that lets other exceptions through implies they are never retried.\n- \"subject\", \"predicate\", \"object\": the fact as a triple. The subject is the symbol.\n\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\n\nAdd nothing the code doesn't show. Never describe syntax for its own sake (\"is a public method\", \"uses a for loop\"): say\nwhat it means. Two facts that say the same thing are one.\n\nReading C#:\n- What C# itself guarantees is never a fact about this code: what any type does by the language's rules (\"a struct is\n  a value type\", \"a record has equality\", \"an async method returns a Task\").\n- Constructs that change meaning: a partial member is implemented in another file, so its block shows no body; an\n  extension method's first parameter, marked this, is the value it's called on; a method with yield return runs only\n  as its caller enumerates it; a using declaration disposes its value when the scope ends.\n- The checklist in C#: a doc comment is the /// lines (summary, remarks, param, returns, exception); a throw is throw\n  or a guard such as ArgumentNullException.ThrowIfNull; a catch is catch, and its when filter lets every other\n  exception through; a constant is a const, a static readonly field or a literal TimeSpan; a file's usings and\n  namespace declare nothing.\n- A fact that rests on a constant of the type quotes the member's line that uses it (\"return Math.Min(delay,\n  MaxDelay);\").\n\nExample. Symbol: src/Limits/TokenBucket.cs > public sealed class TokenBucket(int capacity) > public bool TryTake()\n\n```csharp\n/// <summary>Takes a token when one is left.</summary>\npublic bool TryTake()\n{\n    lock (_tokensGate)\n    {\n        if (_tokens == 0) { return false; }\n        _tokens--;\n        return true;\n    }\n}\n```\n\n{\"facts\": [\n {\"question\": \"What does TokenBucket.TryTake do?\", \"statement\": \"TokenBucket.TryTake takes a token from the bucket when one is left.\", \"evidence\": \"/// <summary>Takes a token when one is left.</summary>\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes\", \"object\": \"a token when one is left\"},\n {\"question\": \"What does TokenBucket.TryTake return when the bucket is empty?\", \"statement\": \"TokenBucket.TryTake returns false, and takes nothing, when no token is left.\", \"evidence\": \"if (_tokens == 0) { return false; }\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"returns false when\", \"object\": \"no token is left\"},\n {\"question\": \"Is TokenBucket.TryTake safe to call from several threads at once?\", \"statement\": \"TokenBucket.TryTake takes its token under a lock, so concurrent callers never take the same token.\", \"evidence\": \"lock (_tokensGate)\", \"kind\": \"Rule\", \"basis\": \"implied\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes its token under\", \"object\": \"a lock\"}\n]}\n\nReply with only the JSON object.\n\n[user message]\n{input.raw, the section as each row gives it}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"facts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"question\":{\"type\":\"string\",\"maxLength\":256},\"statement\":{\"type\":\"string\",\"maxLength\":512},\"evidence\":{\"type\":\"string\",\"description\":\"The exact code lines that show it, copied.\",\"maxLength\":1024},\"kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]},\"basis\":{\"type\":\"string\",\"enum\":[\"stated\",\"implied\"]},\"subject\":{\"type\":\"string\",\"maxLength\":256},\"predicate\":{\"type\":\"string\",\"maxLength\":256},\"object\":{\"type\":[\"string\",\"null\"],\"maxLength\":256}},\"required\":[\"question\",\"statement\",\"evidence\",\"kind\",\"basis\",\"subject\",\"predicate\",\"object\"]}}},\"required\":[\"facts\"]}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "28672",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"28672\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "a9f925707d41c05491828345e688bc961395ae5434795076eb22582cfca7c63c",
+          "prompt_version": "extract-code-facts/3+code-notes/csharp/1"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-extraction/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-1-nemotron-3-nano-4b-extract-code-adapted/judged-by-gemma-facts#facts_one_answer",
+      "evaluation_name": "continuum.fact-extraction.code",
+      "source_data": {
+        "dataset_name": "continuum-fact-extraction",
+        "additional_details": {
+          "documents": "[\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorContext.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorResult.cs\"]",
+          "sections": "15",
+          "sections_sha256": "43bd3031f8368b463754b60b637d85a61bd0c9ef4deb959353585b2d2690958a"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Facts that answer one question. The judge's reading.",
+        "metric_id": "continuum.facts_one_answer",
+        "metric_name": "One answer",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1,
+        "llm_scoring": {
+          "judges": [
+            {
+              "model_info": {
+                "name": "Gemma 4 26B-A4B",
+                "id": "google/gemma-4-26B-A4B-it",
+                "developer": "Google",
+                "inference_engine": {
+                  "name": "llama.cpp",
+                  "version": "2.91.0"
+                },
+                "additional_details": {
+                  "deployment_type": "self_deployed",
+                  "model_availability": "open_weights",
+                  "quantization": "UD-Q4_K_S",
+                  "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+                  "weights_sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b",
+                  "weights_files": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+                  "served_as": "gemma-4-26b-a4b-it",
+                  "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+                  "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_read_from": "the answer to a one-token request made before the run"
+                }
+              },
+              "temperature": 1,
+              "additional_details": {
+                "rubric": "judge-code-claims/4",
+                "top_p": "0.95",
+                "top_k": "64",
+                "max_tokens": "17408",
+                "seed": "42",
+                "context_length": "40960",
+                "slots": "1",
+                "min_p": "0",
+                "repeat_penalty": "1",
+                "reasoning_effort": "high",
+                "load": "{\"llm.load.contextLength\":\"40960\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+                "thinking_budget_tokens": "8192"
+              }
+            }
+          ],
+          "input_prompt": "[system message]\nYou are grading facts that another model extracted from one symbol of a codebase.\r\n\r\nThe symbol is a type or a member, as a fenced code block, with its path: the file, then the type and member it\r\nsits in. When it is a member, its type comes first, for context only: read the type's fields, constants and\r\noptions to understand the member, as the extractor did. Each fact has an ordinal, a kind, the statement, and the\r\nevidence the extractor quoted from the symbol's own block.\r\n\r\nThe evidence has ALREADY been verified to appear there. Do not re-check that. Judge only what reading can settle.\r\n\r\nRead the code as the compiler and the runtime do, never by its names alone:\r\n- A value means what it is set to: `ReadOnly = false` means it can be written. A default parameter value applies\r\n  only when the caller leaves the argument out, and `?? x` only when the left side is null.\r\n- A try covers only the statements inside it. A catch handles only its exception type, and only when its `when`\r\n  filter holds; anything else propagates to the caller.\r\n- An option governs only the calls that read it.\r\n- A statement under an if, a loop or a catch holds only when that condition does.\r\n\r\nFor each fact, decide:\r\n\r\n- why: one sentence, written first. Say what the quoted code shows and what the fact asserts, naming the specific\r\n  problem or that it is sound.\r\n- supported: does the quoted code show it? A quoted line that is present but shows something else is NOT\r\n  support. A member's fact may rest on a line of its type, such as a constant or an option, that its own quoted\r\n  line uses.\r\n- faithful: does it assert only what the code does, on every path the code shows? False if it reverses a value,\r\n  extends an option or a catch to cases it doesn't cover, or adds a reason, a number or a guarantee the code\r\n  doesn't show. A doc comment's own words are what the code states.\r\n- atomic: does it answer one question? A behaviour and its condition are one answer. Two declarations, two\r\n  registrations or two calls that answer different questions should have been two facts.\r\n- standalone: can someone who has never seen this code read it alone? It names a member with its type, as the\r\n  code names them (\"RetryPolicy.ExecuteAsync\", never \"ExecuteAsync\" alone, \"it\" or \"this method\"), and keeps the\r\n  condition it holds under.\r\n- expected_kind: the kind this fact should have, by the kinds below. Decide this before looking at the kind it was\r\n  given.\r\n\r\nThen, for the symbol as a whole:\r\n\r\n- missed: what a careful reader of the symbol's own block would extract that is absent from the list: a check\r\n  and what it does, a throw, a catch, a limit, a return in a case no fact covers. An empty list is the correct\r\n  and expected answer for a symbol that was fully covered. Do NOT invent gaps, list what only the type shows, or\r\n  list something merely phrased differently from an existing fact.\r\n\r\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\r\n\r\nReply with only the JSON object.\n\n[user message]\nIts type, for context only:\r\n\r\n{its type}\r\n\r\nSymbol: {section path}\r\n\r\n{section}\r\n\r\nFacts:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every fact, then list what was missed. There are 1 facts, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        }
+      },
+      "score_details": {
+        "score": 0.9524,
+        "details": {
+          "passed": "20",
+          "of": "21"
+        },
+        "uncertainty": {
+          "num_samples": 21,
+          "confidence_interval": {
+            "lower": 0.7733,
+            "upper": 0.9915,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "[system message]\nYou turn one symbol of a codebase into facts a memory can hold. The symbol arrives as a fenced code block in\nC#, with its path: the file, then the type and member it sits in. Months later, someone who has never seen this\ncode will ask the memory a question about it, and one of your facts, read alone, has to answer it.\n\nRead the symbol in this order, and write a fact for each item that applies, and none for an item that doesn't:\n1. Its doc comment: the purpose or behaviour it states.\n2. Its signature: what it takes and returns, when that says more than the names (units, a null return, a cancellation\n   token it honours). Never restate the signature itself as a fact.\n3. Each check or throw: the condition, and what happens when it holds.\n4. Each catch: the failure it handles, what it does instead, and what it lets through.\n5. Each constant, limit or timeout: its exact value, and what it bounds.\n6. Each call to something outside the symbol (a store, a cache, a client, SQL): what the symbol uses it for.\n7. What it returns, in each case.\n\nOnly what the symbol's block shows, read with its type when the type is given before it. A member's block doesn't show\nits type's fields or SQL: when the type is given, read them there to understand the member, and write facts about the\nmember alone. A fact that rests on a line of the type, such as a constant or SQL the member uses, quotes the member's\nown line that uses it, never the type's line: the type's own facts come from its own block. Never guess what neither\nshows, and never say the member lacks something because neither shows it. A block that only imports other code and\ndeclares nothing has no facts: reply {\"facts\": []}. Never state what the language itself guarantees, true of every\nprogram written in it: only what this code adds.\n\nFor each fact:\n- \"question\": the question it answers, naming the symbol in full (\"When does RetryPolicy.ExecuteAsync stop retrying?\").\n- \"statement\": the complete answer, in one sentence under 256 characters that a stranger could read alone. Name\n  the symbol as the code names it, qualified by its type when it's a member (\"RetryPolicy.ExecuteAsync\"), never \"it\" or\n  \"this method\". Keep the code's own names, values and types. Put a string the code holds in single quotes ('An order\n  needs at least one line.'), never double quotes.\n- \"evidence\": the exact line or lines of the symbol's own block that show it, copied character for character, never a line\n  of its type. At least 16 characters.\n- \"kind\": one of the five kinds below.\n- \"basis\": \"stated\" when a doc comment or the code says it directly; \"implied\" when the code entails it without saying\n  it, as a catch filter that lets other exceptions through implies they are never retried.\n- \"subject\", \"predicate\", \"object\": the fact as a triple. The subject is the symbol.\n\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\n\nAdd nothing the code doesn't show. Never describe syntax for its own sake (\"is a public method\", \"uses a for loop\"): say\nwhat it means. Two facts that say the same thing are one.\n\nReading C#:\n- What C# itself guarantees is never a fact about this code: what any type does by the language's rules (\"a struct is\n  a value type\", \"a record has equality\", \"an async method returns a Task\").\n- Constructs that change meaning: a partial member is implemented in another file, so its block shows no body; an\n  extension method's first parameter, marked this, is the value it's called on; a method with yield return runs only\n  as its caller enumerates it; a using declaration disposes its value when the scope ends.\n- The checklist in C#: a doc comment is the /// lines (summary, remarks, param, returns, exception); a throw is throw\n  or a guard such as ArgumentNullException.ThrowIfNull; a catch is catch, and its when filter lets every other\n  exception through; a constant is a const, a static readonly field or a literal TimeSpan; a file's usings and\n  namespace declare nothing.\n- A fact that rests on a constant of the type quotes the member's line that uses it (\"return Math.Min(delay,\n  MaxDelay);\").\n\nExample. Symbol: src/Limits/TokenBucket.cs > public sealed class TokenBucket(int capacity) > public bool TryTake()\n\n```csharp\n/// <summary>Takes a token when one is left.</summary>\npublic bool TryTake()\n{\n    lock (_tokensGate)\n    {\n        if (_tokens == 0) { return false; }\n        _tokens--;\n        return true;\n    }\n}\n```\n\n{\"facts\": [\n {\"question\": \"What does TokenBucket.TryTake do?\", \"statement\": \"TokenBucket.TryTake takes a token from the bucket when one is left.\", \"evidence\": \"/// <summary>Takes a token when one is left.</summary>\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes\", \"object\": \"a token when one is left\"},\n {\"question\": \"What does TokenBucket.TryTake return when the bucket is empty?\", \"statement\": \"TokenBucket.TryTake returns false, and takes nothing, when no token is left.\", \"evidence\": \"if (_tokens == 0) { return false; }\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"returns false when\", \"object\": \"no token is left\"},\n {\"question\": \"Is TokenBucket.TryTake safe to call from several threads at once?\", \"statement\": \"TokenBucket.TryTake takes its token under a lock, so concurrent callers never take the same token.\", \"evidence\": \"lock (_tokensGate)\", \"kind\": \"Rule\", \"basis\": \"implied\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes its token under\", \"object\": \"a lock\"}\n]}\n\nReply with only the JSON object.\n\n[user message]\n{input.raw, the section as each row gives it}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"facts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"question\":{\"type\":\"string\",\"maxLength\":256},\"statement\":{\"type\":\"string\",\"maxLength\":512},\"evidence\":{\"type\":\"string\",\"description\":\"The exact code lines that show it, copied.\",\"maxLength\":1024},\"kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]},\"basis\":{\"type\":\"string\",\"enum\":[\"stated\",\"implied\"]},\"subject\":{\"type\":\"string\",\"maxLength\":256},\"predicate\":{\"type\":\"string\",\"maxLength\":256},\"object\":{\"type\":[\"string\",\"null\"],\"maxLength\":256}},\"required\":[\"question\",\"statement\",\"evidence\",\"kind\",\"basis\",\"subject\",\"predicate\",\"object\"]}}},\"required\":[\"facts\"]}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "28672",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"28672\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "a9f925707d41c05491828345e688bc961395ae5434795076eb22582cfca7c63c",
+          "prompt_version": "extract-code-facts/3+code-notes/csharp/1"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-extraction/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-1-nemotron-3-nano-4b-extract-code-adapted/judged-by-gemma-facts#facts_read_alone",
+      "evaluation_name": "continuum.fact-extraction.code",
+      "source_data": {
+        "dataset_name": "continuum-fact-extraction",
+        "additional_details": {
+          "documents": "[\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorContext.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorResult.cs\"]",
+          "sections": "15",
+          "sections_sha256": "43bd3031f8368b463754b60b637d85a61bd0c9ef4deb959353585b2d2690958a"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Facts that can be read without their section. The judge's reading.",
+        "metric_id": "continuum.facts_read_alone",
+        "metric_name": "Reads alone",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1,
+        "llm_scoring": {
+          "judges": [
+            {
+              "model_info": {
+                "name": "Gemma 4 26B-A4B",
+                "id": "google/gemma-4-26B-A4B-it",
+                "developer": "Google",
+                "inference_engine": {
+                  "name": "llama.cpp",
+                  "version": "2.91.0"
+                },
+                "additional_details": {
+                  "deployment_type": "self_deployed",
+                  "model_availability": "open_weights",
+                  "quantization": "UD-Q4_K_S",
+                  "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+                  "weights_sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b",
+                  "weights_files": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+                  "served_as": "gemma-4-26b-a4b-it",
+                  "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+                  "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_read_from": "the answer to a one-token request made before the run"
+                }
+              },
+              "temperature": 1,
+              "additional_details": {
+                "rubric": "judge-code-claims/4",
+                "top_p": "0.95",
+                "top_k": "64",
+                "max_tokens": "17408",
+                "seed": "42",
+                "context_length": "40960",
+                "slots": "1",
+                "min_p": "0",
+                "repeat_penalty": "1",
+                "reasoning_effort": "high",
+                "load": "{\"llm.load.contextLength\":\"40960\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+                "thinking_budget_tokens": "8192"
+              }
+            }
+          ],
+          "input_prompt": "[system message]\nYou are grading facts that another model extracted from one symbol of a codebase.\r\n\r\nThe symbol is a type or a member, as a fenced code block, with its path: the file, then the type and member it\r\nsits in. When it is a member, its type comes first, for context only: read the type's fields, constants and\r\noptions to understand the member, as the extractor did. Each fact has an ordinal, a kind, the statement, and the\r\nevidence the extractor quoted from the symbol's own block.\r\n\r\nThe evidence has ALREADY been verified to appear there. Do not re-check that. Judge only what reading can settle.\r\n\r\nRead the code as the compiler and the runtime do, never by its names alone:\r\n- A value means what it is set to: `ReadOnly = false` means it can be written. A default parameter value applies\r\n  only when the caller leaves the argument out, and `?? x` only when the left side is null.\r\n- A try covers only the statements inside it. A catch handles only its exception type, and only when its `when`\r\n  filter holds; anything else propagates to the caller.\r\n- An option governs only the calls that read it.\r\n- A statement under an if, a loop or a catch holds only when that condition does.\r\n\r\nFor each fact, decide:\r\n\r\n- why: one sentence, written first. Say what the quoted code shows and what the fact asserts, naming the specific\r\n  problem or that it is sound.\r\n- supported: does the quoted code show it? A quoted line that is present but shows something else is NOT\r\n  support. A member's fact may rest on a line of its type, such as a constant or an option, that its own quoted\r\n  line uses.\r\n- faithful: does it assert only what the code does, on every path the code shows? False if it reverses a value,\r\n  extends an option or a catch to cases it doesn't cover, or adds a reason, a number or a guarantee the code\r\n  doesn't show. A doc comment's own words are what the code states.\r\n- atomic: does it answer one question? A behaviour and its condition are one answer. Two declarations, two\r\n  registrations or two calls that answer different questions should have been two facts.\r\n- standalone: can someone who has never seen this code read it alone? It names a member with its type, as the\r\n  code names them (\"RetryPolicy.ExecuteAsync\", never \"ExecuteAsync\" alone, \"it\" or \"this method\"), and keeps the\r\n  condition it holds under.\r\n- expected_kind: the kind this fact should have, by the kinds below. Decide this before looking at the kind it was\r\n  given.\r\n\r\nThen, for the symbol as a whole:\r\n\r\n- missed: what a careful reader of the symbol's own block would extract that is absent from the list: a check\r\n  and what it does, a throw, a catch, a limit, a return in a case no fact covers. An empty list is the correct\r\n  and expected answer for a symbol that was fully covered. Do NOT invent gaps, list what only the type shows, or\r\n  list something merely phrased differently from an existing fact.\r\n\r\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\r\n\r\nReply with only the JSON object.\n\n[user message]\nIts type, for context only:\r\n\r\n{its type}\r\n\r\nSymbol: {section path}\r\n\r\n{section}\r\n\r\nFacts:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every fact, then list what was missed. There are 1 facts, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        }
+      },
+      "score_details": {
+        "score": 0.8095,
+        "details": {
+          "passed": "17",
+          "of": "21"
+        },
+        "uncertainty": {
+          "num_samples": 21,
+          "confidence_interval": {
+            "lower": 0.6,
+            "upper": 0.9233,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "[system message]\nYou turn one symbol of a codebase into facts a memory can hold. The symbol arrives as a fenced code block in\nC#, with its path: the file, then the type and member it sits in. Months later, someone who has never seen this\ncode will ask the memory a question about it, and one of your facts, read alone, has to answer it.\n\nRead the symbol in this order, and write a fact for each item that applies, and none for an item that doesn't:\n1. Its doc comment: the purpose or behaviour it states.\n2. Its signature: what it takes and returns, when that says more than the names (units, a null return, a cancellation\n   token it honours). Never restate the signature itself as a fact.\n3. Each check or throw: the condition, and what happens when it holds.\n4. Each catch: the failure it handles, what it does instead, and what it lets through.\n5. Each constant, limit or timeout: its exact value, and what it bounds.\n6. Each call to something outside the symbol (a store, a cache, a client, SQL): what the symbol uses it for.\n7. What it returns, in each case.\n\nOnly what the symbol's block shows, read with its type when the type is given before it. A member's block doesn't show\nits type's fields or SQL: when the type is given, read them there to understand the member, and write facts about the\nmember alone. A fact that rests on a line of the type, such as a constant or SQL the member uses, quotes the member's\nown line that uses it, never the type's line: the type's own facts come from its own block. Never guess what neither\nshows, and never say the member lacks something because neither shows it. A block that only imports other code and\ndeclares nothing has no facts: reply {\"facts\": []}. Never state what the language itself guarantees, true of every\nprogram written in it: only what this code adds.\n\nFor each fact:\n- \"question\": the question it answers, naming the symbol in full (\"When does RetryPolicy.ExecuteAsync stop retrying?\").\n- \"statement\": the complete answer, in one sentence under 256 characters that a stranger could read alone. Name\n  the symbol as the code names it, qualified by its type when it's a member (\"RetryPolicy.ExecuteAsync\"), never \"it\" or\n  \"this method\". Keep the code's own names, values and types. Put a string the code holds in single quotes ('An order\n  needs at least one line.'), never double quotes.\n- \"evidence\": the exact line or lines of the symbol's own block that show it, copied character for character, never a line\n  of its type. At least 16 characters.\n- \"kind\": one of the five kinds below.\n- \"basis\": \"stated\" when a doc comment or the code says it directly; \"implied\" when the code entails it without saying\n  it, as a catch filter that lets other exceptions through implies they are never retried.\n- \"subject\", \"predicate\", \"object\": the fact as a triple. The subject is the symbol.\n\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\n\nAdd nothing the code doesn't show. Never describe syntax for its own sake (\"is a public method\", \"uses a for loop\"): say\nwhat it means. Two facts that say the same thing are one.\n\nReading C#:\n- What C# itself guarantees is never a fact about this code: what any type does by the language's rules (\"a struct is\n  a value type\", \"a record has equality\", \"an async method returns a Task\").\n- Constructs that change meaning: a partial member is implemented in another file, so its block shows no body; an\n  extension method's first parameter, marked this, is the value it's called on; a method with yield return runs only\n  as its caller enumerates it; a using declaration disposes its value when the scope ends.\n- The checklist in C#: a doc comment is the /// lines (summary, remarks, param, returns, exception); a throw is throw\n  or a guard such as ArgumentNullException.ThrowIfNull; a catch is catch, and its when filter lets every other\n  exception through; a constant is a const, a static readonly field or a literal TimeSpan; a file's usings and\n  namespace declare nothing.\n- A fact that rests on a constant of the type quotes the member's line that uses it (\"return Math.Min(delay,\n  MaxDelay);\").\n\nExample. Symbol: src/Limits/TokenBucket.cs > public sealed class TokenBucket(int capacity) > public bool TryTake()\n\n```csharp\n/// <summary>Takes a token when one is left.</summary>\npublic bool TryTake()\n{\n    lock (_tokensGate)\n    {\n        if (_tokens == 0) { return false; }\n        _tokens--;\n        return true;\n    }\n}\n```\n\n{\"facts\": [\n {\"question\": \"What does TokenBucket.TryTake do?\", \"statement\": \"TokenBucket.TryTake takes a token from the bucket when one is left.\", \"evidence\": \"/// <summary>Takes a token when one is left.</summary>\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes\", \"object\": \"a token when one is left\"},\n {\"question\": \"What does TokenBucket.TryTake return when the bucket is empty?\", \"statement\": \"TokenBucket.TryTake returns false, and takes nothing, when no token is left.\", \"evidence\": \"if (_tokens == 0) { return false; }\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"returns false when\", \"object\": \"no token is left\"},\n {\"question\": \"Is TokenBucket.TryTake safe to call from several threads at once?\", \"statement\": \"TokenBucket.TryTake takes its token under a lock, so concurrent callers never take the same token.\", \"evidence\": \"lock (_tokensGate)\", \"kind\": \"Rule\", \"basis\": \"implied\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes its token under\", \"object\": \"a lock\"}\n]}\n\nReply with only the JSON object.\n\n[user message]\n{input.raw, the section as each row gives it}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"facts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"question\":{\"type\":\"string\",\"maxLength\":256},\"statement\":{\"type\":\"string\",\"maxLength\":512},\"evidence\":{\"type\":\"string\",\"description\":\"The exact code lines that show it, copied.\",\"maxLength\":1024},\"kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]},\"basis\":{\"type\":\"string\",\"enum\":[\"stated\",\"implied\"]},\"subject\":{\"type\":\"string\",\"maxLength\":256},\"predicate\":{\"type\":\"string\",\"maxLength\":256},\"object\":{\"type\":[\"string\",\"null\"],\"maxLength\":256}},\"required\":[\"question\",\"statement\",\"evidence\",\"kind\",\"basis\",\"subject\",\"predicate\",\"object\"]}}},\"required\":[\"facts\"]}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "28672",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"28672\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "a9f925707d41c05491828345e688bc961395ae5434795076eb22582cfca7c63c",
+          "prompt_version": "extract-code-facts/3+code-notes/csharp/1"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-extraction/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-1-nemotron-3-nano-4b-extract-code-adapted/judged-by-gemma-facts#facts_right_kind",
+      "evaluation_name": "continuum.fact-extraction.code",
+      "source_data": {
+        "dataset_name": "continuum-fact-extraction",
+        "additional_details": {
+          "documents": "[\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorContext.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorResult.cs\"]",
+          "sections": "15",
+          "sections_sha256": "43bd3031f8368b463754b60b637d85a61bd0c9ef4deb959353585b2d2690958a"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Facts given the kind the judge expected. The judge's reading.",
+        "metric_id": "continuum.facts_right_kind",
+        "metric_name": "Right kind",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1,
+        "llm_scoring": {
+          "judges": [
+            {
+              "model_info": {
+                "name": "Gemma 4 26B-A4B",
+                "id": "google/gemma-4-26B-A4B-it",
+                "developer": "Google",
+                "inference_engine": {
+                  "name": "llama.cpp",
+                  "version": "2.91.0"
+                },
+                "additional_details": {
+                  "deployment_type": "self_deployed",
+                  "model_availability": "open_weights",
+                  "quantization": "UD-Q4_K_S",
+                  "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+                  "weights_sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b",
+                  "weights_files": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+                  "served_as": "gemma-4-26b-a4b-it",
+                  "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+                  "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+                  "engine_read_from": "the answer to a one-token request made before the run"
+                }
+              },
+              "temperature": 1,
+              "additional_details": {
+                "rubric": "judge-code-claims/4",
+                "top_p": "0.95",
+                "top_k": "64",
+                "max_tokens": "17408",
+                "seed": "42",
+                "context_length": "40960",
+                "slots": "1",
+                "min_p": "0",
+                "repeat_penalty": "1",
+                "reasoning_effort": "high",
+                "load": "{\"llm.load.contextLength\":\"40960\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+                "thinking_budget_tokens": "8192"
+              }
+            }
+          ],
+          "input_prompt": "[system message]\nYou are grading facts that another model extracted from one symbol of a codebase.\r\n\r\nThe symbol is a type or a member, as a fenced code block, with its path: the file, then the type and member it\r\nsits in. When it is a member, its type comes first, for context only: read the type's fields, constants and\r\noptions to understand the member, as the extractor did. Each fact has an ordinal, a kind, the statement, and the\r\nevidence the extractor quoted from the symbol's own block.\r\n\r\nThe evidence has ALREADY been verified to appear there. Do not re-check that. Judge only what reading can settle.\r\n\r\nRead the code as the compiler and the runtime do, never by its names alone:\r\n- A value means what it is set to: `ReadOnly = false` means it can be written. A default parameter value applies\r\n  only when the caller leaves the argument out, and `?? x` only when the left side is null.\r\n- A try covers only the statements inside it. A catch handles only its exception type, and only when its `when`\r\n  filter holds; anything else propagates to the caller.\r\n- An option governs only the calls that read it.\r\n- A statement under an if, a loop or a catch holds only when that condition does.\r\n\r\nFor each fact, decide:\r\n\r\n- why: one sentence, written first. Say what the quoted code shows and what the fact asserts, naming the specific\r\n  problem or that it is sound.\r\n- supported: does the quoted code show it? A quoted line that is present but shows something else is NOT\r\n  support. A member's fact may rest on a line of its type, such as a constant or an option, that its own quoted\r\n  line uses.\r\n- faithful: does it assert only what the code does, on every path the code shows? False if it reverses a value,\r\n  extends an option or a catch to cases it doesn't cover, or adds a reason, a number or a guarantee the code\r\n  doesn't show. A doc comment's own words are what the code states.\r\n- atomic: does it answer one question? A behaviour and its condition are one answer. Two declarations, two\r\n  registrations or two calls that answer different questions should have been two facts.\r\n- standalone: can someone who has never seen this code read it alone? It names a member with its type, as the\r\n  code names them (\"RetryPolicy.ExecuteAsync\", never \"ExecuteAsync\" alone, \"it\" or \"this method\"), and keeps the\r\n  condition it holds under.\r\n- expected_kind: the kind this fact should have, by the kinds below. Decide this before looking at the kind it was\r\n  given.\r\n\r\nThen, for the symbol as a whole:\r\n\r\n- missed: what a careful reader of the symbol's own block would extract that is absent from the list: a check\r\n  and what it does, a throw, a catch, a limit, a return in a case no fact covers. An empty list is the correct\r\n  and expected answer for a symbol that was fully covered. Do NOT invent gaps, list what only the type shows, or\r\n  list something merely phrased differently from an existing fact.\r\n\r\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\r\n\r\nReply with only the JSON object.\n\n[user message]\nIts type, for context only:\r\n\r\n{its type}\r\n\r\nSymbol: {section path}\r\n\r\n{section}\r\n\r\nFacts:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every fact, then list what was missed. There are 1 facts, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        }
+      },
+      "score_details": {
+        "score": 0.7143,
+        "details": {
+          "passed": "15",
+          "of": "21"
+        },
+        "uncertainty": {
+          "num_samples": 21,
+          "confidence_interval": {
+            "lower": 0.5004,
+            "upper": 0.8619,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "[system message]\nYou turn one symbol of a codebase into facts a memory can hold. The symbol arrives as a fenced code block in\nC#, with its path: the file, then the type and member it sits in. Months later, someone who has never seen this\ncode will ask the memory a question about it, and one of your facts, read alone, has to answer it.\n\nRead the symbol in this order, and write a fact for each item that applies, and none for an item that doesn't:\n1. Its doc comment: the purpose or behaviour it states.\n2. Its signature: what it takes and returns, when that says more than the names (units, a null return, a cancellation\n   token it honours). Never restate the signature itself as a fact.\n3. Each check or throw: the condition, and what happens when it holds.\n4. Each catch: the failure it handles, what it does instead, and what it lets through.\n5. Each constant, limit or timeout: its exact value, and what it bounds.\n6. Each call to something outside the symbol (a store, a cache, a client, SQL): what the symbol uses it for.\n7. What it returns, in each case.\n\nOnly what the symbol's block shows, read with its type when the type is given before it. A member's block doesn't show\nits type's fields or SQL: when the type is given, read them there to understand the member, and write facts about the\nmember alone. A fact that rests on a line of the type, such as a constant or SQL the member uses, quotes the member's\nown line that uses it, never the type's line: the type's own facts come from its own block. Never guess what neither\nshows, and never say the member lacks something because neither shows it. A block that only imports other code and\ndeclares nothing has no facts: reply {\"facts\": []}. Never state what the language itself guarantees, true of every\nprogram written in it: only what this code adds.\n\nFor each fact:\n- \"question\": the question it answers, naming the symbol in full (\"When does RetryPolicy.ExecuteAsync stop retrying?\").\n- \"statement\": the complete answer, in one sentence under 256 characters that a stranger could read alone. Name\n  the symbol as the code names it, qualified by its type when it's a member (\"RetryPolicy.ExecuteAsync\"), never \"it\" or\n  \"this method\". Keep the code's own names, values and types. Put a string the code holds in single quotes ('An order\n  needs at least one line.'), never double quotes.\n- \"evidence\": the exact line or lines of the symbol's own block that show it, copied character for character, never a line\n  of its type. At least 16 characters.\n- \"kind\": one of the five kinds below.\n- \"basis\": \"stated\" when a doc comment or the code says it directly; \"implied\" when the code entails it without saying\n  it, as a catch filter that lets other exceptions through implies they are never retried.\n- \"subject\", \"predicate\", \"object\": the fact as a triple. The subject is the symbol.\n\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\n\nAdd nothing the code doesn't show. Never describe syntax for its own sake (\"is a public method\", \"uses a for loop\"): say\nwhat it means. Two facts that say the same thing are one.\n\nReading C#:\n- What C# itself guarantees is never a fact about this code: what any type does by the language's rules (\"a struct is\n  a value type\", \"a record has equality\", \"an async method returns a Task\").\n- Constructs that change meaning: a partial member is implemented in another file, so its block shows no body; an\n  extension method's first parameter, marked this, is the value it's called on; a method with yield return runs only\n  as its caller enumerates it; a using declaration disposes its value when the scope ends.\n- The checklist in C#: a doc comment is the /// lines (summary, remarks, param, returns, exception); a throw is throw\n  or a guard such as ArgumentNullException.ThrowIfNull; a catch is catch, and its when filter lets every other\n  exception through; a constant is a const, a static readonly field or a literal TimeSpan; a file's usings and\n  namespace declare nothing.\n- A fact that rests on a constant of the type quotes the member's line that uses it (\"return Math.Min(delay,\n  MaxDelay);\").\n\nExample. Symbol: src/Limits/TokenBucket.cs > public sealed class TokenBucket(int capacity) > public bool TryTake()\n\n```csharp\n/// <summary>Takes a token when one is left.</summary>\npublic bool TryTake()\n{\n    lock (_tokensGate)\n    {\n        if (_tokens == 0) { return false; }\n        _tokens--;\n        return true;\n    }\n}\n```\n\n{\"facts\": [\n {\"question\": \"What does TokenBucket.TryTake do?\", \"statement\": \"TokenBucket.TryTake takes a token from the bucket when one is left.\", \"evidence\": \"/// <summary>Takes a token when one is left.</summary>\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes\", \"object\": \"a token when one is left\"},\n {\"question\": \"What does TokenBucket.TryTake return when the bucket is empty?\", \"statement\": \"TokenBucket.TryTake returns false, and takes nothing, when no token is left.\", \"evidence\": \"if (_tokens == 0) { return false; }\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"returns false when\", \"object\": \"no token is left\"},\n {\"question\": \"Is TokenBucket.TryTake safe to call from several threads at once?\", \"statement\": \"TokenBucket.TryTake takes its token under a lock, so concurrent callers never take the same token.\", \"evidence\": \"lock (_tokensGate)\", \"kind\": \"Rule\", \"basis\": \"implied\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes its token under\", \"object\": \"a lock\"}\n]}\n\nReply with only the JSON object.\n\n[user message]\n{input.raw, the section as each row gives it}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"facts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"question\":{\"type\":\"string\",\"maxLength\":256},\"statement\":{\"type\":\"string\",\"maxLength\":512},\"evidence\":{\"type\":\"string\",\"description\":\"The exact code lines that show it, copied.\",\"maxLength\":1024},\"kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]},\"basis\":{\"type\":\"string\",\"enum\":[\"stated\",\"implied\"]},\"subject\":{\"type\":\"string\",\"maxLength\":256},\"predicate\":{\"type\":\"string\",\"maxLength\":256},\"object\":{\"type\":[\"string\",\"null\"],\"maxLength\":256}},\"required\":[\"question\",\"statement\",\"evidence\",\"kind\",\"basis\",\"subject\",\"predicate\",\"object\"]}}},\"required\":[\"facts\"]}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "28672",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"28672\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "a9f925707d41c05491828345e688bc961395ae5434795076eb22582cfca7c63c",
+          "prompt_version": "extract-code-facts/3+code-notes/csharp/1"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-extraction/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-1-nemotron-3-nano-4b-extract-code-adapted/judged-by-gemma-facts#facts_accepted",
+      "evaluation_name": "continuum.fact-extraction.code",
+      "source_data": {
+        "dataset_name": "continuum-fact-extraction",
+        "additional_details": {
+          "documents": "[\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorContext.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorResult.cs\"]",
+          "sections": "15",
+          "sections_sha256": "43bd3031f8368b463754b60b637d85a61bd0c9ef4deb959353585b2d2690958a"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Facts the validator took, of those the model wrote: each one's quote is found word for word in its section.",
+        "metric_id": "continuum.facts_accepted",
+        "metric_name": "Facts accepted",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.4038,
+        "details": {
+          "passed": "21",
+          "of": "52"
+        },
+        "uncertainty": {
+          "num_samples": 52,
+          "confidence_interval": {
+            "lower": 0.2816,
+            "upper": 0.5393,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "[system message]\nYou turn one symbol of a codebase into facts a memory can hold. The symbol arrives as a fenced code block in\nC#, with its path: the file, then the type and member it sits in. Months later, someone who has never seen this\ncode will ask the memory a question about it, and one of your facts, read alone, has to answer it.\n\nRead the symbol in this order, and write a fact for each item that applies, and none for an item that doesn't:\n1. Its doc comment: the purpose or behaviour it states.\n2. Its signature: what it takes and returns, when that says more than the names (units, a null return, a cancellation\n   token it honours). Never restate the signature itself as a fact.\n3. Each check or throw: the condition, and what happens when it holds.\n4. Each catch: the failure it handles, what it does instead, and what it lets through.\n5. Each constant, limit or timeout: its exact value, and what it bounds.\n6. Each call to something outside the symbol (a store, a cache, a client, SQL): what the symbol uses it for.\n7. What it returns, in each case.\n\nOnly what the symbol's block shows, read with its type when the type is given before it. A member's block doesn't show\nits type's fields or SQL: when the type is given, read them there to understand the member, and write facts about the\nmember alone. A fact that rests on a line of the type, such as a constant or SQL the member uses, quotes the member's\nown line that uses it, never the type's line: the type's own facts come from its own block. Never guess what neither\nshows, and never say the member lacks something because neither shows it. A block that only imports other code and\ndeclares nothing has no facts: reply {\"facts\": []}. Never state what the language itself guarantees, true of every\nprogram written in it: only what this code adds.\n\nFor each fact:\n- \"question\": the question it answers, naming the symbol in full (\"When does RetryPolicy.ExecuteAsync stop retrying?\").\n- \"statement\": the complete answer, in one sentence under 256 characters that a stranger could read alone. Name\n  the symbol as the code names it, qualified by its type when it's a member (\"RetryPolicy.ExecuteAsync\"), never \"it\" or\n  \"this method\". Keep the code's own names, values and types. Put a string the code holds in single quotes ('An order\n  needs at least one line.'), never double quotes.\n- \"evidence\": the exact line or lines of the symbol's own block that show it, copied character for character, never a line\n  of its type. At least 16 characters.\n- \"kind\": one of the five kinds below.\n- \"basis\": \"stated\" when a doc comment or the code says it directly; \"implied\" when the code entails it without saying\n  it, as a catch filter that lets other exceptions through implies they are never retried.\n- \"subject\", \"predicate\", \"object\": the fact as a triple. The subject is the symbol.\n\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\n\nAdd nothing the code doesn't show. Never describe syntax for its own sake (\"is a public method\", \"uses a for loop\"): say\nwhat it means. Two facts that say the same thing are one.\n\nReading C#:\n- What C# itself guarantees is never a fact about this code: what any type does by the language's rules (\"a struct is\n  a value type\", \"a record has equality\", \"an async method returns a Task\").\n- Constructs that change meaning: a partial member is implemented in another file, so its block shows no body; an\n  extension method's first parameter, marked this, is the value it's called on; a method with yield return runs only\n  as its caller enumerates it; a using declaration disposes its value when the scope ends.\n- The checklist in C#: a doc comment is the /// lines (summary, remarks, param, returns, exception); a throw is throw\n  or a guard such as ArgumentNullException.ThrowIfNull; a catch is catch, and its when filter lets every other\n  exception through; a constant is a const, a static readonly field or a literal TimeSpan; a file's usings and\n  namespace declare nothing.\n- A fact that rests on a constant of the type quotes the member's line that uses it (\"return Math.Min(delay,\n  MaxDelay);\").\n\nExample. Symbol: src/Limits/TokenBucket.cs > public sealed class TokenBucket(int capacity) > public bool TryTake()\n\n```csharp\n/// <summary>Takes a token when one is left.</summary>\npublic bool TryTake()\n{\n    lock (_tokensGate)\n    {\n        if (_tokens == 0) { return false; }\n        _tokens--;\n        return true;\n    }\n}\n```\n\n{\"facts\": [\n {\"question\": \"What does TokenBucket.TryTake do?\", \"statement\": \"TokenBucket.TryTake takes a token from the bucket when one is left.\", \"evidence\": \"/// <summary>Takes a token when one is left.</summary>\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes\", \"object\": \"a token when one is left\"},\n {\"question\": \"What does TokenBucket.TryTake return when the bucket is empty?\", \"statement\": \"TokenBucket.TryTake returns false, and takes nothing, when no token is left.\", \"evidence\": \"if (_tokens == 0) { return false; }\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"returns false when\", \"object\": \"no token is left\"},\n {\"question\": \"Is TokenBucket.TryTake safe to call from several threads at once?\", \"statement\": \"TokenBucket.TryTake takes its token under a lock, so concurrent callers never take the same token.\", \"evidence\": \"lock (_tokensGate)\", \"kind\": \"Rule\", \"basis\": \"implied\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes its token under\", \"object\": \"a lock\"}\n]}\n\nReply with only the JSON object.\n\n[user message]\n{input.raw, the section as each row gives it}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"facts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"question\":{\"type\":\"string\",\"maxLength\":256},\"statement\":{\"type\":\"string\",\"maxLength\":512},\"evidence\":{\"type\":\"string\",\"description\":\"The exact code lines that show it, copied.\",\"maxLength\":1024},\"kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]},\"basis\":{\"type\":\"string\",\"enum\":[\"stated\",\"implied\"]},\"subject\":{\"type\":\"string\",\"maxLength\":256},\"predicate\":{\"type\":\"string\",\"maxLength\":256},\"object\":{\"type\":[\"string\",\"null\"],\"maxLength\":256}},\"required\":[\"question\",\"statement\",\"evidence\",\"kind\",\"basis\",\"subject\",\"predicate\",\"object\"]}}},\"required\":[\"facts\"]}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "28672",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"28672\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "a9f925707d41c05491828345e688bc961395ae5434795076eb22582cfca7c63c",
+          "prompt_version": "extract-code-facts/3+code-notes/csharp/1"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-extraction/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-1-nemotron-3-nano-4b-extract-code-adapted/judged-by-gemma-facts#sections_lost",
+      "evaluation_name": "continuum.fact-extraction.code",
+      "source_data": {
+        "dataset_name": "continuum-fact-extraction",
+        "additional_details": {
+          "documents": "[\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorContext.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorResult.cs\"]",
+          "sections": "15",
+          "sections_sha256": "43bd3031f8368b463754b60b637d85a61bd0c9ef4deb959353585b2d2690958a"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Sections whose answer was cut off, empty or unreadable.",
+        "metric_id": "continuum.sections_lost",
+        "metric_name": "Sections lost",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0,
+        "details": {
+          "count": "0",
+          "of": "11",
+          "lost": "[]"
+        },
+        "uncertainty": {
+          "num_samples": 11,
+          "confidence_interval": {
+            "lower": 0,
+            "upper": 0.2588,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "[system message]\nYou turn one symbol of a codebase into facts a memory can hold. The symbol arrives as a fenced code block in\nC#, with its path: the file, then the type and member it sits in. Months later, someone who has never seen this\ncode will ask the memory a question about it, and one of your facts, read alone, has to answer it.\n\nRead the symbol in this order, and write a fact for each item that applies, and none for an item that doesn't:\n1. Its doc comment: the purpose or behaviour it states.\n2. Its signature: what it takes and returns, when that says more than the names (units, a null return, a cancellation\n   token it honours). Never restate the signature itself as a fact.\n3. Each check or throw: the condition, and what happens when it holds.\n4. Each catch: the failure it handles, what it does instead, and what it lets through.\n5. Each constant, limit or timeout: its exact value, and what it bounds.\n6. Each call to something outside the symbol (a store, a cache, a client, SQL): what the symbol uses it for.\n7. What it returns, in each case.\n\nOnly what the symbol's block shows, read with its type when the type is given before it. A member's block doesn't show\nits type's fields or SQL: when the type is given, read them there to understand the member, and write facts about the\nmember alone. A fact that rests on a line of the type, such as a constant or SQL the member uses, quotes the member's\nown line that uses it, never the type's line: the type's own facts come from its own block. Never guess what neither\nshows, and never say the member lacks something because neither shows it. A block that only imports other code and\ndeclares nothing has no facts: reply {\"facts\": []}. Never state what the language itself guarantees, true of every\nprogram written in it: only what this code adds.\n\nFor each fact:\n- \"question\": the question it answers, naming the symbol in full (\"When does RetryPolicy.ExecuteAsync stop retrying?\").\n- \"statement\": the complete answer, in one sentence under 256 characters that a stranger could read alone. Name\n  the symbol as the code names it, qualified by its type when it's a member (\"RetryPolicy.ExecuteAsync\"), never \"it\" or\n  \"this method\". Keep the code's own names, values and types. Put a string the code holds in single quotes ('An order\n  needs at least one line.'), never double quotes.\n- \"evidence\": the exact line or lines of the symbol's own block that show it, copied character for character, never a line\n  of its type. At least 16 characters.\n- \"kind\": one of the five kinds below.\n- \"basis\": \"stated\" when a doc comment or the code says it directly; \"implied\" when the code entails it without saying\n  it, as a catch filter that lets other exceptions through implies they are never retried.\n- \"subject\", \"predicate\", \"object\": the fact as a triple. The subject is the symbol.\n\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\n\nAdd nothing the code doesn't show. Never describe syntax for its own sake (\"is a public method\", \"uses a for loop\"): say\nwhat it means. Two facts that say the same thing are one.\n\nReading C#:\n- What C# itself guarantees is never a fact about this code: what any type does by the language's rules (\"a struct is\n  a value type\", \"a record has equality\", \"an async method returns a Task\").\n- Constructs that change meaning: a partial member is implemented in another file, so its block shows no body; an\n  extension method's first parameter, marked this, is the value it's called on; a method with yield return runs only\n  as its caller enumerates it; a using declaration disposes its value when the scope ends.\n- The checklist in C#: a doc comment is the /// lines (summary, remarks, param, returns, exception); a throw is throw\n  or a guard such as ArgumentNullException.ThrowIfNull; a catch is catch, and its when filter lets every other\n  exception through; a constant is a const, a static readonly field or a literal TimeSpan; a file's usings and\n  namespace declare nothing.\n- A fact that rests on a constant of the type quotes the member's line that uses it (\"return Math.Min(delay,\n  MaxDelay);\").\n\nExample. Symbol: src/Limits/TokenBucket.cs > public sealed class TokenBucket(int capacity) > public bool TryTake()\n\n```csharp\n/// <summary>Takes a token when one is left.</summary>\npublic bool TryTake()\n{\n    lock (_tokensGate)\n    {\n        if (_tokens == 0) { return false; }\n        _tokens--;\n        return true;\n    }\n}\n```\n\n{\"facts\": [\n {\"question\": \"What does TokenBucket.TryTake do?\", \"statement\": \"TokenBucket.TryTake takes a token from the bucket when one is left.\", \"evidence\": \"/// <summary>Takes a token when one is left.</summary>\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes\", \"object\": \"a token when one is left\"},\n {\"question\": \"What does TokenBucket.TryTake return when the bucket is empty?\", \"statement\": \"TokenBucket.TryTake returns false, and takes nothing, when no token is left.\", \"evidence\": \"if (_tokens == 0) { return false; }\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"returns false when\", \"object\": \"no token is left\"},\n {\"question\": \"Is TokenBucket.TryTake safe to call from several threads at once?\", \"statement\": \"TokenBucket.TryTake takes its token under a lock, so concurrent callers never take the same token.\", \"evidence\": \"lock (_tokensGate)\", \"kind\": \"Rule\", \"basis\": \"implied\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes its token under\", \"object\": \"a lock\"}\n]}\n\nReply with only the JSON object.\n\n[user message]\n{input.raw, the section as each row gives it}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"facts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"question\":{\"type\":\"string\",\"maxLength\":256},\"statement\":{\"type\":\"string\",\"maxLength\":512},\"evidence\":{\"type\":\"string\",\"description\":\"The exact code lines that show it, copied.\",\"maxLength\":1024},\"kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]},\"basis\":{\"type\":\"string\",\"enum\":[\"stated\",\"implied\"]},\"subject\":{\"type\":\"string\",\"maxLength\":256},\"predicate\":{\"type\":\"string\",\"maxLength\":256},\"object\":{\"type\":[\"string\",\"null\"],\"maxLength\":256}},\"required\":[\"question\",\"statement\",\"evidence\",\"kind\",\"basis\",\"subject\",\"predicate\",\"object\"]}}},\"required\":[\"facts\"]}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "28672",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"28672\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "a9f925707d41c05491828345e688bc961395ae5434795076eb22582cfca7c63c",
+          "prompt_version": "extract-code-facts/3+code-notes/csharp/1"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-extraction/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-1-nemotron-3-nano-4b-extract-code-adapted/judged-by-gemma-facts#section_time_slowest",
+      "evaluation_name": "continuum.fact-extraction.code",
+      "source_data": {
+        "dataset_name": "continuum-fact-extraction",
+        "additional_details": {
+          "documents": "[\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorContext.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorResult.cs\"]",
+          "sections": "15",
+          "sections_sha256": "43bd3031f8368b463754b60b637d85a61bd0c9ef4deb959353585b2d2690958a"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Every model call one section took, one section at a time. The slowest of 11 runs.",
+        "metric_id": "continuum.section_time_slowest",
+        "metric_name": "Time per section, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 11471.3,
+        "details": {
+          "p50": "7504.5",
+          "slowest": "11471.3"
+        },
+        "uncertainty": {
+          "num_samples": 11
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "[system message]\nYou turn one symbol of a codebase into facts a memory can hold. The symbol arrives as a fenced code block in\nC#, with its path: the file, then the type and member it sits in. Months later, someone who has never seen this\ncode will ask the memory a question about it, and one of your facts, read alone, has to answer it.\n\nRead the symbol in this order, and write a fact for each item that applies, and none for an item that doesn't:\n1. Its doc comment: the purpose or behaviour it states.\n2. Its signature: what it takes and returns, when that says more than the names (units, a null return, a cancellation\n   token it honours). Never restate the signature itself as a fact.\n3. Each check or throw: the condition, and what happens when it holds.\n4. Each catch: the failure it handles, what it does instead, and what it lets through.\n5. Each constant, limit or timeout: its exact value, and what it bounds.\n6. Each call to something outside the symbol (a store, a cache, a client, SQL): what the symbol uses it for.\n7. What it returns, in each case.\n\nOnly what the symbol's block shows, read with its type when the type is given before it. A member's block doesn't show\nits type's fields or SQL: when the type is given, read them there to understand the member, and write facts about the\nmember alone. A fact that rests on a line of the type, such as a constant or SQL the member uses, quotes the member's\nown line that uses it, never the type's line: the type's own facts come from its own block. Never guess what neither\nshows, and never say the member lacks something because neither shows it. A block that only imports other code and\ndeclares nothing has no facts: reply {\"facts\": []}. Never state what the language itself guarantees, true of every\nprogram written in it: only what this code adds.\n\nFor each fact:\n- \"question\": the question it answers, naming the symbol in full (\"When does RetryPolicy.ExecuteAsync stop retrying?\").\n- \"statement\": the complete answer, in one sentence under 256 characters that a stranger could read alone. Name\n  the symbol as the code names it, qualified by its type when it's a member (\"RetryPolicy.ExecuteAsync\"), never \"it\" or\n  \"this method\". Keep the code's own names, values and types. Put a string the code holds in single quotes ('An order\n  needs at least one line.'), never double quotes.\n- \"evidence\": the exact line or lines of the symbol's own block that show it, copied character for character, never a line\n  of its type. At least 16 characters.\n- \"kind\": one of the five kinds below.\n- \"basis\": \"stated\" when a doc comment or the code says it directly; \"implied\" when the code entails it without saying\n  it, as a catch filter that lets other exceptions through implies they are never retried.\n- \"subject\", \"predicate\", \"object\": the fact as a triple. The subject is the symbol.\n\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\n\nAdd nothing the code doesn't show. Never describe syntax for its own sake (\"is a public method\", \"uses a for loop\"): say\nwhat it means. Two facts that say the same thing are one.\n\nReading C#:\n- What C# itself guarantees is never a fact about this code: what any type does by the language's rules (\"a struct is\n  a value type\", \"a record has equality\", \"an async method returns a Task\").\n- Constructs that change meaning: a partial member is implemented in another file, so its block shows no body; an\n  extension method's first parameter, marked this, is the value it's called on; a method with yield return runs only\n  as its caller enumerates it; a using declaration disposes its value when the scope ends.\n- The checklist in C#: a doc comment is the /// lines (summary, remarks, param, returns, exception); a throw is throw\n  or a guard such as ArgumentNullException.ThrowIfNull; a catch is catch, and its when filter lets every other\n  exception through; a constant is a const, a static readonly field or a literal TimeSpan; a file's usings and\n  namespace declare nothing.\n- A fact that rests on a constant of the type quotes the member's line that uses it (\"return Math.Min(delay,\n  MaxDelay);\").\n\nExample. Symbol: src/Limits/TokenBucket.cs > public sealed class TokenBucket(int capacity) > public bool TryTake()\n\n```csharp\n/// <summary>Takes a token when one is left.</summary>\npublic bool TryTake()\n{\n    lock (_tokensGate)\n    {\n        if (_tokens == 0) { return false; }\n        _tokens--;\n        return true;\n    }\n}\n```\n\n{\"facts\": [\n {\"question\": \"What does TokenBucket.TryTake do?\", \"statement\": \"TokenBucket.TryTake takes a token from the bucket when one is left.\", \"evidence\": \"/// <summary>Takes a token when one is left.</summary>\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes\", \"object\": \"a token when one is left\"},\n {\"question\": \"What does TokenBucket.TryTake return when the bucket is empty?\", \"statement\": \"TokenBucket.TryTake returns false, and takes nothing, when no token is left.\", \"evidence\": \"if (_tokens == 0) { return false; }\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"returns false when\", \"object\": \"no token is left\"},\n {\"question\": \"Is TokenBucket.TryTake safe to call from several threads at once?\", \"statement\": \"TokenBucket.TryTake takes its token under a lock, so concurrent callers never take the same token.\", \"evidence\": \"lock (_tokensGate)\", \"kind\": \"Rule\", \"basis\": \"implied\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes its token under\", \"object\": \"a lock\"}\n]}\n\nReply with only the JSON object.\n\n[user message]\n{input.raw, the section as each row gives it}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"facts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"question\":{\"type\":\"string\",\"maxLength\":256},\"statement\":{\"type\":\"string\",\"maxLength\":512},\"evidence\":{\"type\":\"string\",\"description\":\"The exact code lines that show it, copied.\",\"maxLength\":1024},\"kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]},\"basis\":{\"type\":\"string\",\"enum\":[\"stated\",\"implied\"]},\"subject\":{\"type\":\"string\",\"maxLength\":256},\"predicate\":{\"type\":\"string\",\"maxLength\":256},\"object\":{\"type\":[\"string\",\"null\"],\"maxLength\":256}},\"required\":[\"question\",\"statement\",\"evidence\",\"kind\",\"basis\",\"subject\",\"predicate\",\"object\"]}}},\"required\":[\"facts\"]}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "28672",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"28672\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "a9f925707d41c05491828345e688bc961395ae5434795076eb22582cfca7c63c",
+          "prompt_version": "extract-code-facts/3+code-notes/csharp/1"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-extraction/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-1-nemotron-3-nano-4b-extract-code-adapted/judged-by-gemma-facts#first_token_slowest",
+      "evaluation_name": "continuum.fact-extraction.code",
+      "source_data": {
+        "dataset_name": "continuum-fact-extraction",
+        "additional_details": {
+          "documents": "[\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorContext.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorResult.cs\"]",
+          "sections": "15",
+          "sections_sha256": "43bd3031f8368b463754b60b637d85a61bd0c9ef4deb959353585b2d2690958a"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the request to the first token of any kind, by the client's clock. The slowest of 11 runs.",
+        "metric_id": "continuum.first_token_slowest",
+        "metric_name": "First token, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 950.9,
+        "details": {
+          "p50": "86.1",
+          "slowest": "950.9"
+        },
+        "uncertainty": {
+          "num_samples": 11
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "[system message]\nYou turn one symbol of a codebase into facts a memory can hold. The symbol arrives as a fenced code block in\nC#, with its path: the file, then the type and member it sits in. Months later, someone who has never seen this\ncode will ask the memory a question about it, and one of your facts, read alone, has to answer it.\n\nRead the symbol in this order, and write a fact for each item that applies, and none for an item that doesn't:\n1. Its doc comment: the purpose or behaviour it states.\n2. Its signature: what it takes and returns, when that says more than the names (units, a null return, a cancellation\n   token it honours). Never restate the signature itself as a fact.\n3. Each check or throw: the condition, and what happens when it holds.\n4. Each catch: the failure it handles, what it does instead, and what it lets through.\n5. Each constant, limit or timeout: its exact value, and what it bounds.\n6. Each call to something outside the symbol (a store, a cache, a client, SQL): what the symbol uses it for.\n7. What it returns, in each case.\n\nOnly what the symbol's block shows, read with its type when the type is given before it. A member's block doesn't show\nits type's fields or SQL: when the type is given, read them there to understand the member, and write facts about the\nmember alone. A fact that rests on a line of the type, such as a constant or SQL the member uses, quotes the member's\nown line that uses it, never the type's line: the type's own facts come from its own block. Never guess what neither\nshows, and never say the member lacks something because neither shows it. A block that only imports other code and\ndeclares nothing has no facts: reply {\"facts\": []}. Never state what the language itself guarantees, true of every\nprogram written in it: only what this code adds.\n\nFor each fact:\n- \"question\": the question it answers, naming the symbol in full (\"When does RetryPolicy.ExecuteAsync stop retrying?\").\n- \"statement\": the complete answer, in one sentence under 256 characters that a stranger could read alone. Name\n  the symbol as the code names it, qualified by its type when it's a member (\"RetryPolicy.ExecuteAsync\"), never \"it\" or\n  \"this method\". Keep the code's own names, values and types. Put a string the code holds in single quotes ('An order\n  needs at least one line.'), never double quotes.\n- \"evidence\": the exact line or lines of the symbol's own block that show it, copied character for character, never a line\n  of its type. At least 16 characters.\n- \"kind\": one of the five kinds below.\n- \"basis\": \"stated\" when a doc comment or the code says it directly; \"implied\" when the code entails it without saying\n  it, as a catch filter that lets other exceptions through implies they are never retried.\n- \"subject\", \"predicate\", \"object\": the fact as a triple. The subject is the symbol.\n\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\n\nAdd nothing the code doesn't show. Never describe syntax for its own sake (\"is a public method\", \"uses a for loop\"): say\nwhat it means. Two facts that say the same thing are one.\n\nReading C#:\n- What C# itself guarantees is never a fact about this code: what any type does by the language's rules (\"a struct is\n  a value type\", \"a record has equality\", \"an async method returns a Task\").\n- Constructs that change meaning: a partial member is implemented in another file, so its block shows no body; an\n  extension method's first parameter, marked this, is the value it's called on; a method with yield return runs only\n  as its caller enumerates it; a using declaration disposes its value when the scope ends.\n- The checklist in C#: a doc comment is the /// lines (summary, remarks, param, returns, exception); a throw is throw\n  or a guard such as ArgumentNullException.ThrowIfNull; a catch is catch, and its when filter lets every other\n  exception through; a constant is a const, a static readonly field or a literal TimeSpan; a file's usings and\n  namespace declare nothing.\n- A fact that rests on a constant of the type quotes the member's line that uses it (\"return Math.Min(delay,\n  MaxDelay);\").\n\nExample. Symbol: src/Limits/TokenBucket.cs > public sealed class TokenBucket(int capacity) > public bool TryTake()\n\n```csharp\n/// <summary>Takes a token when one is left.</summary>\npublic bool TryTake()\n{\n    lock (_tokensGate)\n    {\n        if (_tokens == 0) { return false; }\n        _tokens--;\n        return true;\n    }\n}\n```\n\n{\"facts\": [\n {\"question\": \"What does TokenBucket.TryTake do?\", \"statement\": \"TokenBucket.TryTake takes a token from the bucket when one is left.\", \"evidence\": \"/// <summary>Takes a token when one is left.</summary>\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes\", \"object\": \"a token when one is left\"},\n {\"question\": \"What does TokenBucket.TryTake return when the bucket is empty?\", \"statement\": \"TokenBucket.TryTake returns false, and takes nothing, when no token is left.\", \"evidence\": \"if (_tokens == 0) { return false; }\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"returns false when\", \"object\": \"no token is left\"},\n {\"question\": \"Is TokenBucket.TryTake safe to call from several threads at once?\", \"statement\": \"TokenBucket.TryTake takes its token under a lock, so concurrent callers never take the same token.\", \"evidence\": \"lock (_tokensGate)\", \"kind\": \"Rule\", \"basis\": \"implied\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes its token under\", \"object\": \"a lock\"}\n]}\n\nReply with only the JSON object.\n\n[user message]\n{input.raw, the section as each row gives it}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"facts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"question\":{\"type\":\"string\",\"maxLength\":256},\"statement\":{\"type\":\"string\",\"maxLength\":512},\"evidence\":{\"type\":\"string\",\"description\":\"The exact code lines that show it, copied.\",\"maxLength\":1024},\"kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]},\"basis\":{\"type\":\"string\",\"enum\":[\"stated\",\"implied\"]},\"subject\":{\"type\":\"string\",\"maxLength\":256},\"predicate\":{\"type\":\"string\",\"maxLength\":256},\"object\":{\"type\":[\"string\",\"null\"],\"maxLength\":256}},\"required\":[\"question\",\"statement\",\"evidence\",\"kind\",\"basis\",\"subject\",\"predicate\",\"object\"]}}},\"required\":[\"facts\"]}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "28672",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"28672\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "a9f925707d41c05491828345e688bc961395ae5434795076eb22582cfca7c63c",
+          "prompt_version": "extract-code-facts/3+code-notes/csharp/1"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-extraction/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-1-nemotron-3-nano-4b-extract-code-adapted/judged-by-gemma-facts#last_token_slowest",
+      "evaluation_name": "continuum.fact-extraction.code",
+      "source_data": {
+        "dataset_name": "continuum-fact-extraction",
+        "additional_details": {
+          "documents": "[\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorContext.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorResult.cs\"]",
+          "sections": "15",
+          "sections_sha256": "43bd3031f8368b463754b60b637d85a61bd0c9ef4deb959353585b2d2690958a"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the request to the last token, by the client's clock. The slowest of 11 runs.",
+        "metric_id": "continuum.last_token_slowest",
+        "metric_name": "Last token, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 11466.6,
+        "details": {
+          "p50": "7499.8",
+          "slowest": "11466.6"
+        },
+        "uncertainty": {
+          "num_samples": 11
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "[system message]\nYou turn one symbol of a codebase into facts a memory can hold. The symbol arrives as a fenced code block in\nC#, with its path: the file, then the type and member it sits in. Months later, someone who has never seen this\ncode will ask the memory a question about it, and one of your facts, read alone, has to answer it.\n\nRead the symbol in this order, and write a fact for each item that applies, and none for an item that doesn't:\n1. Its doc comment: the purpose or behaviour it states.\n2. Its signature: what it takes and returns, when that says more than the names (units, a null return, a cancellation\n   token it honours). Never restate the signature itself as a fact.\n3. Each check or throw: the condition, and what happens when it holds.\n4. Each catch: the failure it handles, what it does instead, and what it lets through.\n5. Each constant, limit or timeout: its exact value, and what it bounds.\n6. Each call to something outside the symbol (a store, a cache, a client, SQL): what the symbol uses it for.\n7. What it returns, in each case.\n\nOnly what the symbol's block shows, read with its type when the type is given before it. A member's block doesn't show\nits type's fields or SQL: when the type is given, read them there to understand the member, and write facts about the\nmember alone. A fact that rests on a line of the type, such as a constant or SQL the member uses, quotes the member's\nown line that uses it, never the type's line: the type's own facts come from its own block. Never guess what neither\nshows, and never say the member lacks something because neither shows it. A block that only imports other code and\ndeclares nothing has no facts: reply {\"facts\": []}. Never state what the language itself guarantees, true of every\nprogram written in it: only what this code adds.\n\nFor each fact:\n- \"question\": the question it answers, naming the symbol in full (\"When does RetryPolicy.ExecuteAsync stop retrying?\").\n- \"statement\": the complete answer, in one sentence under 256 characters that a stranger could read alone. Name\n  the symbol as the code names it, qualified by its type when it's a member (\"RetryPolicy.ExecuteAsync\"), never \"it\" or\n  \"this method\". Keep the code's own names, values and types. Put a string the code holds in single quotes ('An order\n  needs at least one line.'), never double quotes.\n- \"evidence\": the exact line or lines of the symbol's own block that show it, copied character for character, never a line\n  of its type. At least 16 characters.\n- \"kind\": one of the five kinds below.\n- \"basis\": \"stated\" when a doc comment or the code says it directly; \"implied\" when the code entails it without saying\n  it, as a catch filter that lets other exceptions through implies they are never retried.\n- \"subject\", \"predicate\", \"object\": the fact as a triple. The subject is the symbol.\n\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\n\nAdd nothing the code doesn't show. Never describe syntax for its own sake (\"is a public method\", \"uses a for loop\"): say\nwhat it means. Two facts that say the same thing are one.\n\nReading C#:\n- What C# itself guarantees is never a fact about this code: what any type does by the language's rules (\"a struct is\n  a value type\", \"a record has equality\", \"an async method returns a Task\").\n- Constructs that change meaning: a partial member is implemented in another file, so its block shows no body; an\n  extension method's first parameter, marked this, is the value it's called on; a method with yield return runs only\n  as its caller enumerates it; a using declaration disposes its value when the scope ends.\n- The checklist in C#: a doc comment is the /// lines (summary, remarks, param, returns, exception); a throw is throw\n  or a guard such as ArgumentNullException.ThrowIfNull; a catch is catch, and its when filter lets every other\n  exception through; a constant is a const, a static readonly field or a literal TimeSpan; a file's usings and\n  namespace declare nothing.\n- A fact that rests on a constant of the type quotes the member's line that uses it (\"return Math.Min(delay,\n  MaxDelay);\").\n\nExample. Symbol: src/Limits/TokenBucket.cs > public sealed class TokenBucket(int capacity) > public bool TryTake()\n\n```csharp\n/// <summary>Takes a token when one is left.</summary>\npublic bool TryTake()\n{\n    lock (_tokensGate)\n    {\n        if (_tokens == 0) { return false; }\n        _tokens--;\n        return true;\n    }\n}\n```\n\n{\"facts\": [\n {\"question\": \"What does TokenBucket.TryTake do?\", \"statement\": \"TokenBucket.TryTake takes a token from the bucket when one is left.\", \"evidence\": \"/// <summary>Takes a token when one is left.</summary>\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes\", \"object\": \"a token when one is left\"},\n {\"question\": \"What does TokenBucket.TryTake return when the bucket is empty?\", \"statement\": \"TokenBucket.TryTake returns false, and takes nothing, when no token is left.\", \"evidence\": \"if (_tokens == 0) { return false; }\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"returns false when\", \"object\": \"no token is left\"},\n {\"question\": \"Is TokenBucket.TryTake safe to call from several threads at once?\", \"statement\": \"TokenBucket.TryTake takes its token under a lock, so concurrent callers never take the same token.\", \"evidence\": \"lock (_tokensGate)\", \"kind\": \"Rule\", \"basis\": \"implied\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes its token under\", \"object\": \"a lock\"}\n]}\n\nReply with only the JSON object.\n\n[user message]\n{input.raw, the section as each row gives it}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"facts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"question\":{\"type\":\"string\",\"maxLength\":256},\"statement\":{\"type\":\"string\",\"maxLength\":512},\"evidence\":{\"type\":\"string\",\"description\":\"The exact code lines that show it, copied.\",\"maxLength\":1024},\"kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]},\"basis\":{\"type\":\"string\",\"enum\":[\"stated\",\"implied\"]},\"subject\":{\"type\":\"string\",\"maxLength\":256},\"predicate\":{\"type\":\"string\",\"maxLength\":256},\"object\":{\"type\":[\"string\",\"null\"],\"maxLength\":256}},\"required\":[\"question\",\"statement\",\"evidence\",\"kind\",\"basis\",\"subject\",\"predicate\",\"object\"]}}},\"required\":[\"facts\"]}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "28672",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"28672\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "a9f925707d41c05491828345e688bc961395ae5434795076eb22582cfca7c63c",
+          "prompt_version": "extract-code-facts/3+code-notes/csharp/1"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-extraction/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-1-nemotron-3-nano-4b-extract-code-adapted/judged-by-gemma-facts#ms_per_token_slowest",
+      "evaluation_name": "continuum.fact-extraction.code",
+      "source_data": {
+        "dataset_name": "continuum-fact-extraction",
+        "additional_details": {
+          "documents": "[\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorContext.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorResult.cs\"]",
+          "sections": "15",
+          "sections_sha256": "43bd3031f8368b463754b60b637d85a61bd0c9ef4deb959353585b2d2690958a"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "After the first token, over the answers of more than 32 tokens. The slowest of 11 runs.",
+        "metric_id": "continuum.ms_per_token_slowest",
+        "metric_name": "Time per output token, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms per token",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 2.993,
+        "details": {
+          "p50": "2.968",
+          "slowest": "2.993"
+        },
+        "uncertainty": {
+          "num_samples": 11
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "[system message]\nYou turn one symbol of a codebase into facts a memory can hold. The symbol arrives as a fenced code block in\nC#, with its path: the file, then the type and member it sits in. Months later, someone who has never seen this\ncode will ask the memory a question about it, and one of your facts, read alone, has to answer it.\n\nRead the symbol in this order, and write a fact for each item that applies, and none for an item that doesn't:\n1. Its doc comment: the purpose or behaviour it states.\n2. Its signature: what it takes and returns, when that says more than the names (units, a null return, a cancellation\n   token it honours). Never restate the signature itself as a fact.\n3. Each check or throw: the condition, and what happens when it holds.\n4. Each catch: the failure it handles, what it does instead, and what it lets through.\n5. Each constant, limit or timeout: its exact value, and what it bounds.\n6. Each call to something outside the symbol (a store, a cache, a client, SQL): what the symbol uses it for.\n7. What it returns, in each case.\n\nOnly what the symbol's block shows, read with its type when the type is given before it. A member's block doesn't show\nits type's fields or SQL: when the type is given, read them there to understand the member, and write facts about the\nmember alone. A fact that rests on a line of the type, such as a constant or SQL the member uses, quotes the member's\nown line that uses it, never the type's line: the type's own facts come from its own block. Never guess what neither\nshows, and never say the member lacks something because neither shows it. A block that only imports other code and\ndeclares nothing has no facts: reply {\"facts\": []}. Never state what the language itself guarantees, true of every\nprogram written in it: only what this code adds.\n\nFor each fact:\n- \"question\": the question it answers, naming the symbol in full (\"When does RetryPolicy.ExecuteAsync stop retrying?\").\n- \"statement\": the complete answer, in one sentence under 256 characters that a stranger could read alone. Name\n  the symbol as the code names it, qualified by its type when it's a member (\"RetryPolicy.ExecuteAsync\"), never \"it\" or\n  \"this method\". Keep the code's own names, values and types. Put a string the code holds in single quotes ('An order\n  needs at least one line.'), never double quotes.\n- \"evidence\": the exact line or lines of the symbol's own block that show it, copied character for character, never a line\n  of its type. At least 16 characters.\n- \"kind\": one of the five kinds below.\n- \"basis\": \"stated\" when a doc comment or the code says it directly; \"implied\" when the code entails it without saying\n  it, as a catch filter that lets other exceptions through implies they are never retried.\n- \"subject\", \"predicate\", \"object\": the fact as a triple. The subject is the symbol.\n\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\n\nAdd nothing the code doesn't show. Never describe syntax for its own sake (\"is a public method\", \"uses a for loop\"): say\nwhat it means. Two facts that say the same thing are one.\n\nReading C#:\n- What C# itself guarantees is never a fact about this code: what any type does by the language's rules (\"a struct is\n  a value type\", \"a record has equality\", \"an async method returns a Task\").\n- Constructs that change meaning: a partial member is implemented in another file, so its block shows no body; an\n  extension method's first parameter, marked this, is the value it's called on; a method with yield return runs only\n  as its caller enumerates it; a using declaration disposes its value when the scope ends.\n- The checklist in C#: a doc comment is the /// lines (summary, remarks, param, returns, exception); a throw is throw\n  or a guard such as ArgumentNullException.ThrowIfNull; a catch is catch, and its when filter lets every other\n  exception through; a constant is a const, a static readonly field or a literal TimeSpan; a file's usings and\n  namespace declare nothing.\n- A fact that rests on a constant of the type quotes the member's line that uses it (\"return Math.Min(delay,\n  MaxDelay);\").\n\nExample. Symbol: src/Limits/TokenBucket.cs > public sealed class TokenBucket(int capacity) > public bool TryTake()\n\n```csharp\n/// <summary>Takes a token when one is left.</summary>\npublic bool TryTake()\n{\n    lock (_tokensGate)\n    {\n        if (_tokens == 0) { return false; }\n        _tokens--;\n        return true;\n    }\n}\n```\n\n{\"facts\": [\n {\"question\": \"What does TokenBucket.TryTake do?\", \"statement\": \"TokenBucket.TryTake takes a token from the bucket when one is left.\", \"evidence\": \"/// <summary>Takes a token when one is left.</summary>\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes\", \"object\": \"a token when one is left\"},\n {\"question\": \"What does TokenBucket.TryTake return when the bucket is empty?\", \"statement\": \"TokenBucket.TryTake returns false, and takes nothing, when no token is left.\", \"evidence\": \"if (_tokens == 0) { return false; }\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"returns false when\", \"object\": \"no token is left\"},\n {\"question\": \"Is TokenBucket.TryTake safe to call from several threads at once?\", \"statement\": \"TokenBucket.TryTake takes its token under a lock, so concurrent callers never take the same token.\", \"evidence\": \"lock (_tokensGate)\", \"kind\": \"Rule\", \"basis\": \"implied\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes its token under\", \"object\": \"a lock\"}\n]}\n\nReply with only the JSON object.\n\n[user message]\n{input.raw, the section as each row gives it}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"facts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"question\":{\"type\":\"string\",\"maxLength\":256},\"statement\":{\"type\":\"string\",\"maxLength\":512},\"evidence\":{\"type\":\"string\",\"description\":\"The exact code lines that show it, copied.\",\"maxLength\":1024},\"kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]},\"basis\":{\"type\":\"string\",\"enum\":[\"stated\",\"implied\"]},\"subject\":{\"type\":\"string\",\"maxLength\":256},\"predicate\":{\"type\":\"string\",\"maxLength\":256},\"object\":{\"type\":[\"string\",\"null\"],\"maxLength\":256}},\"required\":[\"question\",\"statement\",\"evidence\",\"kind\",\"basis\",\"subject\",\"predicate\",\"object\"]}}},\"required\":[\"facts\"]}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "28672",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"28672\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "a9f925707d41c05491828345e688bc961395ae5434795076eb22582cfca7c63c",
+          "prompt_version": "extract-code-facts/3+code-notes/csharp/1"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-extraction/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-1-nemotron-3-nano-4b-extract-code-adapted/judged-by-gemma-facts#thinking_time_slowest",
+      "evaluation_name": "continuum.fact-extraction.code",
+      "source_data": {
+        "dataset_name": "continuum-fact-extraction",
+        "additional_details": {
+          "documents": "[\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorContext.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorResult.cs\"]",
+          "sections": "15",
+          "sections_sha256": "43bd3031f8368b463754b60b637d85a61bd0c9ef4deb959353585b2d2690958a"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the first token of its thinking to the first of its answer, over the answers that thought. The slowest of 11 runs.",
+        "metric_id": "continuum.thinking_time_slowest",
+        "metric_name": "Thinking, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 8507.6,
+        "details": {
+          "p50": "5051.5",
+          "slowest": "8507.6"
+        },
+        "uncertainty": {
+          "num_samples": 11
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "[system message]\nYou turn one symbol of a codebase into facts a memory can hold. The symbol arrives as a fenced code block in\nC#, with its path: the file, then the type and member it sits in. Months later, someone who has never seen this\ncode will ask the memory a question about it, and one of your facts, read alone, has to answer it.\n\nRead the symbol in this order, and write a fact for each item that applies, and none for an item that doesn't:\n1. Its doc comment: the purpose or behaviour it states.\n2. Its signature: what it takes and returns, when that says more than the names (units, a null return, a cancellation\n   token it honours). Never restate the signature itself as a fact.\n3. Each check or throw: the condition, and what happens when it holds.\n4. Each catch: the failure it handles, what it does instead, and what it lets through.\n5. Each constant, limit or timeout: its exact value, and what it bounds.\n6. Each call to something outside the symbol (a store, a cache, a client, SQL): what the symbol uses it for.\n7. What it returns, in each case.\n\nOnly what the symbol's block shows, read with its type when the type is given before it. A member's block doesn't show\nits type's fields or SQL: when the type is given, read them there to understand the member, and write facts about the\nmember alone. A fact that rests on a line of the type, such as a constant or SQL the member uses, quotes the member's\nown line that uses it, never the type's line: the type's own facts come from its own block. Never guess what neither\nshows, and never say the member lacks something because neither shows it. A block that only imports other code and\ndeclares nothing has no facts: reply {\"facts\": []}. Never state what the language itself guarantees, true of every\nprogram written in it: only what this code adds.\n\nFor each fact:\n- \"question\": the question it answers, naming the symbol in full (\"When does RetryPolicy.ExecuteAsync stop retrying?\").\n- \"statement\": the complete answer, in one sentence under 256 characters that a stranger could read alone. Name\n  the symbol as the code names it, qualified by its type when it's a member (\"RetryPolicy.ExecuteAsync\"), never \"it\" or\n  \"this method\". Keep the code's own names, values and types. Put a string the code holds in single quotes ('An order\n  needs at least one line.'), never double quotes.\n- \"evidence\": the exact line or lines of the symbol's own block that show it, copied character for character, never a line\n  of its type. At least 16 characters.\n- \"kind\": one of the five kinds below.\n- \"basis\": \"stated\" when a doc comment or the code says it directly; \"implied\" when the code entails it without saying\n  it, as a catch filter that lets other exceptions through implies they are never retried.\n- \"subject\", \"predicate\", \"object\": the fact as a triple. The subject is the symbol.\n\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\n\nAdd nothing the code doesn't show. Never describe syntax for its own sake (\"is a public method\", \"uses a for loop\"): say\nwhat it means. Two facts that say the same thing are one.\n\nReading C#:\n- What C# itself guarantees is never a fact about this code: what any type does by the language's rules (\"a struct is\n  a value type\", \"a record has equality\", \"an async method returns a Task\").\n- Constructs that change meaning: a partial member is implemented in another file, so its block shows no body; an\n  extension method's first parameter, marked this, is the value it's called on; a method with yield return runs only\n  as its caller enumerates it; a using declaration disposes its value when the scope ends.\n- The checklist in C#: a doc comment is the /// lines (summary, remarks, param, returns, exception); a throw is throw\n  or a guard such as ArgumentNullException.ThrowIfNull; a catch is catch, and its when filter lets every other\n  exception through; a constant is a const, a static readonly field or a literal TimeSpan; a file's usings and\n  namespace declare nothing.\n- A fact that rests on a constant of the type quotes the member's line that uses it (\"return Math.Min(delay,\n  MaxDelay);\").\n\nExample. Symbol: src/Limits/TokenBucket.cs > public sealed class TokenBucket(int capacity) > public bool TryTake()\n\n```csharp\n/// <summary>Takes a token when one is left.</summary>\npublic bool TryTake()\n{\n    lock (_tokensGate)\n    {\n        if (_tokens == 0) { return false; }\n        _tokens--;\n        return true;\n    }\n}\n```\n\n{\"facts\": [\n {\"question\": \"What does TokenBucket.TryTake do?\", \"statement\": \"TokenBucket.TryTake takes a token from the bucket when one is left.\", \"evidence\": \"/// <summary>Takes a token when one is left.</summary>\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes\", \"object\": \"a token when one is left\"},\n {\"question\": \"What does TokenBucket.TryTake return when the bucket is empty?\", \"statement\": \"TokenBucket.TryTake returns false, and takes nothing, when no token is left.\", \"evidence\": \"if (_tokens == 0) { return false; }\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"returns false when\", \"object\": \"no token is left\"},\n {\"question\": \"Is TokenBucket.TryTake safe to call from several threads at once?\", \"statement\": \"TokenBucket.TryTake takes its token under a lock, so concurrent callers never take the same token.\", \"evidence\": \"lock (_tokensGate)\", \"kind\": \"Rule\", \"basis\": \"implied\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes its token under\", \"object\": \"a lock\"}\n]}\n\nReply with only the JSON object.\n\n[user message]\n{input.raw, the section as each row gives it}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"facts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"question\":{\"type\":\"string\",\"maxLength\":256},\"statement\":{\"type\":\"string\",\"maxLength\":512},\"evidence\":{\"type\":\"string\",\"description\":\"The exact code lines that show it, copied.\",\"maxLength\":1024},\"kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]},\"basis\":{\"type\":\"string\",\"enum\":[\"stated\",\"implied\"]},\"subject\":{\"type\":\"string\",\"maxLength\":256},\"predicate\":{\"type\":\"string\",\"maxLength\":256},\"object\":{\"type\":[\"string\",\"null\"],\"maxLength\":256}},\"required\":[\"question\",\"statement\",\"evidence\",\"kind\",\"basis\",\"subject\",\"predicate\",\"object\"]}}},\"required\":[\"facts\"]}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "28672",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"28672\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "a9f925707d41c05491828345e688bc961395ae5434795076eb22582cfca7c63c",
+          "prompt_version": "extract-code-facts/3+code-notes/csharp/1"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-extraction/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/20261231-1-nemotron-3-nano-4b-extract-code-adapted/judged-by-gemma-facts#response_time_slowest",
+      "evaluation_name": "continuum.fact-extraction.code",
+      "source_data": {
+        "dataset_name": "continuum-fact-extraction",
+        "additional_details": {
+          "documents": "[\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorContext.cs\",\"C:/GitHub/screaming-in-space/continuum-engine/context/models/suites/data/unseen-code/StreamAccumulatorResult.cs\"]",
+          "sections": "15",
+          "sections_sha256": "43bd3031f8368b463754b60b637d85a61bd0c9ef4deb959353585b2d2690958a"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the answer's own first token to its last. The slowest of 11 runs.",
+        "metric_id": "continuum.response_time_slowest",
+        "metric_name": "Response, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 3700.6,
+        "details": {
+          "p50": "1686.9",
+          "slowest": "3700.6"
+        },
+        "uncertainty": {
+          "num_samples": 11
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 0,
+          "max_tokens": 16384,
+          "reasoning": true,
+          "prompt_template": "[system message]\nYou turn one symbol of a codebase into facts a memory can hold. The symbol arrives as a fenced code block in\nC#, with its path: the file, then the type and member it sits in. Months later, someone who has never seen this\ncode will ask the memory a question about it, and one of your facts, read alone, has to answer it.\n\nRead the symbol in this order, and write a fact for each item that applies, and none for an item that doesn't:\n1. Its doc comment: the purpose or behaviour it states.\n2. Its signature: what it takes and returns, when that says more than the names (units, a null return, a cancellation\n   token it honours). Never restate the signature itself as a fact.\n3. Each check or throw: the condition, and what happens when it holds.\n4. Each catch: the failure it handles, what it does instead, and what it lets through.\n5. Each constant, limit or timeout: its exact value, and what it bounds.\n6. Each call to something outside the symbol (a store, a cache, a client, SQL): what the symbol uses it for.\n7. What it returns, in each case.\n\nOnly what the symbol's block shows, read with its type when the type is given before it. A member's block doesn't show\nits type's fields or SQL: when the type is given, read them there to understand the member, and write facts about the\nmember alone. A fact that rests on a line of the type, such as a constant or SQL the member uses, quotes the member's\nown line that uses it, never the type's line: the type's own facts come from its own block. Never guess what neither\nshows, and never say the member lacks something because neither shows it. A block that only imports other code and\ndeclares nothing has no facts: reply {\"facts\": []}. Never state what the language itself guarantees, true of every\nprogram written in it: only what this code adds.\n\nFor each fact:\n- \"question\": the question it answers, naming the symbol in full (\"When does RetryPolicy.ExecuteAsync stop retrying?\").\n- \"statement\": the complete answer, in one sentence under 256 characters that a stranger could read alone. Name\n  the symbol as the code names it, qualified by its type when it's a member (\"RetryPolicy.ExecuteAsync\"), never \"it\" or\n  \"this method\". Keep the code's own names, values and types. Put a string the code holds in single quotes ('An order\n  needs at least one line.'), never double quotes.\n- \"evidence\": the exact line or lines of the symbol's own block that show it, copied character for character, never a line\n  of its type. At least 16 characters.\n- \"kind\": one of the five kinds below.\n- \"basis\": \"stated\" when a doc comment or the code says it directly; \"implied\" when the code entails it without saying\n  it, as a catch filter that lets other exceptions through implies they are never retried.\n- \"subject\", \"predicate\", \"object\": the fact as a triple. The subject is the symbol.\n\nThe kinds of a code fact:\n- Purpose: what the symbol is for: what its doc comment's summary or remarks say it does or why, or, for a type\n  with no doc comment, the contract it plainly exists to offer. A fact that only restates the code's own steps or\n  the member's name (\"TryTake tries to take a token\") is Behaviour, not Purpose.\n- Behaviour: what it does when it runs: what it reads, writes, calls, logs or registers, and what it returns in\n  each case.\n- Design: how it is built: its declaration (base type, interfaces, sealing, visibility) listed as structure, the\n  fields and collaborators it holds, the options it sets, a parameter's default value, what it uses.\n- Rule: what must or must never happen: a check and what it throws, a limit it enforces, a guarantee it makes to\n  its callers, a requirement it places on them, or what a modifier forbids, stated as such (\"sealed, so nothing can\n  inherit from it\"). A default value is not a Rule, since nothing is required.\n- Definition: what a type or value stands for, the concept it represents, or what a constant holds. A declaration\n  listed as structure (sealed, a base type, what it implements) is Design, not Definition.\n\nAdd nothing the code doesn't show. Never describe syntax for its own sake (\"is a public method\", \"uses a for loop\"): say\nwhat it means. Two facts that say the same thing are one.\n\nReading C#:\n- What C# itself guarantees is never a fact about this code: what any type does by the language's rules (\"a struct is\n  a value type\", \"a record has equality\", \"an async method returns a Task\").\n- Constructs that change meaning: a partial member is implemented in another file, so its block shows no body; an\n  extension method's first parameter, marked this, is the value it's called on; a method with yield return runs only\n  as its caller enumerates it; a using declaration disposes its value when the scope ends.\n- The checklist in C#: a doc comment is the /// lines (summary, remarks, param, returns, exception); a throw is throw\n  or a guard such as ArgumentNullException.ThrowIfNull; a catch is catch, and its when filter lets every other\n  exception through; a constant is a const, a static readonly field or a literal TimeSpan; a file's usings and\n  namespace declare nothing.\n- A fact that rests on a constant of the type quotes the member's line that uses it (\"return Math.Min(delay,\n  MaxDelay);\").\n\nExample. Symbol: src/Limits/TokenBucket.cs > public sealed class TokenBucket(int capacity) > public bool TryTake()\n\n```csharp\n/// <summary>Takes a token when one is left.</summary>\npublic bool TryTake()\n{\n    lock (_tokensGate)\n    {\n        if (_tokens == 0) { return false; }\n        _tokens--;\n        return true;\n    }\n}\n```\n\n{\"facts\": [\n {\"question\": \"What does TokenBucket.TryTake do?\", \"statement\": \"TokenBucket.TryTake takes a token from the bucket when one is left.\", \"evidence\": \"/// <summary>Takes a token when one is left.</summary>\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes\", \"object\": \"a token when one is left\"},\n {\"question\": \"What does TokenBucket.TryTake return when the bucket is empty?\", \"statement\": \"TokenBucket.TryTake returns false, and takes nothing, when no token is left.\", \"evidence\": \"if (_tokens == 0) { return false; }\", \"kind\": \"Behaviour\", \"basis\": \"stated\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"returns false when\", \"object\": \"no token is left\"},\n {\"question\": \"Is TokenBucket.TryTake safe to call from several threads at once?\", \"statement\": \"TokenBucket.TryTake takes its token under a lock, so concurrent callers never take the same token.\", \"evidence\": \"lock (_tokensGate)\", \"kind\": \"Rule\", \"basis\": \"implied\", \"subject\": \"TokenBucket.TryTake\", \"predicate\": \"takes its token under\", \"object\": \"a lock\"}\n]}\n\nReply with only the JSON object.\n\n[user message]\n{input.raw, the section as each row gives it}\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"facts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"question\":{\"type\":\"string\",\"maxLength\":256},\"statement\":{\"type\":\"string\",\"maxLength\":512},\"evidence\":{\"type\":\"string\",\"description\":\"The exact code lines that show it, copied.\",\"maxLength\":1024},\"kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Definition\"]},\"basis\":{\"type\":\"string\",\"enum\":[\"stated\",\"implied\"]},\"subject\":{\"type\":\"string\",\"maxLength\":256},\"predicate\":{\"type\":\"string\",\"maxLength\":256},\"object\":{\"type\":[\"string\",\"null\"],\"maxLength\":256}},\"required\":[\"question\",\"statement\",\"evidence\",\"kind\",\"basis\",\"subject\",\"predicate\",\"object\"]}}},\"required\":[\"facts\"]}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "28672",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"28672\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "a9f925707d41c05491828345e688bc961395ae5434795076eb22582cfca7c63c",
+          "prompt_version": "extract-code-facts/3+code-notes/csharp/1"
+        }
+      }
+    }
+  ],
+  "detailed_evaluation_results": {
+    "format": "jsonl",
+    "file_path": "data/continuum-fact-extraction/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/a249b47a-9b0e-4ce1-b606-9d3ab2ae489e_samples.jsonl",
+    "hash_algorithm": "sha256",
+    "checksum": "90c1992904605d71d10353e967b86645d2c48e6945cf1b522692861938df01bd",
+    "total_rows": 21
+  }
+}

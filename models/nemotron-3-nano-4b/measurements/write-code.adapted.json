@@ -1,0 +1,292 @@
+{
+  "suite": "roles/1",
+  "model": "nemotron-3-nano-4b",
+  "role": "write-code",
+  "configuration": "adapted",
+  "settings": {
+    "requestedId": "nvidia-nemotron-3-nano-4b",
+    "sampling": {
+      "temperature": 1,
+      "top_p": 0.95,
+      "top_k": 0,
+      "min_p": 0,
+      "repeat_penalty": 1,
+      "reasoning_effort": "high",
+      "max_tokens": 24576,
+      "seed": 42,
+      "thinking_budget_tokens": 8192
+    },
+    "arm": "20261231-1-nemotron-3-nano-4b-write-code-adapted",
+    "run": "20261231-1",
+    "instruments": "instruments/1",
+    "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, thinking, room for 8,962 tokens in, 16,384 out and 8,192 to think",
+    "warmupTokensPerSecond": 337.5,
+    "producedBy": {
+      "code": {
+        "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+        "source": "as committed"
+      },
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+      "model": {
+        "servedAs": "nvidia-nemotron-3-nano-4b",
+        "id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+        "name": "Nemotron 3 Nano 4B",
+        "developer": "NVIDIA",
+        "quantization": "Q4_K_S",
+        "weights": "unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+        "files": [
+          {
+            "file": "NVIDIA-Nemotron-3-Nano-4B-Q4_K_S.gguf",
+            "sha256": "0a03aa618c14742d252174d671fc059edde7e6a13f4c98b0c287d32f98fa68fa"
+          }
+        ],
+        "virtualModel": null
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "version": "2.91.0",
+        "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+        "readFrom": "the answer to a one-token request made before the run",
+        "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+      },
+      "load": {
+        "contextLength": 36864,
+        "slots": 1,
+        "fields": {
+          "llm.load.contextLength": "36864",
+          "llm.load.numParallelSessions": "1",
+          "llm.load.llama.flashAttention": "true",
+          "llm.load.llama.keepModelInMemory": "true",
+          "llm.load.offloadKVCacheToGpu": "true",
+          "llm.load.seed": "{\"checked\":true,\"value\":42}"
+        }
+      }
+    }
+  },
+  "grader": {
+    "kind": "hidden cases, run by the challenge's own runner"
+  },
+  "data": {
+    "name": "coding challenge",
+    "hash": null,
+    "clusteredBy": "task"
+  },
+  "components": {
+    "compiles-first-time": {
+      "passed": 0,
+      "graded": 32
+    },
+    "right-after-repair": {
+      "passed": 0,
+      "graded": 32
+    },
+    "right-first-time": {
+      "passed": 0,
+      "graded": 32
+    }
+  },
+  "notMeasured": null,
+  "clusters": [
+    {
+      "id": "bookings",
+      "components": {
+        "compiles-first-time": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 0,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "build",
+      "components": {
+        "compiles-first-time": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 0,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "cache",
+      "components": {
+        "compiles-first-time": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 0,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "csv",
+      "components": {
+        "compiles-first-time": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 0,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "expr",
+      "components": {
+        "compiles-first-time": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 0,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "limiter",
+      "components": {
+        "compiles-first-time": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 0,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "pool",
+      "components": {
+        "compiles-first-time": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 0,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "semver",
+      "components": {
+        "compiles-first-time": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 0,
+          "graded": 4
+        }
+      }
+    }
+  ],
+  "gates": null,
+  "cost": {
+    "itemSecondsP95": 32.391,
+    "itemSecondsP99": null,
+    "items": 32,
+    "reasoningTokensP95": 8163,
+    "decodeTokensPerSecond": null,
+    "firstTokenSecondsP95": null,
+    "memoryMiB": 6770,
+    "loadsAlone": null
+  },
+  "times": {
+    "answers": 64,
+    "firstTokenMs": {
+      "value": 329,
+      "p99": null,
+      "answers": 64
+    },
+    "lastTokenMs": {
+      "value": 29367.3,
+      "p99": null,
+      "answers": 64
+    },
+    "tokensPerSecond": {
+      "value": 312.5,
+      "p99": null,
+      "answers": 64
+    },
+    "thinkingMs": {
+      "value": 23845.6,
+      "p99": null,
+      "answers": 64
+    },
+    "responseMs": {
+      "value": 8522.3,
+      "p99": null,
+      "answers": 64
+    }
+  },
+  "needs": {
+    "contextLength": 36864,
+    "contextUsed": 26879,
+    "answerCap": 24576,
+    "answerUsed": 20620,
+    "thinkingRoom": 8192,
+    "thinkingUsedP95": 8006,
+    "thinkingAtLimit": 2,
+    "items": 64
+  },
+  "anomalies": {
+    "loops": 2,
+    "thinking-cut-short": 2,
+    "grader-cut-short": 0
+  },
+  "leftOut": {
+    "not tested by the runner": 0
+  },
+  "run": {
+    "at": "2026-12-31T00:40:06.277Z",
+    "paths": [
+      "runs/20261231-1/code/20261231-1-nemotron-3-nano-4b-write-code-adapted/results.json"
+    ],
+    "collector": "write-code"
+  }
+}

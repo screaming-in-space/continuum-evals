@@ -103,6 +103,7 @@ A run takes the whole GPU. If it stops, give the same command again and it does 
 | `models/<model>/` | The model's description, measurements and card |
 | `runs/<run>/` | One run's plan, its progress (`ledger.json`) and its logs |
 | `artifacts/<role>/<model>/<run>/<test>/` | The raw answers and grades. A run is named for its date and its number that day, such as `20261231-1` |
+| `artifacts/model-quality/`, `artifacts/facts/`, `artifacts/benchmarks/`, `runs/20261231-1/code/` | Run `20261231-1` alone, the Nano's first, made before that layout and kept in the older folders |
 | `results/eee/` | Every result in Every Eval Ever format |
 | [`CLAUDE.md`](CLAUDE.md) | The rules an agent works under here |
 | [`.claude/skills/model-eval/`](.claude/skills/model-eval/SKILL.md) | The full procedure, step by step |

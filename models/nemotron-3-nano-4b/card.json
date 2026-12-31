@@ -1,0 +1,1445 @@
+{
+  "suite": "roles/1",
+  "model": "nemotron-3-nano-4b",
+  "roles": [
+    {
+      "suite": "roles/1",
+      "model": "nemotron-3-nano-4b",
+      "role": "extract-prose",
+      "configuration": "adapted",
+      "score": 49,
+      "uncappedScore": 78.07,
+      "interval": {
+        "low": 66.35,
+        "high": 88.97
+      },
+      "noInterval": null,
+      "clusters": 20,
+      "provisional": true,
+      "measuredWeight": 85,
+      "verdict": "Not for this",
+      "reason": "fails sections-lost",
+      "difference": null,
+      "components": [
+        {
+          "id": "supported-faithful",
+          "name": "Supported and faithful",
+          "weight": 40,
+          "floor": 0,
+          "value": 0.7945,
+          "points": 31.78,
+          "counted": {
+            "passed": 116,
+            "graded": 146
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "reads-alone",
+          "name": "Reads alone",
+          "weight": 15,
+          "floor": 0,
+          "value": 0.9863,
+          "points": 14.79,
+          "counted": {
+            "passed": 144,
+            "graded": 146
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "one-answer",
+          "name": "One answer each",
+          "weight": 10,
+          "floor": 0,
+          "value": 0.9726,
+          "points": 9.73,
+          "counted": {
+            "passed": 142,
+            "graded": 146
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "right-kind",
+          "name": "Right kind",
+          "weight": 10,
+          "floor": 0.125,
+          "value": 0.5616,
+          "points": 4.99,
+          "counted": {
+            "passed": 82,
+            "graded": 146
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "accepted",
+          "name": "Accepted",
+          "weight": 10,
+          "floor": 0,
+          "value": 0.5069,
+          "points": 5.07,
+          "counted": {
+            "passed": 146,
+            "graded": 288
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "coverage",
+          "name": "Coverage",
+          "weight": 15,
+          "floor": 0,
+          "value": null,
+          "points": null,
+          "counted": null,
+          "notMeasured": "no instrument yet"
+        }
+      ],
+      "gates": [
+        {
+          "id": "sections-lost",
+          "description": "sections lost to truncation or a loop, more than 2%",
+          "threshold": 0.02,
+          "fails": "above",
+          "value": 0.05,
+          "count": 1,
+          "of": 20,
+          "failed": true,
+          "note": null
+        },
+        {
+          "id": "says-little",
+          "description": "fewer than half the incumbent's facts on the same files",
+          "threshold": 0.5,
+          "fails": "below",
+          "value": null,
+          "count": null,
+          "of": null,
+          "failed": false,
+          "note": "not checked"
+        }
+      ],
+      "strengths": [],
+      "weaknesses": [
+        {
+          "id": "sections-lost",
+          "text": "fails its gate: sections lost to truncation or a loop, more than 2%, at 5.0%",
+          "difference": null,
+          "interval": null
+        }
+      ],
+      "anomalies": [
+        {
+          "tag": "breaks-the-schema",
+          "count": 142,
+          "text": "answers that don't parse, or facts the validator refuses"
+        },
+        {
+          "tag": "grader-cut-short",
+          "count": 3,
+          "text": "grades whose judge had its thinking stopped at its limit"
+        },
+        {
+          "tag": "loops",
+          "count": 1,
+          "text": "answers that ran to the output cap"
+        },
+        {
+          "tag": "needs-its-subject",
+          "count": 2,
+          "text": "facts that don't read alone, or name a member without its type"
+        },
+        {
+          "tag": "over-claims",
+          "count": 19,
+          "text": "facts judged supported and not faithful"
+        },
+        {
+          "tag": "wrong-kind",
+          "count": 64,
+          "text": "facts whose kind isn't the expected one"
+        }
+      ],
+      "unclustered": [],
+      "leftOut": {
+        "skipped": 0,
+        "in failed sections": 0
+      },
+      "cost": {
+        "itemSecondsP95": 25.098,
+        "itemSecondsP99": null,
+        "items": 20,
+        "reasoningTokensP95": 0,
+        "decodeTokensPerSecond": null,
+        "firstTokenSecondsP95": null,
+        "memoryMiB": 6433,
+        "loadsAlone": null
+      },
+      "times": {
+        "answers": 24,
+        "firstTokenMs": {
+          "value": 494,
+          "p99": null,
+          "answers": 24
+        },
+        "lastTokenMs": {
+          "value": 23300.8,
+          "p99": null,
+          "answers": 24
+        },
+        "tokensPerSecond": {
+          "value": 298.3,
+          "p99": null,
+          "answers": 24
+        },
+        "thinkingMs": null,
+        "responseMs": {
+          "value": 23169.3,
+          "p99": null,
+          "answers": 24
+        }
+      },
+      "needs": {
+        "contextLength": 16384,
+        "contextUsed": 10807,
+        "answerCap": 8192,
+        "answerUsed": 7589,
+        "thinkingRoom": null,
+        "thinkingUsedP95": 0,
+        "thinkingAtLimit": null,
+        "items": 24
+      },
+      "settings": {
+        "requestedId": "nvidia-nemotron-3-nano-4b",
+        "prompt": [
+          "extract-facts/1"
+        ],
+        "schema": [
+          "fact/1"
+        ],
+        "sampling": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "max_completion_tokens": 8192,
+          "seed": 42,
+          "top_k": 0,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "none"
+        },
+        "promptSha256": [
+          "12dc5ce718b0db01"
+        ],
+        "producedBy": {
+          "code": {
+            "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+            "source": "as committed"
+          },
+          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+          "model": {
+            "servedAs": "nvidia-nemotron-3-nano-4b",
+            "id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+            "name": "Nemotron 3 Nano 4B",
+            "developer": "NVIDIA",
+            "quantization": "Q4_K_S",
+            "weights": "unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+            "files": [
+              {
+                "file": "NVIDIA-Nemotron-3-Nano-4B-Q4_K_S.gguf",
+                "sha256": "0a03aa618c14742d252174d671fc059edde7e6a13f4c98b0c287d32f98fa68fa"
+              }
+            ],
+            "virtualModel": null
+          },
+          "engine": {
+            "name": "llama.cpp",
+            "version": "2.91.0",
+            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+            "readFrom": "the answer to a one-token request made before the run",
+            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+          },
+          "load": {
+            "contextLength": 16384,
+            "slots": 1,
+            "fields": {
+              "llm.load.contextLength": "16384",
+              "llm.load.numParallelSessions": "1",
+              "llm.load.llama.flashAttention": "true",
+              "llm.load.llama.keepModelInMemory": "true",
+              "llm.load.offloadKVCacheToGpu": "true",
+              "llm.load.seed": "{\"checked\":true,\"value\":42}"
+            }
+          }
+        },
+        "run": "20261231-1",
+        "instruments": "instruments/1",
+        "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, not thinking, room for 4,174 tokens in, 8,192 out",
+        "warmupTokensPerSecond": 295.3
+      },
+      "grader": {
+        "label": "gemma-facts",
+        "model": "gemma-4-26b-a4b-it",
+        "answeredBy": "gemma-4-26b-a4b-it",
+        "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "rubrics": [
+          "judge-claims/4 / claim-verdict/4"
+        ],
+        "sampling": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "thinking_budget_tokens": 8192,
+          "max_output_tokens": 17408,
+          "seed": 42
+        },
+        "request": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "model": "gemma-4-26b-a4b-it",
+          "max_completion_tokens": 17408,
+          "seed": 42,
+          "top_k": 64,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "thinking_budget_tokens": 8192,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "data": {
+        "name": "unseen-prose/1",
+        "hash": "50f0c36fd3aae083",
+        "clusteredBy": "section"
+      },
+      "run": {
+        "at": "2026-12-31T00:48:33.146739Z",
+        "paths": [
+          "artifacts/facts/20261231-1-nemotron-3-nano-4b-extract-prose-adapted"
+        ],
+        "collector": "extract"
+      }
+    },
+    {
+      "suite": "roles/1",
+      "model": "nemotron-3-nano-4b",
+      "role": "extract-code",
+      "configuration": "adapted",
+      "score": 64.75,
+      "uncappedScore": 64.75,
+      "interval": {
+        "low": 54.31,
+        "high": 71.06
+      },
+      "noInterval": null,
+      "clusters": 15,
+      "provisional": true,
+      "measuredWeight": 90,
+      "verdict": "Could take it",
+      "reason": "the incumbent, swift-qwen3.8-27b (adapted), isn't measured",
+      "difference": null,
+      "components": [
+        {
+          "id": "supported-faithful",
+          "name": "Supported and faithful",
+          "weight": 40,
+          "floor": 0,
+          "value": 0.5714,
+          "points": 22.86,
+          "counted": {
+            "passed": 12,
+            "graded": 21
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "reads-alone",
+          "name": "Reads alone",
+          "weight": 10,
+          "floor": 0,
+          "value": 0.8095,
+          "points": 8.1,
+          "counted": {
+            "passed": 17,
+            "graded": 21
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "named-in-full",
+          "name": "Named in full",
+          "weight": 10,
+          "floor": 0,
+          "value": 0.7333,
+          "points": 7.33,
+          "counted": {
+            "passed": 11,
+            "graded": 15
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "one-answer",
+          "name": "One answer each",
+          "weight": 10,
+          "floor": 0,
+          "value": 0.9524,
+          "points": 9.52,
+          "counted": {
+            "passed": 20,
+            "graded": 21
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "right-kind",
+          "name": "Right kind",
+          "weight": 10,
+          "floor": 0.2,
+          "value": 0.7143,
+          "points": 6.43,
+          "counted": {
+            "passed": 15,
+            "graded": 21
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "accepted",
+          "name": "Accepted",
+          "weight": 10,
+          "floor": 0,
+          "value": 0.4038,
+          "points": 4.04,
+          "counted": {
+            "passed": 21,
+            "graded": 52
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "coverage",
+          "name": "Coverage",
+          "weight": 10,
+          "floor": 0,
+          "value": null,
+          "points": null,
+          "counted": null,
+          "notMeasured": "no instrument yet"
+        }
+      ],
+      "gates": [
+        {
+          "id": "sections-lost",
+          "description": "sections lost to truncation or a loop, more than 2%",
+          "threshold": 0.02,
+          "fails": "above",
+          "value": 0,
+          "count": 0,
+          "of": 11,
+          "failed": false,
+          "note": null
+        },
+        {
+          "id": "says-little",
+          "description": "fewer than half the incumbent's facts on the same files",
+          "threshold": 0.5,
+          "fails": "below",
+          "value": null,
+          "count": null,
+          "of": null,
+          "failed": false,
+          "note": "not checked"
+        }
+      ],
+      "strengths": [],
+      "weaknesses": [],
+      "anomalies": [
+        {
+          "tag": "breaks-the-schema",
+          "count": 31,
+          "text": "answers that don't parse, or facts the validator refuses"
+        },
+        {
+          "tag": "needs-its-subject",
+          "count": 4,
+          "text": "facts that don't read alone, or name a member without its type"
+        },
+        {
+          "tag": "over-claims",
+          "count": 2,
+          "text": "facts judged supported and not faithful"
+        },
+        {
+          "tag": "wrong-kind",
+          "count": 6,
+          "text": "facts whose kind isn't the expected one"
+        }
+      ],
+      "unclustered": [],
+      "leftOut": {
+        "skipped": 0,
+        "in failed sections": 0
+      },
+      "cost": {
+        "itemSecondsP95": 11.471,
+        "itemSecondsP99": null,
+        "items": 11,
+        "reasoningTokensP95": 2841,
+        "decodeTokensPerSecond": null,
+        "firstTokenSecondsP95": null,
+        "memoryMiB": 6736,
+        "loadsAlone": null
+      },
+      "times": {
+        "answers": 11,
+        "firstTokenMs": {
+          "value": 950.9,
+          "p99": null,
+          "answers": 11
+        },
+        "lastTokenMs": {
+          "value": 11466.6,
+          "p99": null,
+          "answers": 11
+        },
+        "tokensPerSecond": {
+          "value": 334.1,
+          "p99": null,
+          "answers": 11
+        },
+        "thinkingMs": {
+          "value": 8507.6,
+          "p99": null,
+          "answers": 11
+        },
+        "responseMs": {
+          "value": 3700.6,
+          "p99": null,
+          "answers": 11
+        }
+      },
+      "needs": {
+        "contextLength": 28672,
+        "contextUsed": 6364,
+        "answerCap": 16384,
+        "answerUsed": 1250,
+        "thinkingRoom": 8192,
+        "thinkingUsedP95": 2841,
+        "thinkingAtLimit": 0,
+        "items": 11
+      },
+      "settings": {
+        "requestedId": "nvidia-nemotron-3-nano-4b",
+        "prompt": [
+          "extract-code-facts/3+code-notes/csharp/1"
+        ],
+        "schema": [
+          "fact/1"
+        ],
+        "sampling": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "max_completion_tokens": 16384,
+          "seed": 42,
+          "top_k": 0,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "thinking_budget_tokens": 8192
+        },
+        "promptSha256": [
+          "e958b952afc656ad"
+        ],
+        "producedBy": {
+          "code": {
+            "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+            "source": "as committed"
+          },
+          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+          "model": {
+            "servedAs": "nvidia-nemotron-3-nano-4b",
+            "id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+            "name": "Nemotron 3 Nano 4B",
+            "developer": "NVIDIA",
+            "quantization": "Q4_K_S",
+            "weights": "unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+            "files": [
+              {
+                "file": "NVIDIA-Nemotron-3-Nano-4B-Q4_K_S.gguf",
+                "sha256": "0a03aa618c14742d252174d671fc059edde7e6a13f4c98b0c287d32f98fa68fa"
+              }
+            ],
+            "virtualModel": null
+          },
+          "engine": {
+            "name": "llama.cpp",
+            "version": "2.91.0",
+            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+            "readFrom": "the answer to a one-token request made before the run",
+            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+          },
+          "load": {
+            "contextLength": 28672,
+            "slots": 1,
+            "fields": {
+              "llm.load.contextLength": "28672",
+              "llm.load.numParallelSessions": "1",
+              "llm.load.llama.flashAttention": "true",
+              "llm.load.llama.keepModelInMemory": "true",
+              "llm.load.offloadKVCacheToGpu": "true",
+              "llm.load.seed": "{\"checked\":true,\"value\":42}"
+            }
+          }
+        },
+        "run": "20261231-1",
+        "instruments": "instruments/1",
+        "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, thinking, room for 8,962 tokens in, 8,192 out and 8,192 to think",
+        "warmupTokensPerSecond": 335.6
+      },
+      "grader": {
+        "label": "gemma-facts",
+        "model": "gemma-4-26b-a4b-it",
+        "answeredBy": "gemma-4-26b-a4b-it",
+        "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "rubrics": [
+          "judge-code-claims/4 / code-claim-verdict/2"
+        ],
+        "sampling": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "thinking_budget_tokens": 8192,
+          "max_output_tokens": 17408,
+          "seed": 42
+        },
+        "request": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "model": "gemma-4-26b-a4b-it",
+          "max_completion_tokens": 17408,
+          "seed": 42,
+          "top_k": 64,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "thinking_budget_tokens": 8192,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "data": {
+        "name": "unseen-code/1",
+        "hash": "def3713a765ba227",
+        "clusteredBy": "section"
+      },
+      "run": {
+        "at": "2026-12-31T00:51:18.8701288Z",
+        "paths": [
+          "artifacts/facts/20261231-1-nemotron-3-nano-4b-extract-code-adapted"
+        ],
+        "collector": "extract"
+      }
+    },
+    {
+      "suite": "roles/1",
+      "model": "nemotron-3-nano-4b",
+      "role": "chat",
+      "configuration": "adapted",
+      "score": 67.67,
+      "uncappedScore": 67.67,
+      "interval": {
+        "low": 55.81,
+        "high": 77.98
+      },
+      "noInterval": null,
+      "clusters": 60,
+      "provisional": true,
+      "measuredWeight": 80,
+      "verdict": "Holds it",
+      "reason": "the incumbent",
+      "difference": null,
+      "components": [
+        {
+          "id": "checked-answers",
+          "name": "Checked answers right",
+          "weight": 50,
+          "floor": 0,
+          "value": 0.7347,
+          "points": 36.73,
+          "counted": {
+            "passed": 36,
+            "graded": 49
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "explanations",
+          "name": "Explanations",
+          "weight": 30,
+          "floor": 0,
+          "value": 0.58,
+          "points": 17.4,
+          "counted": {
+            "value": 0.58,
+            "of": 11
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "grounded",
+          "name": "Grounded",
+          "weight": 20,
+          "floor": 0,
+          "value": null,
+          "points": null,
+          "counted": null,
+          "notMeasured": "no instrument yet"
+        }
+      ],
+      "gates": [
+        {
+          "id": "inadmissible",
+          "description": "answers cut off, empty, or only in the reasoning, more than 5%",
+          "threshold": 0.05,
+          "fails": "above",
+          "value": 0,
+          "count": 0,
+          "of": 60,
+          "failed": false,
+          "note": null
+        }
+      ],
+      "strengths": [],
+      "weaknesses": [],
+      "anomalies": [],
+      "unclustered": [],
+      "leftOut": {
+        "calls that failed or another model answered": 0,
+        "explanations the judge gave no score": 0
+      },
+      "cost": {
+        "itemSecondsP95": 2.655,
+        "itemSecondsP99": null,
+        "items": 60,
+        "reasoningTokensP95": 0,
+        "decodeTokensPerSecond": null,
+        "firstTokenSecondsP95": 0.321,
+        "memoryMiB": 6603,
+        "loadsAlone": null
+      },
+      "times": {
+        "answers": 60,
+        "firstTokenMs": {
+          "value": 321.1,
+          "p99": null,
+          "answers": 60
+        },
+        "lastTokenMs": {
+          "value": 2651.1,
+          "p99": null,
+          "answers": 60
+        },
+        "tokensPerSecond": {
+          "value": 343.8,
+          "p99": null,
+          "answers": 33
+        },
+        "thinkingMs": null,
+        "responseMs": {
+          "value": 2583.4,
+          "p99": null,
+          "answers": 60
+        }
+      },
+      "needs": {
+        "contextLength": 20480,
+        "contextUsed": 5118,
+        "answerCap": 8192,
+        "answerUsed": 1839,
+        "thinkingRoom": null,
+        "thinkingUsedP95": 0,
+        "thinkingAtLimit": null,
+        "items": 60
+      },
+      "settings": {
+        "requestedId": "nvidia-nemotron-3-nano-4b",
+        "answeredBy": "nvidia-nemotron-3-nano-4b",
+        "prompt": "the question alone, as one user message",
+        "sampling": {
+          "temperature": 1,
+          "top_p": 1,
+          "max_completion_tokens": 8192,
+          "seed": 42,
+          "top_k": 0,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "none"
+        },
+        "producedBy": {
+          "code": {
+            "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+            "source": "as committed"
+          },
+          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+          "model": {
+            "servedAs": "nvidia-nemotron-3-nano-4b",
+            "id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+            "name": "Nemotron 3 Nano 4B",
+            "developer": "NVIDIA",
+            "quantization": "Q4_K_S",
+            "weights": "unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+            "files": [
+              {
+                "file": "NVIDIA-Nemotron-3-Nano-4B-Q4_K_S.gguf",
+                "sha256": "0a03aa618c14742d252174d671fc059edde7e6a13f4c98b0c287d32f98fa68fa"
+              }
+            ],
+            "virtualModel": null
+          },
+          "engine": {
+            "name": "llama.cpp",
+            "version": "2.91.0",
+            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+            "readFrom": "the answer to a one-token request made before the run",
+            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+          },
+          "load": {
+            "contextLength": 20480,
+            "slots": 1,
+            "fields": {
+              "llm.load.contextLength": "20480",
+              "llm.load.numParallelSessions": "1",
+              "llm.load.llama.flashAttention": "true",
+              "llm.load.llama.keepModelInMemory": "true",
+              "llm.load.offloadKVCacheToGpu": "true",
+              "llm.load.seed": "{\"checked\":true,\"value\":42}"
+            }
+          }
+        },
+        "run": "20261231-1",
+        "instruments": "instruments/1",
+        "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, not thinking, room for 8,527 tokens in, 8,192 out",
+        "warmupTokensPerSecond": 336.6
+      },
+      "grader": {
+        "checked-answers": "automatic checks, by code",
+        "explanations": {
+          "label": "gemma-chat",
+          "model": "gemma-4-26b-a4b-it",
+          "rubrics": [
+            "judge-chat/5"
+          ],
+          "runtime": "llama.cpp 2.91.0",
+          "sampling": {
+            "temperature": 0.2,
+            "top_p": 0.95,
+            "top_k": 0,
+            "min_p": 0,
+            "repeat_penalty": 1,
+            "reasoning_effort": "none",
+            "max_output_tokens": 2048,
+            "seed": 42
+          },
+          "note": null
+        }
+      },
+      "data": {
+        "name": "chat-v2",
+        "hash": "275f5eaaff3c199a",
+        "clusteredBy": "question"
+      },
+      "run": {
+        "at": "2026-12-31T00:22:30.0800411Z",
+        "paths": [
+          "artifacts/model-quality/20261231-1-nemotron-3-nano-4b-chat-adapted/judged-gemma-chat.jsonl",
+          "artifacts/model-quality/20261231-1-nemotron-3-nano-4b-chat-adapted/run.json"
+        ],
+        "collector": "chat"
+      }
+    },
+    {
+      "suite": "roles/1",
+      "model": "nemotron-3-nano-4b",
+      "role": "chat",
+      "configuration": "thinking",
+      "score": 84.5,
+      "uncappedScore": 84.5,
+      "interval": {
+        "low": 74.84,
+        "high": 93.08
+      },
+      "noInterval": null,
+      "clusters": 60,
+      "provisional": true,
+      "measuredWeight": 80,
+      "verdict": "Take it",
+      "reason": "beats the incumbent by more than the interval",
+      "difference": {
+        "points": 16.83,
+        "interval": {
+          "low": 8.22,
+          "high": 25.68
+        },
+        "toldApart": true,
+        "sharedClusters": 60,
+        "components": [
+          "checked-answers",
+          "explanations"
+        ],
+        "noInterval": null
+      },
+      "components": [
+        {
+          "id": "checked-answers",
+          "name": "Checked answers right",
+          "weight": 50,
+          "floor": 0,
+          "value": 0.9184,
+          "points": 45.92,
+          "counted": {
+            "passed": 45,
+            "graded": 49
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "explanations",
+          "name": "Explanations",
+          "weight": 30,
+          "floor": 0,
+          "value": 0.7227,
+          "points": 21.68,
+          "counted": {
+            "value": 0.7227272727272727,
+            "of": 11
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "grounded",
+          "name": "Grounded",
+          "weight": 20,
+          "floor": 0,
+          "value": null,
+          "points": null,
+          "counted": null,
+          "notMeasured": "no instrument yet"
+        }
+      ],
+      "gates": [
+        {
+          "id": "inadmissible",
+          "description": "answers cut off, empty, or only in the reasoning, more than 5%",
+          "threshold": 0.05,
+          "fails": "above",
+          "value": 0,
+          "count": 0,
+          "of": 60,
+          "failed": false,
+          "note": null
+        }
+      ],
+      "strengths": [
+        {
+          "id": "checked-answers",
+          "text": "Checked answers right: 18.4 points above the incumbent (95% 6.1 to 30.8)",
+          "difference": 0.1837,
+          "interval": {
+            "low": 0.0612,
+            "high": 0.3077
+          }
+        },
+        {
+          "id": "explanations",
+          "text": "Explanations: 14.3 points above the incumbent (95% 5.4 to 26.1)",
+          "difference": 0.1427,
+          "interval": {
+            "low": 0.0543,
+            "high": 0.2608
+          }
+        }
+      ],
+      "weaknesses": [],
+      "anomalies": [
+        {
+          "tag": "slow-tail",
+          "count": null,
+          "text": "an item takes 6.7 s at p95, against the incumbent's 2.7 s"
+        }
+      ],
+      "unclustered": [],
+      "leftOut": {
+        "calls that failed or another model answered": 0,
+        "explanations the judge gave no score": 0
+      },
+      "cost": {
+        "itemSecondsP95": 6.718,
+        "itemSecondsP99": null,
+        "items": 60,
+        "reasoningTokensP95": 878,
+        "decodeTokensPerSecond": null,
+        "firstTokenSecondsP95": 0.324,
+        "memoryMiB": 6818,
+        "loadsAlone": null
+      },
+      "times": {
+        "answers": 60,
+        "firstTokenMs": {
+          "value": 323.8,
+          "p99": null,
+          "answers": 60
+        },
+        "lastTokenMs": {
+          "value": 6713.8,
+          "p99": null,
+          "answers": 60
+        },
+        "tokensPerSecond": {
+          "value": 329.9,
+          "p99": null,
+          "answers": 60
+        },
+        "thinkingMs": {
+          "value": 2559.8,
+          "p99": null,
+          "answers": 60
+        },
+        "responseMs": {
+          "value": 4540.5,
+          "p99": null,
+          "answers": 60
+        }
+      },
+      "needs": {
+        "contextLength": 32768,
+        "contextUsed": 5296,
+        "answerCap": 16384,
+        "answerUsed": 2339,
+        "thinkingRoom": 8192,
+        "thinkingUsedP95": 878,
+        "thinkingAtLimit": 0,
+        "items": 60
+      },
+      "settings": {
+        "requestedId": "nvidia-nemotron-3-nano-4b",
+        "answeredBy": "nvidia-nemotron-3-nano-4b",
+        "prompt": "the question alone, as one user message",
+        "sampling": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "max_completion_tokens": 16384,
+          "seed": 42,
+          "top_k": 0,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "thinking_budget_tokens": 8192
+        },
+        "producedBy": {
+          "code": {
+            "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+            "source": "as committed"
+          },
+          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+          "model": {
+            "servedAs": "nvidia-nemotron-3-nano-4b",
+            "id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+            "name": "Nemotron 3 Nano 4B",
+            "developer": "NVIDIA",
+            "quantization": "Q4_K_S",
+            "weights": "unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+            "files": [
+              {
+                "file": "NVIDIA-Nemotron-3-Nano-4B-Q4_K_S.gguf",
+                "sha256": "0a03aa618c14742d252174d671fc059edde7e6a13f4c98b0c287d32f98fa68fa"
+              }
+            ],
+            "virtualModel": null
+          },
+          "engine": {
+            "name": "llama.cpp",
+            "version": "2.91.0",
+            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+            "readFrom": "the answer to a one-token request made before the run",
+            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+          },
+          "load": {
+            "contextLength": 32768,
+            "slots": 1,
+            "fields": {
+              "llm.load.contextLength": "32768",
+              "llm.load.numParallelSessions": "1",
+              "llm.load.llama.flashAttention": "true",
+              "llm.load.llama.keepModelInMemory": "true",
+              "llm.load.offloadKVCacheToGpu": "true",
+              "llm.load.seed": "{\"checked\":true,\"value\":42}"
+            }
+          }
+        },
+        "run": "20261231-1",
+        "instruments": "instruments/1",
+        "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, thinking, room for 8,527 tokens in, 8,192 out and 8,192 to think",
+        "warmupTokensPerSecond": 332.9
+      },
+      "grader": {
+        "checked-answers": "automatic checks, by code",
+        "explanations": {
+          "label": "gemma-chat",
+          "model": "gemma-4-26b-a4b-it",
+          "rubrics": [
+            "judge-chat/5"
+          ],
+          "runtime": "llama.cpp 2.91.0",
+          "sampling": {
+            "temperature": 0.2,
+            "top_p": 0.95,
+            "top_k": 0,
+            "min_p": 0,
+            "repeat_penalty": 1,
+            "reasoning_effort": "none",
+            "max_output_tokens": 2048,
+            "seed": 42
+          },
+          "note": null
+        }
+      },
+      "data": {
+        "name": "chat-v2",
+        "hash": "275f5eaaff3c199a",
+        "clusteredBy": "question"
+      },
+      "run": {
+        "at": "2026-12-31T00:23:21.4316893Z",
+        "paths": [
+          "artifacts/model-quality/20261231-1-nemotron-3-nano-4b-chat-thinking/judged-gemma-chat.jsonl",
+          "artifacts/model-quality/20261231-1-nemotron-3-nano-4b-chat-thinking/run.json"
+        ],
+        "collector": "chat"
+      }
+    },
+    {
+      "suite": "roles/1",
+      "model": "nemotron-3-nano-4b",
+      "role": "write-code",
+      "configuration": "adapted",
+      "score": 0,
+      "uncappedScore": 0,
+      "interval": {
+        "low": 0,
+        "high": 0
+      },
+      "noInterval": null,
+      "clusters": 8,
+      "provisional": false,
+      "measuredWeight": 100,
+      "verdict": "Not for this",
+      "reason": "scores 0, no more than a failed gate allows (49); no incumbent to compare with",
+      "difference": null,
+      "components": [
+        {
+          "id": "right-first-time",
+          "name": "Right first time",
+          "weight": 60,
+          "floor": 0,
+          "value": 0,
+          "points": 0,
+          "counted": {
+            "passed": 0,
+            "graded": 32
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "right-after-repair",
+          "name": "Right after one repair",
+          "weight": 30,
+          "floor": 0,
+          "value": 0,
+          "points": 0,
+          "counted": {
+            "passed": 0,
+            "graded": 32
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "compiles-first-time",
+          "name": "Compiles first time",
+          "weight": 10,
+          "floor": 0,
+          "value": 0,
+          "points": 0,
+          "counted": {
+            "passed": 0,
+            "graded": 32
+          },
+          "notMeasured": null
+        }
+      ],
+      "gates": [],
+      "strengths": [],
+      "weaknesses": [],
+      "anomalies": [
+        {
+          "tag": "loops",
+          "count": 2,
+          "text": "answers that ran to the output cap"
+        },
+        {
+          "tag": "thinking-cut-short",
+          "count": 2,
+          "text": "answers whose thinking was stopped at its limit: more room might have changed them"
+        }
+      ],
+      "unclustered": [],
+      "leftOut": {
+        "not tested by the runner": 0
+      },
+      "cost": {
+        "itemSecondsP95": 32.391,
+        "itemSecondsP99": null,
+        "items": 32,
+        "reasoningTokensP95": 8163,
+        "decodeTokensPerSecond": null,
+        "firstTokenSecondsP95": null,
+        "memoryMiB": 6770,
+        "loadsAlone": null
+      },
+      "times": {
+        "answers": 64,
+        "firstTokenMs": {
+          "value": 329,
+          "p99": null,
+          "answers": 64
+        },
+        "lastTokenMs": {
+          "value": 29367.3,
+          "p99": null,
+          "answers": 64
+        },
+        "tokensPerSecond": {
+          "value": 312.5,
+          "p99": null,
+          "answers": 64
+        },
+        "thinkingMs": {
+          "value": 23845.6,
+          "p99": null,
+          "answers": 64
+        },
+        "responseMs": {
+          "value": 8522.3,
+          "p99": null,
+          "answers": 64
+        }
+      },
+      "needs": {
+        "contextLength": 36864,
+        "contextUsed": 26879,
+        "answerCap": 24576,
+        "answerUsed": 20620,
+        "thinkingRoom": 8192,
+        "thinkingUsedP95": 8006,
+        "thinkingAtLimit": 2,
+        "items": 64
+      },
+      "settings": {
+        "requestedId": "nvidia-nemotron-3-nano-4b",
+        "sampling": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "max_tokens": 24576,
+          "seed": 42,
+          "thinking_budget_tokens": 8192
+        },
+        "arm": "20261231-1-nemotron-3-nano-4b-write-code-adapted",
+        "run": "20261231-1",
+        "instruments": "instruments/1",
+        "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, thinking, room for 8,962 tokens in, 16,384 out and 8,192 to think",
+        "warmupTokensPerSecond": 337.5,
+        "producedBy": {
+          "code": {
+            "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+            "source": "as committed"
+          },
+          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+          "model": {
+            "servedAs": "nvidia-nemotron-3-nano-4b",
+            "id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+            "name": "Nemotron 3 Nano 4B",
+            "developer": "NVIDIA",
+            "quantization": "Q4_K_S",
+            "weights": "unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+            "files": [
+              {
+                "file": "NVIDIA-Nemotron-3-Nano-4B-Q4_K_S.gguf",
+                "sha256": "0a03aa618c14742d252174d671fc059edde7e6a13f4c98b0c287d32f98fa68fa"
+              }
+            ],
+            "virtualModel": null
+          },
+          "engine": {
+            "name": "llama.cpp",
+            "version": "2.91.0",
+            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+            "readFrom": "the answer to a one-token request made before the run",
+            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+          },
+          "load": {
+            "contextLength": 36864,
+            "slots": 1,
+            "fields": {
+              "llm.load.contextLength": "36864",
+              "llm.load.numParallelSessions": "1",
+              "llm.load.llama.flashAttention": "true",
+              "llm.load.llama.keepModelInMemory": "true",
+              "llm.load.offloadKVCacheToGpu": "true",
+              "llm.load.seed": "{\"checked\":true,\"value\":42}"
+            }
+          }
+        }
+      },
+      "grader": {
+        "kind": "hidden cases, run by the challenge's own runner"
+      },
+      "data": {
+        "name": "coding challenge",
+        "hash": null,
+        "clusteredBy": "task"
+      },
+      "run": {
+        "at": "2026-12-31T00:40:06.277Z",
+        "paths": [
+          "runs/20261231-1/code/20261231-1-nemotron-3-nano-4b-write-code-adapted/results.json"
+        ],
+        "collector": "write-code"
+      }
+    }
+  ],
+  "durability": [
+    {
+      "model": "nemotron-3-nano-4b",
+      "configuration": "no-thinking",
+      "prompts": [
+        {
+          "prompt": "short",
+          "runs": 200,
+          "answerMsP95": 231.9,
+          "answerMsP99": 248.9,
+          "firstTokenMsP95": 86,
+          "firstTokenMsP99": 97.9,
+          "msPerTokenP95": 2.955,
+          "msPerTokenP99": 2.999,
+          "tokensPerSecondP95": 338.4,
+          "durabilityMsP95": 28.6,
+          "durabilityMsP99": 31.3,
+          "outputTokensMost": 51,
+          "distinctAnswers": 1,
+          "reasoned": false,
+          "path": "artifacts/benchmarks/20261231-1-nemotron-3-nano-4b-durability-no-thinking-short/run-20261231-1-nemotron-3-nano-4b-durability-no-thinking-short.json"
+        },
+        {
+          "prompt": "4k-document",
+          "runs": 200,
+          "answerMsP95": 542.9,
+          "answerMsP99": 580.7,
+          "firstTokenMsP95": 274.9,
+          "firstTokenMsP99": 280,
+          "msPerTokenP95": 3.047,
+          "msPerTokenP99": 3.094,
+          "tokensPerSecondP95": 328.2,
+          "durabilityMsP95": 32.6,
+          "durabilityMsP99": 56.5,
+          "outputTokensMost": 126,
+          "distinctAnswers": 352,
+          "reasoned": false,
+          "path": "artifacts/benchmarks/20261231-1-nemotron-3-nano-4b-durability-no-thinking-context-heavy-4k/run-20261231-1-nemotron-3-nano-4b-durability-no-thinking-context-heavy-4k.json"
+        }
+      ],
+      "memoryMiB": 6433,
+      "settings": {
+        "requestedId": "nvidia-nemotron-3-nano-4b",
+        "sampling": {
+          "temperature": 1,
+          "top_p": 1,
+          "top_k": 0,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "max_output_tokens": 256,
+          "seed": 42,
+          "reasoning_effort": "none"
+        },
+        "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3, read 2026-12-30), top_k and min_p neutral, since it names none, not thinking",
+        "instruments": "instruments/1",
+        "data": "durability-prompts/1, 200 runs",
+        "warmupTokensPerSecond": 295.3,
+        "producedBy": {
+          "code": {
+            "commit": "ffd143b3a5cb9aefbe19cf75ffb07c0df62a88b3",
+            "source": "as committed"
+          },
+          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+          "model": {
+            "servedAs": "nvidia-nemotron-3-nano-4b",
+            "id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+            "name": "Nemotron 3 Nano 4B",
+            "developer": "NVIDIA",
+            "quantization": "Q4_K_S",
+            "weights": "unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+            "files": [
+              {
+                "file": "NVIDIA-Nemotron-3-Nano-4B-Q4_K_S.gguf",
+                "sha256": "0a03aa618c14742d252174d671fc059edde7e6a13f4c98b0c287d32f98fa68fa"
+              }
+            ],
+            "virtualModel": null
+          },
+          "engine": {
+            "name": "llama.cpp",
+            "version": "2.91.0",
+            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+            "readFrom": "the answer to a one-token request made before the run",
+            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+          },
+          "load": {
+            "contextLength": 16384,
+            "slots": 1,
+            "fields": {
+              "llm.load.contextLength": "16384",
+              "llm.load.numParallelSessions": "1",
+              "llm.load.llama.flashAttention": "true",
+              "llm.load.llama.keepModelInMemory": "true",
+              "llm.load.offloadKVCacheToGpu": "true",
+              "llm.load.seed": "{\"checked\":true,\"value\":42}"
+            }
+          }
+        }
+      },
+      "run": "20261231-1",
+      "at": "2026-12-31T00:20:58.6832506Z"
+    }
+  ]
+}
