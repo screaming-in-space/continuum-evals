@@ -1,0 +1,877 @@
+{
+  "schema_version": "0.3.0",
+  "evaluation_id": "continuum-coding-challenge/google/gemma-4-26B-A4B-it/20261231-6/write-code.adapted",
+  "evaluation_timestamp": "2026-12-31T10:02:14Z",
+  "retrieved_timestamp": "1798711997",
+  "source_metadata": {
+    "source_name": "Continuum Engine benchmarks",
+    "source_type": "evaluation_run",
+    "source_organization_name": "screaming-in-space",
+    "source_organization_url": "https://threadunsafe.dev",
+    "evaluator_relationship": "third_party",
+    "additional_details": {
+      "raw_files_sha256_over_lf": "{\"results.json\":\"1617f67f096b3887f299070ce059e35639b8fb9c6de382c8c49965742df5d0b2\",\"cache.csharp.first.json\":\"0cca38692f3da7395ee5ae7aba641b7816ae41a40c09096aac78e870d12353cb\",\"cache.go.first.json\":\"9ead7809db56b5fe48a7f4d9bbb9d76b821952ac6e53bf27cbfbf5aa73f16651\",\"cache.java.first.json\":\"832912fe17917861e6e4b7d7012a5b7cfc2bdffd3a354ad97586305da6d76ffe\",\"cache.rust.first.json\":\"b5cc37e3e96461e44af03d05fa57f1967e5d7ab5d23020df025460a83d591d4f\",\"cache.rust.repair.json\":\"deb0b2d8be8d277393e37694d4f73d6b1a8134e366bce3729cfeaf0c924a0343\",\"expr.csharp.first.json\":\"cfc6dc66544a16f581da2d55a52d3e787dceed90e944e6b5f6210d5bc0387b3b\",\"expr.csharp.repair.json\":\"66dfef5954807154fc0b7852a3569ddf4c34a3acef23901a30458f3c11a4673c\",\"expr.go.first.json\":\"c2de755e54b9c49c3a381e926f12faa28bd74da7635d3df4b0caba831e30e8fb\",\"expr.go.repair.json\":\"b6763616ba26ea4301e91ed1f692131ba434518345b55bb69f81b3c89ad42368\",\"expr.java.first.json\":\"2d5bed3833dcfc0db78b6c9497d4a905aae2a6524eee816a5cd146111e5c7ea3\",\"expr.java.repair.json\":\"d0e5421b42cb3faceb9aaa2556169c10a50c6eaf6a5dd1f98a3408c65a1e3f13\",\"expr.rust.first.json\":\"5c205c05ccd1a436c19d48bf7653437d9263a7cc91f36a30dc6362ebc27365b1\",\"expr.rust.repair.json\":\"df224fb4a28663b49a52d6d870ac191d9aa3d08009da35d6f71a1f721783161f\",\"csv.csharp.first.json\":\"0789e438430588618f5fa2b6f3dc1c956b4576cbc0a72bbf1d806d976799c068\",\"csv.csharp.repair.json\":\"e8088205ebaa8b2aa5f33f56173a35e248f1b6ce663bd4534bc47f2858deae41\",\"csv.go.first.json\":\"24abcb3a48b876d448ee49ffbccbdb885e3f3c29afd808621af6f7e42995a245\",\"csv.java.first.json\":\"52a15cef36e40a2552290a62b1928b5ff92102edbd0c8875e2643e72bae9f800\",\"csv.java.repair.json\":\"f197cc4cd1b8cceba8a57be846f03eda5966b2cf442fd367a72a9831116e8b73\",\"csv.rust.first.json\":\"678f6f9084813d8978790cbbb1e7557240a2aed9294d59265a9bbae1b370998a\",\"bookings.csharp.first.json\":\"35d0c09f43d355c7b0c83889b9cd06923167bcd3531c7db289bf1e25f971e60b\",\"bookings.csharp.repair.json\":\"6877dab0aec005ff2d06374fd70ac1d436bdcb5b203ef1a091e65e50a2f4d027\",\"bookings.go.first.json\":\"0fe5cd1f0db11104815e524a5a09862a4b9d934e9918f8fb948467d0305d443e\",\"bookings.go.repair.json\":\"3991619b992653bfb81126751267b2f21f8a3c2c94f4b73b2d4e382bb7553d02\",\"bookings.java.first.json\":\"f5417eddd7d2c2af3875b084b3370887c8484cf80f5dca0fcee13523c98935ca\",\"bookings.rust.first.json\":\"e77dc22df845b538036bea03c4f7805ac897ce8dbce54de222a3d16518e5f941\",\"bookings.rust.repair.json\":\"54c1a12eb3af6b193956a0e9e1e6426a2a2df5696964b96b25767b7b8431b424\",\"limiter.csharp.first.json\":\"b86cfe9c215d57c8da91d7e75daeb8ec3491d7f8c4f6b6a0ce0705cbde60be60\",\"limiter.go.first.json\":\"1d37fcb25e1ea08d1b00c644b65bb36383ad037f6c92cab8e087a6bd1d9b6a3d\",\"limiter.java.first.json\":\"acb0b6399df59f7da215b5238fb2614eeb22dbdaafc9da7001f825184f3a20d8\",\"limiter.rust.first.json\":\"4ac8fae994c9d330f3c1443da4ee1b7f326c2f0faccce339912ca2711bccb01b\",\"build.csharp.first.json\":\"54818a0a46e2d487bd8f1eae0aa12b75efba980c02489fad322f9b896b41b427\",\"build.go.first.json\":\"082c56575a5bbfb50177ef43c694803eca5f5fa785952fe5fa09ca7af92632c0\",\"build.go.repair.json\":\"0a2095c16742f009cbda8e26bfa2575f1feda99af88d19942b7bc8a5a478ef6f\",\"build.java.first.json\":\"9e0e19357c618b328722aa8864a9031c0dd8addc6e60cfdab8c07652d5c7ac64\",\"build.rust.first.json\":\"dd104680ac8f04eaa4c255d7da9fd9743f856dd1a80eabc123391540edcc9f1a\",\"build.rust.repair.json\":\"479439c1c8eebddac42271df20ee355608b1d84d4016422a6d26ff40474ef1f7\",\"semver.csharp.first.json\":\"6a2721ca94e1a71b820d8743f786a37fdb4937142e334d6aef4efdc05c5fcd6e\",\"semver.go.first.json\":\"af7de323328de1078fa015e6bbfaad48956fef8ff7e8dad9081882cd757a5d27\",\"semver.go.repair.json\":\"248b959184442a8b579591372ece6e2f4efd7534b99eed38c741313a3bfd41c1\",\"semver.java.first.json\":\"78bd29326429ee1f73c9880594fbf006a8363759b9f1e3accd3464ac6f8fde95\",\"semver.java.repair.json\":\"cf91babeffd8e5d320400ac94fbd31e2077903bc96efae19ee083a54e63984f5\",\"semver.rust.first.json\":\"348ec14660c20b6252ad0cf5955bd12f4330ca27517f2a17a08cfe33e0b7f6ae\",\"semver.rust.repair.json\":\"2ae17da1cc309e0829ca7a8bea95bfe9ac603107f6d8f3f7029407f6b944c3c6\",\"pool.csharp.first.json\":\"06729d16e9585c23f8c2b35033b743c04008af12ac3acae4984d94a0638055c1\",\"pool.go.first.json\":\"f00ba6eb52f3b1d763cec416194907540109943047a99c91ac895b08ef481c3f\",\"pool.go.repair.json\":\"61e6a66162340d46195a0990a54b74487e04328e7ae6439208a3bd5bb13ac5a9\",\"pool.java.first.json\":\"a0fb45923e5faed0279303c12c4bd41d94da36cf99682c3f955fd90b3acd0e5b\",\"pool.rust.first.json\":\"178ff355f3832a18ef65d5f77f9105af1ef4ac0c707f89852ca66fa0349c1d74\"}",
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300"
+    }
+  },
+  "eval_library": {
+    "name": "continuum",
+    "version": "781064cd1d47977fd18040577ead22e0dbaed855",
+    "additional_details": {
+      "harness": "context/experiments/code-generation/harness/arm.mjs",
+      "grader": "hidden cases, run by the challenge's own runner",
+      "rows": "one a program, its first answer; a repair's answer is in the raw file its name ends .repair.json",
+      "source": "as committed"
+    }
+  },
+  "model_info": {
+    "name": "Gemma 4 26B-A4B",
+    "id": "google/gemma-4-26B-A4B-it",
+    "developer": "Google",
+    "inference_engine": {
+      "name": "llama.cpp",
+      "version": "2.91.0"
+    },
+    "additional_details": {
+      "deployment_type": "self_deployed",
+      "model_availability": "open_weights",
+      "quantization": "UD-Q4_K_S",
+      "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+      "weights_sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b",
+      "weights_files": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+      "served_as": "gemma-4-26b-a4b-it",
+      "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+      "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_read_from": "the answer to a one-token request made before the run"
+    }
+  },
+  "evaluation_results": [
+    {
+      "evaluation_result_id": "continuum-coding-challenge/google/gemma-4-26B-A4B-it/20261231-6/write-code.adapted#right_first_time",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs whose first answer compiled and passed every hidden case.",
+        "metric_id": "continuum.right_first_time",
+        "metric_name": "Right first time",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.5,
+        "details": {
+          "passed": "16",
+          "of": "32"
+        },
+        "uncertainty": {
+          "num_samples": 32,
+          "confidence_interval": {
+            "lower": 0.3363,
+            "upper": 0.6637,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/google/gemma-4-26B-A4B-it/20261231-6/write-code.adapted#right_after_repair",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs right first time, or after one turn with what failed.",
+        "metric_id": "continuum.right_after_repair",
+        "metric_name": "Right after one repair",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.75,
+        "details": {
+          "passed": "24",
+          "of": "32"
+        },
+        "uncertainty": {
+          "num_samples": 32,
+          "confidence_interval": {
+            "lower": 0.5789,
+            "upper": 0.8675,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/google/gemma-4-26B-A4B-it/20261231-6/write-code.adapted#compiles_first_time",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs whose first answer compiled.",
+        "metric_id": "continuum.compiles_first_time",
+        "metric_name": "Compiles first time",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.8125,
+        "details": {
+          "passed": "26",
+          "of": "32"
+        },
+        "uncertainty": {
+          "num_samples": 32,
+          "confidence_interval": {
+            "lower": 0.6469,
+            "upper": 0.9111,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/google/gemma-4-26B-A4B-it/20261231-6/write-code.adapted#right_first_time.csharp",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs in this language whose first answer passed every hidden case.",
+        "metric_id": "continuum.right_first_time.csharp",
+        "metric_name": "Right first time: csharp",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.625,
+        "details": {
+          "passed": "5",
+          "of": "8"
+        },
+        "uncertainty": {
+          "num_samples": 8,
+          "confidence_interval": {
+            "lower": 0.3057,
+            "upper": 0.8632,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/google/gemma-4-26B-A4B-it/20261231-6/write-code.adapted#right_first_time.go",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs in this language whose first answer passed every hidden case.",
+        "metric_id": "continuum.right_first_time.go",
+        "metric_name": "Right first time: go",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.375,
+        "details": {
+          "passed": "3",
+          "of": "8"
+        },
+        "uncertainty": {
+          "num_samples": 8,
+          "confidence_interval": {
+            "lower": 0.1368,
+            "upper": 0.6943,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/google/gemma-4-26B-A4B-it/20261231-6/write-code.adapted#right_first_time.java",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs in this language whose first answer passed every hidden case.",
+        "metric_id": "continuum.right_first_time.java",
+        "metric_name": "Right first time: java",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.625,
+        "details": {
+          "passed": "5",
+          "of": "8"
+        },
+        "uncertainty": {
+          "num_samples": 8,
+          "confidence_interval": {
+            "lower": 0.3057,
+            "upper": 0.8632,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/google/gemma-4-26B-A4B-it/20261231-6/write-code.adapted#right_first_time.rust",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs in this language whose first answer passed every hidden case.",
+        "metric_id": "continuum.right_first_time.rust",
+        "metric_name": "Right first time: rust",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.375,
+        "details": {
+          "passed": "3",
+          "of": "8"
+        },
+        "uncertainty": {
+          "num_samples": 8,
+          "confidence_interval": {
+            "lower": 0.1368,
+            "upper": 0.6943,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/google/gemma-4-26B-A4B-it/20261231-6/write-code.adapted#truncation_rate",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "First answers that ran to the token cap.",
+        "metric_id": "continuum.truncation_rate",
+        "metric_name": "First answers cut off",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.0312,
+        "details": {
+          "count": "1",
+          "of": "32",
+          "programs": "[\"bookings/csharp\"]"
+        },
+        "uncertainty": {
+          "num_samples": 32,
+          "confidence_interval": {
+            "lower": 0.0055,
+            "upper": 0.1574,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/google/gemma-4-26B-A4B-it/20261231-6/write-code.adapted#answer_time_slowest",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "One first answer, one at a time. The slowest of 32 runs.",
+        "metric_id": "continuum.answer_time_slowest",
+        "metric_name": "Time per program, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 104595,
+        "details": {
+          "p50": "40403",
+          "slowest": "104595"
+        },
+        "uncertainty": {
+          "num_samples": 32
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/google/gemma-4-26B-A4B-it/20261231-6/write-code.adapted#first_token_slowest",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the request to the first token of any kind, by the client's clock. The slowest of 32 runs.",
+        "metric_id": "continuum.first_token_slowest",
+        "metric_name": "First token, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 189,
+        "details": {
+          "p50": "150.6",
+          "slowest": "189"
+        },
+        "uncertainty": {
+          "num_samples": 32
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/google/gemma-4-26B-A4B-it/20261231-6/write-code.adapted#last_token_slowest",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the request to the last token, by the client's clock. The slowest of 32 runs.",
+        "metric_id": "continuum.last_token_slowest",
+        "metric_name": "Last token, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 104587.8,
+        "details": {
+          "p50": "40394.4",
+          "slowest": "104587.8"
+        },
+        "uncertainty": {
+          "num_samples": 32
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/google/gemma-4-26B-A4B-it/20261231-6/write-code.adapted#ms_per_token_slowest",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "After the first token, over the answers of more than 32 tokens. The slowest of 32 runs.",
+        "metric_id": "continuum.ms_per_token_slowest",
+        "metric_name": "Time per output token, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms per token",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 4.25,
+        "details": {
+          "p50": "4.114",
+          "slowest": "4.25"
+        },
+        "uncertainty": {
+          "num_samples": 32
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/google/gemma-4-26B-A4B-it/20261231-6/write-code.adapted#thinking_time_slowest",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the first token of its thinking to the first of its answer, over the answers that thought. The slowest of 32 runs.",
+        "metric_id": "continuum.thinking_time_slowest",
+        "metric_name": "Thinking, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 33638.6,
+        "details": {
+          "p50": "33575.8",
+          "slowest": "33638.6"
+        },
+        "uncertainty": {
+          "num_samples": 32
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/google/gemma-4-26B-A4B-it/20261231-6/write-code.adapted#response_time_slowest",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the answer's own first token to its last. The slowest of 32 runs.",
+        "metric_id": "continuum.response_time_slowest",
+        "metric_name": "Response, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 70833.8,
+        "details": {
+          "p50": "6662.2",
+          "slowest": "70833.8"
+        },
+        "uncertainty": {
+          "num_samples": 32
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 24576,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "36864",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "high",
+          "load": "{\"llm.load.contextLength\":\"36864\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "thinking_budget_tokens": "8192",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    }
+  ],
+  "detailed_evaluation_results": {
+    "format": "jsonl",
+    "file_path": "data/continuum-coding-challenge/google/gemma-4-26B-A4B-it/418767a7-71e8-4210-91cb-c27a27aa1e9d_samples.jsonl",
+    "hash_algorithm": "sha256",
+    "checksum": "237ce8a23db3168f0a17f9bfcf94c326af183b51aa557004bf16e6306738a1c2",
+    "total_rows": 32
+  }
+}

@@ -1,0 +1,1217 @@
+{
+  "run": "20261231-6",
+  "planSha256": "71b317a73836c7b513de712adc8ebafbcdcbf0a68afb5f8cdd1e9e610ea6d6e9",
+  "steps": {
+    "write-code.cases": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T07:40:35.5194287Z",
+      "finishedAt": "2026-12-31T07:40:43.6196042Z",
+      "command": [
+        "node",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/experiments/code-generation/harness\\cases.mjs",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20261231-6\\cases"
+      ],
+      "exitCode": 0,
+      "log": "logs/write-code.cases.log",
+      "artifact": null,
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.extract-prose.adapted.extract": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T07:40:57.2426901Z",
+      "finishedAt": "2026-12-31T07:43:14.2608938Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "extract",
+        "--dry-run",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42",
+        "--run",
+        "artifacts/extract-prose/gemma-4-26b-a4b-it/20261231-6/adapted",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-prose/TASK_QUEUES.md",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-prose/ax/README.md",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.extract-prose.adapted.extract.log",
+      "artifact": "artifacts/extract-prose/gemma-4-26b-a4b-it/20261231-6/adapted",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.durability.no-thinking.short": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T07:43:14.2633053Z",
+      "finishedAt": "2026-12-31T07:43:49.7708158Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "benchmark",
+        "durable-inference",
+        "--run",
+        "artifacts/durability/gemma-4-26b-a4b-it/20261231-6/no-thinking/short",
+        "--as-loaded",
+        "--run-id",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,max_output_tokens=256,seed=42,reasoning_effort=none",
+        "--prompt-file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\src/Core/Utilities/Continuum.Benchmarks/Models/Prompts/short.txt",
+        "--runs",
+        "40",
+        "--warmup",
+        "5",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.durability.no-thinking.short.log",
+      "artifact": "artifacts/durability/gemma-4-26b-a4b-it/20261231-6/no-thinking/short",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.durability.no-thinking.context-heavy-4k": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T07:43:49.7734537Z",
+      "finishedAt": "2026-12-31T07:44:58.0716963Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "benchmark",
+        "durable-inference",
+        "--run",
+        "artifacts/durability/gemma-4-26b-a4b-it/20261231-6/no-thinking/context-heavy-4k",
+        "--as-loaded",
+        "--run-id",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,max_output_tokens=256,seed=42,reasoning_effort=none",
+        "--prompt-file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\src/Core/Utilities/Continuum.Benchmarks/Models/Prompts/context-heavy-4k.md",
+        "--runs",
+        "40",
+        "--warmup",
+        "5",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.durability.no-thinking.context-heavy-4k.log",
+      "artifact": "artifacts/durability/gemma-4-26b-a4b-it/20261231-6/no-thinking/context-heavy-4k",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.extract-code.adapted.extract": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T07:45:11.7572097Z",
+      "finishedAt": "2026-12-31T07:49:48.8269245Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "extract",
+        "--dry-run",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=16384,seed=42,thinking_budget_tokens=8192",
+        "--run",
+        "artifacts/extract-code/gemma-4-26b-a4b-it/20261231-6/adapted",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/StreamAccumulatorContext.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/StreamAccumulatorResult.cs",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.extract-code.adapted.extract.log",
+      "artifact": "artifacts/extract-code/gemma-4-26b-a4b-it/20261231-6/adapted",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-1": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T07:50:02.5055048Z",
+      "finishedAt": "2026-12-31T07:57:58.2591391Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/01-lightning-plain",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-1.log",
+      "artifact": "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/01-lightning-plain",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-2": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T07:57:58.2621383Z",
+      "finishedAt": "2026-12-31T08:07:43.9804884Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/02-lightning-think",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-2.log",
+      "artifact": "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/02-lightning-think",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-3": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T08:07:43.9827119Z",
+      "finishedAt": "2026-12-31T08:18:19.1379207Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/03-qwen4-plain",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-3.log",
+      "artifact": "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/03-qwen4-plain",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-4": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T08:18:19.1405752Z",
+      "finishedAt": "2026-12-31T08:28:20.6014379Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/04-qwen4-think",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-4.log",
+      "artifact": "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/04-qwen4-think",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-5": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T08:28:20.6038791Z",
+      "finishedAt": "2026-12-31T08:37:14.887496Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/05-swift-qwen4-plain",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-5.log",
+      "artifact": "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/05-swift-qwen4-plain",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-6": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T08:37:14.8897755Z",
+      "finishedAt": "2026-12-31T08:49:30.1053013Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/06-swift-qwen4-think",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-6.log",
+      "artifact": "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/06-swift-qwen4-think",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-7": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T08:49:30.1077416Z",
+      "finishedAt": "2026-12-31T08:53:17.9132497Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/07-lightning-prod-base",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-7.log",
+      "artifact": "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/07-lightning-prod-base",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-8": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T08:53:17.9157987Z",
+      "finishedAt": "2026-12-31T08:56:19.7428467Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/08-qwen4-fable-base",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-8.log",
+      "artifact": "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/08-qwen4-fable-base",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-9": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T08:56:19.7452594Z",
+      "finishedAt": "2026-12-31T09:00:39.4547747Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/09-qwen4-fable-best",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-9.log",
+      "artifact": "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/09-qwen4-fable-best",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-10": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T09:00:39.4575792Z",
+      "finishedAt": "2026-12-31T09:03:02.3692299Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/10-qwen4-prod-base",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-10.log",
+      "artifact": "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/10-qwen4-prod-base",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-11": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T09:03:02.37134Z",
+      "finishedAt": "2026-12-31T09:07:18.284054Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/11-qwen4-prod-best",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-11.log",
+      "artifact": "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/11-qwen4-prod-best",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-12": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T09:07:18.2862534Z",
+      "finishedAt": "2026-12-31T09:11:41.2026349Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/12-swift-qwen4-fable-base",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-12.log",
+      "artifact": "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/12-swift-qwen4-fable-base",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-13": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T09:11:41.2048988Z",
+      "finishedAt": "2026-12-31T09:14:49.7290478Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/13-swift-qwen4-fable-best",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-13.log",
+      "artifact": "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/13-swift-qwen4-fable-best",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-14": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T09:14:49.7313191Z",
+      "finishedAt": "2026-12-31T09:17:44.4126026Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/14-swift-qwen4-prod-base",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-14.log",
+      "artifact": "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/14-swift-qwen4-prod-base",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-15": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T09:17:44.4150459Z",
+      "finishedAt": "2026-12-31T09:20:57.3640703Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/15-swift-qwen4-prod-best",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-15.log",
+      "artifact": "artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/15-swift-qwen4-prod-best",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.chat.thinking.answer": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T09:20:57.3666382Z",
+      "finishedAt": "2026-12-31T09:27:12.8085052Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "model-quality",
+        "answer",
+        "--battery",
+        "chat-v2",
+        "--instances",
+        "gemma-4-26b-a4b-it",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=16384,seed=42,thinking_budget_tokens=8192",
+        "--seeds",
+        "42",
+        "--run",
+        "artifacts/chat/gemma-4-26b-a4b-it/20261231-6/thinking",
+        "--role",
+        "chat",
+        "--documents-for",
+        "16384/8192",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.chat.thinking.answer.log",
+      "artifact": "artifacts/chat/gemma-4-26b-a4b-it/20261231-6/thinking",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.chat.adapted.answer": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T09:27:26.3793394Z",
+      "finishedAt": "2026-12-31T09:28:49.2776285Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "model-quality",
+        "answer",
+        "--battery",
+        "chat-v2",
+        "--instances",
+        "gemma-4-26b-a4b-it",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42",
+        "--seeds",
+        "42",
+        "--run",
+        "artifacts/chat/gemma-4-26b-a4b-it/20261231-6/adapted",
+        "--role",
+        "chat",
+        "--documents-for",
+        "16384/8192",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.chat.adapted.answer.log",
+      "artifact": "artifacts/chat/gemma-4-26b-a4b-it/20261231-6/adapted",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.write-code.adapted.write": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T09:29:02.5461638Z",
+      "finishedAt": "2026-12-31T10:02:14.7387863Z",
+      "command": [
+        "node",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/experiments/code-generation/harness\\arm.mjs",
+        "--continuum",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "--url",
+        "http://127.0.0.1:1234",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--arm",
+        "adapted",
+        "--settings",
+        "{\"temperature\":1,\"top_p\":0.95,\"top_k\":64,\"min_p\":0,\"repeat_penalty\":1,\"reasoning_effort\":\"high\",\"max_tokens\":24576,\"seed\":42,\"thinking_budget_tokens\":8192}",
+        "--out",
+        "artifacts/write-code/gemma-4-26b-a4b-it/20261231-6",
+        "--cases",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20261231-6\\cases",
+        "--work",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20261231-6\\work\\gemma-4-26b-a4b-it"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.write-code.adapted.write.log",
+      "artifact": "artifacts/write-code/gemma-4-26b-a4b-it/20261231-6/adapted",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.extract-prose.adapted.grade": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T10:02:30.4774485Z",
+      "finishedAt": "2026-12-31T10:09:20.1198111Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/extract-prose/gemma-4-26b-a4b-it/20261231-6/adapted",
+        "--model",
+        "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "--label",
+        "lightning-facts",
+        "--sampling",
+        "temperature=0.6,top_p=0.95,top_k=0,min_p=0.01,repeat_penalty=1,reasoning_effort=high,thinking_budget_tokens=8192,max_output_tokens=17408,seed=42",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.extract-prose.adapted.grade.log",
+      "artifact": null,
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.extract-code.adapted.grade": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T10:09:20.122939Z",
+      "finishedAt": "2026-12-31T10:12:28.2773992Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/extract-code/gemma-4-26b-a4b-it/20261231-6/adapted",
+        "--model",
+        "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "--label",
+        "lightning-facts",
+        "--sampling",
+        "temperature=0.6,top_p=0.95,top_k=0,min_p=0.01,repeat_penalty=1,reasoning_effort=high,thinking_budget_tokens=8192,max_output_tokens=17408,seed=42",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.extract-code.adapted.grade.log",
+      "artifact": null,
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.chat.adapted.grade": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T10:12:28.2805494Z",
+      "finishedAt": "2026-12-31T10:12:52.5965565Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "model-quality",
+        "judge",
+        "--run",
+        "artifacts/chat/gemma-4-26b-a4b-it/20261231-6/adapted",
+        "--judge",
+        "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "--as",
+        "lightning-chat",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.chat.adapted.grade.log",
+      "artifact": null,
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.chat.thinking.grade": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T10:12:52.5995663Z",
+      "finishedAt": "2026-12-31T10:13:16.1407751Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "model-quality",
+        "judge",
+        "--run",
+        "artifacts/chat/gemma-4-26b-a4b-it/20261231-6/thinking",
+        "--judge",
+        "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "--as",
+        "lightning-chat",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/gemma-4-26b-a4b-it.chat.thinking.grade.log",
+      "artifact": null,
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.extract-prose.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T10:13:16.1445014Z",
+      "finishedAt": "2026-12-31T10:13:16.2392744Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\gemma-4-26b-a4b-it\\measurements\\extract-prose.adapted.json",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.extract-code.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T10:13:16.2404701Z",
+      "finishedAt": "2026-12-31T10:13:16.3529529Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\gemma-4-26b-a4b-it\\measurements\\extract-code.adapted.json",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.judge-prose-facts.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T10:13:16.3539271Z",
+      "finishedAt": "2026-12-31T10:13:16.875661Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\gemma-4-26b-a4b-it\\measurements\\judge-prose-facts.adapted.json",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.chat.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T10:13:16.8766709Z",
+      "finishedAt": "2026-12-31T10:13:16.9309926Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\gemma-4-26b-a4b-it\\measurements\\chat.adapted.json",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.chat.thinking.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T10:13:16.9324697Z",
+      "finishedAt": "2026-12-31T10:13:16.9595129Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\gemma-4-26b-a4b-it\\measurements\\chat.thinking.json",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.write-code.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T10:13:16.9604887Z",
+      "finishedAt": "2026-12-31T10:13:17.0537712Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\gemma-4-26b-a4b-it\\measurements\\write-code.adapted.json",
+      "note": null
+    },
+    "gemma-4-26b-a4b-it.durability.no-thinking.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2026-12-31T10:13:17.0548578Z",
+      "finishedAt": "2026-12-31T10:13:17.0678861Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\gemma-4-26b-a4b-it\\durability\\no-thinking.json",
+      "note": null
+    }
+  },
+  "loads": [
+    {
+      "phase": "run",
+      "load": {
+        "model": "gemma-4-26b-a4b-it",
+        "contextLength": 16384,
+        "slots": null,
+        "set": {},
+        "floor": 80
+      },
+      "startedAt": "2026-12-31T07:40:43.6246113Z",
+      "readyAt": "2026-12-31T07:40:57.2359733Z",
+      "cardMiBBefore": 23267,
+      "cardMiBAfter": 22605,
+      "warmupTokensPerSecond": 178.3,
+      "provenance": {
+        "code": {
+          "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "gemma-4-26b-a4b-it",
+          "id": "google/gemma-4-26B-A4B-it",
+          "name": "Gemma 4 26B-A4B",
+          "developer": "Google",
+          "quantization": "UD-Q4_K_S",
+          "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+          "files": [
+            {
+              "file": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+              "sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 16384,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "16384",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "gemma-4-26b-a4b-it.extract-prose.adapted",
+          "answeredBy": "gemma-4-26b-a4b-it",
+          "content": "42",
+          "reasoningTokens": 0,
+          "problem": null,
+          "note": null
+        },
+        {
+          "item": "gemma-4-26b-a4b-it.durability.no-thinking",
+          "answeredBy": "gemma-4-26b-a4b-it",
+          "content": "42",
+          "reasoningTokens": 0,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "run",
+      "load": {
+        "model": "gemma-4-26b-a4b-it",
+        "contextLength": 28672,
+        "slots": null,
+        "set": {},
+        "floor": 80
+      },
+      "startedAt": "2026-12-31T07:44:58.0729337Z",
+      "readyAt": "2026-12-31T07:45:11.7546539Z",
+      "cardMiBBefore": 22737,
+      "cardMiBAfter": 22871,
+      "warmupTokensPerSecond": 180.2,
+      "provenance": {
+        "code": {
+          "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "gemma-4-26b-a4b-it",
+          "id": "google/gemma-4-26B-A4B-it",
+          "name": "Gemma 4 26B-A4B",
+          "developer": "Google",
+          "quantization": "UD-Q4_K_S",
+          "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+          "files": [
+            {
+              "file": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+              "sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 28672,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "28672",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "gemma-4-26b-a4b-it.extract-code.adapted",
+          "answeredBy": "gemma-4-26b-a4b-it",
+          "content": "42",
+          "reasoningTokens": 75,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "run",
+      "load": {
+        "model": "gemma-4-26b-a4b-it",
+        "contextLength": 32768,
+        "slots": null,
+        "set": {},
+        "floor": 80
+      },
+      "startedAt": "2026-12-31T07:49:48.8283713Z",
+      "readyAt": "2026-12-31T07:50:02.5031134Z",
+      "cardMiBBefore": 23001,
+      "cardMiBAfter": 22961,
+      "warmupTokensPerSecond": 179.9,
+      "provenance": {
+        "code": {
+          "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "gemma-4-26b-a4b-it",
+          "id": "google/gemma-4-26B-A4B-it",
+          "name": "Gemma 4 26B-A4B",
+          "developer": "Google",
+          "quantization": "UD-Q4_K_S",
+          "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+          "files": [
+            {
+              "file": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+              "sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 32768,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "32768",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "gemma-4-26b-a4b-it.judge-prose-facts.adapted",
+          "answeredBy": "gemma-4-26b-a4b-it",
+          "content": "42",
+          "reasoningTokens": 75,
+          "problem": null,
+          "note": null
+        },
+        {
+          "item": "gemma-4-26b-a4b-it.chat.thinking",
+          "answeredBy": "gemma-4-26b-a4b-it",
+          "content": "42",
+          "reasoningTokens": 64,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "run",
+      "load": {
+        "model": "gemma-4-26b-a4b-it",
+        "contextLength": 20480,
+        "slots": null,
+        "set": {},
+        "floor": 80
+      },
+      "startedAt": "2026-12-31T09:27:12.8097739Z",
+      "readyAt": "2026-12-31T09:27:26.3749005Z",
+      "cardMiBBefore": 23330,
+      "cardMiBAfter": 22932,
+      "warmupTokensPerSecond": 179.8,
+      "provenance": {
+        "code": {
+          "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "gemma-4-26b-a4b-it",
+          "id": "google/gemma-4-26B-A4B-it",
+          "name": "Gemma 4 26B-A4B",
+          "developer": "Google",
+          "quantization": "UD-Q4_K_S",
+          "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+          "files": [
+            {
+              "file": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+              "sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 20480,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "20480",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "gemma-4-26b-a4b-it.chat.adapted",
+          "answeredBy": "gemma-4-26b-a4b-it",
+          "content": "42",
+          "reasoningTokens": 0,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "run",
+      "load": {
+        "model": "gemma-4-26b-a4b-it",
+        "contextLength": 36864,
+        "slots": null,
+        "set": {},
+        "floor": 80
+      },
+      "startedAt": "2026-12-31T09:28:49.279302Z",
+      "readyAt": "2026-12-31T09:29:02.5433196Z",
+      "cardMiBBefore": 23062,
+      "cardMiBAfter": 23286,
+      "warmupTokensPerSecond": 178.4,
+      "provenance": {
+        "code": {
+          "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "gemma-4-26b-a4b-it",
+          "id": "google/gemma-4-26B-A4B-it",
+          "name": "Gemma 4 26B-A4B",
+          "developer": "Google",
+          "quantization": "UD-Q4_K_S",
+          "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+          "files": [
+            {
+              "file": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+              "sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 36864,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "36864",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "gemma-4-26b-a4b-it.write-code.adapted",
+          "answeredBy": "gemma-4-26b-a4b-it",
+          "content": "42",
+          "reasoningTokens": 75,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "grade",
+      "load": {
+        "model": "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 340
+      },
+      "startedAt": "2026-12-31T10:02:15.2249979Z",
+      "readyAt": "2026-12-31T10:02:30.4639919Z",
+      "cardMiBBefore": 23416,
+      "cardMiBAfter": 29820,
+      "warmupTokensPerSecond": 428.1,
+      "provenance": {
+        "code": {
+          "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "nvidia-nemotron-3.5-lightning-30b-a3b",
+          "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+          "name": "Nemotron 3.5 Lightning 30B-A3B",
+          "developer": "NVIDIA",
+          "quantization": "UD-Q4_K_S",
+          "weights": "unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+          "files": [
+            {
+              "file": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_S.gguf",
+              "sha256": "98f35cfb211ee7e777f3d2625ba78931b1df870395b175ec98d775caf15705c6"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 40960,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "40960",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "false",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}",
+            "llm.load.llama.speculativeDecoding.draftMtp": "true"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "lightning-facts",
+          "answeredBy": "nvidia-nemotron-3.5-lightning-30b-a3b",
+          "content": "42",
+          "reasoningTokens": 146,
+          "problem": null,
+          "note": null
+        },
+        {
+          "item": "lightning-chat",
+          "answeredBy": "nvidia-nemotron-3.5-lightning-30b-a3b",
+          "content": "42",
+          "reasoningTokens": 110,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    }
+  ]
+}

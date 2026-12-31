@@ -1,0 +1,718 @@
+{
+  "suite": "roles/1",
+  "model": "gemma-4-26b-a4b-it",
+  "role": "chat",
+  "configuration": "adapted",
+  "settings": {
+    "requestedId": "gemma-4-26b-a4b-it",
+    "answeredBy": "gemma-4-26b-a4b-it",
+    "prompt": "the question alone, as one user message",
+    "sampling": {
+      "temperature": 1,
+      "top_p": 0.95,
+      "max_completion_tokens": 8192,
+      "seed": 42,
+      "top_k": 64,
+      "min_p": 0,
+      "repeat_penalty": 1,
+      "reasoning_effort": "none"
+    },
+    "producedBy": {
+      "code": {
+        "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+        "source": "as committed"
+      },
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+      "model": {
+        "servedAs": "gemma-4-26b-a4b-it",
+        "id": "google/gemma-4-26B-A4B-it",
+        "name": "Gemma 4 26B-A4B",
+        "developer": "Google",
+        "quantization": "UD-Q4_K_S",
+        "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+        "files": [
+          {
+            "file": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+            "sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b"
+          }
+        ],
+        "virtualModel": null
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "version": "2.91.0",
+        "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+        "readFrom": "the answer to a one-token request made before the run",
+        "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+      },
+      "load": {
+        "contextLength": 20480,
+        "slots": 1,
+        "fields": {
+          "llm.load.contextLength": "20480",
+          "llm.load.numParallelSessions": "1",
+          "llm.load.llama.flashAttention": "true",
+          "llm.load.llama.keepModelInMemory": "true",
+          "llm.load.offloadKVCacheToGpu": "true",
+          "llm.load.seed": "{\"checked\":true,\"value\":42}"
+        }
+      }
+    },
+    "run": "20261231-6",
+    "instruments": "instruments/1",
+    "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/gemma-4, read 2026-12-30), not thinking, room for 8,439 tokens in, 8,192 out",
+    "warmupTokensPerSecond": 179.8
+  },
+  "grader": {
+    "checked-answers": "automatic checks, by code",
+    "explanations": {
+      "label": "lightning-chat",
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b",
+      "rubrics": [
+        "judge-chat/5"
+      ],
+      "runtime": "llama.cpp 2.91.0",
+      "sampling": {
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "top_k": 0,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "none",
+        "max_output_tokens": 2048,
+        "seed": 42
+      },
+      "note": null
+    }
+  },
+  "data": {
+    "name": "chat-v2",
+    "hash": "275f5eaaff3c199a",
+    "clusteredBy": "question"
+  },
+  "components": {
+    "checked-answers": {
+      "passed": 48,
+      "graded": 49
+    },
+    "explanations": {
+      "value": 0.9363636363636364,
+      "of": 11
+    }
+  },
+  "notMeasured": {
+    "grounded": "no instrument yet"
+  },
+  "clusters": [
+    {
+      "id": "e01-ifeval-1019",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "e02-ifeval-1128",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "e03-ifeval-1162",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "e04-ifeval-1217",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "e05-ifeval-1322",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "e06-ifeval-1800",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "e07-ifeval-1934",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "e08-ifeval-2015",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "e09-ifeval-2341",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "e10-ifeval-2662",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "g01-gsm8k-test-0",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "g02-gsm8k-test-1",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "g03-gsm8k-test-2",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "g04-gsm8k-test-3",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "g05-gsm8k-test-4",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "g06-gsm8k-test-5",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "g07-gsm8k-test-6",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "g08-gsm8k-test-7",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "g09-gsm8k-test-8",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "g10-gsm8k-test-9",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "i01-three-bullets",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "i02-forty-words",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "i03-json",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "i04-backwards",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "i05-numbered-planets",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "i06-one-sentence",
+      "components": {
+        "explanations": {
+          "value": 1,
+          "of": 1
+        }
+      }
+    },
+    {
+      "id": "i07-french",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "i08-uppercase-capital",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "i09-comma-numbers",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "i10-haiku",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "l01-vault-code",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "l02-office-room",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "l03-ferry",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "l04-codename",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "l05-pallets",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "l06-count-envelopes",
+      "components": {
+        "checked-answers": {
+          "passed": 0,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "l07-variable-chain",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "l08-spare-key",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "l09-keynote",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "l10-invoice",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "r01-divisible",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "r02-marbles",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "r03-ages",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "r04-factorial-zeros",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "r05-letter",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "r06-rectangle",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "r07-remainders",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "r08-knights",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "r09-bayes",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "r10-last-digits",
+      "components": {
+        "checked-answers": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "w01-cap",
+      "components": {
+        "explanations": {
+          "value": 1,
+          "of": 1
+        }
+      }
+    },
+    {
+      "id": "w02-exactly-once",
+      "components": {
+        "explanations": {
+          "value": 1,
+          "of": 1
+        }
+      }
+    },
+    {
+      "id": "w03-btree-hash",
+      "components": {
+        "explanations": {
+          "value": 1,
+          "of": 1
+        }
+      }
+    },
+    {
+      "id": "w04-bloom-filter",
+      "components": {
+        "explanations": {
+          "value": 1,
+          "of": 1
+        }
+      }
+    },
+    {
+      "id": "w05-concurrency-control",
+      "components": {
+        "explanations": {
+          "value": 1,
+          "of": 1
+        }
+      }
+    },
+    {
+      "id": "w06-more-threads",
+      "components": {
+        "explanations": {
+          "value": 0.8,
+          "of": 1
+        }
+      }
+    },
+    {
+      "id": "w07-embeddings",
+      "components": {
+        "explanations": {
+          "value": 1,
+          "of": 1
+        }
+      }
+    },
+    {
+      "id": "w08-latency-throughput",
+      "components": {
+        "explanations": {
+          "value": 0.9,
+          "of": 1
+        }
+      }
+    },
+    {
+      "id": "w09-write-skew",
+      "components": {
+        "explanations": {
+          "value": 0.8,
+          "of": 1
+        }
+      }
+    },
+    {
+      "id": "w10-actr-base-level",
+      "components": {
+        "explanations": {
+          "value": 0.8,
+          "of": 1
+        }
+      }
+    }
+  ],
+  "gates": {
+    "inadmissible": {
+      "value": 0,
+      "count": 0,
+      "of": 60
+    }
+  },
+  "cost": {
+    "itemSecondsP95": 3.758,
+    "itemSecondsP99": null,
+    "items": 60,
+    "reasoningTokensP95": 0,
+    "decodeTokensPerSecond": null,
+    "firstTokenSecondsP95": 0.407,
+    "memoryMiB": 22932,
+    "loadsAlone": null
+  },
+  "times": {
+    "answers": 60,
+    "firstTokenMs": {
+      "value": 407,
+      "p99": null,
+      "answers": 60
+    },
+    "lastTokenMs": {
+      "value": 3752.2,
+      "p99": null,
+      "answers": 60
+    },
+    "tokensPerSecond": {
+      "value": 246.8,
+      "p99": null,
+      "answers": 43
+    },
+    "thinkingMs": null,
+    "responseMs": {
+      "value": 3685.1,
+      "p99": null,
+      "answers": 60
+    }
+  },
+  "needs": {
+    "contextLength": 20480,
+    "contextUsed": 5214,
+    "answerCap": 8192,
+    "answerUsed": 1147,
+    "thinkingRoom": null,
+    "thinkingUsedP95": 0,
+    "thinkingAtLimit": null,
+    "items": 60
+  },
+  "anomalies": {
+    "loops": 0,
+    "answers-in-reasoning": 0,
+    "thinking-cut-short": 0,
+    "grader-cut-short": 0
+  },
+  "leftOut": {
+    "calls that failed or another model answered": 0,
+    "explanations the judge gave no score": 0
+  },
+  "run": {
+    "at": "2026-12-31T09:27:26.5684294Z",
+    "paths": [
+      "artifacts/chat/gemma-4-26b-a4b-it/20261231-6/adapted/judged-lightning-chat.jsonl",
+      "artifacts/chat/gemma-4-26b-a4b-it/20261231-6/adapted/run.json"
+    ],
+    "collector": "chat"
+  }
+}

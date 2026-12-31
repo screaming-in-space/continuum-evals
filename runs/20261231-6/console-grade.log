@@ -1,0 +1,63 @@
+[10:02:15.133530 INF] (Continuum.Models.ModelRegistry) Registered model capability 'chat': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[10:02:15.139362 INF] (Continuum.Models.ModelRegistry) Registered model capability 'embedding': text-embedding-qwen3-embedding-0.6b @ http://127.0.0.1:1234 (OpenAICompatible)
+[10:02:15.139414 INF] (Continuum.Models.ModelRegistry) Registered model capability 'extraction': nvidia-nemotron-3.5-lightning-30b-a3b @ http://127.0.0.1:1234 (OpenAICompatible)
+[10:02:15.139429 INF] (Continuum.Models.ModelRegistry) Registered model capability 'inference': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[10:02:15.139951 INF] (Continuum.Models.ModelRegistry) Registered model capability 'judge': qwen3.8-27b @ http://127.0.0.1:1234 (OpenAICompatible)
+[10:02:15.139972 INF] (Continuum.Models.ModelRegistry) ModelRegistry initialized — 5 capabilities registered
+[10:02:15.143804 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[10:02:15.145420 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[10:02:15.223267 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading nvidia-nemotron-3.5-lightning-30b-a3b at 40960, llm.load.llama.speculativeDecoding.draftMtp=true for 4 step(s).
+[10:02:15.704798 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading gemma-4-26b-a4b-it (not in this profile).
+[10:02:15.705052 INF] (Continuum.Models.Runtime.LmsCli) lms unload gemma-4-26b-a4b-it
+[10:02:18.048137 INF] (Continuum.Models.Runtime.ModelLoadPlan) Load settings for extraction from the database (extraction v1).
+[10:02:18.052513 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 7 load settings for nvidia-nemotron-3.5-lightning-30b-a3b.
+[10:02:18.052961 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading extraction: nvidia-nemotron-3.5-lightning-30b-a3b
+[10:02:18.053302 INF] (Continuum.Models.Runtime.LmsCli) lms load nvidia-nemotron-3.5-lightning-30b-a3b --yes --gpu max --context-length 40960 --identifier nvidia-nemotron-3.5-lightning-30b-a3b --parallel 1
+[10:02:28.353802 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model nvidia-nemotron-3.5-lightning-30b-a3b' loaded. Verifying.
+[10:02:28.378645 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK nvidia-nemotron-3.5-lightning-30b-a3b context 40960 quant Q4_K_S (verified against the request)
+[10:02:28.486830 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[10:02:29.132969 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3.5-lightning-30b-a3b: 64 tokens at 419.8 tok/s (LM Studio), time to first token 0.450958s
+[10:02:29.134219 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[10:02:29.316638 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3.5-lightning-30b-a3b: 64 tokens at 428.1 tok/s (LM Studio), time to first token 0.020030000000000003s
+[10:02:29.689179 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"nvidia-nemotron-3.5-lightning-30b-a3b"}
+[10:02:29.783394 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":17408,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0.01,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[10:02:30.228047 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.2,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":2048,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b"}
+[10:02:30.481319 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.extract-prose.adapted.grade...
+[10:09:20.121746 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.extract-prose.adapted.grade: done in 410 s.
+[10:09:20.124545 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.extract-code.adapted.grade...
+[10:12:28.279047 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.extract-code.adapted.grade: done in 188 s.
+[10:12:28.282035 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.chat.adapted.grade...
+[10:12:52.598314 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.chat.adapted.grade: done in 24 s.
+[10:12:52.600840 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.chat.thinking.grade...
+[10:13:16.142294 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.chat.thinking.grade: done in 24 s.
+[10:13:16.875599 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationScorer) gemma-4-26b-a4b-it.judge-prose-facts.adapted: C:/GitHub/screaming-in-space/continuum-evals/results/eee/data/continuum-fact-judging/google/gemma-4-26B-A4B-it/fdb9a899-2537-46fe-9a15-5feb23f16da4.json, 240 rows.
+[10:13:17.053712 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationScorer) gemma-4-26b-a4b-it.write-code.adapted: C:/GitHub/screaming-in-space/continuum-evals/results/eee/data/continuum-coding-challenge/google/gemma-4-26B-A4B-it/418767a7-71e8-4210-91cb-c27a27aa1e9d.json, 32 rows.
+[10:13:17.762639 INF] (Continuum.Models.Quality.Roles.RoleCardService) gemma-4-26b-a4b-it: 6 role row(s) written.
+[10:13:17.763812 INF] (Continuum.Models.Quality.Roles.RoleCardService) muse-glimmer-1.5-30b: 4 role row(s) written.
+[10:13:17.765123 INF] (Continuum.Models.Quality.Roles.RoleCardService) nemotron-3-nano-4b: 5 role row(s) written.
+[10:13:17.766333 INF] (Continuum.Models.Quality.Roles.RoleCardService) nemotron-3.5-bolt-74b-a9b: 5 role row(s) written.
+[10:13:17.767608 INF] (Continuum.Models.Quality.Roles.RoleCardService) nemotron-3.5-lightning-30b-a3b: 4 role row(s) written.
+── Run 20261231-6, the grading ──
+╭────────────────────────────────────────────────────┬───────┬───────┬─────────────────────────────────╮
+│ Step                                               │ State │ Time  │ What was lost, or why it failed │
+├────────────────────────────────────────────────────┼───────┼───────┼─────────────────────────────────┤
+│ gemma-4-26b-a4b-it.extract-prose.adapted.grade     │ Done  │ 410 s │                                 │
+│ gemma-4-26b-a4b-it.extract-prose.adapted.score     │ Done  │ 0 s   │                                 │
+│ gemma-4-26b-a4b-it.extract-code.adapted.grade      │ Done  │ 188 s │                                 │
+│ gemma-4-26b-a4b-it.extract-code.adapted.score      │ Done  │ 0 s   │                                 │
+│ gemma-4-26b-a4b-it.judge-prose-facts.adapted.score │ Done  │ 1 s   │                                 │
+│ gemma-4-26b-a4b-it.chat.adapted.grade              │ Done  │ 24 s  │                                 │
+│ gemma-4-26b-a4b-it.chat.adapted.score              │ Done  │ 0 s   │                                 │
+│ gemma-4-26b-a4b-it.chat.thinking.grade             │ Done  │ 24 s  │                                 │
+│ gemma-4-26b-a4b-it.chat.thinking.score             │ Done  │ 0 s   │                                 │
+│ gemma-4-26b-a4b-it.write-code.adapted.score        │ Done  │ 0 s   │                                 │
+│ gemma-4-26b-a4b-it.durability.no-thinking.score    │ Done  │ 0 s   │                                 │
+╰────────────────────────────────────────────────────┴───────┴───────┴─────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────────────┬─────────────┬────────────┬───────────┬───────────────╮
+│ Loaded                                                                                           │ Card before │ After      │ Warmup    │ First answers │
+├──────────────────────────────────────────────────────────────────────────────────────────────────┼─────────────┼────────────┼───────────┼───────────────┤
+│ nvidia-nemotron-3.5-lightning-30b-a3b at 40960, llm.load.llama.speculativeDecoding.draftMtp=true │ 23,416 MiB  │ 29,820 MiB │ 428 tok/s │ right         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────┴─────────────┴────────────┴───────────┴───────────────╯
+✓ 11 done, 0 with items lost, 0 failed, 0 left.
+Card: C:\GitHub\screaming-in-space\continuum-evals\models\gemma-4-26b-a4b-it\card.md
+Matrix: C:\GitHub\screaming-in-space\continuum-evals\models\matrix.json. The card still holds the last judge: continuum models up --profile system puts the system's models back.

@@ -1,0 +1,55 @@
+{
+  "runId": "chat-gemma-4-26b-a4b-it-20261231-6-thinking",
+  "startedAt": "2026-12-31T09:20:57.5843976Z",
+  "model": "gemma-4-26b-a4b-it",
+  "publisher": "unsloth",
+  "quant": "UD-Q4_K_S",
+  "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+  "role": "chat",
+  "battery": "chat/2",
+  "judge": "",
+  "provenance": {
+    "gemma-4-26b-a4b-it": {
+      "code": {
+        "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+        "source": "as committed"
+      },
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+      "model": {
+        "servedAs": "gemma-4-26b-a4b-it",
+        "id": "google/gemma-4-26B-A4B-it",
+        "name": "Gemma 4 26B-A4B",
+        "developer": "Google",
+        "quantization": "UD-Q4_K_S",
+        "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+        "files": [
+          {
+            "file": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+            "sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b"
+          }
+        ],
+        "virtualModel": null
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "version": "2.91.0",
+        "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+        "readFrom": "the answer to a one-token request made before the run",
+        "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+      },
+      "load": {
+        "contextLength": 32768,
+        "slots": 1,
+        "fields": {
+          "llm.load.contextLength": "32768",
+          "llm.load.numParallelSessions": "1",
+          "llm.load.llama.flashAttention": "true",
+          "llm.load.llama.keepModelInMemory": "true",
+          "llm.load.offloadKVCacheToGpu": "true",
+          "llm.load.seed": "{\u0022checked\u0022:true,\u0022value\u0022:42}"
+        }
+      }
+    }
+  }
+}

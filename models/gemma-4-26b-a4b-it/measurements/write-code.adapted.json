@@ -1,0 +1,292 @@
+{
+  "suite": "roles/1",
+  "model": "gemma-4-26b-a4b-it",
+  "role": "write-code",
+  "configuration": "adapted",
+  "settings": {
+    "requestedId": "gemma-4-26b-a4b-it",
+    "sampling": {
+      "temperature": 1,
+      "top_p": 0.95,
+      "top_k": 64,
+      "min_p": 0,
+      "repeat_penalty": 1,
+      "reasoning_effort": "high",
+      "max_tokens": 24576,
+      "seed": 42,
+      "thinking_budget_tokens": 8192
+    },
+    "arm": "adapted",
+    "run": "20261231-6",
+    "instruments": "instruments/1",
+    "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/gemma-4, read 2026-12-30), thinking, room for 8,869 tokens in, 16,384 out and 8,192 to think",
+    "warmupTokensPerSecond": 178.4,
+    "producedBy": {
+      "code": {
+        "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
+        "source": "as committed"
+      },
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+      "model": {
+        "servedAs": "gemma-4-26b-a4b-it",
+        "id": "google/gemma-4-26B-A4B-it",
+        "name": "Gemma 4 26B-A4B",
+        "developer": "Google",
+        "quantization": "UD-Q4_K_S",
+        "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+        "files": [
+          {
+            "file": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+            "sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b"
+          }
+        ],
+        "virtualModel": null
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "version": "2.91.0",
+        "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+        "readFrom": "the answer to a one-token request made before the run",
+        "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+      },
+      "load": {
+        "contextLength": 36864,
+        "slots": 1,
+        "fields": {
+          "llm.load.contextLength": "36864",
+          "llm.load.numParallelSessions": "1",
+          "llm.load.llama.flashAttention": "true",
+          "llm.load.llama.keepModelInMemory": "true",
+          "llm.load.offloadKVCacheToGpu": "true",
+          "llm.load.seed": "{\"checked\":true,\"value\":42}"
+        }
+      }
+    }
+  },
+  "grader": {
+    "kind": "hidden cases, run by the challenge's own runner"
+  },
+  "data": {
+    "name": "coding challenge",
+    "hash": null,
+    "clusteredBy": "task"
+  },
+  "components": {
+    "compiles-first-time": {
+      "passed": 26,
+      "graded": 32
+    },
+    "right-after-repair": {
+      "passed": 24,
+      "graded": 32
+    },
+    "right-first-time": {
+      "passed": 16,
+      "graded": 32
+    }
+  },
+  "notMeasured": null,
+  "clusters": [
+    {
+      "id": "bookings",
+      "components": {
+        "compiles-first-time": {
+          "passed": 2,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 2,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 1,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "build",
+      "components": {
+        "compiles-first-time": {
+          "passed": 3,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 2,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "cache",
+      "components": {
+        "compiles-first-time": {
+          "passed": 3,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 3,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "csv",
+      "components": {
+        "compiles-first-time": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 3,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 2,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "expr",
+      "components": {
+        "compiles-first-time": {
+          "passed": 3,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 0,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "limiter",
+      "components": {
+        "compiles-first-time": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 4,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "pool",
+      "components": {
+        "compiles-first-time": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 3,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "semver",
+      "components": {
+        "compiles-first-time": {
+          "passed": 3,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 3,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 1,
+          "graded": 4
+        }
+      }
+    }
+  ],
+  "gates": null,
+  "cost": {
+    "itemSecondsP95": 53.565,
+    "itemSecondsP99": null,
+    "items": 32,
+    "reasoningTokensP95": 8191,
+    "decodeTokensPerSecond": null,
+    "firstTokenSecondsP95": null,
+    "memoryMiB": 23286,
+    "loadsAlone": null
+  },
+  "times": {
+    "answers": 48,
+    "firstTokenMs": {
+      "value": 436,
+      "p99": null,
+      "answers": 48
+    },
+    "lastTokenMs": {
+      "value": 44900.8,
+      "p99": null,
+      "answers": 48
+    },
+    "tokensPerSecond": {
+      "value": 238.9,
+      "p99": null,
+      "answers": 48
+    },
+    "thinkingMs": {
+      "value": 34078.1,
+      "p99": null,
+      "answers": 48
+    },
+    "responseMs": {
+      "value": 19818.5,
+      "p99": null,
+      "answers": 48
+    }
+  },
+  "needs": {
+    "contextLength": 36864,
+    "contextUsed": 25158,
+    "answerCap": 24576,
+    "answerUsed": 16385,
+    "thinkingRoom": 8192,
+    "thinkingUsedP95": 8191,
+    "thinkingAtLimit": 38,
+    "items": 48
+  },
+  "anomalies": {
+    "loops": 1,
+    "thinking-cut-short": 38,
+    "grader-cut-short": 0
+  },
+  "leftOut": {
+    "not tested by the runner": 0
+  },
+  "run": {
+    "at": "2026-12-31T10:02:14.592Z",
+    "paths": [
+      "artifacts/write-code/gemma-4-26b-a4b-it/20261231-6/adapted/results.json"
+    ],
+    "collector": "write-code"
+  }
+}

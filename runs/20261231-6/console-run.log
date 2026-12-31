@@ -1,0 +1,165 @@
+[07:40:35.425614 INF] (Continuum.Models.ModelRegistry) Registered model capability 'chat': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[07:40:35.432006 INF] (Continuum.Models.ModelRegistry) Registered model capability 'embedding': text-embedding-qwen3-embedding-0.6b @ http://127.0.0.1:1234 (OpenAICompatible)
+[07:40:35.432061 INF] (Continuum.Models.ModelRegistry) Registered model capability 'extraction': nvidia-nemotron-3.5-lightning-30b-a3b @ http://127.0.0.1:1234 (OpenAICompatible)
+[07:40:35.432075 INF] (Continuum.Models.ModelRegistry) Registered model capability 'inference': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[07:40:35.432193 INF] (Continuum.Models.ModelRegistry) Registered model capability 'judge': qwen3.8-27b @ http://127.0.0.1:1234 (OpenAICompatible)
+[07:40:35.432233 INF] (Continuum.Models.ModelRegistry) ModelRegistry initialized — 5 capabilities registered
+[07:40:35.436979 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[07:40:35.438757 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[07:40:35.534706 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) write-code.cases...
+[07:40:43.621865 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) write-code.cases: done in 8 s.
+[07:40:43.622229 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading gemma-4-26b-a4b-it at 16384 for 3 step(s).
+[07:40:44.114274 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading gemma-4-26b-a4b-it (reloading with the table's settings).
+[07:40:44.114496 INF] (Continuum.Models.Runtime.LmsCli) lms unload gemma-4-26b-a4b-it
+[07:40:46.236216 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 6 load settings for gemma-4-26b-a4b-it.
+[07:40:46.236748 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading under-test: gemma-4-26b-a4b-it
+[07:40:46.237072 INF] (Continuum.Models.Runtime.LmsCli) lms load gemma-4-26b-a4b-it --yes --gpu max --context-length 16384 --identifier gemma-4-26b-a4b-it --parallel 1
+[07:40:55.257299 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model gemma-4-26b-a4b-it' loaded. Verifying.
+[07:40:55.279152 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK gemma-4-26b-a4b-it context 16384 quant Q4_K_S (verified against the request)
+[07:40:55.393841 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":0,"min_p":0,"repeat_penalty":1}
+[07:40:56.292896 INF] (Continuum.Models.Runtime.WarmupProbe) gemma-4-26b-a4b-it: 64 tokens at 144.0 tok/s (LM Studio), time to first token 0.42385199999999995s
+[07:40:56.293711 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":0,"min_p":0,"repeat_penalty":1}
+[07:40:56.682533 INF] (Continuum.Models.Runtime.WarmupProbe) gemma-4-26b-a4b-it: 64 tokens at 178.3 tok/s (LM Studio), time to first token 0.025096s
+[07:40:57.037637 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"gemma-4-26b-a4b-it"}
+[07:40:57.134140 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":8192,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":64,"min_p":0,"repeat_penalty":1,"reasoning_effort":"none"}
+[07:40:57.192199 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":256,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":64,"min_p":0,"repeat_penalty":1,"reasoning_effort":"none"}
+[07:40:57.244433 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.extract-prose.adapted.extract...
+[07:43:14.262060 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.extract-prose.adapted.extract: done in 137 s.
+[07:43:14.264279 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.durability.no-thinking.short...
+[07:43:49.772022 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.durability.no-thinking.short: done in 36 s.
+[07:43:49.774509 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.durability.no-thinking.context-heavy-4k...
+[07:44:58.072652 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.durability.no-thinking.context-heavy-4k: done in 68 s.
+[07:44:58.072800 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading gemma-4-26b-a4b-it at 28672 for 1 step(s).
+[07:44:58.414878 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading gemma-4-26b-a4b-it (reloading with the table's settings).
+[07:44:58.415049 INF] (Continuum.Models.Runtime.LmsCli) lms unload gemma-4-26b-a4b-it
+[07:45:00.609797 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 6 load settings for gemma-4-26b-a4b-it.
+[07:45:00.610277 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading under-test: gemma-4-26b-a4b-it
+[07:45:00.610354 INF] (Continuum.Models.Runtime.LmsCli) lms load gemma-4-26b-a4b-it --yes --gpu max --context-length 28672 --identifier gemma-4-26b-a4b-it --parallel 1
+[07:45:09.863811 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model gemma-4-26b-a4b-it' loaded. Verifying.
+[07:45:09.866060 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK gemma-4-26b-a4b-it context 28672 quant Q4_K_S (verified against the request)
+[07:45:09.912218 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":0,"min_p":0,"repeat_penalty":1}
+[07:45:10.578790 INF] (Continuum.Models.Runtime.WarmupProbe) gemma-4-26b-a4b-it: 64 tokens at 160.8 tok/s (LM Studio), time to first token 0.267666s
+[07:45:10.579182 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":0,"min_p":0,"repeat_penalty":1}
+[07:45:10.965410 INF] (Continuum.Models.Runtime.WarmupProbe) gemma-4-26b-a4b-it: 64 tokens at 180.2 tok/s (LM Studio), time to first token 0.027809999999999998s
+[07:45:11.301710 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"gemma-4-26b-a4b-it"}
+[07:45:11.384395 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":16384,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":64,"min_p":0,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[07:45:11.758162 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.extract-code.adapted.extract...
+[07:49:48.828016 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.extract-code.adapted.extract: done in 277 s.
+[07:49:48.828224 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading gemma-4-26b-a4b-it at 32768 for 16 step(s).
+[07:49:49.184485 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading gemma-4-26b-a4b-it (reloading with the table's settings).
+[07:49:49.184598 INF] (Continuum.Models.Runtime.LmsCli) lms unload gemma-4-26b-a4b-it
+[07:49:51.348676 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 6 load settings for gemma-4-26b-a4b-it.
+[07:49:51.348924 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading under-test: gemma-4-26b-a4b-it
+[07:49:51.348951 INF] (Continuum.Models.Runtime.LmsCli) lms load gemma-4-26b-a4b-it --yes --gpu max --context-length 32768 --identifier gemma-4-26b-a4b-it --parallel 1
+[07:50:00.330803 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model gemma-4-26b-a4b-it' loaded. Verifying.
+[07:50:00.333872 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK gemma-4-26b-a4b-it context 32768 quant Q4_K_S (verified against the request)
+[07:50:00.388190 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":0,"min_p":0,"repeat_penalty":1}
+[07:50:01.010056 INF] (Continuum.Models.Runtime.WarmupProbe) gemma-4-26b-a4b-it: 64 tokens at 179.1 tok/s (LM Studio), time to first token 0.262851s
+[07:50:01.010405 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":0,"min_p":0,"repeat_penalty":1}
+[07:50:01.396050 INF] (Continuum.Models.Runtime.WarmupProbe) gemma-4-26b-a4b-it: 64 tokens at 179.9 tok/s (LM Studio), time to first token 0.025996s
+[07:50:01.748738 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"gemma-4-26b-a4b-it"}
+[07:50:01.822864 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":17408,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":64,"min_p":0,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[07:50:02.193530 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":16384,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":64,"min_p":0,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[07:50:02.506475 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-1...
+[07:57:58.260772 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-1: done in 476 s.
+[07:57:58.263055 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-2...
+[08:07:43.981679 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-2: done in 586 s.
+[08:07:43.983788 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-3...
+[08:18:19.139344 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-3: done in 635 s.
+[08:18:19.141638 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-4...
+[08:28:20.602673 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-4: done in 601 s.
+[08:28:20.604986 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-5...
+[08:37:14.888715 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-5: done in 534 s.
+[08:37:14.890896 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-6...
+[08:49:30.106703 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-6: done in 735 s.
+[08:49:30.108816 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-7...
+[08:53:17.914648 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-7: done in 228 s.
+[08:53:17.916742 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-8...
+[08:56:19.744175 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-8: done in 182 s.
+[08:56:19.746470 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-9...
+[09:00:39.456375 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-9: done in 260 s.
+[09:00:39.458768 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-10...
+[09:03:02.370325 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-10: done in 143 s.
+[09:03:02.372563 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-11...
+[09:07:18.285258 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-11: done in 256 s.
+[09:07:18.287530 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-12...
+[09:11:41.203880 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-12: done in 263 s.
+[09:11:41.206190 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-13...
+[09:14:49.730191 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-13: done in 189 s.
+[09:14:49.732435 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-14...
+[09:17:44.413753 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-14: done in 175 s.
+[09:17:44.415962 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-15...
+[09:20:57.365477 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-15: done in 193 s.
+[09:20:57.367617 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.chat.thinking.answer...
+[09:27:12.809658 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.chat.thinking.answer: done in 375 s.
+[09:27:12.809738 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading gemma-4-26b-a4b-it at 20480 for 1 step(s).
+[09:27:13.191609 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading gemma-4-26b-a4b-it (reloading with the table's settings).
+[09:27:13.191642 INF] (Continuum.Models.Runtime.LmsCli) lms unload gemma-4-26b-a4b-it
+[09:27:15.673426 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 6 load settings for gemma-4-26b-a4b-it.
+[09:27:15.673551 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading under-test: gemma-4-26b-a4b-it
+[09:27:15.673571 INF] (Continuum.Models.Runtime.LmsCli) lms load gemma-4-26b-a4b-it --yes --gpu max --context-length 20480 --identifier gemma-4-26b-a4b-it --parallel 1
+[09:27:24.850422 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model gemma-4-26b-a4b-it' loaded. Verifying.
+[09:27:24.853287 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK gemma-4-26b-a4b-it context 20480 quant Q4_K_S (verified against the request)
+[09:27:24.894024 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":0,"min_p":0,"repeat_penalty":1}
+[09:27:25.520789 INF] (Continuum.Models.Runtime.WarmupProbe) gemma-4-26b-a4b-it: 64 tokens at 174.3 tok/s (LM Studio), time to first token 0.258558s
+[09:27:25.521161 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":0,"min_p":0,"repeat_penalty":1}
+[09:27:25.907541 INF] (Continuum.Models.Runtime.WarmupProbe) gemma-4-26b-a4b-it: 64 tokens at 179.8 tok/s (LM Studio), time to first token 0.026477s
+[09:27:26.240785 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"gemma-4-26b-a4b-it"}
+[09:27:26.315575 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":8192,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":64,"min_p":0,"repeat_penalty":1,"reasoning_effort":"none"}
+[09:27:26.380391 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.chat.adapted.answer...
+[09:28:49.278986 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.chat.adapted.answer: done in 83 s.
+[09:28:49.279263 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading gemma-4-26b-a4b-it at 36864 for 1 step(s).
+[09:28:49.611217 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading gemma-4-26b-a4b-it (reloading with the table's settings).
+[09:28:49.611246 INF] (Continuum.Models.Runtime.LmsCli) lms unload gemma-4-26b-a4b-it
+[09:28:51.741832 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 6 load settings for gemma-4-26b-a4b-it.
+[09:28:51.742024 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading under-test: gemma-4-26b-a4b-it
+[09:28:51.742052 INF] (Continuum.Models.Runtime.LmsCli) lms load gemma-4-26b-a4b-it --yes --gpu max --context-length 36864 --identifier gemma-4-26b-a4b-it --parallel 1
+[09:29:00.701087 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model gemma-4-26b-a4b-it' loaded. Verifying.
+[09:29:00.702628 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK gemma-4-26b-a4b-it context 36864 quant Q4_K_S (verified against the request)
+[09:29:00.743550 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":0,"min_p":0,"repeat_penalty":1}
+[09:29:01.356988 INF] (Continuum.Models.Runtime.WarmupProbe) gemma-4-26b-a4b-it: 64 tokens at 179.4 tok/s (LM Studio), time to first token 0.254885s
+[09:29:01.357276 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":0,"min_p":0,"repeat_penalty":1}
+[09:29:01.745553 INF] (Continuum.Models.Runtime.WarmupProbe) gemma-4-26b-a4b-it: 64 tokens at 178.4 tok/s (LM Studio), time to first token 0.026473s
+[09:29:02.093960 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"gemma-4-26b-a4b-it"}
+[09:29:02.169663 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":24576,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":64,"min_p":0,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[09:29:02.547141 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.write-code.adapted.write...
+[10:02:14.739995 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) gemma-4-26b-a4b-it.write-code.adapted.write: done in 1992 s.
+── Run 20261231-6, the models' work ──
+╭────────────────────────────────────────────────────────────┬───────┬────────┬─────────────────────────────────╮
+│ Step                                                       │ State │ Time   │ What was lost, or why it failed │
+├────────────────────────────────────────────────────────────┼───────┼────────┼─────────────────────────────────┤
+│ gemma-4-26b-a4b-it.extract-prose.adapted.extract           │ Done  │ 137 s  │                                 │
+│ gemma-4-26b-a4b-it.extract-code.adapted.extract            │ Done  │ 277 s  │                                 │
+│ gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-1       │ Done  │ 476 s  │                                 │
+│ gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-2       │ Done  │ 586 s  │                                 │
+│ gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-3       │ Done  │ 635 s  │                                 │
+│ gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-4       │ Done  │ 601 s  │                                 │
+│ gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-5       │ Done  │ 534 s  │                                 │
+│ gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-6       │ Done  │ 735 s  │                                 │
+│ gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-7       │ Done  │ 228 s  │                                 │
+│ gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-8       │ Done  │ 182 s  │                                 │
+│ gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-9       │ Done  │ 260 s  │                                 │
+│ gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-10      │ Done  │ 143 s  │                                 │
+│ gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-11      │ Done  │ 256 s  │                                 │
+│ gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-12      │ Done  │ 263 s  │                                 │
+│ gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-13      │ Done  │ 189 s  │                                 │
+│ gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-14      │ Done  │ 175 s  │                                 │
+│ gemma-4-26b-a4b-it.judge-prose-facts.adapted.judge-15      │ Done  │ 193 s  │                                 │
+│ gemma-4-26b-a4b-it.chat.adapted.answer                     │ Done  │ 83 s   │                                 │
+│ gemma-4-26b-a4b-it.chat.thinking.answer                    │ Done  │ 375 s  │                                 │
+│ write-code.cases                                           │ Done  │ 8 s    │                                 │
+│ gemma-4-26b-a4b-it.write-code.adapted.write                │ Done  │ 1992 s │                                 │
+│ gemma-4-26b-a4b-it.durability.no-thinking.short            │ Done  │ 36 s   │                                 │
+│ gemma-4-26b-a4b-it.durability.no-thinking.context-heavy-4k │ Done  │ 68 s   │                                 │
+╰────────────────────────────────────────────────────────────┴───────┴────────┴─────────────────────────────────╯
+╭─────────────────────────────┬─────────────┬────────────┬───────────┬───────────────╮
+│ Loaded                      │ Card before │ After      │ Warmup    │ First answers │
+├─────────────────────────────┼─────────────┼────────────┼───────────┼───────────────┤
+│ gemma-4-26b-a4b-it at 16384 │ 23,267 MiB  │ 22,605 MiB │ 178 tok/s │ right         │
+│ gemma-4-26b-a4b-it at 28672 │ 22,737 MiB  │ 22,871 MiB │ 180 tok/s │ right         │
+│ gemma-4-26b-a4b-it at 32768 │ 23,001 MiB  │ 22,961 MiB │ 180 tok/s │ right         │
+│ gemma-4-26b-a4b-it at 20480 │ 23,330 MiB  │ 22,932 MiB │ 180 tok/s │ right         │
+│ gemma-4-26b-a4b-it at 36864 │ 23,062 MiB  │ 23,286 MiB │ 178 tok/s │ right         │
+╰─────────────────────────────┴─────────────┴────────────┴───────────┴───────────────╯
+✓ 23 done, 0 with items lost, 0 failed, 0 left.
+Next: continuum model-eval grade 20261231-6
