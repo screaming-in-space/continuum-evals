@@ -8,6 +8,7 @@ Suite `roles/1` ([what a score means](../ROLE_EVALUATION.md)). Built by `continu
 | extract-code | adapted | 92.5* (88.9 to 95.7) | Could take it | - | - |
 | chat | adapted | 92.6* (84.4 to 98.3) | Take it | +24.9 (15.2 to 35.6) | - |
 | chat | thinking | 96.4* (91.9 to 99.7) | Take it | +28.7 (19.5 to 39.4) | - |
+| write-code | adapted | 20.9 (4.1 to 41.6) | Not for this | - | - |
 
 A score marked * is provisional: part of the role's weight isn't measured. An interval is the score's before any cap.
 
@@ -21,6 +22,7 @@ The roles' own items, one request at a time, each token timed as it arrived. A f
 | extract-code | adapted | 11 | 0.25 s (slowest of 11) | 25.34 s (slowest of 11) | 345 tokens/s (slowest of 11) | 23.24 s (slowest of 11) | 3.1 s (slowest of 11) |
 | chat | adapted | 60 | 0.53 s | 3.61 s | 233.5 tokens/s (slowest of 39) | - | 3.53 s |
 | chat | thinking | 60 | 0.51 s | 6.41 s | 328.1 tokens/s | 4.3 s | 2.46 s |
+| write-code | adapted | 58 | 2.15 s | 79.7 s | 316.9 tokens/s | 24.83 s | 52.72 s |
 
 ## Durability
 
@@ -610,3 +612,112 @@ What a durable workflow adds around a model call: the same request made directly
 **Anomalies**
 
 - `slow-tail`: an item takes 6.4 s at p95, against the incumbent's 2.7 s
+
+## write-code, adapted
+
+**20.9 (4.1 to 41.6): Not for this.** Scores 20.9, no more than a failed gate allows (49); no incumbent to compare with.
+
+| Component | Weight | Floor | Value | Counted | Points |
+|---|---|---|---|---|---|
+| Right first time | 60 | 0.0% | 18.8% | 6 of 32 | 11.3 |
+| Right after one repair | 30 | 0.0% | 25.0% | 8 of 32 | 7.5 |
+| Compiles first time | 10 | 0.0% | 21.9% | 7 of 32 | 2.2 |
+
+- **Measured:** 100 of 100 weight, over 8 clusters (task).
+- **Left out:** nothing recorded.
+- **Data:** coding challenge.
+- **Run:** 2026-12-31 18:32 UTC, `artifacts/write-code/nemotron-3.5-lightning-30b-a3b/20261231-12/adapted/results.json`.
+
+| Items | One item, p95 | One item, p99 | Reasoning tokens, p95 | Memory | Loads alone |
+|---|---|---|---|---|---|
+| 32 | 74.32 s | under 200 items | 8185 | 29805 MiB | - |
+
+**What it needed** (tokens)
+
+| Context, most used | Longest answer | Thinking, p95 | Answers that used all their thinking room |
+|---|---|---|---|
+| 42,200 of 53,248 | 16,508 of 16,384 | 8,184 of 8,192 | 44 of 58 |
+
+**Settings**
+
+```json
+{
+  "requestedId": "nvidia-nemotron-3.5-lightning-30b-a3b",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 0,
+    "min_p": 0.01,
+    "repeat_penalty": 1,
+    "reasoning_effort": "high",
+    "max_tokens": 24576,
+    "seed": 42,
+    "thinking_budget_tokens": 8192
+  },
+  "arm": "adapted",
+  "run": "20261231-12",
+  "instruments": "instruments/1",
+  "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/nemotron-3.5, read 2026-12-30), thinking, room for 26,574 tokens in, 16,384 out and 8,192 to think",
+  "warmupTokensPerSecond": 410.7,
+  "producedBy": {
+    "code": {
+      "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+      "source": "as committed"
+    },
+    "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+    "model": {
+      "servedAs": "nvidia-nemotron-3.5-lightning-30b-a3b",
+      "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "name": "Nemotron 3.5 Lightning 30B-A3B",
+      "developer": "NVIDIA",
+      "quantization": "UD-Q4_K_S",
+      "weights": "unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+      "files": [
+        {
+          "file": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_S.gguf",
+          "sha256": "98f35cfb211ee7e777f3d2625ba78931b1df870395b175ec98d775caf15705c6"
+        }
+      ],
+      "virtualModel": null
+    },
+    "engine": {
+      "name": "llama.cpp",
+      "version": "2.91.0",
+      "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+      "readFrom": "the answer to a one-token request made before the run",
+      "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+    },
+    "load": {
+      "contextLength": 53248,
+      "slots": 1,
+      "fields": {
+        "llm.load.contextLength": "53248",
+        "llm.load.numParallelSessions": "1",
+        "llm.load.llama.flashAttention": "false",
+        "llm.load.llama.keepModelInMemory": "true",
+        "llm.load.offloadKVCacheToGpu": "true",
+        "llm.load.seed": "{\"checked\":true,\"value\":42}",
+        "llm.load.llama.speculativeDecoding.draftMtp": "true"
+      }
+    }
+  }
+}
+```
+
+**Grader**
+
+```json
+{
+  "kind": "hidden cases, run by the challenge's own runner"
+}
+```
+
+**Strengths**: none.
+
+**Weaknesses**: none.
+
+**Anomalies**
+
+- `loops`: 20 answers that ran to the output cap
+- `thinking-cut-short`: 44 answers whose thinking was stopped at its limit: more room might have changed them

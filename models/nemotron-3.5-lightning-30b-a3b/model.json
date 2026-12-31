@@ -23,7 +23,7 @@
     "top_p": 0.95
   },
   "loadFields": {
-    "llm.load.contextLength": "36864",
+    "llm.load.contextLength": "16384",
     "llm.load.numParallelSessions": "1",
     "llm.load.llama.flashAttention": "false",
     "llm.load.llama.keepModelInMemory": "true",
@@ -61,7 +61,7 @@
     "control": "switchable",
     "requestedId": "nvidia-nemotron-3.5-lightning-30b-a3b",
     "engine": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
-    "measuredAt": "2026-12-30T21:14:24.6702197Z",
+    "measuredAt": "2026-12-31T17:44:02.4939906Z",
     "observations": [
       {
         "asked": "none",
@@ -84,49 +84,50 @@
     ]
   },
   "tokensPerCharacter": 0.2902,
+  "answerFormatTokens": 0,
   "paces": [
     {
       "configuration": "no-thinking",
       "prompt": "ff360a4c4a6d22c5a4f8f18b874cb4741598f685e9c90ed9aee20c9fec69e624",
-      "seconds": 0.15,
+      "seconds": 0.18,
       "outputTokens": 51,
       "cutOff": false
     },
     {
       "configuration": "no-thinking",
       "prompt": "4935706bd7756a275ffd76b33fb0bcd6898195c3b7c5bddd3e0c0f6d8d8e91f2",
-      "seconds": 3.05,
+      "seconds": 3.49,
       "outputTokens": 969,
       "cutOff": false
     },
     {
       "configuration": "no-thinking",
       "prompt": "97401c31b877c2313c1eef255421cea0a8354157789352902d00674ef4890490",
-      "seconds": 0.68,
+      "seconds": 0.72,
       "outputTokens": 71,
       "cutOff": false
     },
     {
       "configuration": "thinking",
       "prompt": "ff360a4c4a6d22c5a4f8f18b874cb4741598f685e9c90ed9aee20c9fec69e624",
-      "seconds": 1.15,
+      "seconds": 1.2,
       "outputTokens": 467,
       "cutOff": false
     },
     {
       "configuration": "thinking",
       "prompt": "4935706bd7756a275ffd76b33fb0bcd6898195c3b7c5bddd3e0c0f6d8d8e91f2",
-      "seconds": 5.35,
+      "seconds": 5.69,
       "outputTokens": 1697,
       "cutOff": false
     },
     {
       "configuration": "thinking",
       "prompt": "97401c31b877c2313c1eef255421cea0a8354157789352902d00674ef4890490",
-      "seconds": 3.8,
+      "seconds": 3.97,
       "outputTokens": 1473,
       "cutOff": false
     }
   ],
-  "describedAt": "2026-12-31T07:40:35.060166Z"
+  "describedAt": "2026-12-31T17:47:35.8896645Z"
 }

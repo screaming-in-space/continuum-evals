@@ -3889,6 +3889,137 @@
       },
       "suite": "roles/1",
       "runAt": "2026-12-31T02:48:20.885Z"
+    },
+    {
+      "model": "nemotron-3.5-lightning-30b-a3b",
+      "role": "write-code",
+      "configuration": "adapted",
+      "score": 20.94,
+      "uncappedScore": 20.94,
+      "interval": {
+        "low": 4.06,
+        "high": 41.56
+      },
+      "provisional": false,
+      "measuredWeight": 100,
+      "gatesFailed": [],
+      "verdict": "Not for this",
+      "difference": null,
+      "settings": {
+        "requestedId": "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "sampling": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 0,
+          "min_p": 0.01,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "max_tokens": 24576,
+          "seed": 42,
+          "thinking_budget_tokens": 8192
+        },
+        "arm": "adapted",
+        "run": "20261231-12",
+        "instruments": "instruments/1",
+        "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/nemotron-3.5, read 2026-12-30), thinking, room for 26,574 tokens in, 16,384 out and 8,192 to think",
+        "warmupTokensPerSecond": 410.7,
+        "producedBy": {
+          "code": {
+            "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+            "source": "as committed"
+          },
+          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+          "model": {
+            "servedAs": "nvidia-nemotron-3.5-lightning-30b-a3b",
+            "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+            "name": "Nemotron 3.5 Lightning 30B-A3B",
+            "developer": "NVIDIA",
+            "quantization": "UD-Q4_K_S",
+            "weights": "unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+            "files": [
+              {
+                "file": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_S.gguf",
+                "sha256": "98f35cfb211ee7e777f3d2625ba78931b1df870395b175ec98d775caf15705c6"
+              }
+            ],
+            "virtualModel": null
+          },
+          "engine": {
+            "name": "llama.cpp",
+            "version": "2.91.0",
+            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+            "readFrom": "the answer to a one-token request made before the run",
+            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+          },
+          "load": {
+            "contextLength": 53248,
+            "slots": 1,
+            "fields": {
+              "llm.load.contextLength": "53248",
+              "llm.load.numParallelSessions": "1",
+              "llm.load.llama.flashAttention": "false",
+              "llm.load.llama.keepModelInMemory": "true",
+              "llm.load.offloadKVCacheToGpu": "true",
+              "llm.load.seed": "{\"checked\":true,\"value\":42}",
+              "llm.load.llama.speculativeDecoding.draftMtp": "true"
+            }
+          }
+        }
+      },
+      "grader": {
+        "kind": "hidden cases, run by the challenge's own runner"
+      },
+      "cost": {
+        "itemSecondsP95": 74.318,
+        "itemSecondsP99": null,
+        "items": 32,
+        "reasoningTokensP95": 8185,
+        "decodeTokensPerSecond": null,
+        "firstTokenSecondsP95": null,
+        "memoryMiB": 29805,
+        "loadsAlone": null
+      },
+      "times": {
+        "answers": 58,
+        "firstTokenMs": {
+          "value": 2153.4,
+          "p99": null,
+          "answers": 58
+        },
+        "lastTokenMs": {
+          "value": 79703.8,
+          "p99": null,
+          "answers": 58
+        },
+        "tokensPerSecond": {
+          "value": 316.9,
+          "p99": null,
+          "answers": 58
+        },
+        "thinkingMs": {
+          "value": 24834.5,
+          "p99": null,
+          "answers": 58
+        },
+        "responseMs": {
+          "value": 52715.8,
+          "p99": null,
+          "answers": 58
+        }
+      },
+      "needs": {
+        "contextLength": 53248,
+        "contextUsed": 42200,
+        "answerCap": 24576,
+        "answerUsed": 16508,
+        "thinkingRoom": 8192,
+        "thinkingUsedP95": 8184,
+        "thinkingAtLimit": 44,
+        "items": 58
+      },
+      "suite": "roles/1",
+      "runAt": "2026-12-31T18:32:16.966Z"
     }
   ],
   "durability": [
