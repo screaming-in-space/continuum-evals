@@ -1,0 +1,404 @@
+{
+  "schema_version": "0.3.0",
+  "evaluation_id": "continuum-durable-inference/ukisai/Swift-Qwen4-35B-A3B/durability-swift-qwen4-35b-a3b-20261231-8-no-thinking-short",
+  "evaluation_timestamp": "2027-01-01T05:55:52Z",
+  "retrieved_timestamp": "1798782982",
+  "source_metadata": {
+    "source_name": "Continuum Engine benchmarks",
+    "source_type": "evaluation_run",
+    "source_organization_name": "screaming-in-space",
+    "source_organization_url": "https://threadunsafe.dev",
+    "evaluator_relationship": "third_party",
+    "additional_details": {
+      "raw_files_sha256_over_lf": "{\"run-durability-swift-qwen4-35b-a3b-20261231-8-no-thinking-short.json\":\"2f68423df9e9e0e49debc9e40b4cbf58a2f851afff73685b14dee13304605545\"}",
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300"
+    }
+  },
+  "eval_library": {
+    "name": "continuum",
+    "version": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+    "additional_details": {
+      "harness": "benchmark durable-inference",
+      "arms": "direct, and in a Temporal workflow, alternating; one request at a time",
+      "warmup": "5 untimed calls an arm",
+      "answered_by": "swift-qwen4-35b-a3b",
+      "input_tokens": "54 to 58, mean 57",
+      "output_tokens": "51",
+      "distinct_answers": "1",
+      "answers_sha256": "{\"8547299278d81f667ebc1be2bef91ebc290cff98caecea92dc03873fe1c482e0\":80}",
+      "source": "as committed"
+    }
+  },
+  "model_info": {
+    "name": "Swift Qwen4 35B-A3B",
+    "id": "ukisai/Swift-Qwen4-35B-A3B",
+    "developer": "UkisAI",
+    "inference_engine": {
+      "name": "llama.cpp",
+      "version": "2.91.0"
+    },
+    "additional_details": {
+      "deployment_type": "self_deployed",
+      "model_availability": "open_weights",
+      "quantization": "Q4_K_S",
+      "weights": "ukisai/Swift-Qwen4-35B-A3B-GGUF",
+      "weights_sha256": "{\"Swift-Qwen4-35B-A3B-Q4_K_S-00001-of-00002.gguf\":\"c9faa11481a62cc888bd97ec2684aca68dc09f4b5786f83cd2d3f4820d9139fa\",\"Swift-Qwen4-35B-A3B-Q4_K_S-00002-of-00002.gguf\":\"419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4\"}",
+      "weights_files": "Swift-Qwen4-35B-A3B-Q4_K_S-00001-of-00002.gguf, Swift-Qwen4-35B-A3B-Q4_K_S-00002-of-00002.gguf",
+      "served_as": "swift-qwen4-35b-a3b",
+      "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+      "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_read_from": "the answer to a one-token request made before the run"
+    }
+  },
+  "evaluation_results": [
+    {
+      "evaluation_result_id": "continuum-durable-inference/ukisai/Swift-Qwen4-35B-A3B/durability-swift-qwen4-35b-a3b-20261231-8-no-thinking-short#call_time_p95",
+      "evaluation_name": "continuum.durable-inference.short",
+      "source_data": {
+        "dataset_name": "continuum-durable-inference",
+        "additional_details": {
+          "prompt": "short",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e",
+          "prompt_file": "short.txt"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "The whole model call, made directly. Nearest rank over 40 runs.",
+        "metric_id": "continuum.call_time_p95",
+        "metric_name": "Direct model call, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 261.4,
+        "details": {
+          "p50": "217.1",
+          "slowest": "265.3"
+        },
+        "uncertainty": {
+          "num_samples": 40
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "max_tokens": 256,
+          "reasoning": false,
+          "prompt_template": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else."
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding prompt_template; no system message",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-durable-inference/ukisai/Swift-Qwen4-35B-A3B/durability-swift-qwen4-35b-a3b-20261231-8-no-thinking-short#first_token_p95",
+      "evaluation_name": "continuum.durable-inference.short",
+      "source_data": {
+        "dataset_name": "continuum-durable-inference",
+        "additional_details": {
+          "prompt": "short",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e",
+          "prompt_file": "short.txt"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "The direct call's first token. A prompt the runtime has seen may be served from its cache. Nearest rank over 40 runs.",
+        "metric_id": "continuum.first_token_p95",
+        "metric_name": "First token, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 124.3,
+        "details": {
+          "p50": "96.2",
+          "slowest": "127.1"
+        },
+        "uncertainty": {
+          "num_samples": 40
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "max_tokens": 256,
+          "reasoning": false,
+          "prompt_template": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else."
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding prompt_template; no system message",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-durable-inference/ukisai/Swift-Qwen4-35B-A3B/durability-swift-qwen4-35b-a3b-20261231-8-no-thinking-short#ms_per_token_p95",
+      "evaluation_name": "continuum.durable-inference.short",
+      "source_data": {
+        "dataset_name": "continuum-durable-inference",
+        "additional_details": {
+          "prompt": "short",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e",
+          "prompt_file": "short.txt"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "The direct call after its first token, over the tokens that followed. Nearest rank over 40 runs.",
+        "metric_id": "continuum.ms_per_token_p95",
+        "metric_name": "Time per output token, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms per token",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 2.763,
+        "details": {
+          "p50": "2.396",
+          "slowest": "2.794"
+        },
+        "uncertainty": {
+          "num_samples": 40
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "max_tokens": 256,
+          "reasoning": false,
+          "prompt_template": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else."
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding prompt_template; no system message",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-durable-inference/ukisai/Swift-Qwen4-35B-A3B/durability-swift-qwen4-35b-a3b-20261231-8-no-thinking-short#last_token_p95",
+      "evaluation_name": "continuum.durable-inference.short",
+      "source_data": {
+        "dataset_name": "continuum-durable-inference",
+        "additional_details": {
+          "prompt": "short",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e",
+          "prompt_file": "short.txt"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the request to the last token, by the client's clock. Nearest rank over 40 runs.",
+        "metric_id": "continuum.last_token_p95",
+        "metric_name": "Last token, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 260.8,
+        "details": {
+          "p50": "216.5",
+          "slowest": "264.6"
+        },
+        "uncertainty": {
+          "num_samples": 40
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "max_tokens": 256,
+          "reasoning": false,
+          "prompt_template": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else."
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding prompt_template; no system message",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-durable-inference/ukisai/Swift-Qwen4-35B-A3B/durability-swift-qwen4-35b-a3b-20261231-8-no-thinking-short#response_time_p95",
+      "evaluation_name": "continuum.durable-inference.short",
+      "source_data": {
+        "dataset_name": "continuum-durable-inference",
+        "additional_details": {
+          "prompt": "short",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e",
+          "prompt_file": "short.txt"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the answer's own first token to its last. Nearest rank over 40 runs.",
+        "metric_id": "continuum.response_time_p95",
+        "metric_name": "Response, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 137.5,
+        "details": {
+          "p50": "119.2",
+          "slowest": "139"
+        },
+        "uncertainty": {
+          "num_samples": 40
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "max_tokens": 256,
+          "reasoning": false,
+          "prompt_template": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else."
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding prompt_template; no system message",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-durable-inference/ukisai/Swift-Qwen4-35B-A3B/durability-swift-qwen4-35b-a3b-20261231-8-no-thinking-short#durability_p95",
+      "evaluation_name": "continuum.durable-inference.short",
+      "source_data": {
+        "dataset_name": "continuum-durable-inference",
+        "additional_details": {
+          "prompt": "short",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e",
+          "prompt_file": "short.txt"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "The workflow's time outside the model call: client total less the activity. Nearest rank over 40 runs.",
+        "metric_id": "continuum.durability_p95",
+        "metric_name": "Durability's own time, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 25.9,
+        "details": {
+          "p50": "14.6",
+          "slowest": "26.9"
+        },
+        "uncertainty": {
+          "num_samples": 40
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "max_tokens": 256,
+          "reasoning": false,
+          "prompt_template": "Run id: {run id, its own for each run}\r\nCount from 1 to 20, separated by spaces. Nothing else."
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding prompt_template; no system message",
+          "prompt_sha256": "6760df92dd52fdf8e6129c2a79d082284680ae311faff07b9b43415c4b05f19e"
+        }
+      }
+    }
+  ]
+}

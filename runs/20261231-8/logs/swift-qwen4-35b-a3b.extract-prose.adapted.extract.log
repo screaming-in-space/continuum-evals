@@ -1,0 +1,36 @@
+[05:39:24.856087 INF] (Continuum.Models.ModelRegistry) Registered model capability 'chat': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[05:39:24.861525 INF] (Continuum.Models.ModelRegistry) Registered model capability 'embedding': text-embedding-qwen3-embedding-0.6b @ http://127.0.0.1:1234 (OpenAICompatible)
+[05:39:24.861578 INF] (Continuum.Models.ModelRegistry) Registered model capability 'extraction': nvidia-nemotron-3.5-lightning-30b-a3b @ http://127.0.0.1:1234 (OpenAICompatible)
+[05:39:24.861589 INF] (Continuum.Models.ModelRegistry) Registered model capability 'inference': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[05:39:24.861593 INF] (Continuum.Models.ModelRegistry) Registered model capability 'judge': qwen3.8-27b @ http://127.0.0.1:1234 (OpenAICompatible)
+[05:39:24.861607 INF] (Continuum.Models.ModelRegistry) ModelRegistry initialized — 5 capabilities registered
+[05:39:24.866104 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[05:39:24.868132 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+Unhandled exception: Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5432
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|210_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataSource.OpenConnectionAsync(CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataSource.OpenConnectionAsync(CancellationToken cancellationToken)
+   at Continuum.Repos.User.StoreRepo.ResolveAsync(Guid userId, String slug, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Repos\Continuum.Repos.User\StoreRepo.cs:line 23
+   at Continuum.Services.Auth.StoreService.ResolveAsync(Guid userId, String slug, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Services\Continuum.Services.Auth\StoreService.cs:line 12
+   at Continuum.Terminal.Stores.CallerStore.ResolveAsync(String store, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Apps\Continuum.Terminal\Stores\CallerStore.cs:line 28
+   at Continuum.Terminal.FactHarness.FactCommand.<>c__DisplayClass19_0.<<Create>b__5>d.MoveNext() in C:\GitHub\screaming-in-space\continuum-engine\src\Apps\Continuum.Terminal\FactHarness\FactCommand.cs:line 137
+--- End of stack trace from previous location ---
+   at Continuum.CLI.ConsoleHost.<>c__DisplayClass2_0`2.<<RunAsync>b__0>d.MoveNext() in C:\GitHub\screaming-in-space\continuum-engine\src\Apps\Continuum.CLI\ConsoleHost.cs:line 52
+--- End of stack trace from previous location ---
+   at Continuum.CLI.ConsoleHost.<>c__DisplayClass2_0`2.<<RunAsync>b__0>d.MoveNext() in C:\GitHub\screaming-in-space\continuum-engine\src\Apps\Continuum.CLI\ConsoleHost.cs:line 52
+--- End of stack trace from previous location ---
+   at Continuum.CLI.ConsoleHost.RunAsync(ParseResult parse, Action`1 compose, Func`3 run, IReadOnlyDictionary`2 configuration) in C:\GitHub\screaming-in-space\continuum-engine\src\Apps\Continuum.CLI\ConsoleHost.cs:line 184
+   at Continuum.CLI.ConsoleHost.RunAsync(ParseResult parse, Action`1 compose, Func`3 run, IReadOnlyDictionary`2 configuration) in C:\GitHub\screaming-in-space\continuum-engine\src\Apps\Continuum.CLI\ConsoleHost.cs:line 199
+   at Continuum.Terminal.FactHarness.FactCommand.<>c.<<Create>b__19_0>d.MoveNext() in C:\GitHub\screaming-in-space\continuum-engine\src\Apps\Continuum.Terminal\FactHarness\FactCommand.cs:line 103
+--- End of stack trace from previous location ---
+   at System.CommandLine.Invocation.InvocationPipeline.InvokeAsync(ParseResult parseResult, CancellationToken cancellationToken)

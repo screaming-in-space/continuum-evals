@@ -1,0 +1,1490 @@
+{
+  "suite": "roles/1",
+  "model": "swift-qwen4-35b-a3b",
+  "role": "judge-prose-facts",
+  "configuration": "adapted",
+  "settings": {
+    "label": "adapted",
+    "model": "swift-qwen4-35b-a3b",
+    "answeredBy": "swift-qwen4-35b-a3b",
+    "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+    "rubrics": [
+      "judge-claims/4 / claim-verdict/4"
+    ],
+    "sampling": {
+      "temperature": 1,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0,
+      "repeat_penalty": 1,
+      "reasoning_effort": "high",
+      "thinking_budget_tokens": 8192,
+      "max_output_tokens": 17408,
+      "seed": 42
+    },
+    "request": {
+      "temperature": 1,
+      "top_p": 0.95,
+      "model": "swift-qwen4-35b-a3b",
+      "max_completion_tokens": 17408,
+      "seed": 42,
+      "top_k": 20,
+      "min_p": 0,
+      "repeat_penalty": 1,
+      "reasoning_effort": "high",
+      "thinking_budget_tokens": 8192,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    },
+    "run": "20261231-8",
+    "instruments": "instruments/1",
+    "settingsFrom": "its publisher's samplers (UkisAI's model card, which gives none for not thinking, read 2026-12-30), thinking, room for 12,893 tokens in, 9,216 out and 8,192 to think",
+    "warmupTokensPerSecond": 283.2,
+    "notes": [
+      "judges 3 of the 15 graded runs: the rest are its own family's",
+      "prose-reference/1 is development data: prompts or rubrics may have been tuned on it"
+    ],
+    "producedBy": {
+      "code": {
+        "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+        "source": "as committed"
+      },
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+      "model": {
+        "servedAs": "swift-qwen4-35b-a3b",
+        "id": "ukisai/Swift-Qwen4-35B-A3B",
+        "name": "Swift Qwen4 35B-A3B",
+        "developer": "UkisAI",
+        "quantization": "Q4_K_S",
+        "weights": "ukisai/Swift-Qwen4-35B-A3B-GGUF",
+        "files": [
+          {
+            "file": "Swift-Qwen4-35B-A3B-Q4_K_S-00001-of-00002.gguf",
+            "sha256": "c9faa11481a62cc888bd97ec2684aca68dc09f4b5786f83cd2d3f4820d9139fa"
+          },
+          {
+            "file": "Swift-Qwen4-35B-A3B-Q4_K_S-00002-of-00002.gguf",
+            "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+          }
+        ],
+        "virtualModel": null
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "version": "2.91.0",
+        "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+        "readFrom": "the answer to a one-token request made before the run",
+        "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+      },
+      "load": {
+        "contextLength": 32768,
+        "slots": 1,
+        "fields": {
+          "llm.load.contextLength": "32768",
+          "llm.load.numParallelSessions": "1",
+          "llm.load.llama.flashAttention": "true",
+          "llm.load.offloadKVCacheToGpu": "true",
+          "llm.load.seed": "{\"checked\":true,\"value\":42}",
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        }
+      }
+    }
+  },
+  "grader": {
+    "kind": "a reference judgement",
+    "references": [
+      {
+        "label": "fable",
+        "note": "3 of 3 runs have no record of this judgement"
+      }
+    ]
+  },
+  "data": {
+    "name": "prose-reference/1 + prose-reference/2",
+    "hash": "619bb2a65948bff2",
+    "clusteredBy": "section"
+  },
+  "components": {
+    "expected-kind": {
+      "passed": 46,
+      "graded": 60
+    },
+    "graded-once": {
+      "passed": 518,
+      "graded": 518
+    },
+    "one-answer": {
+      "bothPass": 53,
+      "referencePassJudgeFail": 3,
+      "referenceFailJudgePass": 0,
+      "bothFail": 4
+    },
+    "reads-alone": {
+      "bothPass": 48,
+      "referencePassJudgeFail": 0,
+      "referenceFailJudgePass": 11,
+      "bothFail": 1
+    },
+    "supported-faithful": {
+      "bothPass": 47,
+      "referencePassJudgeFail": 2,
+      "referenceFailJudgePass": 3,
+      "bothFail": 8
+    }
+  },
+  "notMeasured": {},
+  "clusters": [
+    {
+      "id": "extract-facts-1-185357-run@0ad7c93e861b57fb/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/CONTEXT_LAWS.md > The Laws of the Context Store > Enforcement: four tiers, strongest first",
+      "components": {
+        "expected-kind": {
+          "passed": 2,
+          "graded": 2
+        },
+        "graded-once": {
+          "passed": 7,
+          "graded": 7
+        },
+        "one-answer": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-185357-run@0ad7c93e861b57fb/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/CONTEXT_LAWS.md > The Laws of the Context Store > Enforcement: four tiers, strongest first > Tier 2 — a laws analyzer, not a morality linter",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 2
+        },
+        "graded-once": {
+          "passed": 13,
+          "graded": 13
+        },
+        "one-answer": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 1,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-185357-run@0ad7c93e861b57fb/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/CONTEXT_LAWS.md > The Laws of the Context Store > Law Zero — The Spirit",
+      "components": {
+        "expected-kind": {
+          "passed": 0,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 14,
+          "graded": 14
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 0,
+          "referencePassJudgeFail": 1,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-185357-run@0ad7c93e861b57fb/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/CONTEXT_LAWS.md > The Laws of the Context Store > Law Zero — The Spirit > Precedence: Law Zero fills gaps, it does not override",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 2
+        },
+        "graded-once": {
+          "passed": 6,
+          "graded": 6
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 1,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 1,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 1
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-185357-run@0ad7c93e861b57fb/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/CONTEXT_LAWS.md > The Laws of the Context Store > The Laws > First Law — Preservation",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 8,
+          "graded": 8
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 0,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 1
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-185357-run@0ad7c93e861b57fb/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/CONTEXT_LAWS.md > The Laws of the Context Store > The Laws > Second Law — Reachability",
+      "components": {
+        "expected-kind": {
+          "passed": 2,
+          "graded": 2
+        },
+        "graded-once": {
+          "passed": 6,
+          "graded": 6
+        },
+        "one-answer": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-185357-run@0ad7c93e861b57fb/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/CONTEXT_LAWS.md > The Laws of the Context Store > Why laws rather than principles",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 3
+        },
+        "graded-once": {
+          "passed": 7,
+          "graded": 7
+        },
+        "one-answer": {
+          "bothPass": 3,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 1,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 1,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-185357-run@0ad7c93e861b57fb/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/RULES.md > Coding Rules - Continuum Engine > Build Infrastructure",
+      "components": {
+        "expected-kind": {
+          "passed": 0,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 14,
+          "graded": 14
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-185357-run@0ad7c93e861b57fb/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/RULES.md > Coding Rules - Continuum Engine > Building Features",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 4,
+          "graded": 4
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-185357-run@0ad7c93e861b57fb/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/RULES.md > Coding Rules - Continuum Engine > Definition of Done — above every other rule",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 19,
+          "graded": 19
+        },
+        "one-answer": {
+          "bothPass": 0,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 1
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-185357-run@0ad7c93e861b57fb/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/RULES.md > Coding Rules - Continuum Engine > Error Handling",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 2
+        },
+        "graded-once": {
+          "passed": 6,
+          "graded": 6
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 1,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-185357-run@0ad7c93e861b57fb/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/RULES.md > Coding Rules - Continuum Engine > Hard Constraints",
+      "components": {
+        "expected-kind": {
+          "passed": 3,
+          "graded": 3
+        },
+        "graded-once": {
+          "passed": 30,
+          "graded": 30
+        },
+        "one-answer": {
+          "bothPass": 3,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 1,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 3,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-185357-run@0ad7c93e861b57fb/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/RULES.md > Coding Rules - Continuum Engine > Layer Isolation",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 16,
+          "graded": 16
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-185357-run@0ad7c93e861b57fb/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/RULES.md > Coding Rules - Continuum Engine > Temporal Troubleshooting",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 6,
+          "graded": 6
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-185357-run@0ad7c93e861b57fb/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/RULES.md > Coding Rules - Continuum Engine > Testing",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 11,
+          "graded": 11
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-185357-run@0ad7c93e861b57fb/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/RULES.md > Coding Rules - Continuum Engine > The Machine",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 6,
+          "graded": 6
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-190538-run@5457911743ccbf79/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/CONTEXT_LAWS.md > The Laws of the Context Store",
+      "components": {
+        "expected-kind": {
+          "passed": 0,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 4,
+          "graded": 4
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-190538-run@5457911743ccbf79/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/CONTEXT_LAWS.md > The Laws of the Context Store > Law Zero — The Spirit > The test for novel cases",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 3,
+          "graded": 3
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-190538-run@5457911743ccbf79/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/CONTEXT_LAWS.md > The Laws of the Context Store > Law Zero — The Spirit > Why this is narrow",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 18,
+          "graded": 18
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-190538-run@5457911743ccbf79/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/CONTEXT_LAWS.md > The Laws of the Context Store > Precedence — the trolley cases",
+      "components": {
+        "expected-kind": {
+          "passed": 0,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 15,
+          "graded": 15
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 0,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 1
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-190538-run@5457911743ccbf79/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/CONTEXT_LAWS.md > The Laws of the Context Store > Precedence — the trolley cases > The resolution rule",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 19,
+          "graded": 19
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-190538-run@5457911743ccbf79/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/CONTEXT_LAWS.md > The Laws of the Context Store > The Laws > Second Law — Reachability",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 2
+        },
+        "graded-once": {
+          "passed": 12,
+          "graded": 12
+        },
+        "one-answer": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 1,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-190538-run@5457911743ccbf79/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/CONTEXT_LAWS.md > The Laws of the Context Store > The adjudication record",
+      "components": {
+        "expected-kind": {
+          "passed": 2,
+          "graded": 3
+        },
+        "graded-once": {
+          "passed": 13,
+          "graded": 13
+        },
+        "one-answer": {
+          "bothPass": 3,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 1,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 1,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-190538-run@5457911743ccbf79/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/CONTEXT_LAWS.md > The Laws of the Context Store > The adjudication record > Anchored by content, not by `entry_id`",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 19,
+          "graded": 19
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-190538-run@5457911743ccbf79/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/CONTEXT_LAWS.md > The Laws of the Context Store > Threat model: what is actually holding this up",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 2
+        },
+        "graded-once": {
+          "passed": 15,
+          "graded": 15
+        },
+        "one-answer": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 1,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 1,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-190538-run@5457911743ccbf79/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/CONTEXT_LAWS.md > The Laws of the Context Store > What the laws do not do",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 20,
+          "graded": 20
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 0,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 1,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-190538-run@5457911743ccbf79/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/CONTEXT_LAWS.md > The Laws of the Context Store > Why laws rather than principles > The right model is the oath, not the robot",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 2
+        },
+        "graded-once": {
+          "passed": 26,
+          "graded": 26
+        },
+        "one-answer": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-190538-run@5457911743ccbf79/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/RULES.md > Coding Rules - Continuum Engine > Building Features",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 8,
+          "graded": 8
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-190538-run@5457911743ccbf79/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/RULES.md > Coding Rules - Continuum Engine > Code Style",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 2
+        },
+        "graded-once": {
+          "passed": 27,
+          "graded": 27
+        },
+        "one-answer": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 1
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-190538-run@5457911743ccbf79/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/RULES.md > Coding Rules - Continuum Engine > Hard Constraints",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 17,
+          "graded": 17
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 0,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 1,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-190538-run@5457911743ccbf79/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/RULES.md > Coding Rules - Continuum Engine > Reference",
+      "components": {
+        "expected-kind": {
+          "passed": 2,
+          "graded": 2
+        },
+        "graded-once": {
+          "passed": 7,
+          "graded": 7
+        },
+        "one-answer": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 1,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-190538-run@5457911743ccbf79/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/RULES.md > Coding Rules - Continuum Engine > Reference Repos (`_ref/`)",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 3,
+          "graded": 3
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-190538-run@5457911743ccbf79/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/RULES.md > Coding Rules - Continuum Engine > Temporal Troubleshooting",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 6,
+          "graded": 6
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 0,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 1
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-190538-run@5457911743ccbf79/run.md > src/Core/Utilities/Continuum.Benchmarks/Extraction/Corpus/RULES.md > Coding Rules - Continuum Engine > Transport Conventions > Client-Side Relay Consumption",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 5,
+          "graded": 5
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-215502-run@1364d14f4f890b23/run.md > _ref/ax/README.md > README.md > CLI usage > Everyday commands",
+      "components": {
+        "expected-kind": {
+          "passed": 2,
+          "graded": 2
+        },
+        "graded-once": {
+          "passed": 37,
+          "graded": 37
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 1
+        },
+        "reads-alone": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 0,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 2
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-215502-run@1364d14f4f890b23/run.md > _ref/ax/README.md > README.md > CLI usage > Global flags",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 6,
+          "graded": 6
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-215502-run@1364d14f4f890b23/run.md > _ref/ax/README.md > README.md > CLI usage > Works with `kubectx`",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 6,
+          "graded": 6
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 0,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 1
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-215502-run@1364d14f4f890b23/run.md > _ref/ax/README.md > README.md > Documentation",
+      "components": {
+        "expected-kind": {
+          "passed": 2,
+          "graded": 2
+        },
+        "graded-once": {
+          "passed": 13,
+          "graded": 13
+        },
+        "one-answer": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-215502-run@1364d14f4f890b23/run.md > _ref/ax/README.md > README.md > Why?",
+      "components": {
+        "expected-kind": {
+          "passed": 2,
+          "graded": 2
+        },
+        "graded-once": {
+          "passed": 10,
+          "graded": 10
+        },
+        "one-answer": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 1,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 1,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 2,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-215502-run@1364d14f4f890b23/run.md > docs/performance/TASK_QUEUES.md > Task queues: where slow work blocks fast work > Every queue, as built",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 14,
+          "graded": 14
+        },
+        "one-answer": {
+          "bothPass": 0,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 1
+        },
+        "reads-alone": {
+          "bothPass": 0,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 1,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        }
+      }
+    },
+    {
+      "id": "extract-facts-1-215502-run@1364d14f4f890b23/run.md > docs/performance/TASK_QUEUES.md > Task queues: where slow work blocks fast work > What to change > In order",
+      "components": {
+        "expected-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "graded-once": {
+          "passed": 22,
+          "graded": 22
+        },
+        "one-answer": {
+          "bothPass": 0,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 1
+        },
+        "reads-alone": {
+          "bothPass": 1,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 0
+        },
+        "supported-faithful": {
+          "bothPass": 0,
+          "referencePassJudgeFail": 0,
+          "referenceFailJudgePass": 0,
+          "bothFail": 1
+        }
+      }
+    }
+  ],
+  "gates": {
+    "items-skipped": {
+      "value": 0,
+      "count": 0,
+      "of": 518
+    }
+  },
+  "cost": {
+    "itemSecondsP95": null,
+    "itemSecondsP99": null,
+    "items": null,
+    "reasoningTokensP95": null,
+    "decodeTokensPerSecond": null,
+    "firstTokenSecondsP95": null,
+    "memoryMiB": 26653,
+    "loadsAlone": null
+  },
+  "times": {
+    "answers": 41,
+    "firstTokenMs": {
+      "value": 534.9,
+      "p99": null,
+      "answers": 41
+    },
+    "lastTokenMs": {
+      "value": 25101.8,
+      "p99": null,
+      "answers": 41
+    },
+    "tokensPerSecond": {
+      "value": 283.4,
+      "p99": null,
+      "answers": 41
+    },
+    "thinkingMs": {
+      "value": 21260.2,
+      "p99": null,
+      "answers": 41
+    },
+    "responseMs": {
+      "value": 6395.1,
+      "p99": null,
+      "answers": 41
+    }
+  },
+  "needs": {
+    "contextLength": 32768,
+    "contextUsed": 12883,
+    "answerCap": 17408,
+    "answerUsed": 3178,
+    "thinkingRoom": 8192,
+    "thinkingUsedP95": 5722,
+    "thinkingAtLimit": 1,
+    "items": 41
+  },
+  "anomalies": {
+    "lenient": 3,
+    "strict": 2,
+    "skips-items": 0,
+    "thinking-cut-short": 1,
+    "grader-cut-short": 0
+  },
+  "leftOut": {
+    "skipped": 0,
+    "in failed sections": 0,
+    "graded only by the reference": 0,
+    "graded only by the candidate": 458
+  },
+  "run": {
+    "at": "2027-01-01T05:52:03.9046745Z",
+    "paths": [
+      "artifacts/judge-prose-facts/swift-qwen4-35b-a3b/20261231-8/adapted/01-lightning-plain/_verdicts.adapted.jsonl",
+      "artifacts/judge-prose-facts/swift-qwen4-35b-a3b/20261231-8/adapted/02-lightning-think/_verdicts.adapted.jsonl",
+      "artifacts/judge-prose-facts/swift-qwen4-35b-a3b/20261231-8/adapted/03-lightning-prod-base/_verdicts.adapted.jsonl"
+    ],
+    "collector": "judge-facts"
+  }
+}

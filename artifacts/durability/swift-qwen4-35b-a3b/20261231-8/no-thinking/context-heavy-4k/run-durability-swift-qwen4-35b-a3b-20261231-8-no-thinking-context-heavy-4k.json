@@ -1,0 +1,1584 @@
+{
+  "benchmark": "durable-inference",
+  "runId": "durability-swift-qwen4-35b-a3b-20261231-8-no-thinking-context-heavy-4k",
+  "startedAt": "2027-01-01T05:56:26.021446Z",
+  "finishedAt": "2027-01-01T05:57:59.5050487Z",
+  "provenance": {
+    "code": {
+      "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+      "source": "as committed"
+    },
+    "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+    "model": {
+      "servedAs": "swift-qwen4-35b-a3b",
+      "id": "ukisai/Swift-Qwen4-35B-A3B",
+      "name": "Swift Qwen4 35B-A3B",
+      "developer": "UkisAI",
+      "quantization": "Q4_K_S",
+      "weights": "ukisai/Swift-Qwen4-35B-A3B-GGUF",
+      "files": [
+        {
+          "file": "Swift-Qwen4-35B-A3B-Q4_K_S-00001-of-00002.gguf",
+          "sha256": "c9faa11481a62cc888bd97ec2684aca68dc09f4b5786f83cd2d3f4820d9139fa"
+        },
+        {
+          "file": "Swift-Qwen4-35B-A3B-Q4_K_S-00002-of-00002.gguf",
+          "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+        }
+      ]
+    },
+    "engine": {
+      "name": "llama.cpp",
+      "version": "2.91.0",
+      "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+      "readFrom": "the answer to a one-token request made before the run",
+      "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+    },
+    "load": {
+      "contextLength": 16384,
+      "slots": 1,
+      "fields": {
+        "llm.load.contextLength": "16384",
+        "llm.load.numParallelSessions": "1",
+        "llm.load.llama.flashAttention": "true",
+        "llm.load.offloadKVCacheToGpu": "true",
+        "llm.load.seed": "{\"checked\":true,\"value\":42}",
+        "llm.load.llama.keepModelInMemory": "false",
+        "llm.load.llama.speculativeDecoding.draftMtp": "true"
+      }
+    }
+  },
+  "requestBody": "{\"temperature\":1,\"top_p\":0.95,\"messages\":[{\"role\":\"user\",\"content\":\"Run id: run 0000-5fe64222\\r\\n# 09 \\u2014 Facts: what a fact is, and a store that survives our mistakes\\n\\n\\u003E **Status:** Designed and built 2026-09-24, with the user, and proven end to end: a document\\n\\u003E ingested through Cortex is extracted by the worker\\u0027s two activities into the fact store, on the\\n\\u003E real extraction model. Resolution and the projections are not built (see *Deliberately\\n\\u003E deferred* and *Projections*).\\n\\u003E\\n\\u003E The design conversation, and every source behind it, is in\\n\\u003E [\\u00602026-09-24_00\\u0060](../../journal/milestone_02/2026-09-24_00.md) and\\n\\u003E [\\u0060docs/research/facts/\\u0060](../../research/facts/README.md).\\n\\n---\\n\\n## The question this answers\\n\\nFact resolution decides, for each new fact, whether it repeats, changes, corrects, contradicts or\\nexplains something the store already holds. Graphiti does this with two outcomes and a clock: a\\nduplicate merges, a contradiction expires the older fact. Reading its code showed what that\\ncosts: a contradiction with no dates does nothing, a correction is recorded as a change, two\\nobservers disagreeing at the same time resolve silently to the newer, and a reason has nowhere to\\ngo. The Third Law forbids the silent resolution outright.\\n\\nResolving better needs a better answer to the prior question: **what is a fact?** And because\\nthis goes deep into cognitive science, we will get the answer wrong several times. So the store\\nhas to let the definition change without losing what it knows.\\n\\n## What a fact is\\n\\n**A fact is an idea, standing on grounds, read through an interpretation.**\\n\\n\\u0022Fact\\u0022 names what someone holds to be true, never what the store vouches for: a fact can be false,\\nand the store never asserts that one is true. \\u0022Claim\\u0022 stays the Laws\\u0027 general word for anything the\\nstore holds, a document section included, so every fact is a claim, and not every claim is a fact.\\n\\n| Part | What it is | Tier ([Laws](../CONTEXT_LAWS.md#the-adjudication-record)) | Lifetime |\\n|---|---|---|---|\\n| **Observation** | an observer said these exact words, then, there | witnessed | permanent |\\n| **Posit** | an observer holds this without evidence: a definition, an assumption, a premise | witnessed | permanent |\\n| **Fact** | the identity of one idea | adjudicated | permanent |\\n| **Ground** | \\u0022this observation, posit or fact supports that idea\\u0022 | adjudicated or resolved | permanent, retractable by a later row |\\n| **Interpretation** | what the idea says, under fact model \\u0060fact/N\\u0060 | derived | rebuildable |\\n| **Judgement** | how two facts relate, or that an observer is unreliable | adjudicated or resolved | permanent |\\n\\n**A fact needn\\u0027t be observed.** Gravity is gravity unwatched. But nothing enters the store\\nunattributed (Fourth Law), so a fact gets in one of three ways: **observed**, **inferred** from\\nother facts, or **posited**. A posit is what an assumption-based truth-maintenance system calls an\\nassumption, and it isn\\u0027t automatically an axiom. Promoting one to foundational is a judgement.\\n\\n**One idea, many grounds.** A hypothesis is posited, then observed, then observed again\\nindependently; it\\u0027s the same idea throughout, and what grows is its grounds. Its standing\\n(assumption, tested, corroborated, foundational) is computed from them when read, never stored.\\n\\n**Attaching a ground is a judgement,** attributed to whoever made it, so a wrong attachment is\\nundone by another row. Facts are never merged. \\u0022These two are the same\\u0022 is a judgement.\\n\\n## Why identity and interpretation are separate\\n\\nThe interpretation is where we\\u0027ll be wrong: which coordinates a fact has, and what they mean. The\\nidentity and its grounds are where the expensive work lives: deciding which observations report\\nthe same idea.\\n\\nKeeping them apart means **changing the fact model rebuilds only interpretations**, each\\nre-derived from its fact\\u0027s grounds. The resolution work survives. Graphiti re-extracts from\\nscratch and loses it.\\n\\n## The fact model\\n\\n\\u0060fact/1\\u0060 is the first definition of an interpretation\\u0027s coordinates:\\n\\n| Coordinate | Meaning | Rule |\\n|---|---|---|\\n| \\u0060subject\\u0060 | who or what it\\u0027s about | required |\\n| \\u0060predicate\\u0060 | what\\u0027s asserted of it | required |\\n| \\u0060object\\u0060 | what it\\u0027s asserted about, when there is one | optional |\\n| \\u0060valid_from\\u0060, \\u0060valid_until\\u0060 | when it was true in the world | **only when the words state it**; never inferred |\\n| \\u0060kind\\u0060 | \\u0060EntryKind\\u0060: decision, pattern, constraint, task, observation, synthesis, correction | required |\\n| \\u0060statement\\u0060 | the idea in one sentence, for reading and embedding | required |\\n\\n**The fact model is the extractor\\u0027s output schema.** \\u0060fact/N\\u0060 is a readable name pinned to that\\nschema, and the schema\\u0027s hash is checked when facts are written, so a silent edit is caught the\\nway config drift is.\\n\\nIt moves independently of the **derivation**, how one interpretation was produced: the\\nextractor\\u0027s model, prompt and settings, already recorded as \\u0060model_config_id\\u0060 and the prompt\\nversion. The same \\u0060fact/1\\u0060 can be re-derived with a better prompt, or the model can move to\\n\\u0060fact/2\\u0060.\\n\\n**Experiments earn a column.** A candidate coordinate (setting, stance, valence) is stored as a\\n\\u0060fact_coordinate\\u0060 row first. One that proves itself becomes a column in the next fact model; one\\nthat fails stops being derived.\\n\\n## Schema\\n\\nAll in \\u0060continuum\\u0060, created by \\u0060019\\u0060 to \\u0060024\\u0060 in \\u0060Continuum.PostgreSql/Scripts/00_init/\\u0060.\\nEvery table carries \\u0060user_id\\u0060, directly or through its parent, and every write checks it in the\\nsame statement as the insert.\\n\\n\\u0060\\u0060\\u0060\\nfact_observers          who can observe, posit, derive or judge\\n  observer_id, user_id, kind (Human | Agent | System), name,\\n  model_id?, model_config_id?            an agent\\u0027s configuration; both or neither\\n  unique on (user_id, kind, name, model_config_id)\\n\\nfact_observations       WITNESSED\\n  observation_id, user_id, observer_id, said (the exact words), content_hash,\\n  said_at, recorded_at, method (Typed | Spoken | Written | Extracted),\\n  source_id?, locator?,                  the document and where in it\\n  replies_to?,                           the observation this one answers\\n  forum_kind?, forum_id?,                where it was said: thread, channel, DM\\n  recorded_by                            the observer that put it in the store (an extractor,\\n                                         an importer, or the person typing)\\n\\nfact_observation_audience   who it was said to\\n  observation_id, observer_id\\n\\nfact_posits             WITNESSED\\n  posit_id, user_id, observer_id, statement, content_hash, posited_at\\n\\nfacts                   the idea\\u0027s identity\\n  fact_id, user_id, created_at\\n\\nfact_grounds            what an idea stands on\\n  ground_id, fact_id,\\n  observation_id? | posit_id? | source_fact_id?    exactly one, unless the row retracts\\n  retracts?,                             a later row retracting an earlier ground\\n  grounded_by (observer_id), reasoning?, grounded_at\\n\\nfact_interpretations    DERIVED\\n  interpretation_id, fact_id, fact_model, schema_hash,\\n  derived_by (observer_id), kind, subject, predicate, object?,\\n  valid_from?, valid_until?, statement, derived_at\\n\\nfact_coordinates        DERIVED, experiments\\n  interpretation_id, name, value\\n\\nfact_judgements\\n  judgement_id, user_id,\\n  kind (Same | Change | Correction | Contradiction | Reason | Axiom | Unreliable | Retraction),\\n  left_fact_id?, right_fact_id?, observer_id?,     the shape each kind needs, checked in SQL\\n  retracts?, judge_id (observer_id), reasoning, judged_at\\n\\u0060\\u0060\\u0060\\n\\n- **Ids are derived, so every write is idempotent.** \\u0060FactIds.From\\u0060 hashes the parts that make a\\n  row what it is (an extracted observation: user, source, locator and the hash of its words), so a\\n  retried write finds its row and inserts nothing. Each repository write returns \\u0060Inserted\\u0060,\\n  \\u0060Existing\\u0060 or \\u0060Rejected\\u0060, the last when the row would reach another tenant\\u0027s data.\\n- **Judgements name facts, not content hashes.** The design had judgements anchor on an\\n  observation\\u0027s \\u0060content_hash\\u0060; the build points them at fact ids, which never change. What a\\n  fact model change can move is the interpretation, and judgements don\\u0027t reference it.\\n- **Observations own their words.** \\u0060said\\u0060 holds the span a fact came from, never only a pointer:\\n  a pointer into a re-ingestable document dangles when the document is revised, and a chat\\n  message has no other copy. The source and locator give context.\\n- **The surface is witnessed, not inferred.** Who said it, to whom, where, when, and in reply to\\n  what are given by the medium: a Slack message in a thread to a manager, a reply on Reddit, an\\n  alert in an alerts channel. They cost no model call and carry no model error, so they\\u0027re\\n  recorded on the observation, never derived. The audience matters to trust: an informant can be\\n  benevolent \\u0022towards one audience in certain circumstances, but not to another\\u0022 (Sperber et al.,\\n  2010), and a report to a manager is not a post in an alerts channel. A reply is a collision the\\n  medium has already paired.\\n- **Nothing is deleted or updated.** A retracted ground or judgement is a later row that names it.\\n- **Judgements come from two kinds of judge.** A person or the neuromancer is adjudicating, and\\n  that can never be regenerated (the Laws\\u0027 adjudication record, realised for facts). A resolving\\n  model is resolving: recorded the same way, attributed to its configuration, and re-runnable under\\n  a new resolver version.\\n\\n## Support and retraction\\n\\nSupport is computed when a fact is read, from its grounds that aren\\u0027t retracted. A truth-maintenance\\nsystem keeps a belief *in* while any valid justification remains, so losing one ground doesn\\u0027t\\ntopple a fact standing on others; its ceiling just drops.\\n\\n**A fact that loses its last ground is flagged** for re-examination and reported as ungrounded\\n(R7). Nothing is removed (First Law).\\n\\n## Rebuilding after a mistake\\n\\n1. Write the new output schema, and name it \\u0060fact/N\\u002B1\\u0060.\\n2. Re-derive an interpretation for every fact, from its grounds.\\n3. Leave observations, posits, facts, grounds and judgements untouched.\\n\\n\\u0060IFactService.ReinterpretAsync\\u0060 does steps 2 and 3: it reads each fact with its grounds and asks a\\ncaller-supplied function for the new interpretation.\\n\\n## The extractor, repurposed\\n\\n\\u0060ClaimExtractor\\u0060 (\\u0060Continuum.Models.Extraction\\u0060) already did most of this. Its output has a\\nverbatim \\u0060evidence\\u0060 quote, validated against the source, which becomes the observation\\u0027s \\u0060said\\u0060,\\nand a one-line \\u0060claim\\u0060, which becomes the interpretation\\u0027s \\u0060statement\\u0060. It already records the model\\nand configuration, and refuses output from a substituted model.\\n\\nWhat changed:\\n- **It was renamed from claim to fact:** \\u0060ClaimExtractor\\u0060 becomes \\u0060FactExtractor\\u0060, and likewise\\n  \\u0060ExtractedClaim\\u0060, \\u0060ClaimValidator\\u0060, \\u0060ClaimExtractionWorkflow\\u0060 and the rest, with workflow ids\\n  \\u0060facts-{entryId}\\u0060. The rename is targeted: \\u0060ContinuumClaims\\u0060 is authentication, and stays.\\n- The output schema gains \\u0060subject\\u0060, \\u0060predicate\\u0060, \\u0060object\\u0060, \\u0060valid_from\\u0060 and \\u0060valid_until\\u0060, and\\n  becomes \\u0060fact/1\\u0060. The prompt version moves from \\u0060extract-claims/2\\u0060 to \\u0060extract-facts/1\\u0060.\\n- It writes through \\u0060IFactService\\u0060, not the context repository: one observation per evidence\\n  span, one fact and one ground per extracted fact, and an interpretation. That settles\\n  CU-extraction-003. The writing is \\u0060FactRecorder\\u0060, which needs no model.\\n- Resolution is not in it yet. Each extracted claim is a new fact until the resolver exists.\\n\\n**The extractor is an observer, but not of the words.** Lightning selects the span, derives the\\ninterpretation and, until the resolver exists, grounds the fact: it is \\u0060recorded_by\\u0060,\\n\\u0060derived_by\\u0060 and \\u0060grounded_by\\u0060, with its model configuration. The observation\\u0027s observer is whoever\\nwrote the words. Recording the model as their observer would have the ceiling score a model for\\nwhat a person wrote, the chain problem in the journal.\\n\\n## Through Temporal\\n\\nExtraction runs on the worker, the only place a model is called, as it does today:\\n\\u0060FactExtractionWorkflow\\u0060, one per section, started by Cortex ingest. It was one activity doing the\\nmodel call, validation and persistence together. It is now two:\\n\\n1. **Extract:** the model call and validation, returning the validated facts. Temporal records the\\n   result in the workflow\\u0027s history, so the model\\u0027s answer is kept exactly once.\\n2. **Record:** writes the observations, facts, grounds and interpretations from that result.\\n\\nA retried write then never calls the model again. With one activity, a retry after a partial write\\nwould call the model again, get a different answer (sampling), and leave the first attempt\\u0027s rows\\nbehind as orphans.\\n\\n- **Both activities are thin wrappers over the same class the Console calls** (RULES, *Building\\n  features*): \\u0060FactExtractor.ExtractAsync\\u0060 and \\u0060FactRecorder.RecordAsync\\u0060, which the Console runs\\n  in sequence (\\u0060FactExtractor.ExtractFactsAsync\\u0060).\\n- **Writes are idempotent:** an observation\\u0027s id is derived from its user, source, locator and\\n  content hash, and facts, grounds and interpretations take ids derived from the observation, the\\n  config hash and the fact\\u0027s position, so a retried record inserts nothing twice.\\n- **The extract activity heartbeats every ten seconds while the model runs,** with a thirty-second\\n  heartbeat timeout, so a cancel reaches a running model and a dead worker is noticed in thirty\\n  seconds rather than five minutes. A slow model still heartbeats; throughput is watched separately\\n  (LOCAL_LLM U6).\\n- **The type crossing between the two activities is the extractor\\u0027s own record,**\\n  \\u0060FactExtraction\\u0060, in \\u0060Continuum.Models.Extraction\\u0060, which the workflow project references.\\n  \\u0060Continuum.Facts.Contracts\\u0060 is still not needed.\\n\\n## Projects\\n\\n| Project | Holds |\\n|---|---|\\n| \\u0060Continuum.Repos.Facts\\u0060 (\\u0060Core/Repos\\u0060) | Dapper over the nine tables, every write tenant-checked in its own statement |\\n| \\u0060Continuum.Services.Facts\\u0060 (\\u0060Core/Services\\u0060) | \\u0060IFactService\\u0060: observe, posit, create a fact, ground, retract, interpret, judge, read a fact with its support, reinterpret |\\n| \\u0060Continuum.Facts.Contracts\\u0060 (\\u0060Core/Contracts\\u0060) | only when the first Temporal workflow passes fact types; not before |\\n\\n\\u0060Continuum.Models\\u0060 gains a reference to \\u0060Continuum.Services.Facts\\u0060, as it has to\\n\\u0060Continuum.Services.Context\\u0060. The fact store is built **beside** the context store, not in place\\nof it: ingest works end to end today, and the fact model will be wrong a few times before it\\nholds. Whether context entries later become interpretations is decided once it does.\\n\\n## Projections\\n\\nPostgres holds the truth; Qdrant and FalkorDB hold projections, rebuilt from it (PURPOSE: four\\nplanes). **Built 2026-09-25**, at parity with the context store\\u0027s projections, and proven end to end.\\n- **Qdrant: what is like what.** One vector per interpretation, embedding its \\u0060statement\\u0060, in a\\n  \\u0060facts\\u0060 collection keyed by interpretation id, with fact, owner, fact model and kind as payload.\\n  A vector belongs to the derived tier, so a new fact model re-embeds.\\n- **FalkorDB: what connects to what.** \\u0060:Fact\\u0060 nodes in the same graph as \\u0060:Entry\\u0060, with the\\n  judgements that relate two facts as typed edges (\\u0060SAME\\u0060, \\u0060CHANGE\\u0060, \\u0060CORRECTION\\u0060,\\n  \\u0060CONTRADICTION\\u0060, \\u0060REASON\\u0060) and fact grounds as \\u0060GROUNDED_ON\\u0060. What spreading activation walks.\\n  An edge belongs to the fact it leaves, so a retraction disappears when that fact is projected again.\\n- **The ledger,** \\u0060fact_projections\\u0060, records each target as of the fact\\u0027s latest change *as the\\n  projection read it*, so a change landing mid-projection leaves the copy stale, not falsely current.\\n- **\\u0060FactProjectionWorkflow\\u0060** takes a batch of fact ids (only ids cross Temporal), runs the two\\n  targets concurrently, embeds a batch in one request, and refuses embeddings from a substituted\\n  model. \\u0060FactExtractionWorkflow\\u0060 starts it once a section\\u0027s facts are recorded; a reconcile sweep\\n  on a 15-minute schedule projects anything missed, including facts written outside Temporal.\\n- **Reach is a capability, not a constraint.** Searches filter by the owners the caller can reach,\\n  decided in one place (\\u0060FactReach\\u0060); only the caller today, since Postgres has no sharing yet.\\n  Widening it changes the policy, never the vectors.\\n\\n**Resolution is Qdrant\\u0027s first consumer**: finding candidate facts for a new observation is\\nfull-text search in Postgres plus cosine search in Qdrant, fused.\\n\\n## Deliberately deferred\\n\\n- **Resolution**, the collision processor: its own document, designed with the user. It starts\\n  from the geometry in the journal (duplicate, change, correction, contradiction, reason).\\n- **Reported speech:** a document quoting the Cat quoting Alice.\\n- **Stance, valence, standing and truthiness:** each is a coordinate, a judgement kind or a\\n  read-time computation, and none needs an observation to change.\\n- **Entities.** Until they exist, \\u0022same subject\\u0022 is judged by the resolving model from the text.\\n\\n\\n---\\n\\nQuestion: Using only the document above, answer in exactly two sentences: why does the fact store keep a fact\\u0027s identity separate from its interpretation, and what happens when the fact model changes?\\n\"}],\"model\":\"swift-qwen4-35b-a3b\",\"max_completion_tokens\":256,\"stream\":true,\"seed\":42,\"stream_options\":{\"include_usage\":true},\"top_k\":20,\"min_p\":0,\"repeat_penalty\":1,\"reasoning_effort\":\"none\"}",
+  "promptName": "4k-document",
+  "userTemplate": "Run id: {run id, its own for each run}\r\n# 09 — Facts: what a fact is, and a store that survives our mistakes\n\n> **Status:** Designed and built 2026-09-24, with the user, and proven end to end: a document\n> ingested through Cortex is extracted by the worker's two activities into the fact store, on the\n> real extraction model. Resolution and the projections are not built (see *Deliberately\n> deferred* and *Projections*).\n>\n> The design conversation, and every source behind it, is in\n> [`2026-09-24_00`](../../journal/milestone_02/2026-09-24_00.md) and\n> [`docs/research/facts/`](../../research/facts/README.md).\n\n---\n\n## The question this answers\n\nFact resolution decides, for each new fact, whether it repeats, changes, corrects, contradicts or\nexplains something the store already holds. Graphiti does this with two outcomes and a clock: a\nduplicate merges, a contradiction expires the older fact. Reading its code showed what that\ncosts: a contradiction with no dates does nothing, a correction is recorded as a change, two\nobservers disagreeing at the same time resolve silently to the newer, and a reason has nowhere to\ngo. The Third Law forbids the silent resolution outright.\n\nResolving better needs a better answer to the prior question: **what is a fact?** And because\nthis goes deep into cognitive science, we will get the answer wrong several times. So the store\nhas to let the definition change without losing what it knows.\n\n## What a fact is\n\n**A fact is an idea, standing on grounds, read through an interpretation.**\n\n\"Fact\" names what someone holds to be true, never what the store vouches for: a fact can be false,\nand the store never asserts that one is true. \"Claim\" stays the Laws' general word for anything the\nstore holds, a document section included, so every fact is a claim, and not every claim is a fact.\n\n| Part | What it is | Tier ([Laws](../CONTEXT_LAWS.md#the-adjudication-record)) | Lifetime |\n|---|---|---|---|\n| **Observation** | an observer said these exact words, then, there | witnessed | permanent |\n| **Posit** | an observer holds this without evidence: a definition, an assumption, a premise | witnessed | permanent |\n| **Fact** | the identity of one idea | adjudicated | permanent |\n| **Ground** | \"this observation, posit or fact supports that idea\" | adjudicated or resolved | permanent, retractable by a later row |\n| **Interpretation** | what the idea says, under fact model `fact/N` | derived | rebuildable |\n| **Judgement** | how two facts relate, or that an observer is unreliable | adjudicated or resolved | permanent |\n\n**A fact needn't be observed.** Gravity is gravity unwatched. But nothing enters the store\nunattributed (Fourth Law), so a fact gets in one of three ways: **observed**, **inferred** from\nother facts, or **posited**. A posit is what an assumption-based truth-maintenance system calls an\nassumption, and it isn't automatically an axiom. Promoting one to foundational is a judgement.\n\n**One idea, many grounds.** A hypothesis is posited, then observed, then observed again\nindependently; it's the same idea throughout, and what grows is its grounds. Its standing\n(assumption, tested, corroborated, foundational) is computed from them when read, never stored.\n\n**Attaching a ground is a judgement,** attributed to whoever made it, so a wrong attachment is\nundone by another row. Facts are never merged. \"These two are the same\" is a judgement.\n\n## Why identity and interpretation are separate\n\nThe interpretation is where we'll be wrong: which coordinates a fact has, and what they mean. The\nidentity and its grounds are where the expensive work lives: deciding which observations report\nthe same idea.\n\nKeeping them apart means **changing the fact model rebuilds only interpretations**, each\nre-derived from its fact's grounds. The resolution work survives. Graphiti re-extracts from\nscratch and loses it.\n\n## The fact model\n\n`fact/1` is the first definition of an interpretation's coordinates:\n\n| Coordinate | Meaning | Rule |\n|---|---|---|\n| `subject` | who or what it's about | required |\n| `predicate` | what's asserted of it | required |\n| `object` | what it's asserted about, when there is one | optional |\n| `valid_from`, `valid_until` | when it was true in the world | **only when the words state it**; never inferred |\n| `kind` | `EntryKind`: decision, pattern, constraint, task, observation, synthesis, correction | required |\n| `statement` | the idea in one sentence, for reading and embedding | required |\n\n**The fact model is the extractor's output schema.** `fact/N` is a readable name pinned to that\nschema, and the schema's hash is checked when facts are written, so a silent edit is caught the\nway config drift is.\n\nIt moves independently of the **derivation**, how one interpretation was produced: the\nextractor's model, prompt and settings, already recorded as `model_config_id` and the prompt\nversion. The same `fact/1` can be re-derived with a better prompt, or the model can move to\n`fact/2`.\n\n**Experiments earn a column.** A candidate coordinate (setting, stance, valence) is stored as a\n`fact_coordinate` row first. One that proves itself becomes a column in the next fact model; one\nthat fails stops being derived.\n\n## Schema\n\nAll in `continuum`, created by `019` to `024` in `Continuum.PostgreSql/Scripts/00_init/`.\nEvery table carries `user_id`, directly or through its parent, and every write checks it in the\nsame statement as the insert.\n\n```\nfact_observers          who can observe, posit, derive or judge\n  observer_id, user_id, kind (Human | Agent | System), name,\n  model_id?, model_config_id?            an agent's configuration; both or neither\n  unique on (user_id, kind, name, model_config_id)\n\nfact_observations       WITNESSED\n  observation_id, user_id, observer_id, said (the exact words), content_hash,\n  said_at, recorded_at, method (Typed | Spoken | Written | Extracted),\n  source_id?, locator?,                  the document and where in it\n  replies_to?,                           the observation this one answers\n  forum_kind?, forum_id?,                where it was said: thread, channel, DM\n  recorded_by                            the observer that put it in the store (an extractor,\n                                         an importer, or the person typing)\n\nfact_observation_audience   who it was said to\n  observation_id, observer_id\n\nfact_posits             WITNESSED\n  posit_id, user_id, observer_id, statement, content_hash, posited_at\n\nfacts                   the idea's identity\n  fact_id, user_id, created_at\n\nfact_grounds            what an idea stands on\n  ground_id, fact_id,\n  observation_id? | posit_id? | source_fact_id?    exactly one, unless the row retracts\n  retracts?,                             a later row retracting an earlier ground\n  grounded_by (observer_id), reasoning?, grounded_at\n\nfact_interpretations    DERIVED\n  interpretation_id, fact_id, fact_model, schema_hash,\n  derived_by (observer_id), kind, subject, predicate, object?,\n  valid_from?, valid_until?, statement, derived_at\n\nfact_coordinates        DERIVED, experiments\n  interpretation_id, name, value\n\nfact_judgements\n  judgement_id, user_id,\n  kind (Same | Change | Correction | Contradiction | Reason | Axiom | Unreliable | Retraction),\n  left_fact_id?, right_fact_id?, observer_id?,     the shape each kind needs, checked in SQL\n  retracts?, judge_id (observer_id), reasoning, judged_at\n```\n\n- **Ids are derived, so every write is idempotent.** `FactIds.From` hashes the parts that make a\n  row what it is (an extracted observation: user, source, locator and the hash of its words), so a\n  retried write finds its row and inserts nothing. Each repository write returns `Inserted`,\n  `Existing` or `Rejected`, the last when the row would reach another tenant's data.\n- **Judgements name facts, not content hashes.** The design had judgements anchor on an\n  observation's `content_hash`; the build points them at fact ids, which never change. What a\n  fact model change can move is the interpretation, and judgements don't reference it.\n- **Observations own their words.** `said` holds the span a fact came from, never only a pointer:\n  a pointer into a re-ingestable document dangles when the document is revised, and a chat\n  message has no other copy. The source and locator give context.\n- **The surface is witnessed, not inferred.** Who said it, to whom, where, when, and in reply to\n  what are given by the medium: a Slack message in a thread to a manager, a reply on Reddit, an\n  alert in an alerts channel. They cost no model call and carry no model error, so they're\n  recorded on the observation, never derived. The audience matters to trust: an informant can be\n  benevolent \"towards one audience in certain circumstances, but not to another\" (Sperber et al.,\n  2010), and a report to a manager is not a post in an alerts channel. A reply is a collision the\n  medium has already paired.\n- **Nothing is deleted or updated.** A retracted ground or judgement is a later row that names it.\n- **Judgements come from two kinds of judge.** A person or the neuromancer is adjudicating, and\n  that can never be regenerated (the Laws' adjudication record, realised for facts). A resolving\n  model is resolving: recorded the same way, attributed to its configuration, and re-runnable under\n  a new resolver version.\n\n## Support and retraction\n\nSupport is computed when a fact is read, from its grounds that aren't retracted. A truth-maintenance\nsystem keeps a belief *in* while any valid justification remains, so losing one ground doesn't\ntopple a fact standing on others; its ceiling just drops.\n\n**A fact that loses its last ground is flagged** for re-examination and reported as ungrounded\n(R7). Nothing is removed (First Law).\n\n## Rebuilding after a mistake\n\n1. Write the new output schema, and name it `fact/N+1`.\n2. Re-derive an interpretation for every fact, from its grounds.\n3. Leave observations, posits, facts, grounds and judgements untouched.\n\n`IFactService.ReinterpretAsync` does steps 2 and 3: it reads each fact with its grounds and asks a\ncaller-supplied function for the new interpretation.\n\n## The extractor, repurposed\n\n`ClaimExtractor` (`Continuum.Models.Extraction`) already did most of this. Its output has a\nverbatim `evidence` quote, validated against the source, which becomes the observation's `said`,\nand a one-line `claim`, which becomes the interpretation's `statement`. It already records the model\nand configuration, and refuses output from a substituted model.\n\nWhat changed:\n- **It was renamed from claim to fact:** `ClaimExtractor` becomes `FactExtractor`, and likewise\n  `ExtractedClaim`, `ClaimValidator`, `ClaimExtractionWorkflow` and the rest, with workflow ids\n  `facts-{entryId}`. The rename is targeted: `ContinuumClaims` is authentication, and stays.\n- The output schema gains `subject`, `predicate`, `object`, `valid_from` and `valid_until`, and\n  becomes `fact/1`. The prompt version moves from `extract-claims/2` to `extract-facts/1`.\n- It writes through `IFactService`, not the context repository: one observation per evidence\n  span, one fact and one ground per extracted fact, and an interpretation. That settles\n  CU-extraction-003. The writing is `FactRecorder`, which needs no model.\n- Resolution is not in it yet. Each extracted claim is a new fact until the resolver exists.\n\n**The extractor is an observer, but not of the words.** Lightning selects the span, derives the\ninterpretation and, until the resolver exists, grounds the fact: it is `recorded_by`,\n`derived_by` and `grounded_by`, with its model configuration. The observation's observer is whoever\nwrote the words. Recording the model as their observer would have the ceiling score a model for\nwhat a person wrote, the chain problem in the journal.\n\n## Through Temporal\n\nExtraction runs on the worker, the only place a model is called, as it does today:\n`FactExtractionWorkflow`, one per section, started by Cortex ingest. It was one activity doing the\nmodel call, validation and persistence together. It is now two:\n\n1. **Extract:** the model call and validation, returning the validated facts. Temporal records the\n   result in the workflow's history, so the model's answer is kept exactly once.\n2. **Record:** writes the observations, facts, grounds and interpretations from that result.\n\nA retried write then never calls the model again. With one activity, a retry after a partial write\nwould call the model again, get a different answer (sampling), and leave the first attempt's rows\nbehind as orphans.\n\n- **Both activities are thin wrappers over the same class the Console calls** (RULES, *Building\n  features*): `FactExtractor.ExtractAsync` and `FactRecorder.RecordAsync`, which the Console runs\n  in sequence (`FactExtractor.ExtractFactsAsync`).\n- **Writes are idempotent:** an observation's id is derived from its user, source, locator and\n  content hash, and facts, grounds and interpretations take ids derived from the observation, the\n  config hash and the fact's position, so a retried record inserts nothing twice.\n- **The extract activity heartbeats every ten seconds while the model runs,** with a thirty-second\n  heartbeat timeout, so a cancel reaches a running model and a dead worker is noticed in thirty\n  seconds rather than five minutes. A slow model still heartbeats; throughput is watched separately\n  (LOCAL_LLM U6).\n- **The type crossing between the two activities is the extractor's own record,**\n  `FactExtraction`, in `Continuum.Models.Extraction`, which the workflow project references.\n  `Continuum.Facts.Contracts` is still not needed.\n\n## Projects\n\n| Project | Holds |\n|---|---|\n| `Continuum.Repos.Facts` (`Core/Repos`) | Dapper over the nine tables, every write tenant-checked in its own statement |\n| `Continuum.Services.Facts` (`Core/Services`) | `IFactService`: observe, posit, create a fact, ground, retract, interpret, judge, read a fact with its support, reinterpret |\n| `Continuum.Facts.Contracts` (`Core/Contracts`) | only when the first Temporal workflow passes fact types; not before |\n\n`Continuum.Models` gains a reference to `Continuum.Services.Facts`, as it has to\n`Continuum.Services.Context`. The fact store is built **beside** the context store, not in place\nof it: ingest works end to end today, and the fact model will be wrong a few times before it\nholds. Whether context entries later become interpretations is decided once it does.\n\n## Projections\n\nPostgres holds the truth; Qdrant and FalkorDB hold projections, rebuilt from it (PURPOSE: four\nplanes). **Built 2026-09-25**, at parity with the context store's projections, and proven end to end.\n- **Qdrant: what is like what.** One vector per interpretation, embedding its `statement`, in a\n  `facts` collection keyed by interpretation id, with fact, owner, fact model and kind as payload.\n  A vector belongs to the derived tier, so a new fact model re-embeds.\n- **FalkorDB: what connects to what.** `:Fact` nodes in the same graph as `:Entry`, with the\n  judgements that relate two facts as typed edges (`SAME`, `CHANGE`, `CORRECTION`,\n  `CONTRADICTION`, `REASON`) and fact grounds as `GROUNDED_ON`. What spreading activation walks.\n  An edge belongs to the fact it leaves, so a retraction disappears when that fact is projected again.\n- **The ledger,** `fact_projections`, records each target as of the fact's latest change *as the\n  projection read it*, so a change landing mid-projection leaves the copy stale, not falsely current.\n- **`FactProjectionWorkflow`** takes a batch of fact ids (only ids cross Temporal), runs the two\n  targets concurrently, embeds a batch in one request, and refuses embeddings from a substituted\n  model. `FactExtractionWorkflow` starts it once a section's facts are recorded; a reconcile sweep\n  on a 15-minute schedule projects anything missed, including facts written outside Temporal.\n- **Reach is a capability, not a constraint.** Searches filter by the owners the caller can reach,\n  decided in one place (`FactReach`); only the caller today, since Postgres has no sharing yet.\n  Widening it changes the policy, never the vectors.\n\n**Resolution is Qdrant's first consumer**: finding candidate facts for a new observation is\nfull-text search in Postgres plus cosine search in Qdrant, fused.\n\n## Deliberately deferred\n\n- **Resolution**, the collision processor: its own document, designed with the user. It starts\n  from the geometry in the journal (duplicate, change, correction, contradiction, reason).\n- **Reported speech:** a document quoting the Cat quoting Alice.\n- **Stance, valence, standing and truthiness:** each is a coordinate, a judgement kind or a\n  read-time computation, and none needs an observation to change.\n- **Entities.** Until they exist, \"same subject\" is judged by the resolving model from the text.\n\n\n---\n\nQuestion: Using only the document above, answer in exactly two sentences: why does the fact store keep a fact's identity separate from its interpretation, and what happens when the fact model changes?\n",
+  "design": "direct, and in a Temporal workflow, alternating; one request at a time",
+  "warmup": 5,
+  "details": {
+    "prompt_file": "context-heavy-4k.md"
+  },
+  "calls": [
+    {
+      "arm": "direct",
+      "index": 0,
+      "totalMs": 874.5924,
+      "firstTokenMs": 586.9,
+      "timing": {
+        "firstTokenMs": 586.9,
+        "firstAnswerTokenMs": 586.9,
+        "lastTokenMs": 872.6,
+        "responseMs": 285.6
+      },
+      "inputTokens": 4118,
+      "outputTokens": 101,
+      "reasoningTokens": 0,
+      "answerSha256": "a26b5f1f827b304b1bd9e42ef82df070e9eeeedabb778c01ddbb33ebe9d8b483",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 0,
+      "totalMs": 976.1547,
+      "timing": {
+        "firstTokenMs": 586.7,
+        "firstAnswerTokenMs": 586.7,
+        "lastTokenMs": 956.1,
+        "responseMs": 369.4
+      },
+      "activityMs": 960.3462,
+      "inputTokens": 4118,
+      "outputTokens": 108,
+      "reasoningTokens": 0,
+      "answerSha256": "c96b041a26ebbaa9e45db56c4bb5ba1f8c7af020ed7a4497fd80ad7ace458bdd",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 1,
+      "totalMs": 907.5427,
+      "timing": {
+        "firstTokenMs": 581.6,
+        "firstAnswerTokenMs": 581.6,
+        "lastTokenMs": 885.4,
+        "responseMs": 303.7
+      },
+      "activityMs": 889.7869,
+      "inputTokens": 4116,
+      "outputTokens": 98,
+      "reasoningTokens": 0,
+      "answerSha256": "ba8b4912140199514fca808ce7d304a4be943e005a8db00434b7df90222e1c07",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 1,
+      "totalMs": 913.0724,
+      "firstTokenMs": 577.2,
+      "timing": {
+        "firstTokenMs": 577.2,
+        "firstAnswerTokenMs": 577.2,
+        "lastTokenMs": 903.6,
+        "responseMs": 326.4
+      },
+      "inputTokens": 4117,
+      "outputTokens": 113,
+      "reasoningTokens": 0,
+      "answerSha256": "2ce2da393baa2901071dcd21f4ad45dae213757f119f87b61ef7afa4c323d266",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 2,
+      "totalMs": 1003.4455,
+      "firstTokenMs": 571,
+      "timing": {
+        "firstTokenMs": 571,
+        "firstAnswerTokenMs": 571,
+        "lastTokenMs": 1002.5,
+        "responseMs": 431.5
+      },
+      "inputTokens": 4117,
+      "outputTokens": 119,
+      "reasoningTokens": 0,
+      "answerSha256": "7a9a635c76e7b4fbc1ee84df7879196c0080d05ea95a53c49905c018aa5fd361",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 2,
+      "totalMs": 877.6685,
+      "timing": {
+        "firstTokenMs": 575.8,
+        "firstAnswerTokenMs": 575.8,
+        "lastTokenMs": 856.5,
+        "responseMs": 280.8
+      },
+      "activityMs": 860.7158,
+      "inputTokens": 4117,
+      "outputTokens": 93,
+      "reasoningTokens": 0,
+      "answerSha256": "134eff8045668cca1d838b0949f1d2af783b33519f576eb2946b01c6ceaf68f9",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 3,
+      "totalMs": 896.8188,
+      "timing": {
+        "firstTokenMs": 574,
+        "firstAnswerTokenMs": 574,
+        "lastTokenMs": 877.3,
+        "responseMs": 303.3
+      },
+      "activityMs": 881.7377,
+      "inputTokens": 4118,
+      "outputTokens": 95,
+      "reasoningTokens": 0,
+      "answerSha256": "1f776f805204365e21836c7914d977f4c229aede5a3fd40765c445efbe6e7992",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 3,
+      "totalMs": 993.0779,
+      "firstTokenMs": 569.1,
+      "timing": {
+        "firstTokenMs": 569.1,
+        "firstAnswerTokenMs": 569.1,
+        "lastTokenMs": 992.3,
+        "responseMs": 423.2
+      },
+      "inputTokens": 4117,
+      "outputTokens": 120,
+      "reasoningTokens": 0,
+      "answerSha256": "f2583bdf57f8a160f89ad5f89243306c8e1d0e588e1b956466585e8af31c5c45",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 4,
+      "totalMs": 953.5816,
+      "firstTokenMs": 572.7,
+      "timing": {
+        "firstTokenMs": 572.7,
+        "firstAnswerTokenMs": 572.7,
+        "lastTokenMs": 952.7,
+        "responseMs": 380
+      },
+      "inputTokens": 4118,
+      "outputTokens": 114,
+      "reasoningTokens": 0,
+      "answerSha256": "2e60ff40d58be80c0f97685694c4ec1eab140423040979a4bcadc996296350f6",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 4,
+      "totalMs": 1023.942,
+      "timing": {
+        "firstTokenMs": 573.7,
+        "firstAnswerTokenMs": 573.7,
+        "lastTokenMs": 992.2,
+        "responseMs": 418.5
+      },
+      "activityMs": 1006.0945,
+      "inputTokens": 4118,
+      "outputTokens": 131,
+      "reasoningTokens": 0,
+      "answerSha256": "5580f2851b307f291ae28370f2900fd4d8455ea2d2b1a7fcca595481008ba317",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 5,
+      "totalMs": 877.5883,
+      "timing": {
+        "firstTokenMs": 580.7,
+        "firstAnswerTokenMs": 580.7,
+        "lastTokenMs": 841.4,
+        "responseMs": 260.6
+      },
+      "activityMs": 845.8498,
+      "inputTokens": 4117,
+      "outputTokens": 92,
+      "reasoningTokens": 0,
+      "answerSha256": "662988c1cc200a4d5285dc23627c5a5056046d3cb8f00765b7a740d1c438224b",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 5,
+      "totalMs": 971.8949,
+      "firstTokenMs": 582.7,
+      "timing": {
+        "firstTokenMs": 582.7,
+        "firstAnswerTokenMs": 582.7,
+        "lastTokenMs": 962.4,
+        "responseMs": 379.7
+      },
+      "inputTokens": 4118,
+      "outputTokens": 110,
+      "reasoningTokens": 0,
+      "answerSha256": "20041454073337f98f30fda085249db8f74df55444d67860c32fabf6819eddab",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 6,
+      "totalMs": 983.3055,
+      "firstTokenMs": 576.6,
+      "timing": {
+        "firstTokenMs": 576.6,
+        "firstAnswerTokenMs": 576.6,
+        "lastTokenMs": 982.3,
+        "responseMs": 405.7
+      },
+      "inputTokens": 4117,
+      "outputTokens": 120,
+      "reasoningTokens": 0,
+      "answerSha256": "7dca23d51f88a4f1f76f7a80fbdf41b30145a62bb05c79f132af84f7c9334e1a",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 6,
+      "totalMs": 973.1601,
+      "timing": {
+        "firstTokenMs": 575,
+        "firstAnswerTokenMs": 575,
+        "lastTokenMs": 942.9,
+        "responseMs": 367.9
+      },
+      "activityMs": 955.4669,
+      "inputTokens": 4116,
+      "outputTokens": 110,
+      "reasoningTokens": 0,
+      "answerSha256": "96e2f01d16723e5df4862ece39f157081e431e14e913c85456d8e96bdf57e3c1",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 7,
+      "totalMs": 1105.4596,
+      "timing": {
+        "firstTokenMs": 582.7,
+        "firstAnswerTokenMs": 582.7,
+        "lastTokenMs": 1067.3,
+        "responseMs": 484.5
+      },
+      "activityMs": 1079.9929,
+      "inputTokens": 4118,
+      "outputTokens": 149,
+      "reasoningTokens": 0,
+      "answerSha256": "6ff52ce3fe7ded113d007c78394ec1e55fe17f008fc4a64d2b86eabbc31ba5c1",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 7,
+      "totalMs": 898.365,
+      "firstTokenMs": 574.3,
+      "timing": {
+        "firstTokenMs": 574.3,
+        "firstAnswerTokenMs": 574.3,
+        "lastTokenMs": 888.8,
+        "responseMs": 314.5
+      },
+      "inputTokens": 4116,
+      "outputTokens": 93,
+      "reasoningTokens": 0,
+      "answerSha256": "6e35d0d58fe04928ff0ec8a5ddf90a17c41ec1b677af276e09bc1b482956e9d2",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 8,
+      "totalMs": 969.2653,
+      "firstTokenMs": 573.9,
+      "timing": {
+        "firstTokenMs": 573.9,
+        "firstAnswerTokenMs": 573.9,
+        "lastTokenMs": 968.1,
+        "responseMs": 394.2
+      },
+      "inputTokens": 4115,
+      "outputTokens": 116,
+      "reasoningTokens": 0,
+      "answerSha256": "75f42fbd0b73633fd09a5a9005347ac33e5466aaa14ae6546a46538eb42f13c4",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 8,
+      "totalMs": 904.9828,
+      "timing": {
+        "firstTokenMs": 571.8,
+        "firstAnswerTokenMs": 571.8,
+        "lastTokenMs": 882.9,
+        "responseMs": 311.1
+      },
+      "activityMs": 887.169,
+      "inputTokens": 4116,
+      "outputTokens": 96,
+      "reasoningTokens": 0,
+      "answerSha256": "34122cec41b7f128d98cbe8bd76b1a64bc1986b088347ce8fa5ed6c568e7b85a",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 9,
+      "totalMs": 986.3834,
+      "timing": {
+        "firstTokenMs": 573,
+        "firstAnswerTokenMs": 573,
+        "lastTokenMs": 968.7,
+        "responseMs": 395.7
+      },
+      "activityMs": 972.7595,
+      "inputTokens": 4116,
+      "outputTokens": 114,
+      "reasoningTokens": 0,
+      "answerSha256": "dd2cda64fbea326993fd2ecb024ffe43c55347dd5c46bb9082e8f8ded1d99621",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 9,
+      "totalMs": 863.6821,
+      "firstTokenMs": 578.9,
+      "timing": {
+        "firstTokenMs": 578.9,
+        "firstAnswerTokenMs": 578.9,
+        "lastTokenMs": 862.6,
+        "responseMs": 283.8
+      },
+      "inputTokens": 4118,
+      "outputTokens": 96,
+      "reasoningTokens": 0,
+      "answerSha256": "8b35897b0c06e689ef737ac4f73984988a0e333632b9dfed625336e44886b22e",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 10,
+      "totalMs": 923.34,
+      "firstTokenMs": 570.7,
+      "timing": {
+        "firstTokenMs": 570.7,
+        "firstAnswerTokenMs": 570.7,
+        "lastTokenMs": 922.5,
+        "responseMs": 351.8
+      },
+      "inputTokens": 4117,
+      "outputTokens": 124,
+      "reasoningTokens": 0,
+      "answerSha256": "9f29470be0fc8dd120ffc4f6b4f944285752fdd49bd748a81b75d1a226ffd94b",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 10,
+      "totalMs": 985.6543,
+      "timing": {
+        "firstTokenMs": 569.1,
+        "firstAnswerTokenMs": 569.1,
+        "lastTokenMs": 954.9,
+        "responseMs": 385.8
+      },
+      "activityMs": 967.5641,
+      "inputTokens": 4117,
+      "outputTokens": 108,
+      "reasoningTokens": 0,
+      "answerSha256": "2cf70f51afd2d8a7b819a8c592963103acf422390d2fee7d5b20778a4015fa63",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 11,
+      "totalMs": 843.9703,
+      "timing": {
+        "firstTokenMs": 568.1,
+        "firstAnswerTokenMs": 568.1,
+        "lastTokenMs": 824.7,
+        "responseMs": 256.6
+      },
+      "activityMs": 829.0242,
+      "inputTokens": 4117,
+      "outputTokens": 81,
+      "reasoningTokens": 0,
+      "answerSha256": "83b4ad3b28a5bba651c511c42f18ca25f99d7d3bfa6afbff9ef8f69181586b24",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 11,
+      "totalMs": 850.5398,
+      "firstTokenMs": 572.6,
+      "timing": {
+        "firstTokenMs": 572.6,
+        "firstAnswerTokenMs": 572.6,
+        "lastTokenMs": 849.7,
+        "responseMs": 277
+      },
+      "inputTokens": 4117,
+      "outputTokens": 78,
+      "reasoningTokens": 0,
+      "answerSha256": "f11da0f693fe1fa8727075814a877230b816b88dad3d53c60c1a8fe87b78fee1",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 12,
+      "totalMs": 935.5974,
+      "firstTokenMs": 575.9,
+      "timing": {
+        "firstTokenMs": 575.9,
+        "firstAnswerTokenMs": 575.9,
+        "lastTokenMs": 934.7,
+        "responseMs": 358.8
+      },
+      "inputTokens": 4115,
+      "outputTokens": 101,
+      "reasoningTokens": 0,
+      "answerSha256": "bb7de509385000e9beefad07ed234236a92b83c8472ce7630142002a8f5c0740",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 12,
+      "totalMs": 862.0402,
+      "timing": {
+        "firstTokenMs": 571.6,
+        "firstAnswerTokenMs": 571.6,
+        "lastTokenMs": 840.6,
+        "responseMs": 269
+      },
+      "activityMs": 844.7911,
+      "inputTokens": 4116,
+      "outputTokens": 95,
+      "reasoningTokens": 0,
+      "answerSha256": "72e08f4273edf269fee0a668fa693f6a1337808c447f4995a3f1da9ad954994b",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 13,
+      "totalMs": 954.2147,
+      "timing": {
+        "firstTokenMs": 576.4,
+        "firstAnswerTokenMs": 576.4,
+        "lastTokenMs": 930.3,
+        "responseMs": 353.8
+      },
+      "activityMs": 938.1467,
+      "inputTokens": 4118,
+      "outputTokens": 99,
+      "reasoningTokens": 0,
+      "answerSha256": "b2241e0ec1defdbfa4ee6f4887e1ce126fb815baa4f06cb415a2a56ddc215ce1",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 13,
+      "totalMs": 965.3797,
+      "firstTokenMs": 572.3,
+      "timing": {
+        "firstTokenMs": 572.3,
+        "firstAnswerTokenMs": 572.3,
+        "lastTokenMs": 956.1,
+        "responseMs": 383.8
+      },
+      "inputTokens": 4116,
+      "outputTokens": 110,
+      "reasoningTokens": 0,
+      "answerSha256": "9f6033dd081923413cedf6853d65287e0afded4c9bff2f12a310f0d067724be9",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 14,
+      "totalMs": 874.6641,
+      "firstTokenMs": 577.4,
+      "timing": {
+        "firstTokenMs": 577.4,
+        "firstAnswerTokenMs": 577.4,
+        "lastTokenMs": 873.9,
+        "responseMs": 296.5
+      },
+      "inputTokens": 4117,
+      "outputTokens": 100,
+      "reasoningTokens": 0,
+      "answerSha256": "30adc396879496fa4b4a1b9b6502c583413fe827b12a07ebf0b52fcbc3baecb7",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 14,
+      "totalMs": 906.917,
+      "timing": {
+        "firstTokenMs": 573.2,
+        "firstAnswerTokenMs": 573.2,
+        "lastTokenMs": 886.1,
+        "responseMs": 313
+      },
+      "activityMs": 890.1689,
+      "inputTokens": 4117,
+      "outputTokens": 98,
+      "reasoningTokens": 0,
+      "answerSha256": "4f899c5ebb764c062c6667566e7bb4f4e81696f0a706a6a0489df15b7b90d84c",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 15,
+      "totalMs": 892.1145,
+      "timing": {
+        "firstTokenMs": 576.9,
+        "firstAnswerTokenMs": 576.9,
+        "lastTokenMs": 872.4,
+        "responseMs": 295.5
+      },
+      "activityMs": 876.759,
+      "inputTokens": 4117,
+      "outputTokens": 94,
+      "reasoningTokens": 0,
+      "answerSha256": "865616778017634b58fb706aa01d63ccf293e54e9f3de45375e237a7109d4157",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 15,
+      "totalMs": 871.9809,
+      "firstTokenMs": 568.1,
+      "timing": {
+        "firstTokenMs": 568.1,
+        "firstAnswerTokenMs": 568.1,
+        "lastTokenMs": 871.2,
+        "responseMs": 303.1
+      },
+      "inputTokens": 4117,
+      "outputTokens": 101,
+      "reasoningTokens": 0,
+      "answerSha256": "c2ff6d0d6386ee660fed09e996b83204e66768496ea6ea371f6d15053461161d",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 16,
+      "totalMs": 997.1715,
+      "firstTokenMs": 576.3,
+      "timing": {
+        "firstTokenMs": 576.3,
+        "firstAnswerTokenMs": 576.3,
+        "lastTokenMs": 987.4,
+        "responseMs": 411
+      },
+      "inputTokens": 4118,
+      "outputTokens": 125,
+      "reasoningTokens": 0,
+      "answerSha256": "d12cfcffc9c9ab01a4687bf8207143b89dece604b598d5ca66ceb547eb1ad06c",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 16,
+      "totalMs": 1001.2315,
+      "timing": {
+        "firstTokenMs": 602.1,
+        "firstAnswerTokenMs": 602.1,
+        "lastTokenMs": 969.5,
+        "responseMs": 367.4
+      },
+      "activityMs": 981.9308,
+      "inputTokens": 4118,
+      "outputTokens": 118,
+      "reasoningTokens": 0,
+      "answerSha256": "786fac8bd0111fd4f07b51392178d2253b511c1340280931b6c30fdc382cc0b5",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 17,
+      "totalMs": 868.1348,
+      "timing": {
+        "firstTokenMs": 573.4,
+        "firstAnswerTokenMs": 573.4,
+        "lastTokenMs": 841,
+        "responseMs": 267.6
+      },
+      "activityMs": 854.5518,
+      "inputTokens": 4117,
+      "outputTokens": 77,
+      "reasoningTokens": 0,
+      "answerSha256": "254e051bf8b6dc73127679afa387822c057326052ee25881a462f45cd5b9620c",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 17,
+      "totalMs": 959.8416,
+      "firstTokenMs": 570.9,
+      "timing": {
+        "firstTokenMs": 570.9,
+        "firstAnswerTokenMs": 570.9,
+        "lastTokenMs": 950.2,
+        "responseMs": 379.4
+      },
+      "inputTokens": 4118,
+      "outputTokens": 131,
+      "reasoningTokens": 0,
+      "answerSha256": "cbdef621cc62a7e1706d3b9bc24c31637c96ddcfa957d0a391190696216e19de",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 18,
+      "totalMs": 990.5961,
+      "firstTokenMs": 582.2,
+      "timing": {
+        "firstTokenMs": 582.2,
+        "firstAnswerTokenMs": 582.2,
+        "lastTokenMs": 981,
+        "responseMs": 398.8
+      },
+      "inputTokens": 4116,
+      "outputTokens": 120,
+      "reasoningTokens": 0,
+      "answerSha256": "288942aa103a324942a27e81a5d78a091002dd32e4b3d1812fd105906e782454",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 18,
+      "totalMs": 905.0981,
+      "timing": {
+        "firstTokenMs": 567.2,
+        "firstAnswerTokenMs": 567.2,
+        "lastTokenMs": 881.8,
+        "responseMs": 314.7
+      },
+      "activityMs": 886.9695,
+      "inputTokens": 4116,
+      "outputTokens": 96,
+      "reasoningTokens": 0,
+      "answerSha256": "51747af3d44c4ca3e774d731863b882e082d5f3a98ceaecb2c93fee2746bcecf",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 19,
+      "totalMs": 953.9551,
+      "timing": {
+        "firstTokenMs": 566.6,
+        "firstAnswerTokenMs": 566.6,
+        "lastTokenMs": 923.5,
+        "responseMs": 356.9
+      },
+      "activityMs": 927.6704,
+      "inputTokens": 4116,
+      "outputTokens": 103,
+      "reasoningTokens": 0,
+      "answerSha256": "0b7f34be0e98577955083726d2bddd165cb4b3ea7f168918dc2cb78ff5673c9b",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 19,
+      "totalMs": 908.5234,
+      "firstTokenMs": 572.4,
+      "timing": {
+        "firstTokenMs": 572.4,
+        "firstAnswerTokenMs": 572.4,
+        "lastTokenMs": 907.7,
+        "responseMs": 335.3
+      },
+      "inputTokens": 4115,
+      "outputTokens": 93,
+      "reasoningTokens": 0,
+      "answerSha256": "f602ad84b62a68df4ea523e60f2d0afaa1f7622621f12b674217f68012d6bbd3",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 20,
+      "totalMs": 950.6785,
+      "firstTokenMs": 575,
+      "timing": {
+        "firstTokenMs": 575,
+        "firstAnswerTokenMs": 575,
+        "lastTokenMs": 949.7,
+        "responseMs": 374.8
+      },
+      "inputTokens": 4117,
+      "outputTokens": 111,
+      "reasoningTokens": 0,
+      "answerSha256": "6744ff71f48cef77f0e8b87b10eb42f2505d26e6d105d69371d384aa2d6e454d",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 20,
+      "totalMs": 950.7113,
+      "timing": {
+        "firstTokenMs": 579.2,
+        "firstAnswerTokenMs": 579.2,
+        "lastTokenMs": 920.2,
+        "responseMs": 341
+      },
+      "activityMs": 933.4711,
+      "inputTokens": 4118,
+      "outputTokens": 107,
+      "reasoningTokens": 0,
+      "answerSha256": "a266115f3a74035cac66b7e318faae5f8677d1b8490e6be4ffa992e4706b0013",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 21,
+      "totalMs": 983.0302,
+      "timing": {
+        "firstTokenMs": 577,
+        "firstAnswerTokenMs": 577,
+        "lastTokenMs": 954.5,
+        "responseMs": 377.5
+      },
+      "activityMs": 958.7848,
+      "inputTokens": 4115,
+      "outputTokens": 114,
+      "reasoningTokens": 0,
+      "answerSha256": "167a534e51af9e19b8e74c31200462539423785a15e42c02ba85acdfe232e383",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 21,
+      "totalMs": 1193.7141,
+      "firstTokenMs": 571.9,
+      "timing": {
+        "firstTokenMs": 571.9,
+        "firstAnswerTokenMs": 571.9,
+        "lastTokenMs": 1192.9,
+        "responseMs": 621
+      },
+      "inputTokens": 4116,
+      "outputTokens": 157,
+      "reasoningTokens": 0,
+      "answerSha256": "e303cbbbd32d2e81e77f5d87f6cb9b955189cdceea712b014e56d0fc37036c5c",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 22,
+      "totalMs": 956.4433,
+      "firstTokenMs": 573.8,
+      "timing": {
+        "firstTokenMs": 573.8,
+        "firstAnswerTokenMs": 573.8,
+        "lastTokenMs": 955.7,
+        "responseMs": 381.8
+      },
+      "inputTokens": 4117,
+      "outputTokens": 115,
+      "reasoningTokens": 0,
+      "answerSha256": "e9bd088fe34a5b8869448314444d269b222a52e5c4bc844aa7b1496b06f23d61",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 22,
+      "totalMs": 886.1689,
+      "timing": {
+        "firstTokenMs": 571,
+        "firstAnswerTokenMs": 571,
+        "lastTokenMs": 864.5,
+        "responseMs": 293.5
+      },
+      "activityMs": 868.4163,
+      "inputTokens": 4118,
+      "outputTokens": 82,
+      "reasoningTokens": 0,
+      "answerSha256": "f3a870151553655f04c1f2ad161636ef8e9159501fb39ca906f241b3be7aafed",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 23,
+      "totalMs": 901.0319,
+      "timing": {
+        "firstTokenMs": 571.7,
+        "firstAnswerTokenMs": 571.7,
+        "lastTokenMs": 883.3,
+        "responseMs": 311.7
+      },
+      "activityMs": 887.2088,
+      "inputTokens": 4116,
+      "outputTokens": 89,
+      "reasoningTokens": 0,
+      "answerSha256": "500d5dc641a3c63841e4ff37bf06c4f301da88c2d4ad02bc048150261ee7e0e2",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 23,
+      "totalMs": 909.5201,
+      "firstTokenMs": 572.8,
+      "timing": {
+        "firstTokenMs": 572.8,
+        "firstAnswerTokenMs": 572.8,
+        "lastTokenMs": 908.7,
+        "responseMs": 335.9
+      },
+      "inputTokens": 4116,
+      "outputTokens": 98,
+      "reasoningTokens": 0,
+      "answerSha256": "2641ea3a8755b174375481fdcaff9a2ce829493a5efc6ec38b271e45b8e98f3b",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 24,
+      "totalMs": 894.5881,
+      "firstTokenMs": 572.7,
+      "timing": {
+        "firstTokenMs": 572.7,
+        "firstAnswerTokenMs": 572.7,
+        "lastTokenMs": 885.2,
+        "responseMs": 312.5
+      },
+      "inputTokens": 4117,
+      "outputTokens": 101,
+      "reasoningTokens": 0,
+      "answerSha256": "83986e7d6d4d28f00237f9b61aea90496448b437653ef631c581e4a282436719",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 24,
+      "totalMs": 975.9875,
+      "timing": {
+        "firstTokenMs": 576,
+        "firstAnswerTokenMs": 576,
+        "lastTokenMs": 956.2,
+        "responseMs": 380.2
+      },
+      "activityMs": 960.5669,
+      "inputTokens": 4118,
+      "outputTokens": 101,
+      "reasoningTokens": 0,
+      "answerSha256": "8ee6ab3b566a9d63c7f1969949993600abad297f4fbca7bc1fa7dd693ebcf359",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 25,
+      "totalMs": 954.4914,
+      "timing": {
+        "firstTokenMs": 572.5,
+        "firstAnswerTokenMs": 572.5,
+        "lastTokenMs": 932.5,
+        "responseMs": 360
+      },
+      "activityMs": 936.7734,
+      "inputTokens": 4118,
+      "outputTokens": 114,
+      "reasoningTokens": 0,
+      "answerSha256": "22fa72a6a28611a081c96919edd060225387961fbfe9a724a4d8e5e5c1de8304",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 25,
+      "totalMs": 1025.1637,
+      "firstTokenMs": 565.8,
+      "timing": {
+        "firstTokenMs": 565.8,
+        "firstAnswerTokenMs": 565.8,
+        "lastTokenMs": 1015.8,
+        "responseMs": 450
+      },
+      "inputTokens": 4117,
+      "outputTokens": 115,
+      "reasoningTokens": 0,
+      "answerSha256": "f9ae481196465497b7b1dbc9ad7a00c2b730dbcf471b085c3213eb12b94cf7f6",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 26,
+      "totalMs": 921.0512,
+      "firstTokenMs": 583,
+      "timing": {
+        "firstTokenMs": 583,
+        "firstAnswerTokenMs": 583,
+        "lastTokenMs": 920.4,
+        "responseMs": 337.4
+      },
+      "inputTokens": 4117,
+      "outputTokens": 104,
+      "reasoningTokens": 0,
+      "answerSha256": "0f6e68b520cdc144f9c469755c27f9b90588b5e5d441fd7a1ef3323e4f51522d",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 26,
+      "totalMs": 962.7217,
+      "timing": {
+        "firstTokenMs": 574.2,
+        "firstAnswerTokenMs": 574.2,
+        "lastTokenMs": 941.8,
+        "responseMs": 367.6
+      },
+      "activityMs": 945.9424,
+      "inputTokens": 4118,
+      "outputTokens": 110,
+      "reasoningTokens": 0,
+      "answerSha256": "f2bf3b9606d50107a13e851de4c342e849bc6cf91509736d998ad1755e818a2d",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 27,
+      "totalMs": 961.8872,
+      "timing": {
+        "firstTokenMs": 571.8,
+        "firstAnswerTokenMs": 571.8,
+        "lastTokenMs": 934.7,
+        "responseMs": 362.9
+      },
+      "activityMs": 938.6777,
+      "inputTokens": 4118,
+      "outputTokens": 117,
+      "reasoningTokens": 0,
+      "answerSha256": "2444676a8a75ea8454057bcad4ebd262ed96c245255ff39a29fbbb87da29b6ef",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 27,
+      "totalMs": 900.1634,
+      "firstTokenMs": 563.4,
+      "timing": {
+        "firstTokenMs": 563.4,
+        "firstAnswerTokenMs": 563.4,
+        "lastTokenMs": 890.7,
+        "responseMs": 327.3
+      },
+      "inputTokens": 4117,
+      "outputTokens": 109,
+      "reasoningTokens": 0,
+      "answerSha256": "7febe8310312c1b7da43c00fbeb723bf9fd3591ed923a05d8499ed437e069006",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 28,
+      "totalMs": 859.4891,
+      "firstTokenMs": 573,
+      "timing": {
+        "firstTokenMs": 573,
+        "firstAnswerTokenMs": 573,
+        "lastTokenMs": 858.8,
+        "responseMs": 285.8
+      },
+      "inputTokens": 4117,
+      "outputTokens": 88,
+      "reasoningTokens": 0,
+      "answerSha256": "18f060d31af42cef4a8ec2ee803bfef3b44f2f1c32a790a5676bc4d574af4a43",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 28,
+      "totalMs": 953.1806,
+      "timing": {
+        "firstTokenMs": 571.9,
+        "firstAnswerTokenMs": 571.9,
+        "lastTokenMs": 929.9,
+        "responseMs": 358
+      },
+      "activityMs": 933.8037,
+      "inputTokens": 4116,
+      "outputTokens": 112,
+      "reasoningTokens": 0,
+      "answerSha256": "3817708eff5b0cead4864a899cadd153f8c618549dc68d804d2611ef2d0f513a",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 29,
+      "totalMs": 954.6074,
+      "timing": {
+        "firstTokenMs": 578.8,
+        "firstAnswerTokenMs": 578.8,
+        "lastTokenMs": 936.2,
+        "responseMs": 357.3
+      },
+      "activityMs": 940.0435,
+      "inputTokens": 4118,
+      "outputTokens": 98,
+      "reasoningTokens": 0,
+      "answerSha256": "57bf660fd6a0ea15a3bb18106af382395c7c186b9115f809d7458e29e1dbd099",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 29,
+      "totalMs": 838.5158,
+      "firstTokenMs": 570.3,
+      "timing": {
+        "firstTokenMs": 570.3,
+        "firstAnswerTokenMs": 570.3,
+        "lastTokenMs": 837.8,
+        "responseMs": 267.4
+      },
+      "inputTokens": 4117,
+      "outputTokens": 90,
+      "reasoningTokens": 0,
+      "answerSha256": "5650ec9a888c8023bfc75460a355281f95c10ddb80bfe598c4aed03bb5cb0bf8",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 30,
+      "totalMs": 804.314,
+      "firstTokenMs": 567.9,
+      "timing": {
+        "firstTokenMs": 567.9,
+        "firstAnswerTokenMs": 567.9,
+        "lastTokenMs": 803.2,
+        "responseMs": 235.3
+      },
+      "inputTokens": 4117,
+      "outputTokens": 81,
+      "reasoningTokens": 0,
+      "answerSha256": "d871ee2612729739593767d5367690213707ab7c719884cb1944ff4430ef3efc",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 30,
+      "totalMs": 952.2221,
+      "timing": {
+        "firstTokenMs": 576.7,
+        "firstAnswerTokenMs": 576.7,
+        "lastTokenMs": 924.4,
+        "responseMs": 347.7
+      },
+      "activityMs": 937.1462,
+      "inputTokens": 4118,
+      "outputTokens": 108,
+      "reasoningTokens": 0,
+      "answerSha256": "7c24500700c72a79589558434c87e9f23b2d13b75ef0478428a733da06b9e097",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 31,
+      "totalMs": 1085.8611,
+      "timing": {
+        "firstTokenMs": 577.9,
+        "firstAnswerTokenMs": 577.9,
+        "lastTokenMs": 1066.4,
+        "responseMs": 488.5
+      },
+      "activityMs": 1070.3587,
+      "inputTokens": 4118,
+      "outputTokens": 159,
+      "reasoningTokens": 0,
+      "answerSha256": "2eb2e7eccde8850b11db23a5fd003f8844a3e5d70f77afa1780b1fd39950a60c",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 31,
+      "totalMs": 891.2631,
+      "firstTokenMs": 567.5,
+      "timing": {
+        "firstTokenMs": 567.5,
+        "firstAnswerTokenMs": 567.5,
+        "lastTokenMs": 890.1,
+        "responseMs": 322.6
+      },
+      "inputTokens": 4116,
+      "outputTokens": 95,
+      "reasoningTokens": 0,
+      "answerSha256": "1b9083ca1fc1f0203e932b726ddb5644a7e7ae50f8e08958632b0fb307982873",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 32,
+      "totalMs": 954.9853,
+      "firstTokenMs": 573.2,
+      "timing": {
+        "firstTokenMs": 573.2,
+        "firstAnswerTokenMs": 573.2,
+        "lastTokenMs": 954.1,
+        "responseMs": 380.9
+      },
+      "inputTokens": 4116,
+      "outputTokens": 106,
+      "reasoningTokens": 0,
+      "answerSha256": "3baae08de6787dc6d0467498a6d73a2cd30991bc66e2471513b885d232e6aa3f",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 32,
+      "totalMs": 858.0183,
+      "timing": {
+        "firstTokenMs": 571.2,
+        "firstAnswerTokenMs": 571.2,
+        "lastTokenMs": 830.3,
+        "responseMs": 259.2
+      },
+      "activityMs": 842.5545,
+      "inputTokens": 4117,
+      "outputTokens": 89,
+      "reasoningTokens": 0,
+      "answerSha256": "f154750c3a0a79c0b32a52dad5629b7e061ea45ffdaa7a60fd66526fa5f5bc12",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 33,
+      "totalMs": 943.4697,
+      "timing": {
+        "firstTokenMs": 572.3,
+        "firstAnswerTokenMs": 572.3,
+        "lastTokenMs": 915.3,
+        "responseMs": 343
+      },
+      "activityMs": 919.254,
+      "inputTokens": 4115,
+      "outputTokens": 103,
+      "reasoningTokens": 0,
+      "answerSha256": "491917b128fad2c080dc9bac1bbc6ca5632f0e915c768bbd26b300d66da24e32",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 33,
+      "totalMs": 983.6877,
+      "firstTokenMs": 566.6,
+      "timing": {
+        "firstTokenMs": 566.6,
+        "firstAnswerTokenMs": 566.6,
+        "lastTokenMs": 974.5,
+        "responseMs": 407.9
+      },
+      "inputTokens": 4116,
+      "outputTokens": 125,
+      "reasoningTokens": 0,
+      "answerSha256": "4f8f5883df0f7d30904bbe9e56ff1eaacd039054b2f513a3584bbaf7b32f9db5",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 34,
+      "totalMs": 874.4541,
+      "firstTokenMs": 568.5,
+      "timing": {
+        "firstTokenMs": 568.5,
+        "firstAnswerTokenMs": 568.5,
+        "lastTokenMs": 865.1,
+        "responseMs": 296.6
+      },
+      "inputTokens": 4118,
+      "outputTokens": 92,
+      "reasoningTokens": 0,
+      "answerSha256": "b2d64df646e1c42966ac859885c0b9a9bf548040771ce8782f5a7a4739ec7822",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 34,
+      "totalMs": 1038.7661,
+      "timing": {
+        "firstTokenMs": 569.2,
+        "firstAnswerTokenMs": 569.2,
+        "lastTokenMs": 1010,
+        "responseMs": 440.9
+      },
+      "activityMs": 1023.0115,
+      "inputTokens": 4117,
+      "outputTokens": 135,
+      "reasoningTokens": 0,
+      "answerSha256": "2e3b0b0e7c41d94275316ff4654a0ceff1a0b9765f461417d2de3e9e7974c540",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 35,
+      "totalMs": 1009.2977,
+      "timing": {
+        "firstTokenMs": 568.9,
+        "firstAnswerTokenMs": 568.9,
+        "lastTokenMs": 982.6,
+        "responseMs": 413.6
+      },
+      "activityMs": 986.8443,
+      "inputTokens": 4116,
+      "outputTokens": 119,
+      "reasoningTokens": 0,
+      "answerSha256": "4dca1119adfa77d14b7b65bc15bb479a6c38ddc9303cef8107fab35bb1fcbe52",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 35,
+      "totalMs": 976.838,
+      "firstTokenMs": 572.8,
+      "timing": {
+        "firstTokenMs": 572.8,
+        "firstAnswerTokenMs": 572.8,
+        "lastTokenMs": 976.1,
+        "responseMs": 403.3
+      },
+      "inputTokens": 4118,
+      "outputTokens": 119,
+      "reasoningTokens": 0,
+      "answerSha256": "434d7d82bdf7161385d6f3154ec3f83ab92bed10defe574eeac9e77be6395755",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 36,
+      "totalMs": 881.9111,
+      "firstTokenMs": 564.1,
+      "timing": {
+        "firstTokenMs": 564.1,
+        "firstAnswerTokenMs": 564.1,
+        "lastTokenMs": 881.2,
+        "responseMs": 317.1
+      },
+      "inputTokens": 4116,
+      "outputTokens": 109,
+      "reasoningTokens": 0,
+      "answerSha256": "0907ef231a093595c8afebf2e54cda1a9d761791b20b821936f5442c273f2a9e",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 36,
+      "totalMs": 908.8014,
+      "timing": {
+        "firstTokenMs": 571.3,
+        "firstAnswerTokenMs": 571.3,
+        "lastTokenMs": 888.3,
+        "responseMs": 317
+      },
+      "activityMs": 892.3712,
+      "inputTokens": 4117,
+      "outputTokens": 99,
+      "reasoningTokens": 0,
+      "answerSha256": "0d7c5217048daa0b71224815d8bd099325f7d932afae74e0560970a2e5d3ae39",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 37,
+      "totalMs": 902.1266,
+      "timing": {
+        "firstTokenMs": 571.9,
+        "firstAnswerTokenMs": 571.9,
+        "lastTokenMs": 874.4,
+        "responseMs": 302.6
+      },
+      "activityMs": 886.5484,
+      "inputTokens": 4116,
+      "outputTokens": 101,
+      "reasoningTokens": 0,
+      "answerSha256": "2de57b4350c113fda942cbcafc8127e54d2ccebe49c05007edd579e5f3aa6391",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 37,
+      "totalMs": 916.251,
+      "firstTokenMs": 584.9,
+      "timing": {
+        "firstTokenMs": 584.9,
+        "firstAnswerTokenMs": 584.9,
+        "lastTokenMs": 915.4,
+        "responseMs": 330.5
+      },
+      "inputTokens": 4115,
+      "outputTokens": 98,
+      "reasoningTokens": 0,
+      "answerSha256": "58106595aa64d6ebd91dfffa1232cb9f06513312cd9654b128a78fdc0ef0882c",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 38,
+      "totalMs": 998.1728,
+      "firstTokenMs": 578.1,
+      "timing": {
+        "firstTokenMs": 578.1,
+        "firstAnswerTokenMs": 578.1,
+        "lastTokenMs": 988.8,
+        "responseMs": 410.7
+      },
+      "inputTokens": 4118,
+      "outputTokens": 133,
+      "reasoningTokens": 0,
+      "answerSha256": "0842a07d825fe3d28b8eaf5d691ec8ade3550bf0837e2374e6568349615b11fa",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 38,
+      "totalMs": 899.1333,
+      "timing": {
+        "firstTokenMs": 571.2,
+        "firstAnswerTokenMs": 571.2,
+        "lastTokenMs": 863.3,
+        "responseMs": 292.1
+      },
+      "activityMs": 867.1574,
+      "inputTokens": 4118,
+      "outputTokens": 101,
+      "reasoningTokens": 0,
+      "answerSha256": "c2ff6d0d6386ee660fed09e996b83204e66768496ea6ea371f6d15053461161d",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "durable",
+      "index": 39,
+      "totalMs": 909.4481,
+      "timing": {
+        "firstTokenMs": 570.7,
+        "firstAnswerTokenMs": 570.7,
+        "lastTokenMs": 890.8,
+        "responseMs": 320.1
+      },
+      "activityMs": 894.5965,
+      "inputTokens": 4115,
+      "outputTokens": 107,
+      "reasoningTokens": 0,
+      "answerSha256": "6224bbfe40aed848ab057261525fdd262a79c8a8f36f4427b5c52660632ea98b",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    },
+    {
+      "arm": "direct",
+      "index": 39,
+      "totalMs": 932.6705,
+      "firstTokenMs": 570.2,
+      "timing": {
+        "firstTokenMs": 570.2,
+        "firstAnswerTokenMs": 570.2,
+        "lastTokenMs": 923.3,
+        "responseMs": 353.1
+      },
+      "inputTokens": 4118,
+      "outputTokens": 122,
+      "reasoningTokens": 0,
+      "answerSha256": "c3692a0fb41b66d5d16881b25ce9789e491e3984ae0ae0c1d08e001d13bfd398",
+      "reasoned": false,
+      "model": "swift-qwen4-35b-a3b"
+    }
+  ],
+  "passes": [],
+  "answers": {
+    "a26b5f1f827b304b1bd9e42ef82df070e9eeeedabb778c01ddbb33ebe9d8b483": "Identity and interpretation are kept separate because the interpretation is where we will be wrong — it encodes which coordinates a fact has and what they mean — while the identity and its grounds hold the expensive resolution work of deciding which observations report the same idea. When the fact model changes, only interpretations are re-derived from each fact's existing grounds; observations, posits, facts, grounds and judgements are left untouched, so the resolution work survives rather than being re-extracted from scratch as Graphiti does.",
+    "c96b041a26ebbaa9e45db56c4bb5ba1f8c7af020ed7a4497fd80ad7ace458bdd": "Identity and interpretation are separated because the interpretation is where the system expects to be wrong — the coordinates and their meanings are a guess — while identity and its grounds hold the expensive, hard-won work of deciding which observations report the same idea. When the fact model changes to `fact/N+1`, only interpretations are rebuilt, each re-derived from its fact's untouched grounds, so the resolution work in observations, posits, facts, grounds and judgements survives rather than being lost and re-extracted from scratch as Graphiti requires.",
+    "ba8b4912140199514fca808ce7d304a4be943e005a8db00434b7df90222e1c07": "Identity and interpretation are separated because the interpretation is where errors are most likely—the coordinates and their meaning—while the expensive work of deciding which observations report the same idea lives in the identity and its grounds. When the fact model changes, only interpretations are rebuilt: each is re-derived from its fact's grounds, while observations, posits, facts, grounds and judgements are left untouched, so the resolution work survives rather than being lost and re-extracted from scratch as Graphiti does.",
+    "2ce2da393baa2901071dcd21f4ad45dae213757f119f87b61ef7afa4c323d266": "Identity and interpretation are separated because the interpretation is where the design expects to be wrong — the coordinates and their meaning will change — while the identity and its grounds hold the expensive work of deciding which observations report the same idea. When the fact model changes, a new `fact/N+1` output schema is written and an interpretation is re-derived for every fact from its grounds, leaving observations, posits, facts, grounds and judgements untouched, so the resolution work survives instead of being lost to a full re-extraction as it would be in Graphiti.",
+    "7a9a635c76e7b4fbc1ee84df7879196c0080d05ea95a53c49905c018aa5fd361": "Identity and interpretation are kept separate because the interpretation is where errors accumulate—choosing which coordinates a fact has and what they mean—while identity and grounds hold the expensive, resolution work of deciding which observations report the same idea. When the fact model changes (say from `fact/1` to `fact/2`), only interpretations are rebuilt by re-deriving them from each fact's untouched grounds, so the resolution work—observations, posits, facts, grounds and judgements—survives intact, unlike Graphiti which must re-extract from scratch and loses it.",
+    "134eff8045668cca1d838b0949f1d2af783b33519f576eb2946b01c6ceaf68f9": "Identity and interpretation are separated because the interpretation is where we'll be wrong, while the identity and its grounds hold the expensive resolution work of deciding which observations report the same idea. When the fact model changes, only interpretations are rebuilt, each re-derived from the fact's unchanged grounds, so the resolution work survives; observations, posits, facts, grounds and judgements are left untouched, whereas Graphiti must re-extract from scratch and loses that work entirely.",
+    "1f776f805204365e21836c7914d977f4c229aede5a3fd40765c445efbe6e7992": "Identity and interpretation are separated because the interpretation is where errors will live—wrong coordinates, wrong meanings—while the identity and its grounds hold the expensive, resolution work of deciding which observations report the same idea. When the fact model changes, only interpretations are re-derived from the existing grounds; observations, posits, facts, grounds and judgements are left untouched, so the resolution work survives intact, whereas Graphiti would have to re-extract from scratch and lose it.",
+    "f2583bdf57f8a160f89ad5f89243306c8e1d0e588e1b956466585e8af31c5c45": "Identity and interpretation are separated because the interpretation is where errors will surface—such as which coordinates a fact has and what they mean—while identity and grounds represent the expensive work of deciding which observations report the same idea. When the fact model changes, only interpretations are rebuilt: a new `fact/N+1` schema is written, every fact's interpretation is re-derived from its grounds, and the observations, posits, facts, grounds and judgements all remain untouched, so the resolution work survives rather than being lost as it would be in Graphiti's re-extract-from-scratch approach.",
+    "2e60ff40d58be80c0f97685694c4ec1eab140423040979a4bcadc996296350f6": "Identity and interpretation are separated because the interpretation is where errors will live—deciding which coordinates a fact has and what they mean—while identity and grounds hold the expensive, permanent work of deciding which observations report the same idea. When the fact model changes (say from `fact/1` to `fact/2`), only interpretations are re-derived from each fact's untouched grounds; the observations, posits, facts, grounds and judgements survive unchanged, whereas a system like Graphiti would have to re-extract from scratch and lose all that resolution work.",
+    "5580f2851b307f291ae28370f2900fd4d8455ea2d2b1a7fcca595481008ba317": "Identity and interpretation are separated because the interpretation is where errors will live—choosing which coordinates a fact has and what they mean—while identity and grounds hold the expensive, resolution-level work of deciding which observations report the same idea; keeping them apart means changing the fact model rebuilds only interpretations (each re-derived from the fact's untouched grounds), so the resolution work survives. Graphiti, by contrast, re-extracts from scratch and loses that work, whereas here `ReinterpretAsync` reads each fact with its grounds and asks a caller-supplied function for the new interpretation, leaving observations, posits, facts, grounds and judgements untouched.",
+    "662988c1cc200a4d5285dc23627c5a5056046d3cb8f00765b7a740d1c438224b": "Identity and interpretation are separated because the interpretation is where we'll be wrong, while the identity and its grounds hold the expensive resolution work of deciding which observations report the same idea. When the fact model changes, only interpretations are rebuilt and re-derived from each fact's grounds; observations, posits, facts, grounds and judgements are left untouched, so the resolution work survives — something Graphiti cannot do because it re-extracts from scratch and loses it.",
+    "20041454073337f98f30fda085249db8f74df55444d67860c32fabf6819eddab": "Identity and interpretation are separated because the interpretation is where errors will live—deciding which coordinates a fact has and what they mean—while identity and grounds hold the expensive, permanent work of deciding which observations report the same idea. When the fact model changes to `fact/N+1`, only interpretations are rebuilt by re-deriving them from each fact's existing grounds, while observations, facts, grounds and judgements are left untouched, so the resolution work survives instead of being lost the way Graphiti loses it on a full re-extraction.",
+    "7dca23d51f88a4f1f76f7a80fbdf41b30145a62bb05c79f132af84f7c9334e1a": "Identity and interpretation are kept separate because the interpretation—coordinates and meaning—is the part that will be wrong and needs revising, while the identity and its grounds represent the expensive resolution work of deciding which observations report the same idea. When the fact model changes from `fact/N` to `fact/N+1`, only interpretations are rebuilt by re-deriving each one from its existing grounds; observations, posits, facts, grounds and judgements are left untouched, so the resolution work survives instead of being lost as it would be in a system like Graphiti that re-extracts from scratch.",
+    "96e2f01d16723e5df4862ece39f157081e431e14e913c85456d8e96bdf57e3c1": "Identity and interpretation are separated because the interpretation is where the system will be wrong — which coordinates a fact has and what they mean — while identity and grounds hold the expensive, irreplaceable work of deciding which observations report the same idea. When the fact model changes, a new `fact/N` is defined, interpretations for every fact are re-derived from their untouched grounds, and observations, facts, grounds and judgements survive intact, so the resolution work persists where a system like Graphiti would have to re-extract from scratch and lose it.",
+    "6ff52ce3fe7ded113d007c78394ec1e55fe17f008fc4a64d2b86eabbc31ba5c1": "The identity and its grounds are where the expensive work lives — deciding which observations report the same idea — while the interpretation is where we'll be wrong, since it encodes which coordinates a fact has and what they mean; keeping them apart means that work survives a model change rather than being lost, which is what Graphiti does when it re-extracts from scratch. When the fact model moves to `fact/N+1`, only interpretations are rebuilt: a new schema is named, every fact's interpretation is re-derived from its untouched grounds by `IFactService.ReinterpretAsync`, and observations, posits, facts, grounds and judgements are left alone, with Qdrant vectors re-embedded since they belong to the derived tier.",
+    "6e35d0d58fe04928ff0ec8a5ddf90a17c41ec1b677af276e09bc1b482956e9d2": "The identity and its grounds are where the expensive work lives—deciding which observations report the same idea—while the interpretation is where the designers expect to be wrong about coordinates and meaning, so separating them protects that resolution work from being thrown away. When the fact model changes from `fact/N` to `fact/N+1`, only interpretations are re-derived from each fact's grounds; observations, posits, facts, grounds and judgements are left untouched.",
+    "75f42fbd0b73633fd09a5a9005347ac33e5466aaa14ae6546a46538eb42f13c4": "Identity and interpretation are separated because the interpretation is where errors will live—its coordinates and meanings are the part most likely to be revised—while the identity and its grounds encode the expensive resolution work of deciding which observations report the same idea. When the fact model changes, only interpretations are rebuilt: `IFactService.ReinterpretAsync` re-derives each interpretation from its fact's untouched grounds, so observations, posits, facts, grounds and judgements all survive, and the resolution work is preserved rather than lost the way Graphiti's full re-extraction loses it.",
+    "34122cec41b7f128d98cbe8bd76b1a64bc1986b088347ce8fa5ed6c568e7b85a": "Identity and interpretation are separated because the interpretation is where the design expects to be wrong — the coordinates and their meanings will change — while the identity and its grounds hold the expensive work of deciding which observations report the same idea. When the fact model changes, only interpretations are re-derived from each fact's grounds; observations, posits, facts, grounds and judgements are left untouched, so the resolution work survives instead of being lost to a re-extraction as Graphiti requires.",
+    "dd2cda64fbea326993fd2ecb024ffe43c55347dd5c46bb9082e8f8ded1d99621": "Identity and interpretation are separated because the interpretation is where the system expects to be wrong—its coordinates and meanings will shift—while the identity and its grounds represent the expensive work of deciding which observations report the same idea. When the fact model changes, only interpretations are rebuilt from each fact's existing grounds (re-deriving them under the new schema), while observations, posits, facts, grounds and judgements are left untouched, so the resolution work that was painstakingly accumulated survives a model change rather than being lost the way Graphiti re-extracts from scratch.",
+    "8b35897b0c06e689ef737ac4f73984988a0e333632b9dfed625336e44886b22e": "Identity and interpretation are separated because the interpretation is where the designers will be wrong — which coordinates a fact has and what they mean — while identity and its grounds hold the expensive work of deciding which observations report the same idea. When the fact model changes, only interpretations are re-derived from each fact's existing grounds (leaving observations, posits, facts, grounds and judgements untouched), so the resolution work survives, whereas Graphiti re-extracts from scratch and loses it.",
+    "9f29470be0fc8dd120ffc4f6b4f944285752fdd49bd748a81b75d1a226ffd94b": "Identity and interpretation are separated because the interpretation is where the designers will be wrong—specifically about which coordinates a fact has and what they mean—while the identity and its grounds hold the expensive resolution work of deciding which observations report the same idea. When the fact model changes (say from `fact/1` to `fact/2`), only interpretations are rebuilt by re-deriving them from each fact's existing grounds, leaving observations, posits, facts, grounds and judgements untouched, so the resolution work survives instead of being lost the way Graphiti's does when it re-extracts from scratch.",
+    "2cf70f51afd2d8a7b819a8c592963103acf422390d2fee7d5b20778a4015fa63": "Identity and interpretation are kept separate because the interpretation—coordinates and meaning—is the part the designers expect to get wrong and revise, while the identity and its grounds represent the expensive resolution work of deciding which observations report the same idea. When the fact model changes to `fact/N+1`, only interpretations are rebuilt by re-deriving each fact's interpretation from its grounds; observations, posits, facts, grounds and judgements are left untouched, so the resolution work survives rather than being lost to a from-scratch re-extraction.",
+    "83b4ad3b28a5bba651c511c42f18ca25f99d7d3bfa6afbff9ef8f69181586b24": "Identity and interpretation are separated because the interpretation is where we'll be wrong, while the identity and its grounds hold the expensive resolution work of deciding which observations report the same idea. When the fact model changes, only interpretations are rebuilt — each re-derived from its fact's unchanged grounds — so the resolution work survives, unlike in Graphiti where a model change forces re-extraction from scratch and loses it.",
+    "f11da0f693fe1fa8727075814a877230b816b88dad3d53c60c1a8fe87b78fee1": "The identity and its grounds hold the expensive work of deciding which observations report the same idea, while the interpretation is the part most likely to be wrong; separating them means changing the fact model rebuilds only interpretations—each re-derived from its fact's untouched grounds—so the resolution work survives, which is precisely what Graphiti cannot do when it re-extracts from scratch and loses it.",
+    "bb7de509385000e9beefad07ed234236a92b83c8472ce7630142002a8f5c0740": "Identity and grounds represent the expensive work of deciding which observations report the same idea, while interpretation is where the design expects to be wrong about which coordinates a fact has and what they mean; keeping them apart means a fact model change triggers only a re-derivation of every interpretation from its untouched grounds via `ReinterpretAsync`, leaving observations, posits, facts, grounds and judgements exactly as they were, so the resolution work survives rather than being re-extracted from scratch as Graphiti does.",
+    "72e08f4273edf269fee0a668fa693f6a1337808c447f4995a3f1da9ad954994b": "Identity and interpretation are kept separate because the interpretation is where we will be wrong — which coordinates a fact has and what they mean — while identity and its grounds hold the expensive work of deciding which observations report the same idea. When the fact model changes, only interpretations are re-derived from each fact's grounds, leaving observations, posits, facts, grounds and judgements untouched, so the resolution work survives a model change that would otherwise force a re-extraction from scratch.",
+    "b2241e0ec1defdbfa4ee6f4887e1ce126fb815baa4f06cb415a2a56ddc215ce1": "Identity and interpretation are separated because the interpretation is where errors will surface—coordinate definitions and their meanings—while the expensive work of deciding which observations report the same idea lives in the identity and its grounds. When the fact model changes, only interpretations are rebuilt: each is re-derived from its fact's grounds, while observations, posits, facts, grounds and judgements are left untouched, so the resolution work survives rather than being lost to a re-extraction from scratch as Graphiti does.",
+    "9f6033dd081923413cedf6853d65287e0afded4c9bff2f12a310f0d067724be9": "Identity and interpretation are kept separate because the interpretation is where the designers expect to be wrong—coordinates and their meanings shift—while the identity and its grounds hold the expensive, irreplaceable work of deciding which observations report the same idea. When the fact model changes, a new `fact/N` is defined, interpretations for every fact are re-derived from their untouched grounds, and observations, facts, grounds and judgements survive intact, so the resolution work persists where a system like Graphiti would have to re-extract from scratch and lose it.",
+    "30adc396879496fa4b4a1b9b6502c583413fe827b12a07ebf0b52fcbc3baecb7": "Identity and interpretation are separated because the interpretation is where we'll be wrong (coordinates and their meaning), while the identity and its grounds hold the expensive work of deciding which observations report the same idea. When the fact model changes, only interpretations are rebuilt—each re-derived from its fact's existing grounds—so the resolution work in observations, posits, facts, grounds and judgements survives untouched, which is precisely what Graphiti cannot do when it re-extracts from scratch and loses that work.",
+    "4f899c5ebb764c062c6667566e7bb4f4e81696f0a706a6a0489df15b7b90d84c": "Identity and interpretation are separated because the interpretation is where errors are most likely—the coordinates and their meanings—while the expensive work of deciding which observations report the same idea lives in the identity and its grounds. When the fact model changes, only interpretations are rebuilt: each is re-derived from its fact's grounds, while observations, posits, facts, grounds and judgements are left untouched, so the resolution work survives rather than being lost and re-extracted from scratch as Graphiti requires.",
+    "865616778017634b58fb706aa01d63ccf293e54e9f3de45375e237a7109d4157": "Identity and interpretation are separated because the interpretation is where errors are most likely (coordinates and their meanings), while the expensive work of deciding which observations report the same idea lives in the identity and its grounds. When the fact model changes, only interpretations are rebuilt by re-deriving each one from the fact's untouched grounds—observations, posits, facts, grounds and judgements survive intact, and judgements reference fact ids rather than interpretations, so they remain unaffected.",
+    "c2ff6d0d6386ee660fed09e996b83204e66768496ea6ea371f6d15053461161d": "Identity and interpretation are separated because the interpretation is where errors are most likely—the coordinates a fact has and what they mean—while the identity and its grounds represent the expensive, hard-won work of deciding which observations report the same idea. When the fact model changes, only interpretations are rebuilt (each re-derived from its fact's grounds), leaving observations, posits, facts, grounds and judgements untouched, so the resolution work survives a model change rather than requiring a full re-extraction from scratch.",
+    "d12cfcffc9c9ab01a4687bf8207143b89dece604b598d5ca66ceb547eb1ad06c": "The identity and its grounds are where the expensive work lives — deciding which observations report the same idea — while the interpretation is where we'll be wrong, since it encodes which coordinates a fact has and what they mean; keeping them apart means the resolution work survives a change the context store's re-extract-from-scratch approach would destroy. When the fact model changes, you write a new output schema named `fact/N+1`, re-derive an interpretation for every fact from its grounds via `ReinterpretAsync`, and leave observations, posits, facts, grounds and judgements untouched — only interpretations are rebuilt.",
+    "786fac8bd0111fd4f07b51392178d2253b511c1340280931b6c30fdc382cc0b5": "Identity and its grounds hold the expensive work of deciding which observations report the same idea, while interpretation is where the store expects to be wrong — which coordinates a fact has and what they mean — so separating them lets the definition change without discarding the resolution work that Graphiti would force it to re-extract from scratch. When the fact model changes, a new schema is written and named `fact/N+1`, and `ReinterpretAsync` re-derives an interpretation for every fact from its existing grounds, leaving observations, posits, facts, grounds and judgements untouched.",
+    "254e051bf8b6dc73127679afa387822c057326052ee25881a462f45cd5b9620c": "Identity and interpretation are kept separate because the interpretation—coordinates and what they mean—is where we'll be wrong, while the identity and its grounds hold the expensive resolution work that shouldn't be lost. When the fact model changes, only interpretations are rebuilt by re-deriving them from each fact's untouched grounds, leaving observations, posits, facts, grounds and judgements intact.",
+    "cbdef621cc62a7e1706d3b9bc24c31637c96ddcfa957d0a391190696216e19de": "Identity and interpretation are separated because the interpretation is where the design expects to be wrong—coordinates and their meanings—while the identity and its grounds hold the expensive resolution work, so keeping them apart means a model change rebuilds only interpretations (each re-derived from the fact's grounds) and the resolution work survives, unlike Graphiti which re-extracts from scratch and loses it. When the fact model changes, a new schema is written and named `fact/N+1`, every fact's interpretation is re-derived from its unchanged grounds via `IFactService.ReinterpretAsync`, and observations, posits, facts, grounds and judgements are left untouched.",
+    "288942aa103a324942a27e81a5d78a091002dd32e4b3d1812fd105906e782454": "Identity and interpretation are separated because the interpretation is where errors will happen—defining which coordinates a fact has and what they mean—while identity and grounds hold the expensive, resolution work of deciding which observations report the same idea. When the fact model changes (say from `fact/1` to `fact/2`), only interpretations are rebuilt by re-deriving them from each fact's untouched grounds, so the resolution work—observations, posits, facts, grounds and judgements—survives intact, unlike Graphiti which loses it all by re-extracting from scratch.",
+    "51747af3d44c4ca3e774d731863b882e082d5f3a98ceaecb2c93fee2746bcecf": "Identity and interpretation are separated because the interpretation is where errors are most likely—the coordinates a fact has and what they mean—while the identity and its grounds represent the expensive, resolution-level work of deciding which observations report the same idea; keeping them apart means changing the fact model rebuilds only interpretations (each re-derived from the fact's untouched grounds), so the resolution work survives. Graphiti, by contrast, re-extracts from scratch and loses that work when its model changes.",
+    "0b7f34be0e98577955083726d2bddd165cb4b3ea7f168918dc2cb78ff5673c9b": "Identity and interpretation are separated because the interpretation is where we'll be wrong (coordinates, meanings), while the identity and its grounds hold the expensive resolution work; keeping them apart means that when the fact model changes to `fact/N+1`, only interpretations are re-derived from each fact's untouched grounds — observations, posits, facts, grounds and judgements survive intact — whereas a design that fuses the two, like Graphiti's, would have to re-extract from scratch and lose that resolution work.",
+    "f602ad84b62a68df4ea523e60f2d0afaa1f7622621f12b674217f68012d6bbd3": "Identity and interpretation are separated because the interpretation is where errors will live—wrong coordinates, wrong meanings—while the identity and its grounds hold the expensive work of deciding which observations report the same idea. When the fact model changes, only interpretations are rebuilt by re-deriving them from each fact's untouched grounds, so observations, posits, facts, grounds and judgements all survive intact and the resolution work is preserved rather than lost to a re-extraction.",
+    "6744ff71f48cef77f0e8b87b10eb42f2505d26e6d105d69371d384aa2d6e454d": "Identity and interpretation are kept separate because the interpretation—coordinates like subject, predicate and kind—is where the design will be wrong and needs to change, while the identity and its grounds hold the expensive resolution work of deciding which observations report the same idea. When the fact model moves to `fact/N+1`, only interpretations are rebuilt by re-deriving each one from its untouched grounds; the observations, posits, facts, grounds and judgements survive the change intact, which is exactly what Graphiti's re-extract-from-scratch approach loses.",
+    "a266115f3a74035cac66b7e318faae5f8677d1b8490e6be4ffa992e4706b0013": "Identity and interpretation are separated because the interpretation is where the designers will be wrong — the coordinates a fact has and what they mean — while identity and grounds hold the expensive, resolution work of deciding which observations report the same idea. When the fact model changes to `fact/N+1`, only interpretations are rebuilt by re-deriving each one from its fact's untouched grounds, so observations, posits, facts, grounds and judgements all survive, which is exactly the work Graphiti loses when it re-extracts from scratch.",
+    "167a534e51af9e19b8e74c31200462539423785a15e42c02ba85acdfe232e383": "Identity and interpretation are kept separate because the interpretation—coordinates and what they mean—is where the design will be wrong most often, while the identity and its grounds represent the expensive resolution work of deciding which observations report the same idea. When the fact model changes to `fact/N+1`, only interpretations are rebuilt by re-deriving each fact's interpretation from its grounds, while observations, posits, facts, grounds and judgements are left untouched, so the resolution work survives a model change rather than being lost to re-extraction from scratch as in Graphiti.",
+    "e303cbbbd32d2e81e77f5d87f6cb9b955189cdceea712b014e56d0fc37036c5c": "Identity and interpretation are kept separate because the interpretation—coordinates and meaning—is the part most likely to be wrong and the most likely to need redefinition, while the identity and its grounds represent the expensive, durable work of deciding which observations report the same idea; keeping them apart means that a fact-model change triggers only a rebuild of interpretations, each re-derived from the fact's existing grounds, leaving observations, posits, facts, grounds and judgements untouched—a resolution effort that Graphiti loses by re-extracting from scratch. Concretely, the old `fact/N` interpretations are superseded by new ones under `fact/N+1`, vectors in Qdrant are re-embedded, and the stored identity and the adjudicated record of what stands on what survive intact.",
+    "e9bd088fe34a5b8869448314444d269b222a52e5c4bc844aa7b1496b06f23d61": "Identity and interpretation are separated because the interpretation is where the system expects to be wrong — the coordinates and their meanings are a guess — while identity and its grounds hold the expensive work of deciding which observations report the same idea, and that work should survive a revision. When the fact model changes, the new output schema is written as `fact/N+1`, every fact's interpretation is re-derived from its unchanged grounds, and the observations, posits, facts, grounds and judgements are left untouched, so only the derived tier is rebuilt while the resolution work is preserved.",
+    "f3a870151553655f04c1f2ad161636ef8e9159501fb39ca906f241b3be7aafed": "Identity and interpretation are kept separate because the interpretation—coordinates and what they mean—is where we'll be wrong, while the identity and its grounds hold the expensive resolution work; changing the fact model therefore rebuilds only interpretations, each re-derived from the fact's untouched grounds, so the resolution work survives, which is precisely what Graphiti cannot do when it re-extracts from scratch and loses that work entirely.",
+    "500d5dc641a3c63841e4ff37bf06c4f301da88c2d4ad02bc048150261ee7e0e2": "Identity and interpretation are separated because the interpretation is where errors will happen—wrong coordinates, wrong meanings—while the identity and its grounds hold the expensive work of deciding which observations report the same idea. When the fact model changes, only interpretations are rebuilt by re-deriving them from each fact's untouched grounds, so observations, posits, facts, grounds and judgements survive the change without any loss of the resolution work that produced them.",
+    "2641ea3a8755b174375481fdcaff9a2ce829493a5efc6ec38b271e45b8e98f3b": "Identity and interpretation are separated because the interpretation is where errors will live—which coordinates a fact has and what they mean—while the identity and its grounds hold the expensive, resolution work of deciding which observations report the same idea. When the fact model changes (say from `fact/1` to `fact/2`), only interpretations are rebuilt by re-deriving them from each fact's untouched grounds, so observations, facts, grounds and judgements all survive the change intact.",
+    "83986e7d6d4d28f00237f9b61aea90496448b437653ef631c581e4a282436719": "Identity and interpretation are separated because the interpretation is where errors will happen—wrong coordinates, wrong meanings—while the identity and its grounds hold the expensive, irreplaceable resolution work of deciding which observations report the same idea. When the fact model changes, only interpretations are re-derived from each fact's surviving grounds; observations, posits, facts, grounds and judgements are left untouched, so the resolution work survives a model upgrade rather than being lost and re-extracted from scratch as Graphiti does.",
+    "8ee6ab3b566a9d63c7f1969949993600abad297f4fbca7bc1fa7dd693ebcf359": "Identity and interpretation are kept separate because the interpretation—coordinates and meaning—is the part that will be wrong and need changing, while the identity and its grounds represent the expensive work of deciding which observations report the same idea. When the fact model changes, only interpretations are rebuilt, each re-derived from the fact's unchanged grounds; observations, posits, facts, grounds and judgements are left untouched, so the resolution work survives instead of being lost as Graphiti loses it on a full re-extraction.",
+    "22fa72a6a28611a081c96919edd060225387961fbfe9a724a4d8e5e5c1de8304": "Identity and interpretation are kept separate because the interpretation—coordinates and what they mean—is where the design will be wrong most often, while the identity and its grounds represent the expensive resolution work of deciding which observations report the same idea. When the fact model changes (say from `fact/1` to `fact/2`), only interpretations are re-derived from each fact's untouched grounds; the observations, posits, facts, grounds and judgements survive unchanged, so the resolution work is never lost the way Graphiti loses it by re-extracting from scratch.",
+    "f9ae481196465497b7b1dbc9ad7a00c2b730dbcf471b085c3213eb12b94cf7f6": "Identity and interpretation are separated because the interpretation is where errors will accumulate—deciding which coordinates a fact has and what they mean—while identity and grounds hold the expensive, resolution-level work of deciding which observations report the same idea; keeping them apart means a wrong fact model never destroys that resolution work the way Graphiti forces a full re-extraction. When the fact model changes, only interpretations are rebuilt—each re-derived from its fact's untouched grounds and surviving judgements—while observations, posits, facts, grounds and judgements all stay exactly as they were.",
+    "0f6e68b520cdc144f9c469755c27f9b90588b5e5d441fd7a1ef3323e4f51522d": "Identity and its grounds hold the expensive work of deciding which observations report the same idea, while interpretation is where the definition of a fact's coordinates will be wrong, so keeping them apart means that when the fact model changes to `fact/N+1`, only interpretations are rebuilt—each re-derived from the fact's untouched grounds—while observations, posits, facts, grounds and judgements all survive intact, which is precisely what Graphiti cannot do when it must re-extract from scratch and lose that resolution work.",
+    "f2bf3b9606d50107a13e851de4c342e849bc6cf91509736d998ad1755e818a2d": "Identity and interpretation are kept separate because the interpretation—coordinates and what they mean—is where the design will be wrong most often, while the identity and its grounds hold the expensive resolution work of deciding which observations report the same idea. When the fact model changes from `fact/N` to `fact/N+1`, only interpretations are re-derived from each fact's untouched grounds, so observations, facts, grounds and judgements survive intact and the resolution work is never lost—unlike Graphiti, which re-extracts from scratch and discards it.",
+    "2444676a8a75ea8454057bcad4ebd262ed96c245255ff39a29fbbb87da29b6ef": "Identity and interpretation are kept separate because the interpretation—coordinates like subject, predicate, and object—is where the design will be wrong and need revising, while the identity and its grounds represent the expensive work of deciding which observations report the same idea. When the fact model changes (say from `fact/1` to `fact/2`), only interpretations are re-derived from each fact's existing grounds, leaving observations, posits, facts, grounds and judgements untouched, so the resolution work survives—unlike Graphiti, which re-extracts from scratch and loses it.",
+    "7febe8310312c1b7da43c00fbeb723bf9fd3591ed923a05d8499ed437e069006": "Identity and interpretation are separated because the interpretation is where the design expects to be wrong — the coordinates and their meanings will change — while the identity and its grounds hold the expensive resolution work of deciding which observations report the same idea. When the fact model changes from `fact/N` to `fact/N+1`, only interpretations are re-derived from each fact's untouched grounds, leaving observations, facts, grounds and judgements intact, so the resolution work survives where a system like Graphiti would have to re-extract from scratch and lose it.",
+    "18f060d31af42cef4a8ec2ee803bfef3b44f2f1c32a790a5676bc4d574af4a43": "Identity and interpretation are separated because the interpretation is where errors are most likely (the coordinates and their meanings), while identity and grounds hold the expensive resolution work; keeping them apart means that when the fact model changes from `fact/N` to `fact/N+1`, only interpretations are re-derived from each fact's untouched grounds, so the resolution work survives—unlike Graphiti, which must re-extract from scratch and loses it.",
+    "3817708eff5b0cead4864a899cadd153f8c618549dc68d804d2611ef2d0f513a": "Identity and interpretation are separated because the interpretation is where errors will live—choosing which coordinates a fact has and what they mean—while identity and its grounds hold the expensive resolution work of deciding which observations report the same idea. When the fact model changes to `fact/N+1`, only interpretations are rebuilt by re-deriving each fact's interpretation from its grounds, while observations, posits, facts, grounds and judgements are left untouched, so the resolution work survives rather than being lost to a full re-extraction as Graphiti would require.",
+    "57bf660fd6a0ea15a3bb18106af382395c7c186b9115f809d7458e29e1dbd099": "Identity and interpretation are separated because the interpretation is where errors are most likely (coordinates and their meanings will be revised), while the identity and its grounds carry the expensive resolution work of deciding which observations report the same idea. When the fact model changes, only interpretations are rebuilt from each fact's untouched grounds — observations, posits, facts, grounds and judgements survive intact — whereas a system that entangles them, like Graphiti, must re-extract everything and lose that resolution work.",
+    "5650ec9a888c8023bfc75460a355281f95c10ddb80bfe598c4aed03bb5cb0bf8": "Identity and interpretation are separated because the interpretation is where errors are most likely—the coordinates a fact has and what they mean—while the identity and its grounds represent the expensive, hard-won work of deciding which observations report the same idea. When the fact model changes, only interpretations are rebuilt (each re-derived from the fact's unchanged grounds), so the resolution work survives, unlike Graphiti, which must re-extract from scratch and loses it.",
+    "d871ee2612729739593767d5367690213707ab7c719884cb1944ff4430ef3efc": "Identity and interpretation are separated because the interpretation is where we'll be wrong, while the identity and its grounds hold the expensive resolution work of deciding which observations report the same idea. When the fact model changes, only interpretations are rebuilt — each re-derived from its fact's existing grounds — so the resolution work survives, whereas a system like Graphiti would have to re-extract from scratch and lose it.",
+    "7c24500700c72a79589558434c87e9f23b2d13b75ef0478428a733da06b9e097": "Identity and interpretation are separated because the interpretation is where the design expects to be wrong — the coordinates and their meaning will change — while the identity and its grounds hold the expensive resolution work of deciding which observations report the same idea. When the fact model changes to `fact/N+1`, only interpretations are rebuilt by re-deriving each one from its fact's untouched grounds; observations, posits, facts, grounds and judgements survive intact, so no resolution work is lost the way Graphiti loses everything on a re-extraction.",
+    "2eb2e7eccde8850b11db23a5fd003f8844a3e5d70f77afa1780b1fd39950a60c": "The identity and its grounds are where the expensive work lives — deciding which observations report the same idea — while the interpretation is where the design will be wrong about which coordinates a fact has and what they mean, so keeping them apart ensures that revising the fact model rebuilds only interpretations, each re-derived from its fact's untouched grounds, rather than discarding the resolution work the way Graphiti does when it re-extracts from scratch. When the fact model changes, a new schema `fact/N+1` is written, `IFactService.ReinterpretAsync` re-derives an interpretation for every fact from its grounds, and observations, posits, facts, grounds and judgements are left untouched, so the judgements never need to move because they name facts, not interpretations.",
+    "1b9083ca1fc1f0203e932b726ddb5644a7e7ae50f8e08958632b0fb307982873": "Identity and interpretation are separated because the interpretation is where errors will be made, while the identity and its grounds hold the expensive resolution work of deciding which observations report the same idea. When the fact model changes, only interpretations are rebuilt — each re-derived from the fact's grounds — while observations, posits, facts, grounds and judgements are left untouched, so the resolution work survives instead of being lost as Graphiti's re-extraction-from-scratch would discard it.",
+    "3baae08de6787dc6d0467498a6d73a2cd30991bc66e2471513b885d232e6aa3f": "Identity and interpretation are separated because the interpretation is where errors will live—deciding which coordinates a fact has and what they mean—while identity and grounds hold the expensive, permanent work of deciding which observations report the same idea. When the fact model changes (say from `fact/1` to `fact/2`), only interpretations are rebuilt by re-deriving them from each fact's untouched grounds, so the resolution work survives rather than being lost the way Graphiti's does when it re-extracts from scratch.",
+    "f154750c3a0a79c0b32a52dad5629b7e061ea45ffdaa7a60fd66526fa5f5bc12": "Identity and interpretation are separated because the interpretation is where we'll be wrong (coordinates and their meanings), while the identity and its grounds hold the expensive work of deciding which observations report the same idea. When the fact model changes, only interpretations are rebuilt—each re-derived from its fact's untouched grounds—so the resolution work in observations, posits, facts, grounds and judgements survives rather than being lost to a full re-extraction.",
+    "491917b128fad2c080dc9bac1bbc6ca5632f0e915c768bbd26b300d66da24e32": "Identity and interpretation are separated because the interpretation is where errors will accumulate—deciding which coordinates a fact has and what they mean—while identity and grounds hold the expensive work of deciding which observations report the same idea. When the fact model changes, only interpretations are rebuilt: each is re-derived from its fact's grounds under the new model, while observations, posits, facts, grounds and judgements remain untouched, so the resolution work survives instead of being lost as Graphiti would re-extract from scratch.",
+    "4f8f5883df0f7d30904bbe9e56ff1eaacd039054b2f513a3584bbaf7b32f9db5": "The identity and its grounds are where the expensive work lives — deciding which observations report the same idea — while the interpretation is where we'll be wrong, since it encodes which coordinates a fact has and what they mean; keeping them apart means that work never has to be thrown away when the model turns out to be incorrect. When the fact model changes, only interpretations are rebuilt, each re-derived from the fact's existing grounds, while observations, posits, facts, grounds and judgements are left untouched — which is precisely what Graphiti cannot do, because it re-extracts from scratch and loses the resolution work.",
+    "b2d64df646e1c42966ac859885c0b9a9bf548040771ce8782f5a7a4739ec7822": "Identity and interpretation are separated because the interpretation is where the designers will be wrong — the coordinates and their meaning — while the identity and its grounds hold the expensive resolution work; keeping them apart means that when the fact model changes, only interpretations are rebuilt (re-derived from each fact's untouched grounds) while observations, facts, grounds and judgements survive, which is precisely what Graphiti cannot do when it re-extracts from scratch and loses that resolution work.",
+    "2e3b0b0e7c41d94275316ff4654a0ceff1a0b9765f461417d2de3e9e7974c540": "Identity and interpretation are kept separate because the interpretation—coordinates and what they mean—is where the design will be wrong first, while the identity and its grounds carry the expensive, resolution-level work of deciding which observations report the same idea; isolating them means a better fact model doesn't throw away that hard-won resolution the way Graphiti re-extracts from scratch and loses it. When the fact model changes, a new version (say `fact/2`) is written, every fact's interpretation is re-derived from its untouched grounds via `IFactService.ReinterpretAsync`, and observations, posits, facts, grounds and judgements are left exactly as they were.",
+    "4dca1119adfa77d14b7b65bc15bb479a6c38ddc9303cef8107fab35bb1fcbe52": "Identity and interpretation are separated because the interpretation is where errors will live—deciding which coordinates a fact has and what they mean—while identity and grounds hold the expensive, resolution work of deciding which observations report the same idea. When the fact model changes (say from `fact/1` to `fact/2`), only interpretations are rebuilt by re-deriving them from each fact's untouched grounds, so the resolution work—observations, posits, facts, grounds and judgements—survives intact, unlike Graphiti which would re-extract from scratch and lose it.",
+    "434d7d82bdf7161385d6f3154ec3f83ab92bed10defe574eeac9e77be6395755": "Identity and interpretation are separated because the interpretation is where errors will happen—defining which coordinates a fact has and what they mean—while identity and grounds hold the expensive, resolution work of deciding which observations report the same idea. When the fact model changes (say from `fact/1` to `fact/2`), only interpretations are rebuilt by re-deriving them from each fact's untouched grounds, so the resolution work—observations, posits, facts, grounds and judgements—survives intact, unlike Graphiti which would re-extract from scratch and lose it.",
+    "0907ef231a093595c8afebf2e54cda1a9d761791b20b821936f5442c273f2a9e": "Identity and interpretation are separated because the interpretation is where the system expects to be wrong — the coordinates a fact has and what they mean — while the identity and its grounds carry the expensive resolution work of deciding which observations report the same idea. When the fact model changes, only interpretations are rebuilt by re-deriving each fact's new interpretation from its existing grounds, leaving observations, posits, facts, grounds and judgements untouched, so the resolution work survives; Graphiti, by contrast, must re-extract from scratch and loses it.",
+    "0d7c5217048daa0b71224815d8bd099325f7d932afae74e0560970a2e5d3ae39": "Identity and interpretation are separated because the interpretation is where errors are most likely, while the identity and its grounds hold the expensive resolution work of deciding which observations report the same idea; keeping them apart means that work survives a model change rather than being lost. When the fact model changes, only interpretations are re-derived from each fact's existing grounds, leaving observations, posits, facts, grounds and judgements untouched, so the resolution work persists while the interpretation coordinates are rebuilt under the new model.",
+    "2de57b4350c113fda942cbcafc8127e54d2ccebe49c05007edd579e5f3aa6391": "Identity and interpretation are kept separate because the interpretation is where the system will get things wrong—coordinates, meanings, models—while the identity and its grounds represent the expensive, irreplaceable work of deciding which observations report the same idea. When the fact model changes, only interpretations are rebuilt by re-deriving them from each fact's existing grounds, leaving observations, posits, facts, grounds and judgements untouched, so the resolution work survives rather than being lost to a full re-extraction.",
+    "58106595aa64d6ebd91dfffa1232cb9f06513312cd9654b128a78fdc0ef0882c": "Identity and interpretation are separated because the interpretation is where the system expects to be wrong—its coordinates and meanings will need revision—while the identity and its grounds represent the expensive work of deciding which observations report the same idea. When the fact model changes, only interpretations are re-derived from each fact's grounds (leaving observations, posits, facts, grounds and judgements untouched), so the resolution work survives rather than being lost and re-extracted from scratch the way Graphiti requires.",
+    "0842a07d825fe3d28b8eaf5d691ec8ade3550bf0837e2374e6568349615b11fa": "Identity and interpretation are separated because the interpretation is where errors will happen—getting the coordinates and their meanings wrong—while the identity and its grounds hold the expensive resolution work, so that changing the fact model rebuilds only interpretations (each re-derived from the fact's untouched grounds) and the resolution work survives, unlike Graphiti which re-extracts from scratch and loses it. When the fact model changes from `fact/N` to `fact/N+1`, the process is: write the new output schema under the new name, re-derive an interpretation for every fact from its grounds, and leave observations, posits, facts, grounds and judgements untouched.",
+    "6224bbfe40aed848ab057261525fdd262a79c8a8f36f4427b5c52660632ea98b": "Identity and interpretation are separated because the interpretation is where the designers will be wrong — which coordinates a fact has and what they mean — while identity and its grounds hold the expensive resolution work of deciding which observations report the same idea. When the fact model changes to `fact/N+1`, only interpretations are rebuilt by re-deriving each one from its fact's untouched grounds, leaving observations, posits, facts, grounds and judgements intact, so the resolution work survives rather than being lost to a re-extraction from scratch.",
+    "c3692a0fb41b66d5d16881b25ce9789e491e3984ae0ae0c1d08e001d13bfd398": "Identity and interpretation are separated because the interpretation is where errors are most likely—the coordinates a fact has and what they mean—while the identity and its grounds represent the expensive, resolution work of deciding which observations report the same idea. When the fact model changes (e.g., from `fact/1` to `fact/2`), only interpretations are rebuilt by re-deriving them from each fact's grounds, leaving observations, posits, facts, grounds and judgements untouched, so the resolution work survives rather than being lost as it would be if the store had to re-extract from scratch."
+  }
+}

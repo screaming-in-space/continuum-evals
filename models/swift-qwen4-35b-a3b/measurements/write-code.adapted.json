@@ -1,0 +1,297 @@
+{
+  "suite": "roles/1",
+  "model": "swift-qwen4-35b-a3b",
+  "role": "write-code",
+  "configuration": "adapted",
+  "settings": {
+    "requestedId": "swift-qwen4-35b-a3b",
+    "sampling": {
+      "temperature": 1,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0,
+      "repeat_penalty": 1,
+      "reasoning_effort": "high",
+      "max_tokens": 24576,
+      "seed": 42,
+      "thinking_budget_tokens": 8192
+    },
+    "arm": "adapted",
+    "run": "20261231-8",
+    "instruments": "instruments/1",
+    "settingsFrom": "its publisher's samplers (UkisAI's model card, which gives none for not thinking, read 2026-12-30), thinking, room for 26,481 tokens in, 16,384 out and 8,192 to think",
+    "warmupTokensPerSecond": 285.2,
+    "producedBy": {
+      "code": {
+        "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+        "source": "as committed"
+      },
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+      "model": {
+        "servedAs": "swift-qwen4-35b-a3b",
+        "id": "ukisai/Swift-Qwen4-35B-A3B",
+        "name": "Swift Qwen4 35B-A3B",
+        "developer": "UkisAI",
+        "quantization": "Q4_K_S",
+        "weights": "ukisai/Swift-Qwen4-35B-A3B-GGUF",
+        "files": [
+          {
+            "file": "Swift-Qwen4-35B-A3B-Q4_K_S-00001-of-00002.gguf",
+            "sha256": "c9faa11481a62cc888bd97ec2684aca68dc09f4b5786f83cd2d3f4820d9139fa"
+          },
+          {
+            "file": "Swift-Qwen4-35B-A3B-Q4_K_S-00002-of-00002.gguf",
+            "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+          }
+        ],
+        "virtualModel": null
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "version": "2.91.0",
+        "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+        "readFrom": "the answer to a one-token request made before the run",
+        "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+      },
+      "load": {
+        "contextLength": 53248,
+        "slots": 1,
+        "fields": {
+          "llm.load.contextLength": "53248",
+          "llm.load.numParallelSessions": "1",
+          "llm.load.llama.flashAttention": "true",
+          "llm.load.offloadKVCacheToGpu": "true",
+          "llm.load.seed": "{\"checked\":true,\"value\":42}",
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        }
+      }
+    }
+  },
+  "grader": {
+    "kind": "hidden cases, run by the challenge's own runner"
+  },
+  "data": {
+    "name": "coding challenge",
+    "hash": null,
+    "clusteredBy": "task"
+  },
+  "components": {
+    "compiles-first-time": {
+      "passed": 21,
+      "graded": 32
+    },
+    "right-after-repair": {
+      "passed": 14,
+      "graded": 32
+    },
+    "right-first-time": {
+      "passed": 11,
+      "graded": 32
+    }
+  },
+  "notMeasured": null,
+  "clusters": [
+    {
+      "id": "bookings",
+      "components": {
+        "compiles-first-time": {
+          "passed": 1,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 0,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "build",
+      "components": {
+        "compiles-first-time": {
+          "passed": 3,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 3,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 2,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "cache",
+      "components": {
+        "compiles-first-time": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 3,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 3,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "csv",
+      "components": {
+        "compiles-first-time": {
+          "passed": 3,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 0,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "expr",
+      "components": {
+        "compiles-first-time": {
+          "passed": 0,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 1,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 0,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "limiter",
+      "components": {
+        "compiles-first-time": {
+          "passed": 3,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 2,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 2,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "pool",
+      "components": {
+        "compiles-first-time": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 4,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "semver",
+      "components": {
+        "compiles-first-time": {
+          "passed": 3,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 1,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 0,
+          "graded": 4
+        }
+      }
+    }
+  ],
+  "gates": null,
+  "cost": {
+    "itemSecondsP95": 48.221,
+    "itemSecondsP99": null,
+    "items": 32,
+    "reasoningTokensP95": 8136,
+    "decodeTokensPerSecond": null,
+    "firstTokenSecondsP95": null,
+    "memoryMiB": 27218,
+    "loadsAlone": null
+  },
+  "times": {
+    "answers": 53,
+    "firstTokenMs": {
+      "value": 950.7,
+      "p99": null,
+      "answers": 53
+    },
+    "lastTokenMs": {
+      "value": 48215.5,
+      "p99": null,
+      "answers": 53
+    },
+    "tokensPerSecond": {
+      "value": 282.2,
+      "p99": null,
+      "answers": 53
+    },
+    "thinkingMs": {
+      "value": 32919.1,
+      "p99": null,
+      "answers": 53
+    },
+    "responseMs": {
+      "value": 15375.3,
+      "p99": null,
+      "answers": 53
+    }
+  },
+  "needs": {
+    "contextLength": 53248,
+    "contextUsed": 21285,
+    "answerCap": 24576,
+    "answerUsed": 7451,
+    "thinkingRoom": 8192,
+    "thinkingUsedP95": 8163,
+    "thinkingAtLimit": 6,
+    "items": 53
+  },
+  "anomalies": {
+    "loops": 0,
+    "thinking-cut-short": 6,
+    "grader-cut-short": 0
+  },
+  "leftOut": {
+    "not tested by the runner": 0
+  },
+  "run": {
+    "at": "2027-01-01T06:22:38.935Z",
+    "paths": [
+      "artifacts/write-code/swift-qwen4-35b-a3b/20261231-8/adapted/results.json"
+    ],
+    "collector": "write-code"
+  }
+}
