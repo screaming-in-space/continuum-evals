@@ -5,6 +5,7 @@
   "configuration": "adapted",
   "settings": {
     "requestedId": "qwen4-35b-a3b",
+    "thinkingApplied": "high",
     "sampling": {
       "temperature": 1,
       "top_p": 0.95,

@@ -46,7 +46,7 @@
     "top_p": 0.95
   },
   "loadFields": {
-    "llm.load.contextLength": "16384",
+    "llm.load.contextLength": "53248",
     "llm.load.numParallelSessions": "1",
     "llm.load.llama.flashAttention": "true",
     "llm.load.offloadKVCacheToGpu": "true",
@@ -148,5 +148,5 @@
       "cutOff": false
     }
   ],
-  "describedAt": "2027-01-01T05:38:40.7178083Z"
+  "describedAt": "2027-01-01T09:59:04.4184676Z"
 }

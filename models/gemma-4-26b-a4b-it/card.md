@@ -6,12 +6,23 @@ Suite `roles/1` ([what a score means](../ROLE_EVALUATION.md)). Built by `continu
 |---|---|---|---|---|---|
 | extract-prose | adapted | 98.4* (96.2 to 99.6) | Take it | +7.7 (2.7 to 14.0) | - |
 | extract-code | adapted | 97.3* (92.9 to 100.0) | Could take it | -0.9 (-6.2 to 2.7), not told apart | - |
-| judge-prose-facts | adapted | 53.5* (41.1 to 65.3) | Holds it | - | - |
 | chat | adapted | 96.3* (92.9 to 99.1) | Take it | +28.7 (19.2 to 39.1) | - |
 | chat | thinking | 97.7* (94.3 to 100.0) | Take it | +30.0 (20.4 to 41.2) | - |
-| write-code | adapted | 60.6 (40.3 to 80.0) | Could take it | - | - |
 
 A score marked * is provisional: part of the role's weight isn't measured. An interval is the score's before any cap.
+
+<!-- thinking-level: checks/lmstudio.py -->
+## Thinking level
+
+What LM Studio ran, which is not always what was asked: on and off only. The settings further down are as they were sent.
+
+| Roles | Asked for | Ran at |
+|---|---|---|
+| chat (thinking), extract-code | high | on |
+| chat, extract-prose | none | off |
+
+**No conclusion can be drawn from a thinking level:** no test compared one level with another. Chat compares thinking with not thinking, and nothing finer.
+<!-- /thinking-level -->
 
 ## Speed
 
@@ -21,10 +32,8 @@ The roles' own items, one request at a time, each token timed as it arrived. A f
 |---|---|---|---|---|---|---|---|
 | extract-prose | adapted | 21 | 0.31 s (slowest of 21) | 20.44 s (slowest of 21) | 225.4 tokens/s (slowest of 21) | - | 20.24 s (slowest of 21) |
 | extract-code | adapted | 11 | 0.27 s (slowest of 11) | 34.07 s (slowest of 11) | 241.2 tokens/s (slowest of 11) | 30.31 s (slowest of 11) | 4.25 s (slowest of 11) |
-| judge-prose-facts | adapted | 167 | 0.47 s | 46.93 s | 235.9 tokens/s | 34.35 s | 13.66 s |
 | chat | adapted | 60 | 0.41 s | 3.75 s | 246.8 tokens/s | - | 3.69 s |
 | chat | thinking | 60 | 0.46 s | 14.7 s | 244.9 tokens/s | 11.47 s | 4.16 s |
-| write-code | adapted | 48 | 0.44 s | 44.9 s | 238.9 tokens/s | 34.08 s | 19.82 s |
 
 ## Durability
 
@@ -79,6 +88,7 @@ What a durable workflow adds around a model call: the same request made directly
   "schema": [
     "fact/1"
   ],
+  "thinkingApplied": "off",
   "sampling": {
     "temperature": 1,
     "top_p": 0.95,
@@ -152,6 +162,7 @@ What a durable workflow adds around a model call: the same request made directly
   "rubrics": [
     "judge-claims/4 / claim-verdict/4"
   ],
+  "thinkingApplied": "on",
   "sampling": {
     "temperature": 0.6,
     "top_p": 0.95,
@@ -241,6 +252,7 @@ What a durable workflow adds around a model call: the same request made directly
   "schema": [
     "fact/1"
   ],
+  "thinkingApplied": "on",
   "sampling": {
     "temperature": 1,
     "top_p": 0.95,
@@ -315,6 +327,7 @@ What a durable workflow adds around a model call: the same request made directly
   "rubrics": [
     "judge-code-claims/4 / code-claim-verdict/2"
   ],
+  "thinkingApplied": "on",
   "sampling": {
     "temperature": 0.6,
     "top_p": 0.95,
@@ -354,148 +367,6 @@ What a durable workflow adds around a model call: the same request made directly
 - `grader-cut-short`: 6 grades whose judge had its thinking stopped at its limit
 - `wrong-kind`: 1 facts whose kind isn't the expected one
 
-## judge-prose-facts, adapted
-
-**53.5* (41.1 to 65.3): Holds it.** The incumbent.
-
-| Component | Weight | Floor | Value | Counted | Points |
-|---|---|---|---|---|---|
-| Agrees on supported and faithful | 40 | 50.0% | 78.1% | passes kept 217 of 223, failures caught 10 of 17 | 22.5 |
-| Agrees on reads alone | 20 | 50.0% | 52.0% | passes kept 215 of 215, failures caught 1 of 25 | 0.8 |
-| Agrees on atomic | 15 | 50.0% | not measured | the reference has 4 failures, under 10: passes kept 236 of 236, failures caught 1 of 4 | - |
-| Expected kind matches the reference's | 15 | 12.5% | 83.8% | 201 of 240 | 12.2 |
-| Every claim graded once | 10 | 0.0% | 100.0% | 2901 of 2901 | 10.0 |
-
-- **Measured:** 85 of 100 weight, over 167 clusters (section).
-- **Gate `items-skipped`** (at most 1.0%): passed at 0.0%, 0 of 2901.
-- **Left out:** 2661 graded only by the candidate.
-- **Data:** prose-reference/1 + prose-reference/2, `8702daec618bfe33`.
-- **Run:** 2026-12-31 09:20 UTC, `artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/01-lightning-plain/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/02-lightning-think/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/03-qwen4-plain/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/04-qwen4-think/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/05-swift-qwen4-plain/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/06-swift-qwen4-think/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/07-lightning-prod-base/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/08-qwen4-fable-base/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/09-qwen4-fable-best/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/10-qwen4-prod-base/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/11-qwen4-prod-best/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/12-swift-qwen4-fable-base/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/13-swift-qwen4-fable-best/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/14-swift-qwen4-prod-base/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/gemma-4-26b-a4b-it/20261231-6/adapted/15-swift-qwen4-prod-best/_verdicts.adapted.jsonl`.
-
-| Items | One item, p95 | One item, p99 | Reasoning tokens, p95 | Memory | Loads alone |
-|---|---|---|---|---|---|
-| - | - | under 200 items | - | 22961 MiB | - |
-
-**What it needed** (tokens)
-
-| Context, most used | Longest answer | Thinking, p95 | Answers that used all their thinking room |
-|---|---|---|---|
-| 25,703 of 32,768 | 5,548 of 9,216 | 8,191 of 8,192 | 57 of 167 |
-
-**Settings**
-
-```json
-{
-  "label": "adapted",
-  "model": "gemma-4-26b-a4b-it",
-  "answeredBy": "gemma-4-26b-a4b-it",
-  "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
-  "rubrics": [
-    "judge-claims/4 / claim-verdict/4"
-  ],
-  "sampling": {
-    "temperature": 1,
-    "top_p": 0.95,
-    "top_k": 64,
-    "min_p": 0,
-    "repeat_penalty": 1,
-    "reasoning_effort": "high",
-    "thinking_budget_tokens": 8192,
-    "max_output_tokens": 17408,
-    "seed": 42
-  },
-  "request": {
-    "temperature": 1,
-    "top_p": 0.95,
-    "model": "gemma-4-26b-a4b-it",
-    "max_completion_tokens": 17408,
-    "seed": 42,
-    "top_k": 64,
-    "min_p": 0,
-    "repeat_penalty": 1,
-    "reasoning_effort": "high",
-    "thinking_budget_tokens": 8192,
-    "stream": true,
-    "stream_options": {
-      "include_usage": true
-    }
-  },
-  "run": "20261231-6",
-  "instruments": "instruments/1",
-  "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/gemma-4, read 2026-12-30), thinking, room for 13,463 tokens in, 9,216 out and 8,192 to think",
-  "warmupTokensPerSecond": 179.9,
-  "notes": [
-    "prose-reference/1 is development data: prompts or rubrics may have been tuned on it"
-  ],
-  "producedBy": {
-    "code": {
-      "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
-      "source": "as committed"
-    },
-    "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
-    "model": {
-      "servedAs": "gemma-4-26b-a4b-it",
-      "id": "google/gemma-4-26B-A4B-it",
-      "name": "Gemma 4 26B-A4B",
-      "developer": "Google",
-      "quantization": "UD-Q4_K_S",
-      "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
-      "files": [
-        {
-          "file": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
-          "sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b"
-        }
-      ],
-      "virtualModel": null
-    },
-    "engine": {
-      "name": "llama.cpp",
-      "version": "2.91.0",
-      "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
-      "readFrom": "the answer to a one-token request made before the run",
-      "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
-      "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
-    },
-    "load": {
-      "contextLength": 32768,
-      "slots": 1,
-      "fields": {
-        "llm.load.contextLength": "32768",
-        "llm.load.numParallelSessions": "1",
-        "llm.load.llama.flashAttention": "true",
-        "llm.load.llama.keepModelInMemory": "true",
-        "llm.load.offloadKVCacheToGpu": "true",
-        "llm.load.seed": "{\"checked\":true,\"value\":42}"
-      }
-    }
-  }
-}
-```
-
-**Grader**
-
-```json
-{
-  "kind": "a reference judgement",
-  "references": [
-    {
-      "label": "fable",
-      "note": "15 of 15 runs have no record of this judgement"
-    }
-  ]
-}
-```
-
-**Strengths**: none.
-
-**Weaknesses**: none.
-
-**Anomalies**
-
-- `lenient`: 7 items it passes that the reference fails; for facts, as supported and faithful
-- `strict`: 6 items it fails that the reference passes; for facts, as supported and faithful
-- `thinking-cut-short`: 57 answers whose thinking was stopped at its limit: more room might have changed them
-
 ## chat, adapted
 
 **96.3* (92.9 to 99.1): Take it.** Beats the incumbent by more than the interval.
@@ -530,6 +401,7 @@ What a durable workflow adds around a model call: the same request made directly
   "requestedId": "gemma-4-26b-a4b-it",
   "answeredBy": "gemma-4-26b-a4b-it",
   "prompt": "the question alone, as one user message",
+  "thinkingApplied": "off",
   "sampling": {
     "temperature": 1,
     "top_p": 0.95,
@@ -601,6 +473,7 @@ What a durable workflow adds around a model call: the same request made directly
       "judge-chat/5"
     ],
     "runtime": "llama.cpp 2.91.0",
+    "thinkingApplied": "off",
     "sampling": {
       "temperature": 0.2,
       "top_p": 0.95,
@@ -659,6 +532,7 @@ What a durable workflow adds around a model call: the same request made directly
   "requestedId": "gemma-4-26b-a4b-it",
   "answeredBy": "gemma-4-26b-a4b-it",
   "prompt": "the question alone, as one user message",
+  "thinkingApplied": "on",
   "sampling": {
     "temperature": 1,
     "top_p": 0.95,
@@ -731,6 +605,7 @@ What a durable workflow adds around a model call: the same request made directly
       "judge-chat/5"
     ],
     "runtime": "llama.cpp 2.91.0",
+    "thinkingApplied": "off",
     "sampling": {
       "temperature": 0.2,
       "top_p": 0.95,
@@ -758,111 +633,3 @@ What a durable workflow adds around a model call: the same request made directly
 - `loops`: 1 answers that ran to the output cap
 - `slow-tail`: an item takes 14.7 s at p95, against the incumbent's 2.7 s
 - `thinking-cut-short`: 1 answers whose thinking was stopped at its limit: more room might have changed them
-
-## write-code, adapted
-
-**60.6 (40.3 to 80.0): Could take it.** No incumbent to compare with.
-
-| Component | Weight | Floor | Value | Counted | Points |
-|---|---|---|---|---|---|
-| Right first time | 60 | 0.0% | 50.0% | 16 of 32 | 30.0 |
-| Right after one repair | 30 | 0.0% | 75.0% | 24 of 32 | 22.5 |
-| Compiles first time | 10 | 0.0% | 81.3% | 26 of 32 | 8.1 |
-
-- **Measured:** 100 of 100 weight, over 8 clusters (task).
-- **Left out:** nothing recorded.
-- **Data:** coding challenge.
-- **Run:** 2026-12-31 10:02 UTC, `artifacts/write-code/gemma-4-26b-a4b-it/20261231-6/adapted/results.json`.
-
-| Items | One item, p95 | One item, p99 | Reasoning tokens, p95 | Memory | Loads alone |
-|---|---|---|---|---|---|
-| 32 | 53.57 s | under 200 items | 8191 | 23286 MiB | - |
-
-**What it needed** (tokens)
-
-| Context, most used | Longest answer | Thinking, p95 | Answers that used all their thinking room |
-|---|---|---|---|
-| 25,158 of 36,864 | 16,385 of 16,384 | 8,191 of 8,192 | 38 of 48 |
-
-**Settings**
-
-```json
-{
-  "requestedId": "gemma-4-26b-a4b-it",
-  "sampling": {
-    "temperature": 1,
-    "top_p": 0.95,
-    "top_k": 64,
-    "min_p": 0,
-    "repeat_penalty": 1,
-    "reasoning_effort": "high",
-    "max_tokens": 24576,
-    "seed": 42,
-    "thinking_budget_tokens": 8192
-  },
-  "arm": "adapted",
-  "run": "20261231-6",
-  "instruments": "instruments/1",
-  "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/gemma-4, read 2026-12-30), thinking, room for 8,869 tokens in, 16,384 out and 8,192 to think",
-  "warmupTokensPerSecond": 178.4,
-  "producedBy": {
-    "code": {
-      "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
-      "source": "as committed"
-    },
-    "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
-    "model": {
-      "servedAs": "gemma-4-26b-a4b-it",
-      "id": "google/gemma-4-26B-A4B-it",
-      "name": "Gemma 4 26B-A4B",
-      "developer": "Google",
-      "quantization": "UD-Q4_K_S",
-      "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
-      "files": [
-        {
-          "file": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
-          "sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b"
-        }
-      ],
-      "virtualModel": null
-    },
-    "engine": {
-      "name": "llama.cpp",
-      "version": "2.91.0",
-      "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
-      "readFrom": "the answer to a one-token request made before the run",
-      "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
-      "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
-    },
-    "load": {
-      "contextLength": 36864,
-      "slots": 1,
-      "fields": {
-        "llm.load.contextLength": "36864",
-        "llm.load.numParallelSessions": "1",
-        "llm.load.llama.flashAttention": "true",
-        "llm.load.llama.keepModelInMemory": "true",
-        "llm.load.offloadKVCacheToGpu": "true",
-        "llm.load.seed": "{\"checked\":true,\"value\":42}"
-      }
-    }
-  }
-}
-```
-
-**Grader**
-
-```json
-{
-  "kind": "hidden cases, run by the challenge's own runner"
-}
-```
-
-**Strengths**: none.
-
-**Weaknesses**: none.
-
-**Anomalies**
-
-- `loops`: 1 answers that ran to the output cap
-- `thinking-cut-short`: 38 answers whose thinking was stopped at its limit: more room might have changed them

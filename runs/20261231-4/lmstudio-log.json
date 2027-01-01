@@ -1,0 +1,79 @@
+{
+  "run": "20261231-4",
+  "steps": 31,
+  "unexplained": 0,
+  "complete": true,
+  "messages": [
+    {
+      "level": "WARN",
+      "model": "muse-glimmer-1.5-30b",
+      "message": "[muse-glimmer-1.5-30b] No valid custom reasoning fields found in model 'unsloth/Muse-Glimmer-1.5-30B-GGUF/Muse-Glimmer-1.5-30B-NVFP4.gguf'. Reasoning setting 'off' cannot be converted to any custom KVs.",
+      "explained": "setting dropped",
+      "asked": "off",
+      "ranAt": "xhigh",
+      "count": 187,
+      "first": "2026-12-31 03:02:56",
+      "last": "2026-12-31 05:34:36",
+      "steps": [
+        "muse-glimmer-1.5-30b.extract-prose.adapted.extract",
+        "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-1",
+        "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-2",
+        "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-3",
+        "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-4",
+        "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-5",
+        "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-6",
+        "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-7",
+        "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-8",
+        "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-9",
+        "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-10",
+        "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-11",
+        "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-12",
+        "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-13",
+        "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-14",
+        "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-15"
+      ]
+    },
+    {
+      "level": "WARN",
+      "model": "muse-glimmer-1.5-30b",
+      "message": "[muse-glimmer-1.5-30b] No valid custom reasoning fields found in model 'unsloth/Muse-Glimmer-1.5-30B-GGUF/Muse-Glimmer-1.5-30B-NVFP4.gguf'. Reasoning setting 'high' cannot be converted to any custom KVs.",
+      "explained": "setting dropped",
+      "asked": "high",
+      "ranAt": "xhigh",
+      "count": 11,
+      "first": "2026-12-31 03:13:32",
+      "last": "2026-12-31 03:18:36",
+      "steps": [
+        "muse-glimmer-1.5-30b.extract-code.adapted.extract"
+      ]
+    },
+    {
+      "level": "WARN",
+      "model": "gemma-4-26b-a4b-it",
+      "message": "[gemma-4-26b-a4b-it] Reasoning setting 'high' is not supported by model 'unsloth/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_S.gguf'. Supported settings: 'on', 'off'. Falling back to reasoning setting 'on'.",
+      "explained": "level not offered",
+      "asked": "high",
+      "ranAt": "on",
+      "count": 20,
+      "first": "2026-12-31 06:19:50",
+      "last": "2026-12-31 06:27:20",
+      "steps": [
+        "muse-glimmer-1.5-30b.extract-prose.adapted.grade"
+      ]
+    },
+    {
+      "level": "WARN",
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b",
+      "message": "[nvidia-nemotron-3.5-lightning-30b-a3b] Reasoning setting 'high' is not supported by model 'unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_S.gguf'. Supported settings: 'on', 'off'. Falling back to reasoning setting 'on'.",
+      "explained": "level not offered",
+      "asked": "high",
+      "ranAt": "on",
+      "count": 12,
+      "first": "2026-12-31 06:28:36",
+      "last": "2026-12-31 06:32:04",
+      "steps": [
+        "muse-glimmer-1.5-30b.extract-code.adapted.grade"
+      ]
+    }
+  ]
+}

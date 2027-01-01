@@ -11,6 +11,7 @@
     "schema": [
       "fact/1"
     ],
+    "thinkingApplied": "xhigh",
     "sampling": {
       "temperature": 1,
       "top_p": 0.95,
@@ -81,6 +82,7 @@
     "rubrics": [
       "judge-code-claims/4 / code-claim-verdict/2"
     ],
+    "thinkingApplied": "on",
     "sampling": {
       "temperature": 0.6,
       "top_p": 0.95,

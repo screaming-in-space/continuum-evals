@@ -7,6 +7,7 @@
     "requestedId": "qwen4-35b-a3b",
     "answeredBy": "qwen4-35b-a3b",
     "prompt": "the question alone, as one user message",
+    "thinkingApplied": "off",
     "sampling": {
       "temperature": 0.7,
       "top_p": 0.8,
@@ -78,6 +79,7 @@
         "judge-chat/5"
       ],
       "runtime": "llama.cpp 2.91.0",
+      "thinkingApplied": "off",
       "sampling": {
         "temperature": 0.2,
         "top_p": 0.95,

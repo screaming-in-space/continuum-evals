@@ -105,6 +105,7 @@
           "slots": "1",
           "min_p": "0",
           "repeat_penalty": "1",
+          "reasoning_effort_applied": "off",
           "reasoning_effort": "none",
           "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
           "messages": "one user message holding the question as input.raw gives it; no system message"
@@ -168,6 +169,7 @@
           "slots": "1",
           "min_p": "0",
           "repeat_penalty": "1",
+          "reasoning_effort_applied": "off",
           "reasoning_effort": "none",
           "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
           "messages": "one user message holding the question as input.raw gives it; no system message"
@@ -231,6 +233,7 @@
           "slots": "1",
           "min_p": "0",
           "repeat_penalty": "1",
+          "reasoning_effort_applied": "off",
           "reasoning_effort": "none",
           "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
           "messages": "one user message holding the question as input.raw gives it; no system message"
@@ -294,6 +297,7 @@
           "slots": "1",
           "min_p": "0",
           "repeat_penalty": "1",
+          "reasoning_effort_applied": "off",
           "reasoning_effort": "none",
           "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
           "messages": "one user message holding the question as input.raw gives it; no system message"
@@ -353,6 +357,7 @@
           "slots": "1",
           "min_p": "0",
           "repeat_penalty": "1",
+          "reasoning_effort_applied": "off",
           "reasoning_effort": "none",
           "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
           "messages": "one user message holding the question as input.raw gives it; no system message"
@@ -412,6 +417,7 @@
           "slots": "1",
           "min_p": "0",
           "repeat_penalty": "1",
+          "reasoning_effort_applied": "off",
           "reasoning_effort": "none",
           "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
           "messages": "one user message holding the question as input.raw gives it; no system message"
@@ -471,6 +477,7 @@
           "slots": "1",
           "min_p": "0",
           "repeat_penalty": "1",
+          "reasoning_effort_applied": "off",
           "reasoning_effort": "none",
           "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
           "messages": "one user message holding the question as input.raw gives it; no system message"
@@ -527,6 +534,7 @@
           "slots": "1",
           "min_p": "0",
           "repeat_penalty": "1",
+          "reasoning_effort_applied": "off",
           "reasoning_effort": "none",
           "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
           "messages": "one user message holding the question as input.raw gives it; no system message"
@@ -586,6 +594,7 @@
           "slots": "1",
           "min_p": "0",
           "repeat_penalty": "1",
+          "reasoning_effort_applied": "off",
           "reasoning_effort": "none",
           "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
           "messages": "one user message holding the question as input.raw gives it; no system message"
@@ -649,6 +658,7 @@
           "slots": "1",
           "min_p": "0",
           "repeat_penalty": "1",
+          "reasoning_effort_applied": "off",
           "reasoning_effort": "none",
           "load": "{\"llm.load.contextLength\":\"20480\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
           "messages": "one user message holding the question as input.raw gives it; no system message"

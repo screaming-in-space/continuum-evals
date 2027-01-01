@@ -1,0 +1,19 @@
+{
+  "about": "What each model runs at when a test asks for thinking on or off, as LM Studio serves these builds. 'always' means it thinks whatever is asked. A model missing here fails checks/lmstudio.py until it is added.",
+  "read": "2027-01-01, from each GGUF's own chat template and LM Studio 0.4.32's log",
+  "models": {
+    "gemma-4-26b-a4b-it": {"on": "on", "off": "off", "why": "on and off only"},
+    "nemotron-3-nano-4b": {"on": "on", "off": "off", "why": "on and off only"},
+    "nemotron-3.5-lightning-30b-a3b": {"on": "on", "off": "off", "why": "on and off only"},
+    "nemotron-3.5-bolt-74b-a9b": {"on": "full", "off": "off", "why": "full thinking; its medium mode can't be reached through LM Studio"},
+    "qwen3.8-27b": {"on": "xhigh", "off": "off", "why": "LM Studio passes on or off only, and the template's level is then xhigh"},
+    "swift-qwen3.8-27b": {"on": "xhigh", "off": "off", "why": "LM Studio passes on or off only, and the template's level is then xhigh"},
+    "qwen4-35b-a3b": {"on": "high", "off": "off", "why": "LM Studio passes on or off only, and the template's level is then high"},
+    "swift-qwen4-35b-a3b": {"on": "high", "off": "off", "why": "LM Studio passes on or off only, and the template's level is then high"},
+    "muse-glimmer-1.5-30b": {"on": "xhigh", "off": "xhigh", "always": true, "why": "LM Studio drops the setting, so it always thinks, at the template's xhigh"},
+    "flint-v1.1": {"on": "not settable", "off": "not settable", "why": "LM Studio drops the setting and the template has no level"},
+    "inkling-2-mini": {"on": "high", "off": "high", "always": true, "why": "its weights declare no field for LM Studio to set, so it runs at the template's high, and its maker says it can't fully stop thinking"},
+    "nemochonk-nano-95b-a7b-preview": {"on": "high", "off": "high", "always": true, "why": "its weights declare no field for LM Studio to set, so it runs at the template's high; it has no way to stop thinking"},
+    "nemotron-labs-cascade-3-30b-a3b": {"on": "on", "off": "off", "why": "on and off only"}
+  }
+}

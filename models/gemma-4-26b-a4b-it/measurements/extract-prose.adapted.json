@@ -11,6 +11,7 @@
     "schema": [
       "fact/1"
     ],
+    "thinkingApplied": "off",
     "sampling": {
       "temperature": 1,
       "top_p": 0.95,
@@ -79,6 +80,7 @@
     "rubrics": [
       "judge-claims/4 / claim-verdict/4"
     ],
+    "thinkingApplied": "on",
     "sampling": {
       "temperature": 0.6,
       "top_p": 0.95,

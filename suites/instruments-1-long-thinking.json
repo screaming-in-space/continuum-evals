@@ -1,0 +1,870 @@
+{
+  "version": "instruments/1",
+  "suite": "roles/1",
+  "root": "../../continuum-engine",
+  "families": [
+    {
+      "name": "Gemma",
+      "of": [
+        "gemma",
+        "bolt-e4b"
+      ]
+    },
+    {
+      "name": "Nemotron",
+      "of": [
+        "nemotron"
+      ]
+    },
+    {
+      "name": "Qwen3.8",
+      "of": [
+        "qwen3.8"
+      ]
+    },
+    {
+      "name": "Qwen4",
+      "of": [
+        "qwen4"
+      ]
+    },
+    {
+      "name": "Flint",
+      "of": [
+        "flint"
+      ]
+    },
+    {
+      "name": "Muse",
+      "of": [
+        "muse"
+      ]
+    },
+    {
+      "name": "Inkling",
+      "of": [
+        "inkling"
+      ]
+    },
+    {
+      "name": "Mistral",
+      "of": [
+        "nemochonk",
+        "mistral"
+      ]
+    }
+  ],
+  "loads": [
+    {
+      "model": "nemotron-3-nano-4b",
+      "floor": 100,
+      "guide": {
+        "thinking": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "repeat_penalty": 1
+        },
+        "notThinking": {
+          "temperature": 1,
+          "top_p": 1,
+          "repeat_penalty": 1
+        },
+        "structured": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "repeat_penalty": 1
+        },
+        "source": "NVIDIA's model card and unsloth.ai/docs/models/nemotron-3",
+        "readOn": "2026-12-30"
+      }
+    },
+    {
+      "model": "nemotron-3.5-lightning-30b-a3b",
+      "floor": 340,
+      "guide": {
+        "thinking": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 0,
+          "min_p": 0.01,
+          "repeat_penalty": 1
+        },
+        "notThinking": {
+          "temperature": 0.2,
+          "top_k": 0,
+          "min_p": 0.01,
+          "repeat_penalty": 1
+        },
+        "source": "unsloth.ai/docs/models/nemotron-3.5",
+        "readOn": "2026-12-30"
+      },
+      "set": {
+        "llm.load.llama.speculativeDecoding.draftMtp": "true"
+      }
+    },
+    {
+      "model": "nemotron-3.5-bolt-74b-a9b",
+      "floor": 190,
+      "guide": {
+        "thinking": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "repeat_penalty": 1
+        },
+        "notThinking": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "repeat_penalty": 1
+        },
+        "source": "NVIDIA's model card and unsloth.ai/docs/models/nemotron-3.5-bolt",
+        "readOn": "2026-12-31",
+        "leftOut": "its medium thinking effort, which LM Studio drops for its weights"
+      },
+      "set": {
+        "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+        "llm.load.speculativeDecoding.draftModel": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf"
+      }
+    },
+    {
+      "model": "qwen4-35b-a3b",
+      "floor": 220,
+      "set": {
+        "llm.load.llama.keepModelInMemory": "false",
+        "llm.load.llama.speculativeDecoding.draftMtp": "true"
+      },
+      "guide": {
+        "thinking": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0,
+          "repeat_penalty": 1
+        },
+        "notThinking": {
+          "temperature": 0.7,
+          "top_p": 0.8,
+          "top_k": 20,
+          "min_p": 0,
+          "repeat_penalty": 1
+        },
+        "source": "unsloth.ai/docs/models/qwen4",
+        "readOn": "2026-12-30",
+        "leftOut": "its presence penalty of 1.5 when not thinking, which Continuum can't send yet and which works against quoting word for word"
+      }
+    },
+    {
+      "model": "swift-qwen4-35b-a3b",
+      "floor": 220,
+      "set": {
+        "llm.load.llama.keepModelInMemory": "false",
+        "llm.load.llama.speculativeDecoding.draftMtp": "true"
+      },
+      "guide": {
+        "thinking": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0,
+          "repeat_penalty": 1
+        },
+        "source": "UkisAI's model card, which gives none for not thinking",
+        "readOn": "2026-12-30"
+      }
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "floor": 80,
+      "guide": {
+        "thinking": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "min_p": 0,
+          "repeat_penalty": 1
+        },
+        "notThinking": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "min_p": 0,
+          "repeat_penalty": 1
+        },
+        "source": "unsloth.ai/docs/models/gemma-4",
+        "readOn": "2026-12-30"
+      }
+    },
+    {
+      "model": "qwen3.8-27b",
+      "floor": 110,
+      "guide": {
+        "thinking": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0,
+          "repeat_penalty": 1
+        },
+        "notThinking": {
+          "temperature": 0.7,
+          "top_p": 0.8,
+          "top_k": 20,
+          "min_p": 0,
+          "repeat_penalty": 1
+        },
+        "source": "unsloth.ai/docs/models/qwen3.8",
+        "readOn": "2026-12-30",
+        "leftOut": "its presence penalty of 1.5 when not thinking, which Continuum can't send yet and which works against quoting word for word"
+      },
+      "set": {
+        "llm.load.llama.speculativeDecoding.draftMtp": "true"
+      }
+    },
+    {
+      "model": "swift-qwen3.8-27b",
+      "floor": 110,
+      "guide": {
+        "thinking": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0,
+          "repeat_penalty": 1
+        },
+        "source": "UkisAI's model card, which gives none for not thinking",
+        "readOn": "2026-12-30"
+      },
+      "set": {
+        "llm.load.llama.speculativeDecoding.draftMtp": "true"
+      }
+    },
+    {
+      "model": "muse-glimmer-1.5-30b",
+      "floor": 100,
+      "set": {
+        "llm.load.llama.keepModelInMemory": "false",
+        "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+        "llm.load.speculativeDecoding.draftModel": "unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf"
+      },
+      "guide": {
+        "thinking": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "min_p": 0,
+          "repeat_penalty": 1
+        },
+        "source": "unsloth.ai/docs/models/muse-glimmer",
+        "readOn": "2026-12-30",
+        "leftOut": "a lower thinking effort for quick questions, which LM Studio drops for its weights"
+      }
+    },
+    {
+      "model": "flint-v1.1",
+      "floor": 100,
+      "guide": {
+        "thinking": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0,
+          "repeat_penalty": 1
+        },
+        "source": "unsloth.ai/docs/models/flint",
+        "readOn": "2026-12-30"
+      }
+    },
+    {
+      "model": "inkling-2-mini",
+      "set": {
+        "llm.load.llama.keepModelInMemory": "false"
+      },
+      "guide": {
+        "thinking": {
+          "temperature": 1,
+          "top_p": 1,
+          "top_k": 0,
+          "min_p": 0,
+          "repeat_penalty": 1
+        },
+        "source": "unsloth.ai/docs/models/inkling-2-mini, and the maker's generation_config.json (temperature 1)",
+        "readOn": "2027-01-01",
+        "leftOut": "a thinking effort above its template's high, which LM Studio has no field for in its weights"
+      },
+      "floor": 100
+    },
+    {
+      "model": "nemochonk-nano-95b-a7b-preview",
+      "set": {
+        "llm.load.llama.keepModelInMemory": "false"
+      },
+      "guide": {
+        "thinking": {
+          "temperature": 1,
+          "top_p": 1,
+          "top_k": 0,
+          "min_p": 0.005,
+          "repeat_penalty": 1
+        },
+        "source": "Mistral's model card, the same at every effort",
+        "readOn": "2027-01-01",
+        "leftOut": "its max effort for complex tasks, which LM Studio has no field for in its weights, so it runs at its default, high"
+      },
+      "floor": 110
+    },
+    {
+      "model": "nemotron-labs-cascade-3-30b-a3b",
+      "set": {
+        "llm.load.llama.keepModelInMemory": "false"
+      },
+      "guide": {
+        "thinking": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "min_p": 0,
+          "repeat_penalty": 1
+        },
+        "notThinking": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 0,
+          "min_p": 0,
+          "repeat_penalty": 1
+        },
+        "source": "NVIDIA's model card, whose server settings are the same with thinking on and off",
+        "readOn": "2027-01-01"
+      },
+      "floor": 180
+    }
+  ],
+  "sets": [
+    {
+      "id": "unseen-prose/1",
+      "purpose": "heldOut",
+      "note": "two documents no prompt quotes: this repository's TASK_QUEUES.md as round 2 read it, and google/ax's README (Apache 2.0)",
+      "files": [
+        {
+          "path": "context/models/suites/data/unseen-prose/TASK_QUEUES.md",
+          "sha256": "480a2c06e273835af0d5aa9a3ca964e774d75f8e61ec669d5e25b7c7868f2bd8"
+        },
+        {
+          "path": "context/models/suites/data/unseen-prose/ax/README.md",
+          "sha256": "e683cf98f8597826fe6a10cd6dbe950aa5ac70262f1aa5a7e6a1b8ba9fd13b46"
+        }
+      ]
+    },
+    {
+      "id": "unseen-code/1",
+      "purpose": "heldOut",
+      "note": "four C# files no prompt quotes, as round 2 read them",
+      "files": [
+        {
+          "path": "context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs",
+          "sha256": "a56afc9ad079cbc761636b2cf0a798df1985d9cd86f69e7a15b8db4fa47b38d6"
+        },
+        {
+          "path": "context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs",
+          "sha256": "81b92bcc0d7f7d61de69d0d5ed996d3e97d53cf3dcd7a568785a9c65e0e3fbb7"
+        },
+        {
+          "path": "context/models/suites/data/unseen-code/StreamAccumulatorContext.cs",
+          "sha256": "4f11910689067b305cb9a0a3759e304beecce7e6e31b46b828b9eba2a5106627"
+        },
+        {
+          "path": "context/models/suites/data/unseen-code/StreamAccumulatorResult.cs",
+          "sha256": "b8ed8f34431af773306f4c9c115da7d5b5eee1c62cebdae7fdc2cd8c69f5da93"
+        }
+      ]
+    },
+    {
+      "id": "prose-reference/1",
+      "purpose": "development",
+      "reference": "fable",
+      "note": "round 1's blind grades, 25 facts from each of six runs",
+      "files": [
+        {
+          "path": "context/experiments/qwen4-roles/runs/lightning-plain/extract-facts-1-185357-run/run.md",
+          "sha256": "682e6b5b23ed2faeb1d1e7523738dfb8d37c914830948444845e5731ec3a7847"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/lightning-plain/extract-facts-1-185357-run/_verdicts.fable.jsonl",
+          "sha256": "7ad69a533db58f57c9f94cdbfcf9856b0d01c43c43e85ffe731c6e27bdb2ae0d"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/lightning-think/extract-facts-1-190538-run/run.md",
+          "sha256": "483090dabdc15ac3ba2e16cbfdbe6febc88926e40882c5abd6819b2185c8bbc7"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/lightning-think/extract-facts-1-190538-run/_verdicts.fable.jsonl",
+          "sha256": "d3b3c8314e31721a0746f902a0d76ad8304e6050672f81f04e4553bc34233d7b"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/qwen4-plain/extract-facts-1-172716-run/run.md",
+          "sha256": "d650fbdc9c6aa15f895153506668ae1f7e38862d8970a9beb9b7365b16779b0b"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/qwen4-plain/extract-facts-1-172716-run/_verdicts.fable.jsonl",
+          "sha256": "b9a0106af49531d8e96298f6d424233dc2e365c23426a00650a3a4059b804042"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/qwen4-think/extract-facts-1-174237-run/run.md",
+          "sha256": "99a2bf65275cd3bc086ca7da501123a223bad866a497dfd6f4639da3a5351329"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/qwen4-think/extract-facts-1-174237-run/_verdicts.fable.jsonl",
+          "sha256": "76c86f27c4a34a5bdb9168ed48448c570ad789a2b0f7a012cfb7e9d45b112aeb"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/swift-qwen4-plain/extract-facts-1-180952-run/run.md",
+          "sha256": "ed74ba791bbf7902cbc5fe48462dd81da49d58a4c9f77580575cbad73bcb8610"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/swift-qwen4-plain/extract-facts-1-180952-run/_verdicts.fable.jsonl",
+          "sha256": "0551880864d3e44118424391947ec926c64860f0952b06ec578625dd5062fb09"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/swift-qwen4-think/extract-facts-1-182343-run/run.md",
+          "sha256": "5aa0345d991e764f70e10bf7cd85badaeacbf79af1e640094eeec81c4e86f660"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/swift-qwen4-think/extract-facts-1-182343-run/_verdicts.fable.jsonl",
+          "sha256": "89940021a21cb8eb9eba6d9edd7bc85cf021b6cd48dff654ed8f4ea14c3c4456"
+        }
+      ]
+    },
+    {
+      "id": "prose-reference/2",
+      "purpose": "heldOut",
+      "reference": "fable",
+      "note": "round 2's blind grades, 10 facts from each of nine runs",
+      "files": [
+        {
+          "path": "context/experiments/qwen4-roles/runs/round2/lightning-prod-base/extract-facts-1-215502-run/run.md",
+          "sha256": "076333f9380fbbd5b09ff99fb092ff0206668da609bbfa710a2a1afdd4604fd8"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/round2/lightning-prod-base/extract-facts-1-215502-run/_verdicts.fable.jsonl",
+          "sha256": "07f7f2b3b0065257c0dfb1c8d93471904dfff0d97090b7f2a81a81eef7c57242"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/round2/qwen4-fable-base/extract-facts-2-fable-214019-run/run.md",
+          "sha256": "e1b51ace0ebcf43742afbbbf65deae7cd3704b3ea5c8119fcff95d1f18e57bc6"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/round2/qwen4-fable-base/extract-facts-2-fable-214019-run/_verdicts.fable.jsonl",
+          "sha256": "eaab1401d75ed188f85d12a8d08be6bbf9937420611f5a4d252f32f655d60850"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/round2/qwen4-fable-best/extract-facts-2-fable-212514-run/run.md",
+          "sha256": "0e38f30ee1c0d2864f4ff7e45464aa0448288a7c5b057f626da58f34bad9aa35"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/round2/qwen4-fable-best/extract-facts-2-fable-212514-run/_verdicts.fable.jsonl",
+          "sha256": "716b5760f4aff1073ccf5e4a4e24c43764fe825750d0efb5e79a367dba1f6b70"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/round2/qwen4-prod-base/extract-facts-1-213625-run/run.md",
+          "sha256": "e71e6e55c1408189d1e4f9b35e1fa65dfe70335718250c22a03e968cd2354dde"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/round2/qwen4-prod-base/extract-facts-1-213625-run/_verdicts.fable.jsonl",
+          "sha256": "721c1f1f2fde4e1dfba5f7900561c777a28bec47a4393076b32172d08fe9ec77"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/round2/qwen4-prod-best/extract-facts-1-213249-run/run.md",
+          "sha256": "dd04a9caa6778c5af2bf8b24122dbe2dac20a16d70db7353e7fc6755b76ccd39"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/round2/qwen4-prod-best/extract-facts-1-213249-run/_verdicts.fable.jsonl",
+          "sha256": "8dd57ccc718c163be30e5b94687909426d5dc511266b4cabffe2ae0d4049efdc"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/round2/swift-qwen4-fable-base/extract-facts-2-fable-204946-run/run.md",
+          "sha256": "e75fd85959612d5b2e89aa607be71fa0652a8c6fe1e3cb59e6ef21be5afab40c"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/round2/swift-qwen4-fable-base/extract-facts-2-fable-204946-run/_verdicts.fable.jsonl",
+          "sha256": "71b7d75abcb0bad18efc26522d04bd6810513cbd8935d662de252fcadc4de46f"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/round2/swift-qwen4-fable-best/extract-facts-2-fable-203411-run/run.md",
+          "sha256": "c2c9233f2ca9f9b24570cf69ce5f1f797918983101b91db62bc2fca4f4ffab44"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/round2/swift-qwen4-fable-best/extract-facts-2-fable-203411-run/_verdicts.fable.jsonl",
+          "sha256": "5fc465e63ef43faa00017b9cf74427b284a189816782529a5fe333a9fb290bd7"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/round2/swift-qwen4-prod-base/extract-facts-1-204629-run/run.md",
+          "sha256": "783c87769a1737777aae7b7452717ec98b590b4d8276979e77be166d94032512"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/round2/swift-qwen4-prod-base/extract-facts-1-204629-run/_verdicts.fable.jsonl",
+          "sha256": "c68ac4ce07ed360bcd48f9f66466f8b6af77303f2550f410156eed33b10ef075"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/round2/swift-qwen4-prod-best/extract-facts-1-204308-run/run.md",
+          "sha256": "6fe25beadd01cee1524e3d15d3beddbf15574d6ba0be47fee237ea7bca84f96c"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/runs/round2/swift-qwen4-prod-best/extract-facts-1-204308-run/_verdicts.fable.jsonl",
+          "sha256": "d898988fc4d04022cdf1db91d669860c294b8084fbff9280fcc971921173a396"
+        }
+      ]
+    },
+    {
+      "id": "code-reference/1",
+      "purpose": "development",
+      "reference": "fable",
+      "note": "round 1's blind grades of Continuum.Hosting, 25 facts from each of three runs; the code rubric was tuned on these files",
+      "files": [
+        {
+          "path": "context/experiments/qwen4-roles/code/qwen4-hosting/001-BackgroundTaskQueue.md",
+          "sha256": "389e193635932e712ab0b0ddd75c61d83063ec9a7f5ee5d1c6b0c19f997e5f78"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/qwen4-hosting/002-BackgroundTaskQueueExtensions.md",
+          "sha256": "56abaeee4013d08431e4519483afc8a2fa6720f8b972e8fff5464ec2174c9cf1"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/qwen4-hosting/003-BackgroundTaskService.md",
+          "sha256": "0455ecfdb08cfbe696d9ccfed4717e7d5b6db91499c0ab2c4c6b281ad5116c00"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/qwen4-hosting/004-DataProtectionExtensions.md",
+          "sha256": "19e8c73c45b2b6aeddb9cde5851c73af70f919c691f159f8eae6c734c3036404"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/qwen4-hosting/005-IBackgroundTaskQueue.md",
+          "sha256": "a6c4922531eef8fc8643e3d9a99c6d0053c41c94c60a6b003d641aac41ae3f0c"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/qwen4-hosting/006-ServiceHttpClientExtensions.md",
+          "sha256": "94caab594bb922c4adc248d8d4ce12b985031425e5ba2d8b61d5e048c6dd35ac"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/qwen4-hosting/_verdicts.fable.jsonl",
+          "sha256": "fddaea87db594aa26d77945357d356e41c04a03c3584075e9a19eb2bbe4b60af"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/swift-qwen38-hosting/001-BackgroundTaskQueue.md",
+          "sha256": "26f96c165cc302ea0434d41f672f53e7930238488bc32cd6ab39ce1044f67bac"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/swift-qwen38-hosting/002-BackgroundTaskQueueExtensions.md",
+          "sha256": "737cfecb7aa6784d8e6c2eb150abf5ccf17c30488ea72fd4ceb662cab1f828c6"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/swift-qwen38-hosting/003-BackgroundTaskService.md",
+          "sha256": "abf2e0190fc44165e05539dab5b235242cc69fb2836324ea6962320b7383d0ae"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/swift-qwen38-hosting/004-DataProtectionExtensions.md",
+          "sha256": "ca93b2716e2d27825b8140d12c9ef1daea3a6240b8e49497b194806febfd6ef1"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/swift-qwen38-hosting/005-IBackgroundTaskQueue.md",
+          "sha256": "29ec29834462df7c3d0bd76512dc07e24e75148f4d8daf258062eada575ebc30"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/swift-qwen38-hosting/006-ServiceHttpClientExtensions.md",
+          "sha256": "fa1330b5110d16019a8b78b40fa91af5df597e71ff2b5d76b1e33f79527cd1c5"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/swift-qwen38-hosting/_verdicts.fable.jsonl",
+          "sha256": "4ef2e11d189ff06eaee64d67f14bf127fb6c391f2e09f38231b1d42e58cd6bc2"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/swift-qwen4-hosting/001-BackgroundTaskQueue.md",
+          "sha256": "e2eab317b598b6a439c17f312aec704be0970983ca534e3292c91cd2adaa28ff"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/swift-qwen4-hosting/002-BackgroundTaskQueueExtensions.md",
+          "sha256": "184bde2018f9dd850c2d7eebb71ebd7933f9d9bbb751b72b9f51d38d3c93b6ce"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/swift-qwen4-hosting/003-BackgroundTaskService.md",
+          "sha256": "0d24668b8c48d6bb5db72acff118387e9c1c0ae15fa8157d3f51c649bfbd356d"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/swift-qwen4-hosting/004-DataProtectionExtensions.md",
+          "sha256": "7b1d22ad0510d4c0ec967c108dde98a0f799eb6df5200dfc6c7288c24d5fd085"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/swift-qwen4-hosting/005-IBackgroundTaskQueue.md",
+          "sha256": "2765ee0f5fd06eddd5400b17cc4a7e212767c37050c461d0e558194057e39011"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/swift-qwen4-hosting/006-ServiceHttpClientExtensions.md",
+          "sha256": "ce493ef9a7c2c0ee34763d604931449eafa98f0b17e82c35f8e7671d11c7c6c5"
+        },
+        {
+          "path": "context/experiments/qwen4-roles/code/swift-qwen4-hosting/_verdicts.fable.jsonl",
+          "sha256": "9c994fdb4bb9cbb3e54a76caa9d6983a4f9f4aa978b6a3d06bc591317d69ebcc"
+        }
+      ]
+    },
+    {
+      "id": "speed-prompts/1",
+      "purpose": "heldOut",
+      "note": "three prompts describe --load times one whole answer to, for a plan's times: a short answer, a long one, and a long document with a short answer",
+      "files": [
+        {
+          "path": "src/Core/Utilities/Continuum.Benchmarks/Models/Prompts/short.txt",
+          "sha256": "ff360a4c4a6d22c5a4f8f18b874cb4741598f685e9c90ed9aee20c9fec69e624"
+        },
+        {
+          "path": "src/Core/Utilities/Continuum.Benchmarks/Models/Prompts/long.txt",
+          "sha256": "4935706bd7756a275ffd76b33fb0bcd6898195c3b7c5bddd3e0c0f6d8d8e91f2"
+        },
+        {
+          "path": "src/Core/Utilities/Continuum.Benchmarks/Models/Prompts/context-heavy-4k.md",
+          "sha256": "97401c31b877c2313c1eef255421cea0a8354157789352902d00674ef4890490"
+        }
+      ]
+    },
+    {
+      "id": "durability-prompts/1",
+      "purpose": "heldOut",
+      "note": "a short prompt and a long document: what a durable workflow adds around a call, asked behind a line of its own each time",
+      "files": [
+        {
+          "path": "src/Core/Utilities/Continuum.Benchmarks/Models/Prompts/short.txt",
+          "sha256": "ff360a4c4a6d22c5a4f8f18b874cb4741598f685e9c90ed9aee20c9fec69e624"
+        },
+        {
+          "path": "src/Core/Utilities/Continuum.Benchmarks/Models/Prompts/context-heavy-4k.md",
+          "sha256": "97401c31b877c2313c1eef255421cea0a8354157789352902d00674ef4890490"
+        }
+      ]
+    }
+  ],
+  "judges": [
+    {
+      "id": "gemma-facts",
+      "model": "gemma-4-26b-a4b-it",
+      "sampling": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 64,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "high",
+        "thinking_budget_tokens": 8192,
+        "max_output_tokens": 17408,
+        "seed": 42
+      },
+      "contextLength": 40960
+    },
+    {
+      "id": "lightning-facts",
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b",
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 0,
+        "min_p": 0.01,
+        "repeat_penalty": 1,
+        "reasoning_effort": "high",
+        "thinking_budget_tokens": 8192,
+        "max_output_tokens": 17408,
+        "seed": 42
+      },
+      "contextLength": 40960
+    },
+    {
+      "id": "gemma-chat",
+      "model": "gemma-4-26b-a4b-it",
+      "contextLength": 40960
+    },
+    {
+      "id": "lightning-chat",
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b",
+      "contextLength": 40960
+    }
+  ],
+  "roles": [
+    {
+      "role": "extract-prose",
+      "kind": "factExtraction",
+      "sets": [
+        "unseen-prose/1"
+      ],
+      "judges": [
+        "gemma-facts",
+        "lightning-facts"
+      ],
+      "base": {
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "top_k": 0,
+        "min_p": 0.01,
+        "repeat_penalty": 1,
+        "reasoning_effort": "none",
+        "max_output_tokens": 8192,
+        "seed": 42
+      },
+      "room": {
+        "requestCharacters": 13500,
+        "answerTokens": 8192,
+        "thinkingTokens": 32768
+      }
+    },
+    {
+      "role": "extract-code",
+      "kind": "factExtraction",
+      "sets": [
+        "unseen-code/1"
+      ],
+      "judges": [
+        "lightning-facts",
+        "gemma-facts"
+      ],
+      "base": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "high",
+        "thinking_budget_tokens": 1024,
+        "max_output_tokens": 8192,
+        "seed": 42
+      },
+      "room": {
+        "requestCharacters": 30000,
+        "answerTokens": 8192,
+        "thinkingTokens": 32768
+      }
+    },
+    {
+      "role": "judge-prose-facts",
+      "kind": "factJudging",
+      "sets": [
+        "prose-reference/1",
+        "prose-reference/2"
+      ],
+      "base": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 64,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "high",
+        "thinking_budget_tokens": 1024,
+        "max_output_tokens": 8192,
+        "seed": 42
+      },
+      "room": {
+        "requestCharacters": 46000,
+        "answerTokens": 9216,
+        "thinkingTokens": 32768
+      }
+    },
+    {
+      "role": "judge-code-facts",
+      "kind": "factJudging",
+      "sets": [
+        "code-reference/1"
+      ],
+      "base": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 0,
+        "min_p": 0.01,
+        "repeat_penalty": 1,
+        "reasoning_effort": "high",
+        "thinking_budget_tokens": 2048,
+        "max_output_tokens": 8192,
+        "seed": 42
+      },
+      "room": {
+        "requestCharacters": 46000,
+        "answerTokens": 9216,
+        "thinkingTokens": 32768
+      }
+    },
+    {
+      "role": "chat",
+      "kind": "chatBattery",
+      "battery": "chat-v2",
+      "judges": [
+        "gemma-chat",
+        "lightning-chat"
+      ],
+      "base": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 0,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "none",
+        "max_output_tokens": 8192,
+        "seed": 42
+      },
+      "configurations": [
+        "adapted",
+        "thinking"
+      ],
+      "room": {
+        "requestCharacters": 28500,
+        "answerTokens": 8192,
+        "thinkingTokens": 32768
+      }
+    },
+    {
+      "role": "write-code",
+      "kind": "codingChallenge",
+      "harness": "context/experiments/code-generation/harness",
+      "contextLength": 32768,
+      "makersSamplers": true,
+      "base": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "high",
+        "thinking_budget_tokens": 8192,
+        "max_output_tokens": 24576,
+        "seed": 42
+      },
+      "room": {
+        "requestCharacters": 6000,
+        "answerTokens": 16384,
+        "thinkingTokens": 32768,
+        "repeatsAnswer": true
+      }
+    },
+    {
+      "role": "durability",
+      "kind": "timing",
+      "sets": [
+        "durability-prompts/1"
+      ],
+      "paces": [
+        "speed-prompts/1"
+      ],
+      "configurations": [
+        "no-thinking",
+        "thinking"
+      ],
+      "runs": 40,
+      "runsFor": {
+        "nemotron-3-nano-4b": 200
+      },
+      "warmup": 5,
+      "answerCap": 256,
+      "makersSamplers": true,
+      "base": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "max_output_tokens": 8192,
+        "seed": 42
+      }
+    }
+  ]
+}

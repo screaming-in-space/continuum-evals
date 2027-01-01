@@ -1,0 +1,26 @@
+{
+  "run": "20261231-8",
+  "steps": 18,
+  "unexplained": 0,
+  "complete": true,
+  "messages": [
+    {
+      "level": "WARN",
+      "model": "swift-qwen4-35b-a3b",
+      "message": "[swift-qwen4-35b-a3b] Reasoning setting 'high' is not supported by model 'ukisai/Swift-Qwen4-35B-A3B-GGUF/Swift-Qwen4-35B-A3B-Q4_K_S-00001-of-00002.gguf'. Supported settings: 'on', 'off'. Falling back to reasoning setting 'on'.",
+      "explained": "level not offered",
+      "asked": "high",
+      "ranAt": "high",
+      "count": 155,
+      "first": "2027-01-01 05:40:41",
+      "last": "2027-01-01 06:22:21",
+      "steps": [
+        "swift-qwen4-35b-a3b.judge-prose-facts.adapted.judge-1",
+        "swift-qwen4-35b-a3b.judge-prose-facts.adapted.judge-2",
+        "swift-qwen4-35b-a3b.judge-prose-facts.adapted.judge-3",
+        "swift-qwen4-35b-a3b.chat.thinking.answer",
+        "swift-qwen4-35b-a3b.write-code.adapted.write"
+      ]
+    }
+  ]
+}

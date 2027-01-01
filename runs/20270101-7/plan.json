@@ -1,0 +1,385 @@
+{
+  "run": "20270101-7",
+  "plannedAt": "2027-01-01T09:59:04.4865956Z",
+  "code": {
+    "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+    "source": "as committed"
+  },
+  "engine": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+  "suite": "roles/1",
+  "suitePath": "C:\\GitHub\\screaming-in-space\\continuum-engine\\context\\models\\suites\\roles-1.json",
+  "instruments": "instruments/1",
+  "instrumentsPath": "C:\\GitHub\\screaming-in-space\\continuum-evals\\suites\\instruments-1-long-thinking.json",
+  "modelsDirectory": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models",
+  "reportsDirectory": "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+  "items": [
+    {
+      "id": "swift-qwen4-35b-a3b.extract-prose.adapted",
+      "model": "swift-qwen4-35b-a3b",
+      "role": "extract-prose",
+      "configuration": "adapted",
+      "settingsFrom": "its maker's samplers, from its file, min_p and repeat_penalty neutral, since it names none, not thinking, room for 3,965 tokens in, 8,192 out",
+      "sampling": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "none",
+        "max_output_tokens": 8192,
+        "seed": 42
+      },
+      "load": {
+        "model": "swift-qwen4-35b-a3b",
+        "contextLength": 12288,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 220
+      },
+      "data": "unseen-prose/1",
+      "judge": "gemma-facts",
+      "addedAsIncumbent": false,
+      "notes": []
+    },
+    {
+      "id": "swift-qwen4-35b-a3b.extract-code.adapted",
+      "model": "swift-qwen4-35b-a3b",
+      "role": "extract-code",
+      "configuration": "adapted",
+      "settingsFrom": "its publisher's samplers (UkisAI's model card, which gives none for not thinking, read 2026-12-30), thinking, room for 8,497 tokens in, 8,192 out and 32,768 to think",
+      "sampling": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "high",
+        "max_output_tokens": 40960,
+        "seed": 42,
+        "thinking_budget_tokens": 32768
+      },
+      "load": {
+        "model": "swift-qwen4-35b-a3b",
+        "contextLength": 53248,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 220
+      },
+      "data": "unseen-code/1",
+      "judge": "lightning-facts",
+      "addedAsIncumbent": false,
+      "notes": []
+    },
+    {
+      "id": "swift-qwen4-35b-a3b.write-code.adapted",
+      "model": "swift-qwen4-35b-a3b",
+      "role": "write-code",
+      "configuration": "adapted",
+      "settingsFrom": "its publisher's samplers (UkisAI's model card, which gives none for not thinking, read 2026-12-30), thinking, room for 51,057 tokens in, 16,384 out and 32,768 to think",
+      "sampling": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "high",
+        "max_output_tokens": 49152,
+        "seed": 42,
+        "thinking_budget_tokens": 32768
+      },
+      "load": {
+        "model": "swift-qwen4-35b-a3b",
+        "contextLength": 102400,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 220
+      },
+      "data": "coding challenge",
+      "judge": null,
+      "addedAsIncumbent": false,
+      "notes": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "swift-qwen4-35b-a3b.extract-prose.adapted.extract",
+      "item": "swift-qwen4-35b-a3b.extract-prose.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "extract",
+        "--dry-run",
+        "--model",
+        "swift-qwen4-35b-a3b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42",
+        "--run",
+        "{artifact}",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-prose/TASK_QUEUES.md",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-prose/ax/README.md"
+      ],
+      "load": {
+        "model": "swift-qwen4-35b-a3b",
+        "contextLength": 12288,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 220
+      },
+      "artifact": "artifacts/extract-prose/swift-qwen4-35b-a3b/20270101-7/adapted",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "extract | swift-qwen4-35b-a3b at 12288, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42 | unseen-prose/1",
+      "estimatedSeconds": 103,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "swift-qwen4-35b-a3b.extract-prose.adapted.grade",
+      "item": "swift-qwen4-35b-a3b.extract-prose.adapted",
+      "phase": "grade",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact:swift-qwen4-35b-a3b.extract-prose.adapted.extract}",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "gemma-facts",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,thinking_budget_tokens=8192,max_output_tokens=17408,seed=42",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "gemma-4-26b-a4b-it",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {},
+        "floor": 80
+      },
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "grade by gemma-facts | extract | swift-qwen4-35b-a3b at 12288, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42 | unseen-prose/1",
+      "estimatedSeconds": 477,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "swift-qwen4-35b-a3b.extract-prose.adapted.score",
+      "item": "swift-qwen4-35b-a3b.extract-prose.adapted",
+      "phase": "score",
+      "program": "collector",
+      "arguments": [],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "score | unseen-prose/1",
+      "estimatedSeconds": 0.1148754,
+      "estimatedFrom": "20261231-9"
+    },
+    {
+      "id": "swift-qwen4-35b-a3b.extract-code.adapted.extract",
+      "item": "swift-qwen4-35b-a3b.extract-code.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "extract",
+        "--dry-run",
+        "--model",
+        "swift-qwen4-35b-a3b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=40960,seed=42,thinking_budget_tokens=32768",
+        "--run",
+        "{artifact}",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/StreamAccumulatorContext.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/StreamAccumulatorResult.cs"
+      ],
+      "load": {
+        "model": "swift-qwen4-35b-a3b",
+        "contextLength": 53248,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 220
+      },
+      "artifact": "artifacts/extract-code/swift-qwen4-35b-a3b/20270101-7/adapted",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "extract | swift-qwen4-35b-a3b at 53248, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=40960,seed=42,thinking_budget_tokens=32768 | unseen-code/1",
+      "estimatedSeconds": 94,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "swift-qwen4-35b-a3b.extract-code.adapted.grade",
+      "item": "swift-qwen4-35b-a3b.extract-code.adapted",
+      "phase": "grade",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact:swift-qwen4-35b-a3b.extract-code.adapted.extract}",
+        "--model",
+        "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "--label",
+        "lightning-facts",
+        "--sampling",
+        "temperature=0.6,top_p=0.95,top_k=0,min_p=0.01,repeat_penalty=1,reasoning_effort=high,thinking_budget_tokens=8192,max_output_tokens=17408,seed=42",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 340
+      },
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "grade by lightning-facts | extract | swift-qwen4-35b-a3b at 53248, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=40960,seed=42,thinking_budget_tokens=32768 | unseen-code/1",
+      "estimatedSeconds": 242,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "swift-qwen4-35b-a3b.extract-code.adapted.score",
+      "item": "swift-qwen4-35b-a3b.extract-code.adapted",
+      "phase": "score",
+      "program": "collector",
+      "arguments": [],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "score | unseen-code/1",
+      "estimatedSeconds": 0.106081,
+      "estimatedFrom": "20261231-9"
+    },
+    {
+      "id": "write-code.cases",
+      "item": null,
+      "phase": "run",
+      "program": "node",
+      "arguments": [
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/experiments/code-generation/harness\\cases.mjs",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20270101-7\\cases"
+      ],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "the challenge's hidden cases",
+      "estimatedSeconds": 8.5630806,
+      "estimatedFrom": "20261231-9"
+    },
+    {
+      "id": "swift-qwen4-35b-a3b.write-code.adapted.write",
+      "item": "swift-qwen4-35b-a3b.write-code.adapted",
+      "phase": "run",
+      "program": "node",
+      "arguments": [
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/experiments/code-generation/harness\\arm.mjs",
+        "--continuum",
+        "{continuum}",
+        "--url",
+        "http://127.0.0.1:1234",
+        "--model",
+        "swift-qwen4-35b-a3b",
+        "--arm",
+        "adapted",
+        "--settings",
+        "{\"temperature\":1,\"top_p\":0.95,\"top_k\":20,\"min_p\":0,\"repeat_penalty\":1,\"reasoning_effort\":\"high\",\"max_tokens\":49152,\"seed\":42,\"thinking_budget_tokens\":32768}",
+        "--out",
+        "artifacts/write-code/swift-qwen4-35b-a3b/20270101-7",
+        "--cases",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20270101-7\\cases",
+        "--work",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20270101-7\\work\\swift-qwen4-35b-a3b"
+      ],
+      "load": {
+        "model": "swift-qwen4-35b-a3b",
+        "contextLength": 102400,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 220
+      },
+      "artifact": "artifacts/write-code/swift-qwen4-35b-a3b/20270101-7/adapted",
+      "carriesOn": true,
+      "after": "write-code.cases",
+      "copyOf": null,
+      "reference": null,
+      "work": "write | swift-qwen4-35b-a3b at 102400, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=49152,seed=42,thinking_budget_tokens=32768 | coding challenge",
+      "estimatedSeconds": 1919,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "swift-qwen4-35b-a3b.write-code.adapted.score",
+      "item": "swift-qwen4-35b-a3b.write-code.adapted",
+      "phase": "score",
+      "program": "collector",
+      "arguments": [],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "score | coding challenge",
+      "estimatedSeconds": 0.1535451,
+      "estimatedFrom": "20261231-9"
+    }
+  ],
+  "notPlanned": [],
+  "needs": [
+    "LM Studio open, and the gpu lease free",
+    "the stack's Postgres, where extraction reads its prompt notes",
+    "Docker and Node: the challenge's programs run in containers"
+  ],
+  "warnings": []
+}

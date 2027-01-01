@@ -40,6 +40,7 @@
   "memoryMiB": 6839,
   "settings": {
     "requestedId": "nvidia-nemotron-3-nano-4b",
+    "thinkingApplied": "off",
     "sampling": {
       "temperature": 1,
       "top_p": 1,

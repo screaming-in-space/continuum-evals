@@ -1,0 +1,67 @@
+{
+  "run": "20261231-14",
+  "steps": 33,
+  "unexplained": 0,
+  "complete": true,
+  "messages": [
+    {
+      "level": "WARN",
+      "model": "swift-qwen3.8-27b",
+      "message": "[swift-qwen3.8-27b] Reasoning setting 'high' is not supported by model 'ukisai/Swift-Qwen3.8-27B-GGUF/Swift-Qwen3.8-27B-Q4_K_S.gguf'. Supported settings: 'on', 'off'. Falling back to reasoning setting 'on'.",
+      "explained": "level not offered",
+      "asked": "high",
+      "ranAt": "xhigh",
+      "count": 271,
+      "first": "2027-01-01 02:04:31",
+      "last": "2027-01-01 05:20:03",
+      "steps": [
+        "swift-qwen3.8-27b.extract-code.adapted.extract",
+        "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-1",
+        "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-2",
+        "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-3",
+        "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-4",
+        "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-5",
+        "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-6",
+        "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-7",
+        "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-8",
+        "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-9",
+        "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-10",
+        "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-11",
+        "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-12",
+        "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-13",
+        "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-14",
+        "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-15",
+        "swift-qwen3.8-27b.chat.thinking.answer",
+        "swift-qwen3.8-27b.write-code.adapted.write"
+      ]
+    },
+    {
+      "level": "WARN",
+      "model": "gemma-4-26b-a4b-it",
+      "message": "[gemma-4-26b-a4b-it] Reasoning setting 'high' is not supported by model 'unsloth/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_S.gguf'. Supported settings: 'on', 'off'. Falling back to reasoning setting 'on'.",
+      "explained": "level not offered",
+      "asked": "high",
+      "ranAt": "on",
+      "count": 18,
+      "first": "2027-01-01 05:23:32",
+      "last": "2027-01-01 05:30:40",
+      "steps": [
+        "swift-qwen3.8-27b.extract-prose.adapted.grade"
+      ]
+    },
+    {
+      "level": "WARN",
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b",
+      "message": "[nvidia-nemotron-3.5-lightning-30b-a3b] Reasoning setting 'high' is not supported by model 'unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_S.gguf'. Supported settings: 'on', 'off'. Falling back to reasoning setting 'on'.",
+      "explained": "level not offered",
+      "asked": "high",
+      "ranAt": "on",
+      "count": 11,
+      "first": "2027-01-01 05:33:13",
+      "last": "2027-01-01 05:37:16",
+      "steps": [
+        "swift-qwen3.8-27b.extract-code.adapted.grade"
+      ]
+    }
+  ]
+}

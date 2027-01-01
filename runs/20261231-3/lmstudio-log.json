@@ -1,0 +1,39 @@
+{
+  "run": "20261231-3",
+  "steps": 18,
+  "unexplained": 0,
+  "complete": true,
+  "messages": [
+    {
+      "level": "WARN",
+      "model": "nvidia-nemotron-3.5-bolt-74b-a9b",
+      "message": "[nvidia-nemotron-3.5-bolt-74b-a9b] Reasoning setting 'high' is not supported by model 'unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-IQ2_XXS.gguf'. Supported settings: 'on', 'off'. Falling back to reasoning setting 'on'.",
+      "explained": "level not offered",
+      "asked": "high",
+      "ranAt": "full",
+      "count": 134,
+      "first": "2026-12-31 01:56:23",
+      "last": "2026-12-31 02:44:11",
+      "steps": [
+        "nemotron-3.5-bolt-74b-a9b.extract-code.adapted.extract",
+        "nemotron-3.5-bolt-74b-a9b.chat.thinking.answer",
+        "nemotron-3.5-bolt-74b-a9b.write-code.adapted.write"
+      ]
+    },
+    {
+      "level": "WARN",
+      "model": "gemma-4-26b-a4b-it",
+      "message": "[gemma-4-26b-a4b-it] Reasoning setting 'high' is not supported by model 'unsloth/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_S.gguf'. Supported settings: 'on', 'off'. Falling back to reasoning setting 'on'.",
+      "explained": "level not offered",
+      "asked": "high",
+      "ranAt": "on",
+      "count": 31,
+      "first": "2026-12-31 02:48:37",
+      "last": "2026-12-31 03:00:49",
+      "steps": [
+        "nemotron-3.5-bolt-74b-a9b.extract-prose.adapted.grade",
+        "nemotron-3.5-bolt-74b-a9b.extract-code.adapted.grade"
+      ]
+    }
+  ]
+}

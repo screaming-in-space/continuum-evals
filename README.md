@@ -47,6 +47,13 @@ has every weight, floor and limit.
 | `chat` | Answer a person | Automatic checks, then a judge model |
 | `write-code` | Write a program, with one try at repairing it | Hidden test cases: 8 tasks in 4 languages |
 
+**Two public tests stand beside the roles,** scored by their authors' rules and never part of a role's score:
+
+| Test | What it asks | Scored by |
+|---|---|---|
+| IFEval | 541 prompts with instructions to follow exactly | Its own checker: every instruction in a prompt, or it's wrong |
+| GPQA Diamond | 198 graduate-level science questions, four choices each | The letter chosen |
+
 Five more roles are defined and not measured yet: `resolve`, `judge-code-facts`, `judge-chat`, `judge-recall` and `judge-code`.
 A judging role is also left out for a model whose reference grades hold too few failures to test it. Each plan says what it left
 out and why.
@@ -92,7 +99,8 @@ plan for approval, then runs, grades and reports.
 | 3 | `continuum model-eval plan <model>` | Writes the plan and names the run. Loads nothing |
 | 4 | `continuum model-eval run <run>` | Loads the model and collects its answers |
 | 5 | `continuum model-eval grade <run>` | Loads each judge in turn, then writes the cards and results |
-| 6 | `continuum models up --profile system` | Puts back the models Continuum normally uses |
+| 6 | `python -I checks/lmstudio.py <run>` | Reads LM Studio's log for warnings, and records the thinking level each result really ran at |
+| 7 | `continuum models up --profile system` | Puts back the models Continuum normally uses |
 
 A run takes the whole GPU. If it stops, give the same command again and it does what's left.
 
@@ -101,7 +109,11 @@ A run takes the whole GPU. If it stops, give the same command again and it does 
 | Folder | What it holds |
 |---|---|
 | `models/<model>/` | The model's description, measurements and card |
-| `runs/<run>/` | One run's plan, its progress (`ledger.json`) and its logs |
+| `runs/<run>/` | One run's plan, its progress (`ledger.json`), its logs and LM Studio's warnings (`lmstudio-log.json`) |
+| `models/<model>/standard/`, [`results/standard.md`](results/standard.md) | Scores on the public tests, IFEval and GPQA Diamond, and the table of them |
+| `standard/` | What runs the public tests. The questions are downloaded, never kept here |
+| `checks/` | The check of LM Studio's log, and the thinking level each model runs at |
+| `suites/instruments-1-long-thinking.json` | The engine's `instruments-1.json` with room for 32,768 thinking tokens instead of 8,192, for a model the usual cap cuts off, and the recommended settings of models added here: Inkling 2 Mini, NemoChonk and Cascade-3. Given to `describe` and `plan` with `--instruments` |
 | `artifacts/<role>/<model>/<run>/<test>/` | The raw answers and grades. A run is named for its date and its number that day, such as `20261231-1` |
 | `artifacts/model-quality/`, `artifacts/facts/`, `artifacts/benchmarks/`, `runs/20261231-1/code/` | Run `20261231-1` alone, the Nano's first, made before that layout and kept in the older folders |
 | `results/eee/` | Every result in Every Eval Ever format |

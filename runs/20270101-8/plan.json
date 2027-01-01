@@ -1,0 +1,183 @@
+{
+  "run": "20270101-8",
+  "plannedAt": "2027-01-01T09:59:05.3234595Z",
+  "code": {
+    "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+    "source": "as committed"
+  },
+  "engine": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+  "suite": "roles/1",
+  "suitePath": "C:\\GitHub\\screaming-in-space\\continuum-engine\\context\\models\\suites\\roles-1.json",
+  "instruments": "instruments/1",
+  "instrumentsPath": "C:\\GitHub\\screaming-in-space\\continuum-evals\\suites\\instruments-1-long-thinking.json",
+  "modelsDirectory": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models",
+  "reportsDirectory": "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+  "items": [
+    {
+      "id": "qwen4-35b-a3b.judge-prose-facts.adapted",
+      "model": "qwen4-35b-a3b",
+      "role": "judge-prose-facts",
+      "configuration": "adapted",
+      "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/qwen4, read 2026-12-30), without its presence penalty of 1.5 when not thinking, which Continuum can't send yet and which works against quoting word for word, thinking, room for 12,893 tokens in, 9,216 out and 32,768 to think",
+      "sampling": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "high",
+        "max_output_tokens": 41984,
+        "seed": 42,
+        "thinking_budget_tokens": 32768
+      },
+      "load": {
+        "model": "qwen4-35b-a3b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 220
+      },
+      "data": "prose-reference/1 + prose-reference/2",
+      "judge": null,
+      "addedAsIncumbent": false,
+      "notes": [
+        "judges 3 of the 15 graded runs: the rest are its own family's",
+        "prose-reference/1 is development data: prompts or rubrics may have been tuned on it"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "qwen4-35b-a3b.judge-prose-facts.adapted.judge-1",
+      "item": "qwen4-35b-a3b.judge-prose-facts.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact}",
+        "--model",
+        "qwen4-35b-a3b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768"
+      ],
+      "load": {
+        "model": "qwen4-35b-a3b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 220
+      },
+      "artifact": "artifacts/judge-prose-facts/qwen4-35b-a3b/20270101-8/adapted/01-lightning-plain",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": "context/experiments/qwen4-roles/runs/lightning-plain/extract-facts-1-185357-run",
+      "reference": "fable",
+      "work": "judge | qwen4-35b-a3b at 57344, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768 | context/experiments/qwen4-roles/runs/lightning-plain/extract-facts-1-185357-run",
+      "estimatedSeconds": 326,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen4-35b-a3b.judge-prose-facts.adapted.judge-2",
+      "item": "qwen4-35b-a3b.judge-prose-facts.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact}",
+        "--model",
+        "qwen4-35b-a3b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768"
+      ],
+      "load": {
+        "model": "qwen4-35b-a3b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 220
+      },
+      "artifact": "artifacts/judge-prose-facts/qwen4-35b-a3b/20270101-8/adapted/02-lightning-think",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": "context/experiments/qwen4-roles/runs/lightning-think/extract-facts-1-190538-run",
+      "reference": "fable",
+      "work": "judge | qwen4-35b-a3b at 57344, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768 | context/experiments/qwen4-roles/runs/lightning-think/extract-facts-1-190538-run",
+      "estimatedSeconds": 392,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen4-35b-a3b.judge-prose-facts.adapted.judge-3",
+      "item": "qwen4-35b-a3b.judge-prose-facts.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact}",
+        "--model",
+        "qwen4-35b-a3b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768"
+      ],
+      "load": {
+        "model": "qwen4-35b-a3b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 220
+      },
+      "artifact": "artifacts/judge-prose-facts/qwen4-35b-a3b/20270101-8/adapted/03-lightning-prod-base",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": "context/experiments/qwen4-roles/runs/round2/lightning-prod-base/extract-facts-1-215502-run",
+      "reference": "fable",
+      "work": "judge | qwen4-35b-a3b at 57344, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768 | context/experiments/qwen4-roles/runs/round2/lightning-prod-base/extract-facts-1-215502-run",
+      "estimatedSeconds": 143,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen4-35b-a3b.judge-prose-facts.adapted.score",
+      "item": "qwen4-35b-a3b.judge-prose-facts.adapted",
+      "phase": "score",
+      "program": "collector",
+      "arguments": [],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "score | prose-reference/1 + prose-reference/2",
+      "estimatedSeconds": 0.1895228,
+      "estimatedFrom": "20261231-9"
+    }
+  ],
+  "notPlanned": [],
+  "needs": [
+    "LM Studio open, and the gpu lease free"
+  ],
+  "warnings": []
+}

@@ -40,6 +40,7 @@
   "memoryMiB": 28202,
   "settings": {
     "requestedId": "nvidia-nemotron-3.5-bolt-74b-a9b",
+    "thinkingApplied": "off",
     "sampling": {
       "temperature": 1,
       "top_p": 0.95,

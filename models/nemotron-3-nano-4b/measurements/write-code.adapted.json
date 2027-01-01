@@ -5,6 +5,7 @@
   "configuration": "adapted",
   "settings": {
     "requestedId": "nvidia-nemotron-3-nano-4b",
+    "thinkingApplied": "on",
     "sampling": {
       "temperature": 1,
       "top_p": 0.95,

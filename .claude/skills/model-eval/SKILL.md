@@ -14,7 +14,8 @@ is the order of work.
 
 **Three rules of this skill:**
 - **Only verbs.** Every step below names the command that does it. What a verb can't do is reported as a request to the
-  engine (`../continuum-engine`). Never write a script to stand in for it.
+  engine (`../continuum-engine`). Never write a script to stand in for it. Two scripts are kept here on
+  purpose: `checks/lmstudio.py` reads LM Studio's log, which the engine doesn't, and `standard/standard.py` runs the public tests.
 - **Nothing is scored or timed for the record before the plan is approved.** Before that the card is touched once, in stage 1,
   for a minute or two a model, to learn what the plan needs: how it thinks and how long an answer takes.
 - **A run is a folder,** `runs/<run>/`, named `<yyyyMMdd>-<n>`. Everything the run decides or produces is a file in it, so
@@ -133,7 +134,9 @@ runs in `runs/`, the reports in `results/eee/`. What each test wrote is in `arti
 | 2 | Plan | `continuum model-eval plan <model> ... [--name <run>] [--roles a,b,durability] [--durability-runs <n>] [--without-incumbents]` |
 | 3 to 4 | Preflight and run | `continuum model-eval run <run>` |
 | 5 to 7 | Grade, score, report | `continuum model-eval grade <run>` |
-| 8 | Review | from the cards |
+| 7, after every grade | Check LM Studio's log | `python -I checks/lmstudio.py <run>` |
+| 7, after the grade | Standard tests | `.tools/standard/venv/Scripts/python -I standard/standard.py run <model> <run>` |
+| 8 | Review | from the cards and `results/standard.md` |
 | 9 | Restore | `continuum models up --profile system` |
 
 **1. Describe.** A manifest a model, `models/<slug>/model.json`. A model new to this machine takes a minute to hash. Its table says how
@@ -179,6 +182,22 @@ writes `runs/<run>/ledger.json` after every step. Read the ledger to say how far
 **5 to 7. Grade.** The same, for the judges, each alone on the card. It then writes every measurement, rebuilds every card and the
 matrix, and has written each report to `results/eee/`. Read the cards it names.
 
+**7. Check LM Studio's log,** after every `grade` or `card`, which rewrite the cards without it. LM Studio changes or drops a setting
+and says so only in its own log. The check reads the log for the run's own steps, writes `runs/<run>/lmstudio-log.json`, and puts the
+thinking level each result really ran at beside what was asked, in `models/` and `results/eee/`.
+- **Exit 1:** read each `PROBLEM` line before the review. A warning or error nobody has explained may mean the results aren't what they
+  say. Find out what it did to the answers, and report it with them.
+- **A new model** is added to `checks/thinking.json` first, from its own chat template: what it runs at when asked for thinking on, and off.
+
+**7. Standard tests,** for every model, once its run is graded: IFEval whole (541 prompts) and GPQA Diamond (198 questions), scored by their
+authors' rules. It takes the chat test's samplers for the model, thinking on with room for 32,768 tokens, so the model needs a chat
+measurement first. It takes the `gpu` lease itself and gives it back.
+- **A new machine, or a model's first time:** `standard.py fetch`, then `selftest`. Then `run <model> <run> --limit 5`, and read the five
+  answers before the whole set.
+- **Scores** go to `models/<model>/standard/` and the table `results/standard.md`. They're never part of a role's score.
+- **GPQA's questions are never committed, quoted or published,** nor the answers to them: its authors ask it. `artifacts/gpqa-diamond/` is ignored.
+- **Beside a maker's own score,** say what differed: the quantisation, the thinking room, one pass and not an average, and the prompt.
+
 **9. Restore,** always, whether or not it finished: `continuum models up --profile system`, `continuum models warmup`, and
 `continuum lease list` to see that `gpu` is free.
 
@@ -199,6 +218,7 @@ For every model, role, configuration and prompt arm:
   `models/<model>/measurements/`;
 - for every answer, when its first and last tokens came, its pace, and how long it thought and then answered, in the run's own files and
   on its row in the Every Eval Ever document;
+- what LM Studio warned of during the run, in `runs/<run>/lmstudio-log.json`, with nothing unexplained;
 - for durability, each prompt's record in `artifacts/durability/<model>/<run>/<configuration>/<prompt>/`, its Every Eval Ever
   document, and `models/<model>/durability/<configuration>.json`.
 
@@ -216,5 +236,7 @@ For each model, in this order, from the card and nothing else:
 4. strengths and weaknesses, each with the count behind it. Doing as well with less is one: say what each model needed for the role
    (context, longest answer, thinking, memory, time an item at p95) beside the incumbent's. Where many answers used all their
    thinking room, say so: more might have changed them;
-5. what was not measured, and why;
+5. what was not measured, and why. **Draw no conclusion from a thinking level:** LM Studio gives most of these models on and off only, so
+   no level was compared with another. Say on or off, and name the level it ran at only as a setting. A model that can't stop thinking has
+   no score without it: compare it with the others' thinking rows, and say so;
 6. the settings to load it with in LM Studio for the roles it suits.

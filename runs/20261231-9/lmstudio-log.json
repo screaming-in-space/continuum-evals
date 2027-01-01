@@ -1,0 +1,55 @@
+{
+  "run": "20261231-9",
+  "steps": 22,
+  "unexplained": 0,
+  "complete": true,
+  "messages": [
+    {
+      "level": "WARN",
+      "model": "qwen4-35b-a3b",
+      "message": "[qwen4-35b-a3b] Reasoning setting 'high' is not supported by model 'unsloth/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-UD-Q4_K_S-00001-of-00002.gguf'. Supported settings: 'on', 'off'. Falling back to reasoning setting 'on'.",
+      "explained": "level not offered",
+      "asked": "high",
+      "ranAt": "high",
+      "count": 168,
+      "first": "2027-01-01 06:27:37",
+      "last": "2027-01-01 07:19:58",
+      "steps": [
+        "qwen4-35b-a3b.extract-code.adapted.extract",
+        "qwen4-35b-a3b.judge-prose-facts.adapted.judge-1",
+        "qwen4-35b-a3b.judge-prose-facts.adapted.judge-2",
+        "qwen4-35b-a3b.judge-prose-facts.adapted.judge-3",
+        "qwen4-35b-a3b.chat.thinking.answer",
+        "qwen4-35b-a3b.write-code.adapted.write"
+      ]
+    },
+    {
+      "level": "WARN",
+      "model": "gemma-4-26b-a4b-it",
+      "message": "[gemma-4-26b-a4b-it] Reasoning setting 'high' is not supported by model 'unsloth/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_S.gguf'. Supported settings: 'on', 'off'. Falling back to reasoning setting 'on'.",
+      "explained": "level not offered",
+      "asked": "high",
+      "ranAt": "on",
+      "count": 21,
+      "first": "2027-01-01 07:21:41",
+      "last": "2027-01-01 07:29:27",
+      "steps": [
+        "qwen4-35b-a3b.extract-prose.adapted.grade"
+      ]
+    },
+    {
+      "level": "WARN",
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b",
+      "message": "[nvidia-nemotron-3.5-lightning-30b-a3b] Reasoning setting 'high' is not supported by model 'unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_S.gguf'. Supported settings: 'on', 'off'. Falling back to reasoning setting 'on'.",
+      "explained": "level not offered",
+      "asked": "high",
+      "ranAt": "on",
+      "count": 12,
+      "first": "2027-01-01 07:31:11",
+      "last": "2027-01-01 07:34:54",
+      "steps": [
+        "qwen4-35b-a3b.extract-code.adapted.grade"
+      ]
+    }
+  ]
+}

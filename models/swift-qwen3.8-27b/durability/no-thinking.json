@@ -40,6 +40,7 @@
   "memoryMiB": 20728,
   "settings": {
     "requestedId": "swift-qwen3.8-27b",
+    "thinkingApplied": "off",
     "sampling": {
       "temperature": 1,
       "top_p": 0.95,

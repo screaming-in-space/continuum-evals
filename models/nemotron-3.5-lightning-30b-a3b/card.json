@@ -207,6 +207,7 @@
         "schema": [
           "fact/1"
         ],
+        "thinkingApplied": "off",
         "sampling": {
           "temperature": 0.2,
           "top_p": 0.95,
@@ -276,6 +277,7 @@
         "rubrics": [
           "judge-claims/4 / claim-verdict/4"
         ],
+        "thinkingApplied": "on",
         "sampling": {
           "temperature": 1,
           "top_p": 0.95,
@@ -313,370 +315,6 @@
         "at": "2026-12-31T07:36:00.9936083Z",
         "paths": [
           "artifacts/extract-prose/nemotron-3.5-lightning-30b-a3b/20261231-5/adapted"
-        ],
-        "collector": "extract"
-      }
-    },
-    {
-      "suite": "roles/1",
-      "model": "nemotron-3.5-lightning-30b-a3b",
-      "role": "extract-code",
-      "configuration": "adapted",
-      "score": 92.54,
-      "uncappedScore": 92.54,
-      "interval": {
-        "low": 88.94,
-        "high": 95.67
-      },
-      "noInterval": null,
-      "clusters": 15,
-      "provisional": true,
-      "measuredWeight": 90,
-      "verdict": "Not for this",
-      "reason": "behind the incumbent by more than the interval",
-      "difference": {
-        "points": -5.66,
-        "interval": {
-          "low": -10.21,
-          "high": -1.72
-        },
-        "toldApart": true,
-        "sharedClusters": 15,
-        "components": [
-          "supported-faithful",
-          "reads-alone",
-          "named-in-full",
-          "one-answer",
-          "right-kind",
-          "accepted"
-        ],
-        "noInterval": null
-      },
-      "components": [
-        {
-          "id": "supported-faithful",
-          "name": "Supported and faithful",
-          "weight": 40,
-          "floor": 0,
-          "value": 0.9,
-          "points": 36,
-          "counted": {
-            "passed": 36,
-            "graded": 40
-          },
-          "notMeasured": null
-        },
-        {
-          "id": "reads-alone",
-          "name": "Reads alone",
-          "weight": 10,
-          "floor": 0,
-          "value": 1,
-          "points": 10,
-          "counted": {
-            "passed": 40,
-            "graded": 40
-          },
-          "notMeasured": null
-        },
-        {
-          "id": "named-in-full",
-          "name": "Named in full",
-          "weight": 10,
-          "floor": 0,
-          "value": 1,
-          "points": 10,
-          "counted": {
-            "passed": 33,
-            "graded": 33
-          },
-          "notMeasured": null
-        },
-        {
-          "id": "one-answer",
-          "name": "One answer each",
-          "weight": 10,
-          "floor": 0,
-          "value": 0.975,
-          "points": 9.75,
-          "counted": {
-            "passed": 39,
-            "graded": 40
-          },
-          "notMeasured": null
-        },
-        {
-          "id": "right-kind",
-          "name": "Right kind",
-          "weight": 10,
-          "floor": 0.2,
-          "value": 0.95,
-          "points": 9.38,
-          "counted": {
-            "passed": 38,
-            "graded": 40
-          },
-          "notMeasured": null
-        },
-        {
-          "id": "accepted",
-          "name": "Accepted",
-          "weight": 10,
-          "floor": 0,
-          "value": 0.8163,
-          "points": 8.16,
-          "counted": {
-            "passed": 40,
-            "graded": 49
-          },
-          "notMeasured": null
-        },
-        {
-          "id": "coverage",
-          "name": "Coverage",
-          "weight": 10,
-          "floor": 0,
-          "value": null,
-          "points": null,
-          "counted": null,
-          "notMeasured": "no instrument yet"
-        }
-      ],
-      "gates": [
-        {
-          "id": "sections-lost",
-          "description": "sections lost to truncation or a loop, more than 2%",
-          "threshold": 0.02,
-          "fails": "above",
-          "value": 0,
-          "count": 0,
-          "of": 11,
-          "failed": false,
-          "note": null
-        },
-        {
-          "id": "says-little",
-          "description": "fewer than half the incumbent's facts on the same files",
-          "threshold": 0.5,
-          "fails": "below",
-          "value": 0.6667,
-          "count": 40,
-          "of": 60,
-          "failed": false,
-          "note": "accepted facts, over the 15 clusters both hold"
-        }
-      ],
-      "strengths": [],
-      "weaknesses": [
-        {
-          "id": "supported-faithful",
-          "text": "Supported and faithful: 8.3 points below the incumbent (95% -16.0 to -2.6)",
-          "difference": -0.0833,
-          "interval": {
-            "low": -0.16,
-            "high": -0.0256
-          }
-        },
-        {
-          "id": "accepted",
-          "text": "Accepted: 15.1 points below the incumbent (95% -37.7 to -0.5)",
-          "difference": -0.1514,
-          "interval": {
-            "low": -0.3768,
-            "high": -0.005
-          }
-        }
-      ],
-      "anomalies": [
-        {
-          "tag": "breaks-the-schema",
-          "count": 9,
-          "text": "answers that don't parse, or facts the validator refuses"
-        },
-        {
-          "tag": "over-claims",
-          "count": 1,
-          "text": "facts judged supported and not faithful"
-        },
-        {
-          "tag": "thinking-cut-short",
-          "count": 10,
-          "text": "answers whose thinking was stopped at its limit: more room might have changed them"
-        },
-        {
-          "tag": "wrong-kind",
-          "count": 2,
-          "text": "facts whose kind isn't the expected one"
-        }
-      ],
-      "unclustered": [],
-      "leftOut": {
-        "skipped": 0,
-        "in failed sections": 0
-      },
-      "cost": {
-        "itemSecondsP95": 25.352,
-        "itemSecondsP99": null,
-        "items": 11,
-        "reasoningTokensP95": 8185,
-        "decodeTokensPerSecond": null,
-        "firstTokenSecondsP95": null,
-        "memoryMiB": 28724,
-        "loadsAlone": null
-      },
-      "times": {
-        "answers": 11,
-        "firstTokenMs": {
-          "value": 249.9,
-          "p99": null,
-          "answers": 11
-        },
-        "lastTokenMs": {
-          "value": 25342.9,
-          "p99": null,
-          "answers": 11
-        },
-        "tokensPerSecond": {
-          "value": 345,
-          "p99": null,
-          "answers": 11
-        },
-        "thinkingMs": {
-          "value": 23240.4,
-          "p99": null,
-          "answers": 11
-        },
-        "responseMs": {
-          "value": 3099,
-          "p99": null,
-          "answers": 11
-        }
-      },
-      "needs": {
-        "contextLength": 28672,
-        "contextUsed": 12196,
-        "answerCap": 16384,
-        "answerUsed": 1281,
-        "thinkingRoom": 8192,
-        "thinkingUsedP95": 8185,
-        "thinkingAtLimit": 10,
-        "items": 11
-      },
-      "settings": {
-        "requestedId": "nvidia-nemotron-3.5-lightning-30b-a3b",
-        "prompt": [
-          "extract-code-facts/3+code-notes/csharp/1"
-        ],
-        "schema": [
-          "fact/1"
-        ],
-        "sampling": {
-          "temperature": 0.6,
-          "top_p": 0.95,
-          "max_completion_tokens": 16384,
-          "seed": 42,
-          "top_k": 0,
-          "min_p": 0.01,
-          "repeat_penalty": 1,
-          "reasoning_effort": "high",
-          "thinking_budget_tokens": 8192
-        },
-        "promptSha256": [
-          "e958b952afc656ad"
-        ],
-        "producedBy": {
-          "code": {
-            "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
-            "source": "as committed"
-          },
-          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
-          "model": {
-            "servedAs": "nvidia-nemotron-3.5-lightning-30b-a3b",
-            "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
-            "name": "Nemotron 3.5 Lightning 30B-A3B",
-            "developer": "NVIDIA",
-            "quantization": "UD-Q4_K_S",
-            "weights": "unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
-            "files": [
-              {
-                "file": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_S.gguf",
-                "sha256": "98f35cfb211ee7e777f3d2625ba78931b1df870395b175ec98d775caf15705c6"
-              }
-            ],
-            "virtualModel": null
-          },
-          "engine": {
-            "name": "llama.cpp",
-            "version": "2.91.0",
-            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
-            "readFrom": "the answer to a one-token request made before the run",
-            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
-            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
-          },
-          "load": {
-            "contextLength": 28672,
-            "slots": 1,
-            "fields": {
-              "llm.load.contextLength": "28672",
-              "llm.load.numParallelSessions": "1",
-              "llm.load.llama.flashAttention": "false",
-              "llm.load.llama.keepModelInMemory": "true",
-              "llm.load.offloadKVCacheToGpu": "true",
-              "llm.load.seed": "{\"checked\":true,\"value\":42}",
-              "llm.load.llama.speculativeDecoding.draftMtp": "true"
-            }
-          }
-        },
-        "run": "20261231-5",
-        "instruments": "instruments/1",
-        "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/nemotron-3.5, read 2026-12-30), thinking, room for 8,962 tokens in, 8,192 out and 8,192 to think",
-        "warmupTokensPerSecond": 435.3
-      },
-      "grader": {
-        "label": "gemma-facts",
-        "model": "gemma-4-26b-a4b-it",
-        "answeredBy": "gemma-4-26b-a4b-it",
-        "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
-        "rubrics": [
-          "judge-code-claims/4 / code-claim-verdict/2"
-        ],
-        "sampling": {
-          "temperature": 1,
-          "top_p": 0.95,
-          "top_k": 64,
-          "min_p": 0,
-          "repeat_penalty": 1,
-          "reasoning_effort": "high",
-          "thinking_budget_tokens": 8192,
-          "max_output_tokens": 17408,
-          "seed": 42
-        },
-        "request": {
-          "temperature": 1,
-          "top_p": 0.95,
-          "model": "gemma-4-26b-a4b-it",
-          "max_completion_tokens": 17408,
-          "seed": 42,
-          "top_k": 64,
-          "min_p": 0,
-          "repeat_penalty": 1,
-          "reasoning_effort": "high",
-          "thinking_budget_tokens": 8192,
-          "stream": true,
-          "stream_options": {
-            "include_usage": true
-          }
-        }
-      },
-      "data": {
-        "name": "unseen-code/1",
-        "hash": "def3713a765ba227",
-        "clusteredBy": "section"
-      },
-      "run": {
-        "at": "2026-12-31T07:39:09.7157573Z",
-        "paths": [
-          "artifacts/extract-code/nemotron-3.5-lightning-30b-a3b/20261231-5/adapted"
         ],
         "collector": "extract"
       }
@@ -838,6 +476,7 @@
         "requestedId": "nvidia-nemotron-3.5-lightning-30b-a3b",
         "answeredBy": "nvidia-nemotron-3.5-lightning-30b-a3b",
         "prompt": "the question alone, as one user message",
+        "thinkingApplied": "off",
         "sampling": {
           "temperature": 0.2,
           "top_p": 0.95,
@@ -905,6 +544,7 @@
             "judge-chat/5"
           ],
           "runtime": "llama.cpp 2.91.0",
+          "thinkingApplied": "off",
           "sampling": {
             "temperature": 0.2,
             "top_p": 0.95,
@@ -1099,6 +739,7 @@
         "requestedId": "nvidia-nemotron-3.5-lightning-30b-a3b",
         "answeredBy": "nvidia-nemotron-3.5-lightning-30b-a3b",
         "prompt": "the question alone, as one user message",
+        "thinkingApplied": "on",
         "sampling": {
           "temperature": 0.6,
           "top_p": 0.95,
@@ -1167,6 +808,7 @@
             "judge-chat/5"
           ],
           "runtime": "llama.cpp 2.91.0",
+          "thinkingApplied": "off",
           "sampling": {
             "temperature": 0.2,
             "top_p": 0.95,
@@ -1192,210 +834,6 @@
           "artifacts/chat/nemotron-3.5-lightning-30b-a3b/20261231-5/thinking/run.json"
         ],
         "collector": "chat"
-      }
-    },
-    {
-      "suite": "roles/1",
-      "model": "nemotron-3.5-lightning-30b-a3b",
-      "role": "write-code",
-      "configuration": "adapted",
-      "score": 20.94,
-      "uncappedScore": 20.94,
-      "interval": {
-        "low": 4.06,
-        "high": 41.56
-      },
-      "noInterval": null,
-      "clusters": 8,
-      "provisional": false,
-      "measuredWeight": 100,
-      "verdict": "Not for this",
-      "reason": "scores 20.9, no more than a failed gate allows (49); no incumbent to compare with",
-      "difference": null,
-      "components": [
-        {
-          "id": "right-first-time",
-          "name": "Right first time",
-          "weight": 60,
-          "floor": 0,
-          "value": 0.1875,
-          "points": 11.25,
-          "counted": {
-            "passed": 6,
-            "graded": 32
-          },
-          "notMeasured": null
-        },
-        {
-          "id": "right-after-repair",
-          "name": "Right after one repair",
-          "weight": 30,
-          "floor": 0,
-          "value": 0.25,
-          "points": 7.5,
-          "counted": {
-            "passed": 8,
-            "graded": 32
-          },
-          "notMeasured": null
-        },
-        {
-          "id": "compiles-first-time",
-          "name": "Compiles first time",
-          "weight": 10,
-          "floor": 0,
-          "value": 0.2188,
-          "points": 2.19,
-          "counted": {
-            "passed": 7,
-            "graded": 32
-          },
-          "notMeasured": null
-        }
-      ],
-      "gates": [],
-      "strengths": [],
-      "weaknesses": [],
-      "anomalies": [
-        {
-          "tag": "loops",
-          "count": 20,
-          "text": "answers that ran to the output cap"
-        },
-        {
-          "tag": "thinking-cut-short",
-          "count": 44,
-          "text": "answers whose thinking was stopped at its limit: more room might have changed them"
-        }
-      ],
-      "unclustered": [],
-      "leftOut": {
-        "not tested by the runner": 0
-      },
-      "cost": {
-        "itemSecondsP95": 74.318,
-        "itemSecondsP99": null,
-        "items": 32,
-        "reasoningTokensP95": 8185,
-        "decodeTokensPerSecond": null,
-        "firstTokenSecondsP95": null,
-        "memoryMiB": 29805,
-        "loadsAlone": null
-      },
-      "times": {
-        "answers": 58,
-        "firstTokenMs": {
-          "value": 2153.4,
-          "p99": null,
-          "answers": 58
-        },
-        "lastTokenMs": {
-          "value": 79703.8,
-          "p99": null,
-          "answers": 58
-        },
-        "tokensPerSecond": {
-          "value": 316.9,
-          "p99": null,
-          "answers": 58
-        },
-        "thinkingMs": {
-          "value": 24834.5,
-          "p99": null,
-          "answers": 58
-        },
-        "responseMs": {
-          "value": 52715.8,
-          "p99": null,
-          "answers": 58
-        }
-      },
-      "needs": {
-        "contextLength": 53248,
-        "contextUsed": 42200,
-        "answerCap": 24576,
-        "answerUsed": 16508,
-        "thinkingRoom": 8192,
-        "thinkingUsedP95": 8184,
-        "thinkingAtLimit": 44,
-        "items": 58
-      },
-      "settings": {
-        "requestedId": "nvidia-nemotron-3.5-lightning-30b-a3b",
-        "sampling": {
-          "temperature": 0.6,
-          "top_p": 0.95,
-          "top_k": 0,
-          "min_p": 0.01,
-          "repeat_penalty": 1,
-          "reasoning_effort": "high",
-          "max_tokens": 24576,
-          "seed": 42,
-          "thinking_budget_tokens": 8192
-        },
-        "arm": "adapted",
-        "run": "20261231-12",
-        "instruments": "instruments/1",
-        "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/nemotron-3.5, read 2026-12-30), thinking, room for 26,574 tokens in, 16,384 out and 8,192 to think",
-        "warmupTokensPerSecond": 410.7,
-        "producedBy": {
-          "code": {
-            "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
-            "source": "as committed"
-          },
-          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
-          "model": {
-            "servedAs": "nvidia-nemotron-3.5-lightning-30b-a3b",
-            "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
-            "name": "Nemotron 3.5 Lightning 30B-A3B",
-            "developer": "NVIDIA",
-            "quantization": "UD-Q4_K_S",
-            "weights": "unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
-            "files": [
-              {
-                "file": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_S.gguf",
-                "sha256": "98f35cfb211ee7e777f3d2625ba78931b1df870395b175ec98d775caf15705c6"
-              }
-            ],
-            "virtualModel": null
-          },
-          "engine": {
-            "name": "llama.cpp",
-            "version": "2.91.0",
-            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
-            "readFrom": "the answer to a one-token request made before the run",
-            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
-            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
-          },
-          "load": {
-            "contextLength": 53248,
-            "slots": 1,
-            "fields": {
-              "llm.load.contextLength": "53248",
-              "llm.load.numParallelSessions": "1",
-              "llm.load.llama.flashAttention": "false",
-              "llm.load.llama.keepModelInMemory": "true",
-              "llm.load.offloadKVCacheToGpu": "true",
-              "llm.load.seed": "{\"checked\":true,\"value\":42}",
-              "llm.load.llama.speculativeDecoding.draftMtp": "true"
-            }
-          }
-        }
-      },
-      "grader": {
-        "kind": "hidden cases, run by the challenge's own runner"
-      },
-      "data": {
-        "name": "coding challenge",
-        "hash": null,
-        "clusteredBy": "task"
-      },
-      "run": {
-        "at": "2026-12-31T18:32:16.966Z",
-        "paths": [
-          "artifacts/write-code/nemotron-3.5-lightning-30b-a3b/20261231-12/adapted/results.json"
-        ],
-        "collector": "write-code"
       }
     }
   ],
@@ -1442,6 +880,7 @@
       "memoryMiB": 27848,
       "settings": {
         "requestedId": "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "thinkingApplied": "off",
         "sampling": {
           "temperature": 0.2,
           "top_p": 0.95,

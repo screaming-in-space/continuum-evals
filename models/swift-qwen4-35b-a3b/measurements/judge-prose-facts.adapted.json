@@ -11,6 +11,7 @@
     "rubrics": [
       "judge-claims/4 / claim-verdict/4"
     ],
+    "thinkingApplied": "high",
     "sampling": {
       "temperature": 1,
       "top_p": 0.95,

@@ -7,6 +7,7 @@
     "requestedId": "swift-qwen3.8-27b",
     "answeredBy": "swift-qwen3.8-27b",
     "prompt": "the question alone, as one user message",
+    "thinkingApplied": "xhigh",
     "sampling": {
       "temperature": 1,
       "top_p": 0.95,
@@ -75,6 +76,7 @@
         "judge-chat/5"
       ],
       "runtime": "llama.cpp 2.91.0",
+      "thinkingApplied": "off",
       "sampling": {
         "temperature": 0.2,
         "top_p": 0.95,

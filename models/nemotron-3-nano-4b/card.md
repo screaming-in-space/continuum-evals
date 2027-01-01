@@ -12,6 +12,19 @@ Suite `roles/1` ([what a score means](../ROLE_EVALUATION.md)). Built by `continu
 
 A score marked * is provisional: part of the role's weight isn't measured. An interval is the score's before any cap.
 
+<!-- thinking-level: checks/lmstudio.py -->
+## Thinking level
+
+What LM Studio ran, which is not always what was asked: on and off only. The settings further down are as they were sent.
+
+| Roles | Asked for | Ran at |
+|---|---|---|
+| chat (thinking), extract-code, write-code | high | on |
+| chat, extract-prose | none | off |
+
+**No conclusion can be drawn from a thinking level:** no test compared one level with another. Chat compares thinking with not thinking, and nothing finer.
+<!-- /thinking-level -->
+
 ## Speed
 
 The roles' own items, one request at a time, each token timed as it arrived. A figure is the p95, or, from under 40 answers, the slowest. Beside the scores and never in them.
@@ -77,6 +90,7 @@ What a durable workflow adds around a model call: the same request made directly
   "schema": [
     "fact/1"
   ],
+  "thinkingApplied": "off",
   "sampling": {
     "temperature": 0.6,
     "top_p": 0.95,
@@ -150,6 +164,7 @@ What a durable workflow adds around a model call: the same request made directly
   "rubrics": [
     "judge-claims/4 / claim-verdict/4"
   ],
+  "thinkingApplied": "on",
   "sampling": {
     "temperature": 1,
     "top_p": 0.95,
@@ -241,6 +256,7 @@ What a durable workflow adds around a model call: the same request made directly
   "schema": [
     "fact/1"
   ],
+  "thinkingApplied": "on",
   "sampling": {
     "temperature": 0.6,
     "top_p": 0.95,
@@ -315,6 +331,7 @@ What a durable workflow adds around a model call: the same request made directly
   "rubrics": [
     "judge-code-claims/4 / code-claim-verdict/2"
   ],
+  "thinkingApplied": "on",
   "sampling": {
     "temperature": 1,
     "top_p": 0.95,
@@ -394,6 +411,7 @@ What a durable workflow adds around a model call: the same request made directly
   "requestedId": "nvidia-nemotron-3-nano-4b",
   "answeredBy": "nvidia-nemotron-3-nano-4b",
   "prompt": "the question alone, as one user message",
+  "thinkingApplied": "off",
   "sampling": {
     "temperature": 1,
     "top_p": 1,
@@ -465,6 +483,7 @@ What a durable workflow adds around a model call: the same request made directly
       "judge-chat/5"
     ],
     "runtime": "llama.cpp 2.91.0",
+    "thinkingApplied": "off",
     "sampling": {
       "temperature": 0.2,
       "top_p": 0.95,
@@ -520,6 +539,7 @@ What a durable workflow adds around a model call: the same request made directly
   "requestedId": "nvidia-nemotron-3-nano-4b",
   "answeredBy": "nvidia-nemotron-3-nano-4b",
   "prompt": "the question alone, as one user message",
+  "thinkingApplied": "on",
   "sampling": {
     "temperature": 1,
     "top_p": 0.95,
@@ -592,6 +612,7 @@ What a durable workflow adds around a model call: the same request made directly
       "judge-chat/5"
     ],
     "runtime": "llama.cpp 2.91.0",
+    "thinkingApplied": "off",
     "sampling": {
       "temperature": 0.2,
       "top_p": 0.95,
@@ -648,6 +669,7 @@ What a durable workflow adds around a model call: the same request made directly
 ```json
 {
   "requestedId": "nvidia-nemotron-3-nano-4b",
+  "thinkingApplied": "on",
   "sampling": {
     "temperature": 1,
     "top_p": 0.95,

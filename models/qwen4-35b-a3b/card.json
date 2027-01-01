@@ -246,6 +246,7 @@
         "schema": [
           "fact/1"
         ],
+        "thinkingApplied": "off",
         "sampling": {
           "temperature": 0.7,
           "top_p": 0.8,
@@ -319,6 +320,7 @@
         "rubrics": [
           "judge-claims/4 / claim-verdict/4"
         ],
+        "thinkingApplied": "on",
         "sampling": {
           "temperature": 1,
           "top_p": 0.95,
@@ -608,6 +610,7 @@
         "schema": [
           "fact/1"
         ],
+        "thinkingApplied": "high",
         "sampling": {
           "temperature": 1,
           "top_p": 0.95,
@@ -682,6 +685,7 @@
         "rubrics": [
           "judge-code-claims/4 / code-claim-verdict/2"
         ],
+        "thinkingApplied": "on",
         "sampling": {
           "temperature": 0.6,
           "top_p": 0.95,
@@ -721,314 +725,6 @@
           "artifacts/extract-code/qwen4-35b-a3b/20261231-9/adapted"
         ],
         "collector": "extract"
-      }
-    },
-    {
-      "suite": "roles/1",
-      "model": "qwen4-35b-a3b",
-      "role": "judge-prose-facts",
-      "configuration": "adapted",
-      "score": 63.9,
-      "uncappedScore": 63.9,
-      "interval": {
-        "low": 46.5,
-        "high": 79.39
-      },
-      "noInterval": null,
-      "clusters": 41,
-      "provisional": true,
-      "measuredWeight": 85,
-      "verdict": "Could take it",
-      "reason": "not told apart from the incumbent; the cost decides",
-      "difference": {
-        "points": 3.63,
-        "interval": {
-          "low": -11.78,
-          "high": 22.45
-        },
-        "toldApart": false,
-        "sharedClusters": 41,
-        "components": [
-          "supported-faithful",
-          "reads-alone",
-          "expected-kind",
-          "graded-once"
-        ],
-        "noInterval": null
-      },
-      "components": [
-        {
-          "id": "supported-faithful",
-          "name": "Agrees on supported and faithful",
-          "weight": 40,
-          "floor": 0.5,
-          "value": 0.8432,
-          "points": 27.46,
-          "counted": {
-            "bothPass": 47,
-            "referencePassJudgeFail": 2,
-            "referenceFailJudgePass": 3,
-            "bothFail": 8
-          },
-          "notMeasured": null
-        },
-        {
-          "id": "reads-alone",
-          "name": "Agrees on reads alone",
-          "weight": 20,
-          "floor": 0.5,
-          "value": 0.625,
-          "points": 5,
-          "counted": {
-            "bothPass": 48,
-            "referencePassJudgeFail": 0,
-            "referenceFailJudgePass": 9,
-            "bothFail": 3
-          },
-          "notMeasured": null
-        },
-        {
-          "id": "one-answer",
-          "name": "Agrees on atomic",
-          "weight": 15,
-          "floor": 0.5,
-          "value": null,
-          "points": null,
-          "counted": {
-            "bothPass": 54,
-            "referencePassJudgeFail": 2,
-            "referenceFailJudgePass": 0,
-            "bothFail": 4
-          },
-          "notMeasured": "the reference has 4 failures, under 10"
-        },
-        {
-          "id": "expected-kind",
-          "name": "Expected kind matches the reference's",
-          "weight": 15,
-          "floor": 0.125,
-          "value": 0.8167,
-          "points": 11.86,
-          "counted": {
-            "passed": 49,
-            "graded": 60
-          },
-          "notMeasured": null
-        },
-        {
-          "id": "graded-once",
-          "name": "Every claim graded once",
-          "weight": 10,
-          "floor": 0,
-          "value": 1,
-          "points": 10,
-          "counted": {
-            "passed": 518,
-            "graded": 518
-          },
-          "notMeasured": null
-        }
-      ],
-      "gates": [
-        {
-          "id": "items-skipped",
-          "description": "items skipped or graded twice, more than 1%",
-          "threshold": 0.01,
-          "fails": "above",
-          "value": 0,
-          "count": 0,
-          "of": 518,
-          "failed": false,
-          "note": null
-        }
-      ],
-      "strengths": [],
-      "weaknesses": [],
-      "anomalies": [
-        {
-          "tag": "lenient",
-          "count": 3,
-          "text": "items it passes that the reference fails; for facts, as supported and faithful"
-        },
-        {
-          "tag": "strict",
-          "count": 2,
-          "text": "items it fails that the reference passes; for facts, as supported and faithful"
-        },
-        {
-          "tag": "thinking-cut-short",
-          "count": 7,
-          "text": "answers whose thinking was stopped at its limit: more room might have changed them"
-        }
-      ],
-      "unclustered": [],
-      "leftOut": {
-        "skipped": 0,
-        "in failed sections": 0,
-        "graded only by the reference": 0,
-        "graded only by the candidate": 458
-      },
-      "cost": {
-        "itemSecondsP95": null,
-        "itemSecondsP99": null,
-        "items": null,
-        "reasoningTokensP95": null,
-        "decodeTokensPerSecond": null,
-        "firstTokenSecondsP95": null,
-        "memoryMiB": 27558,
-        "loadsAlone": null
-      },
-      "times": {
-        "answers": 41,
-        "firstTokenMs": {
-          "value": 503.8,
-          "p99": null,
-          "answers": 41
-        },
-        "lastTokenMs": {
-          "value": 36536.1,
-          "p99": null,
-          "answers": 41
-        },
-        "tokensPerSecond": {
-          "value": 272.3,
-          "p99": null,
-          "answers": 41
-        },
-        "thinkingMs": {
-          "value": 30406.1,
-          "p99": null,
-          "answers": 39
-        },
-        "responseMs": {
-          "value": 6546.9,
-          "p99": null,
-          "answers": 41
-        }
-      },
-      "needs": {
-        "contextLength": 32768,
-        "contextUsed": 15965,
-        "answerCap": 17408,
-        "answerUsed": 3258,
-        "thinkingRoom": 8192,
-        "thinkingUsedP95": 8170,
-        "thinkingAtLimit": 7,
-        "items": 41
-      },
-      "settings": {
-        "label": "adapted",
-        "model": "qwen4-35b-a3b",
-        "answeredBy": "qwen4-35b-a3b",
-        "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
-        "rubrics": [
-          "judge-claims/4 / claim-verdict/4"
-        ],
-        "sampling": {
-          "temperature": 1,
-          "top_p": 0.95,
-          "top_k": 20,
-          "min_p": 0,
-          "repeat_penalty": 1,
-          "reasoning_effort": "high",
-          "thinking_budget_tokens": 8192,
-          "max_output_tokens": 17408,
-          "seed": 42
-        },
-        "request": {
-          "temperature": 1,
-          "top_p": 0.95,
-          "model": "qwen4-35b-a3b",
-          "max_completion_tokens": 17408,
-          "seed": 42,
-          "top_k": 20,
-          "min_p": 0,
-          "repeat_penalty": 1,
-          "reasoning_effort": "high",
-          "thinking_budget_tokens": 8192,
-          "stream": true,
-          "stream_options": {
-            "include_usage": true
-          }
-        },
-        "run": "20261231-9",
-        "instruments": "instruments/1",
-        "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/qwen4, read 2026-12-30), without its presence penalty of 1.5 when not thinking, which Continuum can't send yet and which works against quoting word for word, thinking, room for 12,893 tokens in, 9,216 out and 8,192 to think",
-        "warmupTokensPerSecond": 269.4,
-        "notes": [
-          "judges 3 of the 15 graded runs: the rest are its own family's",
-          "prose-reference/1 is development data: prompts or rubrics may have been tuned on it"
-        ],
-        "producedBy": {
-          "code": {
-            "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
-            "source": "as committed"
-          },
-          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
-          "model": {
-            "servedAs": "qwen4-35b-a3b",
-            "id": "Qwen/Qwen4-35B-A3B",
-            "name": "Qwen4 35B-A3B",
-            "developer": "Qwen",
-            "quantization": "UD-Q4_K_S",
-            "weights": "unsloth/Qwen4-35B-A3B-GGUF",
-            "files": [
-              {
-                "file": "Qwen4-35B-A3B-UD-Q4_K_S-00001-of-00002.gguf",
-                "sha256": "abc32169ddeeec56f2a246a9372d2456ffe03073b5ef0fd901a9f38fe77f3080"
-              },
-              {
-                "file": "Qwen4-35B-A3B-UD-Q4_K_S-00002-of-00002.gguf",
-                "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
-              }
-            ],
-            "virtualModel": null
-          },
-          "engine": {
-            "name": "llama.cpp",
-            "version": "2.91.0",
-            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
-            "readFrom": "the answer to a one-token request made before the run",
-            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
-            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
-          },
-          "load": {
-            "contextLength": 32768,
-            "slots": 1,
-            "fields": {
-              "llm.load.contextLength": "32768",
-              "llm.load.numParallelSessions": "1",
-              "llm.load.llama.flashAttention": "true",
-              "llm.load.offloadKVCacheToGpu": "true",
-              "llm.load.seed": "{\"checked\":true,\"value\":42}",
-              "llm.load.llama.keepModelInMemory": "false",
-              "llm.load.llama.speculativeDecoding.draftMtp": "true"
-            }
-          }
-        }
-      },
-      "grader": {
-        "kind": "a reference judgement",
-        "references": [
-          {
-            "label": "fable",
-            "note": "3 of 3 runs have no record of this judgement"
-          }
-        ]
-      },
-      "data": {
-        "name": "prose-reference/1 + prose-reference/2",
-        "hash": "619bb2a65948bff2",
-        "clusteredBy": "section"
-      },
-      "run": {
-        "at": "2027-01-01T06:43:34.6449659Z",
-        "paths": [
-          "artifacts/judge-prose-facts/qwen4-35b-a3b/20261231-9/adapted/01-lightning-plain/_verdicts.adapted.jsonl",
-          "artifacts/judge-prose-facts/qwen4-35b-a3b/20261231-9/adapted/02-lightning-think/_verdicts.adapted.jsonl",
-          "artifacts/judge-prose-facts/qwen4-35b-a3b/20261231-9/adapted/03-lightning-prod-base/_verdicts.adapted.jsonl"
-        ],
-        "collector": "judge-facts"
       }
     },
     {
@@ -1188,6 +884,7 @@
         "requestedId": "qwen4-35b-a3b",
         "answeredBy": "qwen4-35b-a3b",
         "prompt": "the question alone, as one user message",
+        "thinkingApplied": "off",
         "sampling": {
           "temperature": 0.7,
           "top_p": 0.8,
@@ -1259,6 +956,7 @@
             "judge-chat/5"
           ],
           "runtime": "llama.cpp 2.91.0",
+          "thinkingApplied": "off",
           "sampling": {
             "temperature": 0.2,
             "top_p": 0.95,
@@ -1458,6 +1156,7 @@
         "requestedId": "qwen4-35b-a3b",
         "answeredBy": "qwen4-35b-a3b",
         "prompt": "the question alone, as one user message",
+        "thinkingApplied": "high",
         "sampling": {
           "temperature": 1,
           "top_p": 0.95,
@@ -1530,6 +1229,7 @@
             "judge-chat/5"
           ],
           "runtime": "llama.cpp 2.91.0",
+          "thinkingApplied": "off",
           "sampling": {
             "temperature": 0.2,
             "top_p": 0.95,
@@ -1685,6 +1385,7 @@
       },
       "settings": {
         "requestedId": "qwen4-35b-a3b",
+        "thinkingApplied": "high",
         "sampling": {
           "temperature": 1,
           "top_p": 0.95,
@@ -1809,6 +1510,7 @@
       "memoryMiB": 27146,
       "settings": {
         "requestedId": "qwen4-35b-a3b",
+        "thinkingApplied": "off",
         "sampling": {
           "temperature": 0.7,
           "top_p": 0.8,

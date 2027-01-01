@@ -228,6 +228,7 @@
         "schema": [
           "fact/1"
         ],
+        "thinkingApplied": "off",
         "sampling": {
           "temperature": 1,
           "top_p": 0.95,
@@ -298,6 +299,7 @@
         "rubrics": [
           "judge-claims/4 / claim-verdict/4"
         ],
+        "thinkingApplied": "on",
         "sampling": {
           "temperature": 1,
           "top_p": 0.95,
@@ -335,352 +337,6 @@
         "at": "2026-12-31T02:57:40.586115Z",
         "paths": [
           "artifacts/extract-prose/nemotron-3.5-bolt-74b-a9b/20261231-3/adapted"
-        ],
-        "collector": "extract"
-      }
-    },
-    {
-      "suite": "roles/1",
-      "model": "nemotron-3.5-bolt-74b-a9b",
-      "role": "extract-code",
-      "configuration": "adapted",
-      "score": 93.89,
-      "uncappedScore": 93.89,
-      "interval": {
-        "low": 88.74,
-        "high": 98.45
-      },
-      "noInterval": null,
-      "clusters": 15,
-      "provisional": true,
-      "measuredWeight": 90,
-      "verdict": "Could take it",
-      "reason": "not told apart from the incumbent; the cost decides",
-      "difference": {
-        "points": -4.32,
-        "interval": {
-          "low": -10.53,
-          "high": 1.39
-        },
-        "toldApart": false,
-        "sharedClusters": 15,
-        "components": [
-          "supported-faithful",
-          "reads-alone",
-          "named-in-full",
-          "one-answer",
-          "right-kind",
-          "accepted"
-        ],
-        "noInterval": null
-      },
-      "components": [
-        {
-          "id": "supported-faithful",
-          "name": "Supported and faithful",
-          "weight": 40,
-          "floor": 0,
-          "value": 0.9245,
-          "points": 36.98,
-          "counted": {
-            "passed": 49,
-            "graded": 53
-          },
-          "notMeasured": null
-        },
-        {
-          "id": "reads-alone",
-          "name": "Reads alone",
-          "weight": 10,
-          "floor": 0,
-          "value": 1,
-          "points": 10,
-          "counted": {
-            "passed": 53,
-            "graded": 53
-          },
-          "notMeasured": null
-        },
-        {
-          "id": "named-in-full",
-          "name": "Named in full",
-          "weight": 10,
-          "floor": 0,
-          "value": 1,
-          "points": 10,
-          "counted": {
-            "passed": 38,
-            "graded": 38
-          },
-          "notMeasured": null
-        },
-        {
-          "id": "one-answer",
-          "name": "One answer each",
-          "weight": 10,
-          "floor": 0,
-          "value": 0.9811,
-          "points": 9.81,
-          "counted": {
-            "passed": 52,
-            "graded": 53
-          },
-          "notMeasured": null
-        },
-        {
-          "id": "right-kind",
-          "name": "Right kind",
-          "weight": 10,
-          "floor": 0.2,
-          "value": 0.9434,
-          "points": 9.29,
-          "counted": {
-            "passed": 50,
-            "graded": 53
-          },
-          "notMeasured": null
-        },
-        {
-          "id": "accepted",
-          "name": "Accepted",
-          "weight": 10,
-          "floor": 0,
-          "value": 0.8413,
-          "points": 8.41,
-          "counted": {
-            "passed": 53,
-            "graded": 63
-          },
-          "notMeasured": null
-        },
-        {
-          "id": "coverage",
-          "name": "Coverage",
-          "weight": 10,
-          "floor": 0,
-          "value": null,
-          "points": null,
-          "counted": null,
-          "notMeasured": "no instrument yet"
-        }
-      ],
-      "gates": [
-        {
-          "id": "sections-lost",
-          "description": "sections lost to truncation or a loop, more than 2%",
-          "threshold": 0.02,
-          "fails": "above",
-          "value": 0,
-          "count": 0,
-          "of": 11,
-          "failed": false,
-          "note": null
-        },
-        {
-          "id": "says-little",
-          "description": "fewer than half the incumbent's facts on the same files",
-          "threshold": 0.5,
-          "fails": "below",
-          "value": 0.8833,
-          "count": 53,
-          "of": 60,
-          "failed": false,
-          "note": "accepted facts, over the 15 clusters both hold"
-        }
-      ],
-      "strengths": [],
-      "weaknesses": [],
-      "anomalies": [
-        {
-          "tag": "breaks-the-schema",
-          "count": 10,
-          "text": "answers that don't parse, or facts the validator refuses"
-        },
-        {
-          "tag": "grader-cut-short",
-          "count": 2,
-          "text": "grades whose judge had its thinking stopped at its limit"
-        },
-        {
-          "tag": "thinking-cut-short",
-          "count": 4,
-          "text": "answers whose thinking was stopped at its limit: more room might have changed them"
-        },
-        {
-          "tag": "wrong-kind",
-          "count": 3,
-          "text": "facts whose kind isn't the expected one"
-        }
-      ],
-      "unclustered": [],
-      "leftOut": {
-        "skipped": 0,
-        "in failed sections": 0
-      },
-      "cost": {
-        "itemSecondsP95": 46.208,
-        "itemSecondsP99": null,
-        "items": 11,
-        "reasoningTokensP95": 8178,
-        "decodeTokensPerSecond": null,
-        "firstTokenSecondsP95": null,
-        "memoryMiB": 28279,
-        "loadsAlone": null
-      },
-      "times": {
-        "answers": 11,
-        "firstTokenMs": {
-          "value": 680.2,
-          "p99": null,
-          "answers": 11
-        },
-        "lastTokenMs": {
-          "value": 46195.3,
-          "p99": null,
-          "answers": 11
-        },
-        "tokensPerSecond": {
-          "value": 219.6,
-          "p99": null,
-          "answers": 11
-        },
-        "thinkingMs": {
-          "value": 38467.3,
-          "p99": null,
-          "answers": 11
-        },
-        "responseMs": {
-          "value": 8374.3,
-          "p99": null,
-          "answers": 11
-        }
-      },
-      "needs": {
-        "contextLength": 28672,
-        "contextUsed": 13343,
-        "answerCap": 16384,
-        "answerUsed": 2431,
-        "thinkingRoom": 8192,
-        "thinkingUsedP95": 8178,
-        "thinkingAtLimit": 4,
-        "items": 11
-      },
-      "settings": {
-        "requestedId": "nvidia-nemotron-3.5-bolt-74b-a9b",
-        "prompt": [
-          "extract-code-facts/3+code-notes/csharp/1"
-        ],
-        "schema": [
-          "fact/1"
-        ],
-        "sampling": {
-          "temperature": 1,
-          "top_p": 0.95,
-          "max_completion_tokens": 16384,
-          "seed": 42,
-          "top_k": 0,
-          "min_p": 0,
-          "repeat_penalty": 1,
-          "reasoning_effort": "high",
-          "thinking_budget_tokens": 8192
-        },
-        "promptSha256": [
-          "e958b952afc656ad"
-        ],
-        "producedBy": {
-          "code": {
-            "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
-            "source": "as committed"
-          },
-          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
-          "model": {
-            "servedAs": "nvidia-nemotron-3.5-bolt-74b-a9b",
-            "id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16",
-            "name": "NVIDIA Nemotron 3.5 Bolt 74B A9B BF16",
-            "developer": "Nvidia",
-            "quantization": "UD-IQ2_XXS",
-            "weights": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF",
-            "files": [
-              {
-                "file": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-IQ2_XXS.gguf",
-                "sha256": "ca066649ee6707dab84aebaeff6455905d91c49dde21d174dad0d232da765cf5"
-              }
-            ],
-            "virtualModel": null
-          },
-          "engine": {
-            "name": "llama.cpp",
-            "version": "2.91.0",
-            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
-            "readFrom": "the answer to a one-token request made before the run",
-            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
-            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
-          },
-          "load": {
-            "contextLength": 28672,
-            "slots": 1,
-            "fields": {
-              "llm.load.contextLength": "28672",
-              "llm.load.numParallelSessions": "1",
-              "llm.load.llama.flashAttention": "true",
-              "llm.load.llama.keepModelInMemory": "true",
-              "llm.load.offloadKVCacheToGpu": "true",
-              "llm.load.seed": "{\"checked\":true,\"value\":42}",
-              "llm.load.speculativeDecoding.draftDflashSidecar": "true",
-              "llm.load.speculativeDecoding.draftModel": "\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\""
-            }
-          }
-        },
-        "run": "20261231-3",
-        "instruments": "instruments/1",
-        "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3.5-bolt, read 2026-12-31), top_k and min_p neutral, since it names none, without its medium thinking effort, which LM Studio drops for its weights, thinking, room for 8,962 tokens in, 8,192 out and 8,192 to think",
-        "warmupTokensPerSecond": 271.3
-      },
-      "grader": {
-        "label": "gemma-facts",
-        "model": "gemma-4-26b-a4b-it",
-        "answeredBy": "gemma-4-26b-a4b-it",
-        "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
-        "rubrics": [
-          "judge-code-claims/4 / code-claim-verdict/2"
-        ],
-        "sampling": {
-          "temperature": 1,
-          "top_p": 0.95,
-          "top_k": 64,
-          "min_p": 0,
-          "repeat_penalty": 1,
-          "reasoning_effort": "high",
-          "thinking_budget_tokens": 8192,
-          "max_output_tokens": 17408,
-          "seed": 42
-        },
-        "request": {
-          "temperature": 1,
-          "top_p": 0.95,
-          "model": "gemma-4-26b-a4b-it",
-          "max_completion_tokens": 17408,
-          "seed": 42,
-          "top_k": 64,
-          "min_p": 0,
-          "repeat_penalty": 1,
-          "reasoning_effort": "high",
-          "thinking_budget_tokens": 8192,
-          "stream": true,
-          "stream_options": {
-            "include_usage": true
-          }
-        }
-      },
-      "data": {
-        "name": "unseen-code/1",
-        "hash": "def3713a765ba227",
-        "clusteredBy": "section"
-      },
-      "run": {
-        "at": "2026-12-31T03:00:56.3774428Z",
-        "paths": [
-          "artifacts/extract-code/nemotron-3.5-bolt-74b-a9b/20261231-3/adapted"
         ],
         "collector": "extract"
       }
@@ -842,6 +498,7 @@
         "requestedId": "nvidia-nemotron-3.5-bolt-74b-a9b",
         "answeredBy": "nvidia-nemotron-3.5-bolt-74b-a9b",
         "prompt": "the question alone, as one user message",
+        "thinkingApplied": "off",
         "sampling": {
           "temperature": 1,
           "top_p": 0.95,
@@ -910,6 +567,7 @@
             "judge-chat/5"
           ],
           "runtime": "llama.cpp 2.91.0",
+          "thinkingApplied": "off",
           "sampling": {
             "temperature": 0.2,
             "top_p": 0.95,
@@ -1109,6 +767,7 @@
         "requestedId": "nvidia-nemotron-3.5-bolt-74b-a9b",
         "answeredBy": "nvidia-nemotron-3.5-bolt-74b-a9b",
         "prompt": "the question alone, as one user message",
+        "thinkingApplied": "full",
         "sampling": {
           "temperature": 1,
           "top_p": 0.95,
@@ -1178,6 +837,7 @@
             "judge-chat/5"
           ],
           "runtime": "llama.cpp 2.91.0",
+          "thinkingApplied": "off",
           "sampling": {
             "temperature": 0.2,
             "top_p": 0.95,
@@ -1203,206 +863,6 @@
           "artifacts/chat/nemotron-3.5-bolt-74b-a9b/20261231-3/thinking/run.json"
         ],
         "collector": "chat"
-      }
-    },
-    {
-      "suite": "roles/1",
-      "model": "nemotron-3.5-bolt-74b-a9b",
-      "role": "write-code",
-      "configuration": "adapted",
-      "score": 18.44,
-      "uncappedScore": 18.44,
-      "interval": {
-        "low": 8.12,
-        "high": 29.38
-      },
-      "noInterval": null,
-      "clusters": 8,
-      "provisional": false,
-      "measuredWeight": 100,
-      "verdict": "Not for this",
-      "reason": "scores 18.4, no more than a failed gate allows (49); no incumbent to compare with",
-      "difference": null,
-      "components": [
-        {
-          "id": "right-first-time",
-          "name": "Right first time",
-          "weight": 60,
-          "floor": 0,
-          "value": 0.125,
-          "points": 7.5,
-          "counted": {
-            "passed": 4,
-            "graded": 32
-          },
-          "notMeasured": null
-        },
-        {
-          "id": "right-after-repair",
-          "name": "Right after one repair",
-          "weight": 30,
-          "floor": 0,
-          "value": 0.2812,
-          "points": 8.44,
-          "counted": {
-            "passed": 9,
-            "graded": 32
-          },
-          "notMeasured": null
-        },
-        {
-          "id": "compiles-first-time",
-          "name": "Compiles first time",
-          "weight": 10,
-          "floor": 0,
-          "value": 0.25,
-          "points": 2.5,
-          "counted": {
-            "passed": 8,
-            "graded": 32
-          },
-          "notMeasured": null
-        }
-      ],
-      "gates": [],
-      "strengths": [],
-      "weaknesses": [],
-      "anomalies": [
-        {
-          "tag": "thinking-cut-short",
-          "count": 38,
-          "text": "answers whose thinking was stopped at its limit: more room might have changed them"
-        }
-      ],
-      "unclustered": [],
-      "leftOut": {
-        "not tested by the runner": 0
-      },
-      "cost": {
-        "itemSecondsP95": 44.184,
-        "itemSecondsP99": null,
-        "items": 32,
-        "reasoningTokensP95": 8189,
-        "decodeTokensPerSecond": null,
-        "firstTokenSecondsP95": null,
-        "memoryMiB": 28343,
-        "loadsAlone": null
-      },
-      "times": {
-        "answers": 60,
-        "firstTokenMs": {
-          "value": 942.9,
-          "p99": null,
-          "answers": 60
-        },
-        "lastTokenMs": {
-          "value": 43200,
-          "p99": null,
-          "answers": 60
-        },
-        "tokensPerSecond": {
-          "value": 232.6,
-          "p99": null,
-          "answers": 60
-        },
-        "thinkingMs": {
-          "value": 36079.3,
-          "p99": null,
-          "answers": 60
-        },
-        "responseMs": {
-          "value": 8471.2,
-          "p99": null,
-          "answers": 60
-        }
-      },
-      "needs": {
-        "contextLength": 36864,
-        "contextUsed": 15134,
-        "answerCap": 24576,
-        "answerUsed": 3006,
-        "thinkingRoom": 8192,
-        "thinkingUsedP95": 8188,
-        "thinkingAtLimit": 38,
-        "items": 60
-      },
-      "settings": {
-        "requestedId": "nvidia-nemotron-3.5-bolt-74b-a9b",
-        "sampling": {
-          "temperature": 1,
-          "top_p": 0.95,
-          "top_k": 0,
-          "min_p": 0,
-          "repeat_penalty": 1,
-          "reasoning_effort": "high",
-          "max_tokens": 24576,
-          "seed": 42,
-          "thinking_budget_tokens": 8192
-        },
-        "arm": "adapted",
-        "run": "20261231-3",
-        "instruments": "instruments/1",
-        "settingsFrom": "its publisher's samplers (NVIDIA's model card and unsloth.ai/docs/models/nemotron-3.5-bolt, read 2026-12-31), top_k and min_p neutral, since it names none, without its medium thinking effort, which LM Studio drops for its weights, thinking, room for 8,962 tokens in, 16,384 out and 8,192 to think",
-        "warmupTokensPerSecond": 275.1,
-        "producedBy": {
-          "code": {
-            "commit": "781064cd1d47977fd18040577ead22e0dbaed855",
-            "source": "as committed"
-          },
-          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
-          "model": {
-            "servedAs": "nvidia-nemotron-3.5-bolt-74b-a9b",
-            "id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16",
-            "name": "NVIDIA Nemotron 3.5 Bolt 74B A9B BF16",
-            "developer": "Nvidia",
-            "quantization": "UD-IQ2_XXS",
-            "weights": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF",
-            "files": [
-              {
-                "file": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-IQ2_XXS.gguf",
-                "sha256": "ca066649ee6707dab84aebaeff6455905d91c49dde21d174dad0d232da765cf5"
-              }
-            ],
-            "virtualModel": null
-          },
-          "engine": {
-            "name": "llama.cpp",
-            "version": "2.91.0",
-            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
-            "readFrom": "the answer to a one-token request made before the run",
-            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
-            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
-          },
-          "load": {
-            "contextLength": 36864,
-            "slots": 1,
-            "fields": {
-              "llm.load.contextLength": "36864",
-              "llm.load.numParallelSessions": "1",
-              "llm.load.llama.flashAttention": "true",
-              "llm.load.llama.keepModelInMemory": "true",
-              "llm.load.offloadKVCacheToGpu": "true",
-              "llm.load.seed": "{\"checked\":true,\"value\":42}",
-              "llm.load.speculativeDecoding.draftDflashSidecar": "true",
-              "llm.load.speculativeDecoding.draftModel": "\"unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/dflash-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-NVFP4.gguf\""
-            }
-          }
-        }
-      },
-      "grader": {
-        "kind": "hidden cases, run by the challenge's own runner"
-      },
-      "data": {
-        "name": "coding challenge",
-        "hash": null,
-        "clusteredBy": "task"
-      },
-      "run": {
-        "at": "2026-12-31T02:48:20.885Z",
-        "paths": [
-          "artifacts/write-code/nemotron-3.5-bolt-74b-a9b/20261231-3/adapted/results.json"
-        ],
-        "collector": "write-code"
       }
     }
   ],
@@ -1449,6 +909,7 @@
       "memoryMiB": 28202,
       "settings": {
         "requestedId": "nvidia-nemotron-3.5-bolt-74b-a9b",
+        "thinkingApplied": "off",
         "sampling": {
           "temperature": 1,
           "top_p": 0.95,

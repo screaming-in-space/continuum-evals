@@ -6,11 +6,23 @@ Suite `roles/1` ([what a score means](../ROLE_EVALUATION.md)). Built by `continu
 |---|---|---|---|---|---|
 | extract-prose | adapted | 49.0*, capped from 97.2 (94.7 to 99.3) | Not for this | +6.5 (2.8 to 12.2) | sections-lost (5.0%, at most 2.0%) |
 | extract-code | adapted | 98.2* (96.7 to 100.0) | Holds it | - | - |
-| judge-prose-facts | adapted | 64.9* (51.4 to 76.4) | Could take it | +11.4 (-1.5 to 24.3), not told apart | - |
 | chat | adapted | 95.5* (91.5 to 98.6) | Take it | +27.8 (17.6 to 38.9) | - |
 | chat | thinking | 98.3* (95.4 to 99.9) | Take it | +30.6 (20.6 to 42.1) | - |
 
 A score marked * is provisional: part of the role's weight isn't measured. An interval is the score's before any cap.
+
+<!-- thinking-level: checks/lmstudio.py -->
+## Thinking level
+
+What LM Studio ran, which is not always what was asked: LM Studio passes on or off only, and the template's level is then xhigh. The settings further down are as they were sent.
+
+| Roles | Asked for | Ran at |
+|---|---|---|
+| chat (thinking), extract-code | high | xhigh |
+| chat, extract-prose | none | off |
+
+**No conclusion can be drawn from a thinking level:** no test compared one level with another. Chat compares thinking with not thinking, and nothing finer.
+<!-- /thinking-level -->
 
 ## Speed
 
@@ -20,7 +32,6 @@ The roles' own items, one request at a time, each token timed as it arrived. A f
 |---|---|---|---|---|---|---|---|
 | extract-prose | adapted | 20 | 0.75 s (slowest of 20) | 25.06 s (slowest of 20) | 198 tokens/s (slowest of 19) | - | 24.65 s (slowest of 20) |
 | extract-code | adapted | 11 | 0.65 s (slowest of 11) | 63.16 s (slowest of 11) | 147.5 tokens/s (slowest of 11) | 53.16 s (slowest of 11) | 9.61 s (slowest of 11) |
-| judge-prose-facts | adapted | 167 | 1.25 s | 71.28 s | 148.5 tokens/s | 56.46 s | 15.37 s |
 | chat | adapted | 60 | 1.36 s | 7.62 s | 144 tokens/s | - | 7.51 s |
 | chat | thinking | 60 | 1.38 s | 21.95 s | 134.4 tokens/s | 19.98 s | 5.74 s |
 
@@ -77,6 +88,7 @@ What a durable workflow adds around a model call: the same request made directly
   "schema": [
     "fact/1"
   ],
+  "thinkingApplied": "off",
   "sampling": {
     "temperature": 1,
     "top_p": 0.95,
@@ -151,6 +163,7 @@ What a durable workflow adds around a model call: the same request made directly
   "rubrics": [
     "judge-claims/4 / claim-verdict/4"
   ],
+  "thinkingApplied": "on",
   "sampling": {
     "temperature": 1,
     "top_p": 0.95,
@@ -239,6 +252,7 @@ What a durable workflow adds around a model call: the same request made directly
   "schema": [
     "fact/1"
   ],
+  "thinkingApplied": "xhigh",
   "sampling": {
     "temperature": 1,
     "top_p": 0.95,
@@ -314,6 +328,7 @@ What a durable workflow adds around a model call: the same request made directly
   "rubrics": [
     "judge-code-claims/4 / code-claim-verdict/2"
   ],
+  "thinkingApplied": "on",
   "sampling": {
     "temperature": 0.6,
     "top_p": 0.95,
@@ -355,152 +370,6 @@ What a durable workflow adds around a model call: the same request made directly
 - `over-claims`: 1 facts judged supported and not faithful
 - `wrong-kind`: 3 facts whose kind isn't the expected one
 
-## judge-prose-facts, adapted
-
-**64.9* (51.4 to 76.4): Could take it.** Not told apart from the incumbent; the cost decides.
-
-| Component | Weight | Floor | Value | Counted | Points |
-|---|---|---|---|---|---|
-| Agrees on supported and faithful | 40 | 50.0% | 82.8% | passes kept 212 of 223, failures caught 12 of 17 | 26.3 |
-| Agrees on reads alone | 20 | 50.0% | 67.1% | passes kept 211 of 215, failures caught 9 of 25 | 6.8 |
-| Agrees on atomic | 15 | 50.0% | not measured | the reference has 4 failures, under 10: passes kept 233 of 236, failures caught 4 of 4 | - |
-| Expected kind matches the reference's | 15 | 12.5% | 82.9% | 199 of 240 | 12.1 |
-| Every claim graded once | 10 | 0.0% | 100.0% | 2901 of 2901 | 10.0 |
-
-- **Measured:** 85 of 100 weight, over 167 clusters (section).
-- **Against the incumbent:** +11.4 (-1.5 to 24.3), not told apart, over 167 shared clusters, on supported-faithful, reads-alone, expected-kind, graded-once.
-- **Gate `items-skipped`** (at most 1.0%): passed at 0.0%, 0 of 2901.
-- **Left out:** 2661 graded only by the candidate.
-- **Data:** prose-reference/1 + prose-reference/2, `8702daec618bfe33`.
-- **Run:** 2027-01-01 04:32 UTC, `artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/01-lightning-plain/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/02-lightning-think/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/03-qwen4-plain/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/04-qwen4-think/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/05-swift-qwen4-plain/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/06-swift-qwen4-think/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/07-lightning-prod-base/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/08-qwen4-fable-base/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/09-qwen4-fable-best/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/10-qwen4-prod-base/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/11-qwen4-prod-best/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/12-swift-qwen4-fable-base/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/13-swift-qwen4-fable-best/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/14-swift-qwen4-prod-base/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/15-swift-qwen4-prod-best/_verdicts.adapted.jsonl`.
-
-| Items | One item, p95 | One item, p99 | Reasoning tokens, p95 | Memory | Loads alone |
-|---|---|---|---|---|---|
-| - | - | under 200 items | - | 22013 MiB | - |
-
-**What it needed** (tokens)
-
-| Context, most used | Longest answer | Thinking, p95 | Answers that used all their thinking room |
-|---|---|---|---|
-| 25,622 of 32,768 | 6,054 of 9,216 | 8,134 of 8,192 | 28 of 167 |
-
-**Settings**
-
-```json
-{
-  "label": "adapted",
-  "model": "swift-qwen3.8-27b",
-  "answeredBy": "swift-qwen3.8-27b",
-  "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
-  "rubrics": [
-    "judge-claims/4 / claim-verdict/4"
-  ],
-  "sampling": {
-    "temperature": 1,
-    "top_p": 0.95,
-    "top_k": 20,
-    "min_p": 0,
-    "repeat_penalty": 1,
-    "reasoning_effort": "high",
-    "thinking_budget_tokens": 8192,
-    "max_output_tokens": 17408,
-    "seed": 42
-  },
-  "request": {
-    "temperature": 1,
-    "top_p": 0.95,
-    "model": "swift-qwen3.8-27b",
-    "max_completion_tokens": 17408,
-    "seed": 42,
-    "top_k": 20,
-    "min_p": 0,
-    "repeat_penalty": 1,
-    "reasoning_effort": "high",
-    "thinking_budget_tokens": 8192,
-    "stream": true,
-    "stream_options": {
-      "include_usage": true
-    }
-  },
-  "run": "20261231-14",
-  "instruments": "instruments/1",
-  "settingsFrom": "its publisher's samplers (UkisAI's model card, which gives none for not thinking, read 2026-12-30), thinking, room for 12,879 tokens in, 9,216 out and 8,192 to think",
-  "warmupTokensPerSecond": 162.9,
-  "notes": [
-    "prose-reference/1 is development data: prompts or rubrics may have been tuned on it"
-  ],
-  "producedBy": {
-    "code": {
-      "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
-      "source": "as committed"
-    },
-    "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
-    "model": {
-      "servedAs": "swift-qwen3.8-27b",
-      "id": "ukisai/Swift-Qwen3.8-27B",
-      "name": "Swift Qwen3.8 27B",
-      "developer": "UkisAI",
-      "quantization": "Q4_K_S",
-      "weights": "ukisai/Swift-Qwen3.8-27B-GGUF",
-      "files": [
-        {
-          "file": "Swift-Qwen3.8-27B-Q4_K_S.gguf",
-          "sha256": "974812e92df1ce82d91aa7aafa466ef1b707c91fdd3074dfb29438aa59d279d3"
-        }
-      ],
-      "virtualModel": null
-    },
-    "engine": {
-      "name": "llama.cpp",
-      "version": "2.91.0",
-      "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
-      "readFrom": "the answer to a one-token request made before the run",
-      "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
-      "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
-    },
-    "load": {
-      "contextLength": 32768,
-      "slots": 1,
-      "fields": {
-        "llm.load.contextLength": "32768",
-        "llm.load.numParallelSessions": "1",
-        "llm.load.llama.flashAttention": "true",
-        "llm.load.llama.keepModelInMemory": "true",
-        "llm.load.offloadKVCacheToGpu": "true",
-        "llm.load.seed": "{\"checked\":true,\"value\":42}",
-        "llm.load.llama.speculativeDecoding.draftMtp": "true"
-      }
-    }
-  }
-}
-```
-
-**Grader**
-
-```json
-{
-  "kind": "a reference judgement",
-  "references": [
-    {
-      "label": "fable",
-      "note": "15 of 15 runs have no record of this judgement"
-    }
-  ]
-}
-```
-
-**Strengths**
-
-- Agrees on reads alone: 15.1 points above the incumbent (95% 6.1 to 24.3)
-
-**Weaknesses**: none.
-
-**Anomalies**
-
-- `lenient`: 5 items it passes that the reference fails; for facts, as supported and faithful
-- `strict`: 11 items it fails that the reference passes; for facts, as supported and faithful
-- `thinking-cut-short`: 28 answers whose thinking was stopped at its limit: more room might have changed them
-
 ## chat, adapted
 
 **95.5* (91.5 to 98.6): Take it.** Beats the incumbent by more than the interval.
@@ -535,6 +404,7 @@ What a durable workflow adds around a model call: the same request made directly
   "requestedId": "swift-qwen3.8-27b",
   "answeredBy": "swift-qwen3.8-27b",
   "prompt": "the question alone, as one user message",
+  "thinkingApplied": "off",
   "sampling": {
     "temperature": 1,
     "top_p": 0.95,
@@ -607,6 +477,7 @@ What a durable workflow adds around a model call: the same request made directly
       "judge-chat/5"
     ],
     "runtime": "llama.cpp 2.91.0",
+    "thinkingApplied": "off",
     "sampling": {
       "temperature": 0.2,
       "top_p": 0.95,
@@ -667,6 +538,7 @@ What a durable workflow adds around a model call: the same request made directly
   "requestedId": "swift-qwen3.8-27b",
   "answeredBy": "swift-qwen3.8-27b",
   "prompt": "the question alone, as one user message",
+  "thinkingApplied": "xhigh",
   "sampling": {
     "temperature": 1,
     "top_p": 0.95,
@@ -740,6 +612,7 @@ What a durable workflow adds around a model call: the same request made directly
       "judge-chat/5"
     ],
     "runtime": "llama.cpp 2.91.0",
+    "thinkingApplied": "off",
     "sampling": {
       "temperature": 0.2,
       "top_p": 0.95,

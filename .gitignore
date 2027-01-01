@@ -10,5 +10,8 @@ runs/*/cases/
 # Where the coding challenge compiles and runs the programs it was given. The programs themselves are kept.
 runs/*/work/
 
+# GPQA's authors ask that its questions aren't republished, and the answers quote them. Which were right is kept in models/<model>/standard/.
+artifacts/gpqa-diamond/
+
 # This machine's own Claude Code settings.
 .claude/settings.local.json

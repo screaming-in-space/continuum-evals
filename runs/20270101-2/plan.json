@@ -1,0 +1,1362 @@
+{
+  "run": "20270101-2",
+  "plannedAt": "2027-01-01T09:59:00.4597146Z",
+  "code": {
+    "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+    "source": "as committed"
+  },
+  "engine": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+  "suite": "roles/1",
+  "suitePath": "C:\\GitHub\\screaming-in-space\\continuum-engine\\context\\models\\suites\\roles-1.json",
+  "instruments": "instruments/1",
+  "instrumentsPath": "C:\\GitHub\\screaming-in-space\\continuum-evals\\suites\\instruments-1-long-thinking.json",
+  "modelsDirectory": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models",
+  "reportsDirectory": "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+  "items": [
+    {
+      "id": "qwen3.8-27b.extract-prose.adapted",
+      "model": "qwen3.8-27b",
+      "role": "extract-prose",
+      "configuration": "adapted",
+      "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/qwen3.8, read 2026-12-30), without its presence penalty of 1.5 when not thinking, which Continuum can't send yet and which works against quoting word for word, not thinking, room for 3,961 tokens in, 8,192 out",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "none",
+        "max_output_tokens": 8192,
+        "seed": 42
+      },
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 12288,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "data": "unseen-prose/1",
+      "judge": "gemma-facts",
+      "addedAsIncumbent": false,
+      "notes": []
+    },
+    {
+      "id": "qwen3.8-27b.extract-code.adapted",
+      "model": "qwen3.8-27b",
+      "role": "extract-code",
+      "configuration": "adapted",
+      "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/qwen3.8, read 2026-12-30), without its presence penalty of 1.5 when not thinking, which Continuum can't send yet and which works against quoting word for word, thinking, room for 8,488 tokens in, 8,192 out and 32,768 to think",
+      "sampling": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "high",
+        "max_output_tokens": 40960,
+        "seed": 42,
+        "thinking_budget_tokens": 32768
+      },
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 53248,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "data": "unseen-code/1",
+      "judge": "lightning-facts",
+      "addedAsIncumbent": false,
+      "notes": []
+    },
+    {
+      "id": "qwen3.8-27b.judge-prose-facts.adapted",
+      "model": "qwen3.8-27b",
+      "role": "judge-prose-facts",
+      "configuration": "adapted",
+      "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/qwen3.8, read 2026-12-30), without its presence penalty of 1.5 when not thinking, which Continuum can't send yet and which works against quoting word for word, thinking, room for 12,879 tokens in, 9,216 out and 32,768 to think",
+      "sampling": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "high",
+        "max_output_tokens": 41984,
+        "seed": 42,
+        "thinking_budget_tokens": 32768
+      },
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "data": "prose-reference/1 + prose-reference/2",
+      "judge": null,
+      "addedAsIncumbent": false,
+      "notes": [
+        "prose-reference/1 is development data: prompts or rubrics may have been tuned on it"
+      ]
+    },
+    {
+      "id": "qwen3.8-27b.chat.adapted",
+      "model": "qwen3.8-27b",
+      "role": "chat",
+      "configuration": "adapted",
+      "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/qwen3.8, read 2026-12-30), without its presence penalty of 1.5 when not thinking, which Continuum can't send yet and which works against quoting word for word, not thinking, room for 8,077 tokens in, 8,192 out",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "none",
+        "max_output_tokens": 8192,
+        "seed": 42
+      },
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 16384,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "data": "chat-v2",
+      "judge": "gemma-chat",
+      "addedAsIncumbent": false,
+      "notes": []
+    },
+    {
+      "id": "qwen3.8-27b.chat.thinking",
+      "model": "qwen3.8-27b",
+      "role": "chat",
+      "configuration": "thinking",
+      "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/qwen3.8, read 2026-12-30), without its presence penalty of 1.5 when not thinking, which Continuum can't send yet and which works against quoting word for word, thinking, room for 8,077 tokens in, 8,192 out and 32,768 to think",
+      "sampling": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "high",
+        "max_output_tokens": 40960,
+        "seed": 42,
+        "thinking_budget_tokens": 32768
+      },
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 81920,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "data": "chat-v2",
+      "judge": "gemma-chat",
+      "addedAsIncumbent": false,
+      "notes": []
+    },
+    {
+      "id": "qwen3.8-27b.write-code.adapted",
+      "model": "qwen3.8-27b",
+      "role": "write-code",
+      "configuration": "adapted",
+      "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/qwen3.8, read 2026-12-30), without its presence penalty of 1.5 when not thinking, which Continuum can't send yet and which works against quoting word for word, thinking, room for 51,055 tokens in, 16,384 out and 32,768 to think",
+      "sampling": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "high",
+        "max_output_tokens": 49152,
+        "seed": 42,
+        "thinking_budget_tokens": 32768
+      },
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 102400,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "data": "coding challenge",
+      "judge": null,
+      "addedAsIncumbent": false,
+      "notes": []
+    },
+    {
+      "id": "qwen3.8-27b.durability.no-thinking",
+      "model": "qwen3.8-27b",
+      "role": "durability",
+      "configuration": "no-thinking",
+      "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/qwen3.8, read 2026-12-30), without its presence penalty of 1.5 when not thinking, which Continuum can't send yet and which works against quoting word for word, not thinking",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "max_output_tokens": 256,
+        "seed": 42,
+        "reasoning_effort": "none"
+      },
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 16384,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "data": "durability-prompts/1, 40 runs, so no p99",
+      "judge": null,
+      "addedAsIncumbent": false,
+      "notes": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "qwen3.8-27b.extract-prose.adapted.extract",
+      "item": "qwen3.8-27b.extract-prose.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "extract",
+        "--dry-run",
+        "--model",
+        "qwen3.8-27b",
+        "--sampling",
+        "temperature=0.7,top_p=0.8,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42",
+        "--run",
+        "{artifact}",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-prose/TASK_QUEUES.md",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-prose/ax/README.md"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 12288,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/extract-prose/qwen3.8-27b/20270101-2/adapted",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "extract | qwen3.8-27b at 12288, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=0.7,top_p=0.8,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42 | unseen-prose/1",
+      "estimatedSeconds": 179.8132513,
+      "estimatedFrom": "20261231-10"
+    },
+    {
+      "id": "qwen3.8-27b.extract-prose.adapted.grade",
+      "item": "qwen3.8-27b.extract-prose.adapted",
+      "phase": "grade",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact:qwen3.8-27b.extract-prose.adapted.extract}",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "gemma-facts",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,thinking_budget_tokens=8192,max_output_tokens=17408,seed=42",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "gemma-4-26b-a4b-it",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {},
+        "floor": 80
+      },
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "grade by gemma-facts | extract | qwen3.8-27b at 12288, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=0.7,top_p=0.8,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42 | unseen-prose/1",
+      "estimatedSeconds": 477,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.extract-prose.adapted.score",
+      "item": "qwen3.8-27b.extract-prose.adapted",
+      "phase": "score",
+      "program": "collector",
+      "arguments": [],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "score | unseen-prose/1",
+      "estimatedSeconds": 0.1148754,
+      "estimatedFrom": "20261231-9"
+    },
+    {
+      "id": "qwen3.8-27b.extract-code.adapted.extract",
+      "item": "qwen3.8-27b.extract-code.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "extract",
+        "--dry-run",
+        "--model",
+        "qwen3.8-27b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=40960,seed=42,thinking_budget_tokens=32768",
+        "--run",
+        "{artifact}",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/StreamAccumulatorContext.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/StreamAccumulatorResult.cs"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 53248,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/extract-code/qwen3.8-27b/20270101-2/adapted",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "extract | qwen3.8-27b at 53248, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=40960,seed=42,thinking_budget_tokens=32768 | unseen-code/1",
+      "estimatedSeconds": 112,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.extract-code.adapted.grade",
+      "item": "qwen3.8-27b.extract-code.adapted",
+      "phase": "grade",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact:qwen3.8-27b.extract-code.adapted.extract}",
+        "--model",
+        "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "--label",
+        "lightning-facts",
+        "--sampling",
+        "temperature=0.6,top_p=0.95,top_k=0,min_p=0.01,repeat_penalty=1,reasoning_effort=high,thinking_budget_tokens=8192,max_output_tokens=17408,seed=42",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 340
+      },
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "grade by lightning-facts | extract | qwen3.8-27b at 53248, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=40960,seed=42,thinking_budget_tokens=32768 | unseen-code/1",
+      "estimatedSeconds": 242,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.extract-code.adapted.score",
+      "item": "qwen3.8-27b.extract-code.adapted",
+      "phase": "score",
+      "program": "collector",
+      "arguments": [],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "score | unseen-code/1",
+      "estimatedSeconds": 0.106081,
+      "estimatedFrom": "20261231-9"
+    },
+    {
+      "id": "qwen3.8-27b.judge-prose-facts.adapted.judge-1",
+      "item": "qwen3.8-27b.judge-prose-facts.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact}",
+        "--model",
+        "qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/judge-prose-facts/qwen3.8-27b/20270101-2/adapted/01-lightning-plain",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": "context/experiments/qwen4-roles/runs/lightning-plain/extract-facts-1-185357-run",
+      "reference": "fable",
+      "work": "judge | qwen3.8-27b at 57344, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768 | context/experiments/qwen4-roles/runs/lightning-plain/extract-facts-1-185357-run",
+      "estimatedSeconds": 409,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.judge-prose-facts.adapted.judge-2",
+      "item": "qwen3.8-27b.judge-prose-facts.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact}",
+        "--model",
+        "qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/judge-prose-facts/qwen3.8-27b/20270101-2/adapted/02-lightning-think",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": "context/experiments/qwen4-roles/runs/lightning-think/extract-facts-1-190538-run",
+      "reference": "fable",
+      "work": "judge | qwen3.8-27b at 57344, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768 | context/experiments/qwen4-roles/runs/lightning-think/extract-facts-1-190538-run",
+      "estimatedSeconds": 492,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.judge-prose-facts.adapted.judge-3",
+      "item": "qwen3.8-27b.judge-prose-facts.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact}",
+        "--model",
+        "qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/judge-prose-facts/qwen3.8-27b/20270101-2/adapted/03-qwen4-plain",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": "context/experiments/qwen4-roles/runs/qwen4-plain/extract-facts-1-172716-run",
+      "reference": "fable",
+      "work": "judge | qwen3.8-27b at 57344, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768 | context/experiments/qwen4-roles/runs/qwen4-plain/extract-facts-1-172716-run",
+      "estimatedSeconds": 805,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.judge-prose-facts.adapted.judge-4",
+      "item": "qwen3.8-27b.judge-prose-facts.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact}",
+        "--model",
+        "qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/judge-prose-facts/qwen3.8-27b/20270101-2/adapted/04-qwen4-think",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": "context/experiments/qwen4-roles/runs/qwen4-think/extract-facts-1-174237-run",
+      "reference": "fable",
+      "work": "judge | qwen3.8-27b at 57344, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768 | context/experiments/qwen4-roles/runs/qwen4-think/extract-facts-1-174237-run",
+      "estimatedSeconds": 763,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.judge-prose-facts.adapted.judge-5",
+      "item": "qwen3.8-27b.judge-prose-facts.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact}",
+        "--model",
+        "qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/judge-prose-facts/qwen3.8-27b/20270101-2/adapted/05-swift-qwen4-plain",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": "context/experiments/qwen4-roles/runs/swift-qwen4-plain/extract-facts-1-180952-run",
+      "reference": "fable",
+      "work": "judge | qwen3.8-27b at 57344, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768 | context/experiments/qwen4-roles/runs/swift-qwen4-plain/extract-facts-1-180952-run",
+      "estimatedSeconds": 677,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.judge-prose-facts.adapted.judge-6",
+      "item": "qwen3.8-27b.judge-prose-facts.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact}",
+        "--model",
+        "qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/judge-prose-facts/qwen3.8-27b/20270101-2/adapted/06-swift-qwen4-think",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": "context/experiments/qwen4-roles/runs/swift-qwen4-think/extract-facts-1-182343-run",
+      "reference": "fable",
+      "work": "judge | qwen3.8-27b at 57344, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768 | context/experiments/qwen4-roles/runs/swift-qwen4-think/extract-facts-1-182343-run",
+      "estimatedSeconds": 932,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.judge-prose-facts.adapted.judge-7",
+      "item": "qwen3.8-27b.judge-prose-facts.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact}",
+        "--model",
+        "qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/judge-prose-facts/qwen3.8-27b/20270101-2/adapted/07-lightning-prod-base",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": "context/experiments/qwen4-roles/runs/round2/lightning-prod-base/extract-facts-1-215502-run",
+      "reference": "fable",
+      "work": "judge | qwen3.8-27b at 57344, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768 | context/experiments/qwen4-roles/runs/round2/lightning-prod-base/extract-facts-1-215502-run",
+      "estimatedSeconds": 180,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.judge-prose-facts.adapted.judge-8",
+      "item": "qwen3.8-27b.judge-prose-facts.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact}",
+        "--model",
+        "qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/judge-prose-facts/qwen3.8-27b/20270101-2/adapted/08-qwen4-fable-base",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": "context/experiments/qwen4-roles/runs/round2/qwen4-fable-base/extract-facts-2-fable-214019-run",
+      "reference": "fable",
+      "work": "judge | qwen3.8-27b at 57344, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768 | context/experiments/qwen4-roles/runs/round2/qwen4-fable-base/extract-facts-2-fable-214019-run",
+      "estimatedSeconds": 231,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.judge-prose-facts.adapted.judge-9",
+      "item": "qwen3.8-27b.judge-prose-facts.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact}",
+        "--model",
+        "qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/judge-prose-facts/qwen3.8-27b/20270101-2/adapted/09-qwen4-fable-best",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": "context/experiments/qwen4-roles/runs/round2/qwen4-fable-best/extract-facts-2-fable-212514-run",
+      "reference": "fable",
+      "work": "judge | qwen3.8-27b at 57344, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768 | context/experiments/qwen4-roles/runs/round2/qwen4-fable-best/extract-facts-2-fable-212514-run",
+      "estimatedSeconds": 329,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.judge-prose-facts.adapted.judge-10",
+      "item": "qwen3.8-27b.judge-prose-facts.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact}",
+        "--model",
+        "qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/judge-prose-facts/qwen3.8-27b/20270101-2/adapted/10-qwen4-prod-base",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": "context/experiments/qwen4-roles/runs/round2/qwen4-prod-base/extract-facts-1-213625-run",
+      "reference": "fable",
+      "work": "judge | qwen3.8-27b at 57344, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768 | context/experiments/qwen4-roles/runs/round2/qwen4-prod-base/extract-facts-1-213625-run",
+      "estimatedSeconds": 181,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.judge-prose-facts.adapted.judge-11",
+      "item": "qwen3.8-27b.judge-prose-facts.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact}",
+        "--model",
+        "qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/judge-prose-facts/qwen3.8-27b/20270101-2/adapted/11-qwen4-prod-best",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": "context/experiments/qwen4-roles/runs/round2/qwen4-prod-best/extract-facts-1-213249-run",
+      "reference": "fable",
+      "work": "judge | qwen3.8-27b at 57344, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768 | context/experiments/qwen4-roles/runs/round2/qwen4-prod-best/extract-facts-1-213249-run",
+      "estimatedSeconds": 324,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.judge-prose-facts.adapted.judge-12",
+      "item": "qwen3.8-27b.judge-prose-facts.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact}",
+        "--model",
+        "qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/judge-prose-facts/qwen3.8-27b/20270101-2/adapted/12-swift-qwen4-fable-base",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": "context/experiments/qwen4-roles/runs/round2/swift-qwen4-fable-base/extract-facts-2-fable-204946-run",
+      "reference": "fable",
+      "work": "judge | qwen3.8-27b at 57344, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768 | context/experiments/qwen4-roles/runs/round2/swift-qwen4-fable-base/extract-facts-2-fable-204946-run",
+      "estimatedSeconds": 333,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.judge-prose-facts.adapted.judge-13",
+      "item": "qwen3.8-27b.judge-prose-facts.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact}",
+        "--model",
+        "qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/judge-prose-facts/qwen3.8-27b/20270101-2/adapted/13-swift-qwen4-fable-best",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": "context/experiments/qwen4-roles/runs/round2/swift-qwen4-fable-best/extract-facts-2-fable-203411-run",
+      "reference": "fable",
+      "work": "judge | qwen3.8-27b at 57344, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768 | context/experiments/qwen4-roles/runs/round2/swift-qwen4-fable-best/extract-facts-2-fable-203411-run",
+      "estimatedSeconds": 239,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.judge-prose-facts.adapted.judge-14",
+      "item": "qwen3.8-27b.judge-prose-facts.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact}",
+        "--model",
+        "qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/judge-prose-facts/qwen3.8-27b/20270101-2/adapted/14-swift-qwen4-prod-base",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": "context/experiments/qwen4-roles/runs/round2/swift-qwen4-prod-base/extract-facts-1-204629-run",
+      "reference": "fable",
+      "work": "judge | qwen3.8-27b at 57344, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768 | context/experiments/qwen4-roles/runs/round2/swift-qwen4-prod-base/extract-facts-1-204629-run",
+      "estimatedSeconds": 221,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.judge-prose-facts.adapted.judge-15",
+      "item": "qwen3.8-27b.judge-prose-facts.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "fact",
+        "judge",
+        "--run",
+        "{artifact}",
+        "--model",
+        "qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 57344,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/judge-prose-facts/qwen3.8-27b/20270101-2/adapted/15-swift-qwen4-prod-best",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": "context/experiments/qwen4-roles/runs/round2/swift-qwen4-prod-best/extract-facts-1-204308-run",
+      "reference": "fable",
+      "work": "judge | qwen3.8-27b at 57344, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768 | context/experiments/qwen4-roles/runs/round2/swift-qwen4-prod-best/extract-facts-1-204308-run",
+      "estimatedSeconds": 245,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.judge-prose-facts.adapted.score",
+      "item": "qwen3.8-27b.judge-prose-facts.adapted",
+      "phase": "score",
+      "program": "collector",
+      "arguments": [],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "score | prose-reference/1 + prose-reference/2",
+      "estimatedSeconds": 0.1895228,
+      "estimatedFrom": "20261231-9"
+    },
+    {
+      "id": "qwen3.8-27b.chat.adapted.answer",
+      "item": "qwen3.8-27b.chat.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "model-quality",
+        "answer",
+        "--battery",
+        "chat-v2",
+        "--instances",
+        "qwen3.8-27b",
+        "--sampling",
+        "temperature=0.7,top_p=0.8,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42",
+        "--seeds",
+        "42",
+        "--run",
+        "{artifact}",
+        "--role",
+        "chat",
+        "--documents-for",
+        "16384/8192",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 16384,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/chat/qwen3.8-27b/20270101-2/adapted",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "answer | qwen3.8-27b at 16384, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=0.7,top_p=0.8,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42 | chat-v2",
+      "estimatedSeconds": 156,
+      "estimatedFrom": "one timed answer a prompt"
+    },
+    {
+      "id": "qwen3.8-27b.chat.adapted.grade",
+      "item": "qwen3.8-27b.chat.adapted",
+      "phase": "grade",
+      "program": "terminal",
+      "arguments": [
+        "model-quality",
+        "judge",
+        "--run",
+        "{artifact:qwen3.8-27b.chat.adapted.answer}",
+        "--judge",
+        "gemma-4-26b-a4b-it",
+        "--as",
+        "gemma-chat",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "gemma-4-26b-a4b-it",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {},
+        "floor": 80
+      },
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "grade by gemma-chat | answer | qwen3.8-27b at 16384, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=0.7,top_p=0.8,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42 | chat-v2",
+      "estimatedSeconds": 39,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.chat.adapted.score",
+      "item": "qwen3.8-27b.chat.adapted",
+      "phase": "score",
+      "program": "collector",
+      "arguments": [],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "score | chat-v2",
+      "estimatedSeconds": 0.015882,
+      "estimatedFrom": "20261231-9"
+    },
+    {
+      "id": "qwen3.8-27b.chat.thinking.answer",
+      "item": "qwen3.8-27b.chat.thinking",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "model-quality",
+        "answer",
+        "--battery",
+        "chat-v2",
+        "--instances",
+        "qwen3.8-27b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=40960,seed=42,thinking_budget_tokens=32768",
+        "--seeds",
+        "42",
+        "--run",
+        "{artifact}",
+        "--role",
+        "chat",
+        "--documents-for",
+        "16384/8192",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 81920,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/chat/qwen3.8-27b/20270101-2/thinking",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "answer | qwen3.8-27b at 81920, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=40960,seed=42,thinking_budget_tokens=32768 | chat-v2",
+      "estimatedSeconds": 564,
+      "estimatedFrom": "one timed answer a prompt"
+    },
+    {
+      "id": "qwen3.8-27b.chat.thinking.grade",
+      "item": "qwen3.8-27b.chat.thinking",
+      "phase": "grade",
+      "program": "terminal",
+      "arguments": [
+        "model-quality",
+        "judge",
+        "--run",
+        "{artifact:qwen3.8-27b.chat.thinking.answer}",
+        "--judge",
+        "gemma-4-26b-a4b-it",
+        "--as",
+        "gemma-chat",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "gemma-4-26b-a4b-it",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {},
+        "floor": 80
+      },
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "grade by gemma-chat | answer | qwen3.8-27b at 81920, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=40960,seed=42,thinking_budget_tokens=32768 | chat-v2",
+      "estimatedSeconds": 39,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.chat.thinking.score",
+      "item": "qwen3.8-27b.chat.thinking",
+      "phase": "score",
+      "program": "collector",
+      "arguments": [],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "score | chat-v2",
+      "estimatedSeconds": 0.015882,
+      "estimatedFrom": "20261231-9"
+    },
+    {
+      "id": "write-code.cases",
+      "item": null,
+      "phase": "run",
+      "program": "node",
+      "arguments": [
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/experiments/code-generation/harness\\cases.mjs",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20270101-2\\cases"
+      ],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "the challenge's hidden cases",
+      "estimatedSeconds": 8.5630806,
+      "estimatedFrom": "20261231-9"
+    },
+    {
+      "id": "qwen3.8-27b.write-code.adapted.write",
+      "item": "qwen3.8-27b.write-code.adapted",
+      "phase": "run",
+      "program": "node",
+      "arguments": [
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/experiments/code-generation/harness\\arm.mjs",
+        "--continuum",
+        "{continuum}",
+        "--url",
+        "http://127.0.0.1:1234",
+        "--model",
+        "qwen3.8-27b",
+        "--arm",
+        "adapted",
+        "--settings",
+        "{\"temperature\":1,\"top_p\":0.95,\"top_k\":20,\"min_p\":0,\"repeat_penalty\":1,\"reasoning_effort\":\"high\",\"max_tokens\":49152,\"seed\":42,\"thinking_budget_tokens\":32768}",
+        "--out",
+        "artifacts/write-code/qwen3.8-27b/20270101-2",
+        "--cases",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20270101-2\\cases",
+        "--work",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20270101-2\\work\\qwen3.8-27b"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 102400,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/write-code/qwen3.8-27b/20270101-2/adapted",
+      "carriesOn": true,
+      "after": "write-code.cases",
+      "copyOf": null,
+      "reference": null,
+      "work": "write | qwen3.8-27b at 102400, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=49152,seed=42,thinking_budget_tokens=32768 | coding challenge",
+      "estimatedSeconds": 2291,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "qwen3.8-27b.write-code.adapted.score",
+      "item": "qwen3.8-27b.write-code.adapted",
+      "phase": "score",
+      "program": "collector",
+      "arguments": [],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "score | coding challenge",
+      "estimatedSeconds": 0.1535451,
+      "estimatedFrom": "20261231-9"
+    },
+    {
+      "id": "qwen3.8-27b.durability.no-thinking.short",
+      "item": "qwen3.8-27b.durability.no-thinking",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "benchmark",
+        "durable-inference",
+        "--run",
+        "{artifact}",
+        "--as-loaded",
+        "--run-id",
+        "--model",
+        "qwen3.8-27b",
+        "--sampling",
+        "temperature=0.7,top_p=0.8,top_k=20,min_p=0,repeat_penalty=1,max_output_tokens=256,seed=42,reasoning_effort=none",
+        "--prompt-file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\src/Core/Utilities/Continuum.Benchmarks/Models/Prompts/short.txt",
+        "--runs",
+        "40",
+        "--warmup",
+        "5",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 16384,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/durability/qwen3.8-27b/20270101-2/no-thinking/short",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "short | qwen3.8-27b at 16384, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=0.7,top_p=0.8,top_k=20,min_p=0,repeat_penalty=1,max_output_tokens=256,seed=42,reasoning_effort=none | durability-prompts/1, 40 runs, so no p99",
+      "estimatedSeconds": 52,
+      "estimatedFrom": "one timed answer a prompt"
+    },
+    {
+      "id": "qwen3.8-27b.durability.no-thinking.context-heavy-4k",
+      "item": "qwen3.8-27b.durability.no-thinking",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "benchmark",
+        "durable-inference",
+        "--run",
+        "{artifact}",
+        "--as-loaded",
+        "--run-id",
+        "--model",
+        "qwen3.8-27b",
+        "--sampling",
+        "temperature=0.7,top_p=0.8,top_k=20,min_p=0,repeat_penalty=1,max_output_tokens=256,seed=42,reasoning_effort=none",
+        "--prompt-file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\src/Core/Utilities/Continuum.Benchmarks/Models/Prompts/context-heavy-4k.md",
+        "--runs",
+        "40",
+        "--warmup",
+        "5",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "qwen3.8-27b",
+        "contextLength": 16384,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "artifact": "artifacts/durability/qwen3.8-27b/20270101-2/no-thinking/context-heavy-4k",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "context-heavy-4k | qwen3.8-27b at 16384, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=0.7,top_p=0.8,top_k=20,min_p=0,repeat_penalty=1,max_output_tokens=256,seed=42,reasoning_effort=none | durability-prompts/1, 40 runs, so no p99",
+      "estimatedSeconds": 154,
+      "estimatedFrom": "one timed answer a prompt"
+    },
+    {
+      "id": "qwen3.8-27b.durability.no-thinking.score",
+      "item": "qwen3.8-27b.durability.no-thinking",
+      "phase": "score",
+      "program": "collector",
+      "arguments": [],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "score | durability-prompts/1, 40 runs, so no p99",
+      "estimatedSeconds": 0.0170385,
+      "estimatedFrom": "20261231-9"
+    }
+  ],
+  "notPlanned": [
+    {
+      "model": "qwen3.8-27b",
+      "role": "resolve",
+      "configuration": "base",
+      "why": "nothing here can score it yet: it has no collector"
+    },
+    {
+      "model": "qwen3.8-27b",
+      "role": "judge-code-facts",
+      "configuration": "adapted",
+      "why": "its reference has too few failures to score a judge (3 on supported-faithful, 1 on reads-alone, 3 on one-answer, and an axis needs 10), so 25 of 100 weight could be measured and a score needs 50"
+    },
+    {
+      "model": "qwen3.8-27b",
+      "role": "judge-chat",
+      "configuration": "base",
+      "why": "nothing here can score it yet: it has no collector"
+    },
+    {
+      "model": "qwen3.8-27b",
+      "role": "judge-recall",
+      "configuration": "base",
+      "why": "nothing here can score it yet: it has no collector"
+    },
+    {
+      "model": "qwen3.8-27b",
+      "role": "judge-code",
+      "configuration": "base",
+      "why": "nothing here can score it yet: it has no collector"
+    }
+  ],
+  "needs": [
+    "LM Studio open, and the gpu lease free",
+    "the stack's Postgres, where extraction reads its prompt notes",
+    "Temporal, which the stack's container gives, and nothing else asking LM Studio for answers while it times",
+    "Docker and Node: the challenge's programs run in containers"
+  ],
+  "warnings": []
+}
