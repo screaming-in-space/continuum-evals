@@ -1,0 +1,1038 @@
+{
+  "run": "20261231-9",
+  "planSha256": "0bcc2c0a65b57642c838219c0f6c11635389397b0cec3670846fa4315e3e031c",
+  "steps": {
+    "write-code.cases": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T06:25:19.0475541Z",
+      "finishedAt": "2027-01-01T06:25:27.6106347Z",
+      "command": [
+        "node",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/experiments/code-generation/harness\\cases.mjs",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20261231-9\\cases"
+      ],
+      "exitCode": 0,
+      "log": "logs/write-code.cases.log",
+      "artifact": null,
+      "note": null
+    },
+    "qwen4-35b-a3b.extract-prose.adapted.extract": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T06:25:42.6829629Z",
+      "finishedAt": "2027-01-01T06:27:20.6046471Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "extract",
+        "--dry-run",
+        "--model",
+        "qwen4-35b-a3b",
+        "--sampling",
+        "temperature=0.7,top_p=0.8,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42",
+        "--run",
+        "artifacts/extract-prose/qwen4-35b-a3b/20261231-9/adapted",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-prose/TASK_QUEUES.md",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-prose/ax/README.md",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/qwen4-35b-a3b.extract-prose.adapted.extract.log",
+      "artifact": "artifacts/extract-prose/qwen4-35b-a3b/20261231-9/adapted",
+      "note": null
+    },
+    "qwen4-35b-a3b.extract-code.adapted.extract": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T06:27:36.0702778Z",
+      "finishedAt": "2027-01-01T06:29:05.5457239Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "extract",
+        "--dry-run",
+        "--model",
+        "qwen4-35b-a3b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=16384,seed=42,thinking_budget_tokens=8192",
+        "--run",
+        "artifacts/extract-code/qwen4-35b-a3b/20261231-9/adapted",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/StreamAccumulatorContext.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/StreamAccumulatorResult.cs",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/qwen4-35b-a3b.extract-code.adapted.extract.log",
+      "artifact": "artifacts/extract-code/qwen4-35b-a3b/20261231-9/adapted",
+      "note": null
+    },
+    "qwen4-35b-a3b.judge-prose-facts.adapted.judge-1": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T06:29:20.6001873Z",
+      "finishedAt": "2027-01-01T06:34:46.1045779Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/qwen4-35b-a3b/20261231-9/adapted/01-lightning-plain",
+        "--model",
+        "qwen4-35b-a3b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/qwen4-35b-a3b.judge-prose-facts.adapted.judge-1.log",
+      "artifact": "artifacts/judge-prose-facts/qwen4-35b-a3b/20261231-9/adapted/01-lightning-plain",
+      "note": null
+    },
+    "qwen4-35b-a3b.judge-prose-facts.adapted.judge-2": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T06:34:46.1067987Z",
+      "finishedAt": "2027-01-01T06:41:17.8461324Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/qwen4-35b-a3b/20261231-9/adapted/02-lightning-think",
+        "--model",
+        "qwen4-35b-a3b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/qwen4-35b-a3b.judge-prose-facts.adapted.judge-2.log",
+      "artifact": "artifacts/judge-prose-facts/qwen4-35b-a3b/20261231-9/adapted/02-lightning-think",
+      "note": null
+    },
+    "qwen4-35b-a3b.judge-prose-facts.adapted.judge-3": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T06:41:17.8484854Z",
+      "finishedAt": "2027-01-01T06:43:40.8524192Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/qwen4-35b-a3b/20261231-9/adapted/03-lightning-prod-base",
+        "--model",
+        "qwen4-35b-a3b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/qwen4-35b-a3b.judge-prose-facts.adapted.judge-3.log",
+      "artifact": "artifacts/judge-prose-facts/qwen4-35b-a3b/20261231-9/adapted/03-lightning-prod-base",
+      "note": null
+    },
+    "qwen4-35b-a3b.chat.thinking.answer": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T06:43:40.8544766Z",
+      "finishedAt": "2027-01-01T06:47:11.3749603Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "model-quality",
+        "answer",
+        "--battery",
+        "chat-v2",
+        "--instances",
+        "qwen4-35b-a3b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=16384,seed=42,thinking_budget_tokens=8192",
+        "--seeds",
+        "42",
+        "--run",
+        "artifacts/chat/qwen4-35b-a3b/20261231-9/thinking",
+        "--role",
+        "chat",
+        "--documents-for",
+        "16384/8192",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/qwen4-35b-a3b.chat.thinking.answer.log",
+      "artifact": "artifacts/chat/qwen4-35b-a3b/20261231-9/thinking",
+      "note": null
+    },
+    "qwen4-35b-a3b.chat.adapted.answer": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T06:47:27.2668507Z",
+      "finishedAt": "2027-01-01T06:48:29.6268375Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "model-quality",
+        "answer",
+        "--battery",
+        "chat-v2",
+        "--instances",
+        "qwen4-35b-a3b",
+        "--sampling",
+        "temperature=0.7,top_p=0.8,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42",
+        "--seeds",
+        "42",
+        "--run",
+        "artifacts/chat/qwen4-35b-a3b/20261231-9/adapted",
+        "--role",
+        "chat",
+        "--documents-for",
+        "16384/8192",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/qwen4-35b-a3b.chat.adapted.answer.log",
+      "artifact": "artifacts/chat/qwen4-35b-a3b/20261231-9/adapted",
+      "note": null
+    },
+    "qwen4-35b-a3b.durability.no-thinking.short": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T06:48:29.6294023Z",
+      "finishedAt": "2027-01-01T06:49:02.9125184Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "benchmark",
+        "durable-inference",
+        "--run",
+        "artifacts/durability/qwen4-35b-a3b/20261231-9/no-thinking/short",
+        "--as-loaded",
+        "--run-id",
+        "--model",
+        "qwen4-35b-a3b",
+        "--sampling",
+        "temperature=0.7,top_p=0.8,top_k=20,min_p=0,repeat_penalty=1,max_output_tokens=256,seed=42,reasoning_effort=none",
+        "--prompt-file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\src/Core/Utilities/Continuum.Benchmarks/Models/Prompts/short.txt",
+        "--runs",
+        "40",
+        "--warmup",
+        "5",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/qwen4-35b-a3b.durability.no-thinking.short.log",
+      "artifact": "artifacts/durability/qwen4-35b-a3b/20261231-9/no-thinking/short",
+      "note": null
+    },
+    "qwen4-35b-a3b.durability.no-thinking.context-heavy-4k": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T06:49:02.9152573Z",
+      "finishedAt": "2027-01-01T06:50:38.9707265Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "benchmark",
+        "durable-inference",
+        "--run",
+        "artifacts/durability/qwen4-35b-a3b/20261231-9/no-thinking/context-heavy-4k",
+        "--as-loaded",
+        "--run-id",
+        "--model",
+        "qwen4-35b-a3b",
+        "--sampling",
+        "temperature=0.7,top_p=0.8,top_k=20,min_p=0,repeat_penalty=1,max_output_tokens=256,seed=42,reasoning_effort=none",
+        "--prompt-file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\src/Core/Utilities/Continuum.Benchmarks/Models/Prompts/context-heavy-4k.md",
+        "--runs",
+        "40",
+        "--warmup",
+        "5",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/qwen4-35b-a3b.durability.no-thinking.context-heavy-4k.log",
+      "artifact": "artifacts/durability/qwen4-35b-a3b/20261231-9/no-thinking/context-heavy-4k",
+      "note": null
+    },
+    "qwen4-35b-a3b.write-code.adapted.write": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T06:50:54.3987936Z",
+      "finishedAt": "2027-01-01T07:21:18.4801705Z",
+      "command": [
+        "node",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/experiments/code-generation/harness\\arm.mjs",
+        "--continuum",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "--url",
+        "http://127.0.0.1:1234",
+        "--model",
+        "qwen4-35b-a3b",
+        "--arm",
+        "adapted",
+        "--settings",
+        "{\"temperature\":1,\"top_p\":0.95,\"top_k\":20,\"min_p\":0,\"repeat_penalty\":1,\"reasoning_effort\":\"high\",\"max_tokens\":24576,\"seed\":42,\"thinking_budget_tokens\":8192}",
+        "--out",
+        "artifacts/write-code/qwen4-35b-a3b/20261231-9",
+        "--cases",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20261231-9\\cases",
+        "--work",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20261231-9\\work\\qwen4-35b-a3b"
+      ],
+      "exitCode": 0,
+      "log": "logs/qwen4-35b-a3b.write-code.adapted.write.log",
+      "artifact": "artifacts/write-code/qwen4-35b-a3b/20261231-9/adapted",
+      "note": null
+    },
+    "qwen4-35b-a3b.extract-prose.adapted.grade": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T07:21:41.8159955Z",
+      "finishedAt": "2027-01-01T07:29:38.3209743Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/extract-prose/qwen4-35b-a3b/20261231-9/adapted",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "gemma-facts",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,thinking_budget_tokens=8192,max_output_tokens=17408,seed=42",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/qwen4-35b-a3b.extract-prose.adapted.grade.log",
+      "artifact": null,
+      "note": null
+    },
+    "qwen4-35b-a3b.chat.adapted.grade": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T07:29:38.323607Z",
+      "finishedAt": "2027-01-01T07:30:16.6080339Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "model-quality",
+        "judge",
+        "--run",
+        "artifacts/chat/qwen4-35b-a3b/20261231-9/adapted",
+        "--judge",
+        "gemma-4-26b-a4b-it",
+        "--as",
+        "gemma-chat",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/qwen4-35b-a3b.chat.adapted.grade.log",
+      "artifact": null,
+      "note": null
+    },
+    "qwen4-35b-a3b.chat.thinking.grade": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T07:30:16.6106136Z",
+      "finishedAt": "2027-01-01T07:30:55.6848847Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "model-quality",
+        "judge",
+        "--run",
+        "artifacts/chat/qwen4-35b-a3b/20261231-9/thinking",
+        "--judge",
+        "gemma-4-26b-a4b-it",
+        "--as",
+        "gemma-chat",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/qwen4-35b-a3b.chat.thinking.grade.log",
+      "artifact": null,
+      "note": null
+    },
+    "qwen4-35b-a3b.extract-code.adapted.grade": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T07:31:11.8175399Z",
+      "finishedAt": "2027-01-01T07:35:14.316066Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/extract-code/qwen4-35b-a3b/20261231-9/adapted",
+        "--model",
+        "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "--label",
+        "lightning-facts",
+        "--sampling",
+        "temperature=0.6,top_p=0.95,top_k=0,min_p=0.01,repeat_penalty=1,reasoning_effort=high,thinking_budget_tokens=8192,max_output_tokens=17408,seed=42",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/qwen4-35b-a3b.extract-code.adapted.grade.log",
+      "artifact": null,
+      "note": null
+    },
+    "qwen4-35b-a3b.extract-prose.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T07:35:14.3212882Z",
+      "finishedAt": "2027-01-01T07:35:14.4361636Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\qwen4-35b-a3b\\measurements\\extract-prose.adapted.json",
+      "note": null
+    },
+    "qwen4-35b-a3b.extract-code.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T07:35:14.4372888Z",
+      "finishedAt": "2027-01-01T07:35:14.5433698Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\qwen4-35b-a3b\\measurements\\extract-code.adapted.json",
+      "note": null
+    },
+    "qwen4-35b-a3b.judge-prose-facts.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T07:35:14.5446018Z",
+      "finishedAt": "2027-01-01T07:35:14.7341246Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\qwen4-35b-a3b\\measurements\\judge-prose-facts.adapted.json",
+      "note": null
+    },
+    "qwen4-35b-a3b.chat.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T07:35:14.7355056Z",
+      "finishedAt": "2027-01-01T07:35:14.7773447Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\qwen4-35b-a3b\\measurements\\chat.adapted.json",
+      "note": null
+    },
+    "qwen4-35b-a3b.chat.thinking.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T07:35:14.7784281Z",
+      "finishedAt": "2027-01-01T07:35:14.7943101Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\qwen4-35b-a3b\\measurements\\chat.thinking.json",
+      "note": null
+    },
+    "qwen4-35b-a3b.write-code.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T07:35:14.7955315Z",
+      "finishedAt": "2027-01-01T07:35:14.9490766Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\qwen4-35b-a3b\\measurements\\write-code.adapted.json",
+      "note": null
+    },
+    "qwen4-35b-a3b.durability.no-thinking.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T07:35:14.9504797Z",
+      "finishedAt": "2027-01-01T07:35:14.9675182Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\qwen4-35b-a3b\\durability\\no-thinking.json",
+      "note": null
+    }
+  },
+  "loads": [
+    {
+      "phase": "run",
+      "load": {
+        "model": "qwen4-35b-a3b",
+        "contextLength": 12288,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 220
+      },
+      "startedAt": "2027-01-01T06:25:27.6148941Z",
+      "readyAt": "2027-01-01T06:25:42.6780354Z",
+      "cardMiBBefore": 27357,
+      "cardMiBAfter": 27003,
+      "warmupTokensPerSecond": 264.1,
+      "provenance": {
+        "code": {
+          "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "qwen4-35b-a3b",
+          "id": "Qwen/Qwen4-35B-A3B",
+          "name": "Qwen4 35B-A3B",
+          "developer": "Qwen",
+          "quantization": "UD-Q4_K_S",
+          "weights": "unsloth/Qwen4-35B-A3B-GGUF",
+          "files": [
+            {
+              "file": "Qwen4-35B-A3B-UD-Q4_K_S-00001-of-00002.gguf",
+              "sha256": "abc32169ddeeec56f2a246a9372d2456ffe03073b5ef0fd901a9f38fe77f3080"
+            },
+            {
+              "file": "Qwen4-35B-A3B-UD-Q4_K_S-00002-of-00002.gguf",
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 12288,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "12288",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}",
+            "llm.load.llama.keepModelInMemory": "false",
+            "llm.load.llama.speculativeDecoding.draftMtp": "true"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "qwen4-35b-a3b.extract-prose.adapted",
+          "answeredBy": "qwen4-35b-a3b",
+          "content": "42",
+          "reasoningTokens": 0,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "run",
+      "load": {
+        "model": "qwen4-35b-a3b",
+        "contextLength": 28672,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 220
+      },
+      "startedAt": "2027-01-01T06:27:20.6059481Z",
+      "readyAt": "2027-01-01T06:27:36.068079Z",
+      "cardMiBBefore": 27239,
+      "cardMiBAfter": 27446,
+      "warmupTokensPerSecond": 258.4,
+      "provenance": {
+        "code": {
+          "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "qwen4-35b-a3b",
+          "id": "Qwen/Qwen4-35B-A3B",
+          "name": "Qwen4 35B-A3B",
+          "developer": "Qwen",
+          "quantization": "UD-Q4_K_S",
+          "weights": "unsloth/Qwen4-35B-A3B-GGUF",
+          "files": [
+            {
+              "file": "Qwen4-35B-A3B-UD-Q4_K_S-00001-of-00002.gguf",
+              "sha256": "abc32169ddeeec56f2a246a9372d2456ffe03073b5ef0fd901a9f38fe77f3080"
+            },
+            {
+              "file": "Qwen4-35B-A3B-UD-Q4_K_S-00002-of-00002.gguf",
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 28672,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "28672",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}",
+            "llm.load.llama.keepModelInMemory": "false",
+            "llm.load.llama.speculativeDecoding.draftMtp": "true"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "qwen4-35b-a3b.extract-code.adapted",
+          "answeredBy": "qwen4-35b-a3b",
+          "content": "42",
+          "reasoningTokens": 29,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "run",
+      "load": {
+        "model": "qwen4-35b-a3b",
+        "contextLength": 32768,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 220
+      },
+      "startedAt": "2027-01-01T06:29:05.5471827Z",
+      "readyAt": "2027-01-01T06:29:20.5980579Z",
+      "cardMiBBefore": 27694,
+      "cardMiBAfter": 27558,
+      "warmupTokensPerSecond": 269.4,
+      "provenance": {
+        "code": {
+          "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "qwen4-35b-a3b",
+          "id": "Qwen/Qwen4-35B-A3B",
+          "name": "Qwen4 35B-A3B",
+          "developer": "Qwen",
+          "quantization": "UD-Q4_K_S",
+          "weights": "unsloth/Qwen4-35B-A3B-GGUF",
+          "files": [
+            {
+              "file": "Qwen4-35B-A3B-UD-Q4_K_S-00001-of-00002.gguf",
+              "sha256": "abc32169ddeeec56f2a246a9372d2456ffe03073b5ef0fd901a9f38fe77f3080"
+            },
+            {
+              "file": "Qwen4-35B-A3B-UD-Q4_K_S-00002-of-00002.gguf",
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 32768,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "32768",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}",
+            "llm.load.llama.keepModelInMemory": "false",
+            "llm.load.llama.speculativeDecoding.draftMtp": "true"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "qwen4-35b-a3b.judge-prose-facts.adapted",
+          "answeredBy": "qwen4-35b-a3b",
+          "content": "42",
+          "reasoningTokens": 29,
+          "problem": null,
+          "note": null
+        },
+        {
+          "item": "qwen4-35b-a3b.chat.thinking",
+          "answeredBy": "qwen4-35b-a3b",
+          "content": "42",
+          "reasoningTokens": 29,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "run",
+      "load": {
+        "model": "qwen4-35b-a3b",
+        "contextLength": 16384,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 220
+      },
+      "startedAt": "2027-01-01T06:47:11.3762602Z",
+      "readyAt": "2027-01-01T06:47:27.264869Z",
+      "cardMiBBefore": 27832,
+      "cardMiBAfter": 27146,
+      "warmupTokensPerSecond": 291.4,
+      "provenance": {
+        "code": {
+          "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "qwen4-35b-a3b",
+          "id": "Qwen/Qwen4-35B-A3B",
+          "name": "Qwen4 35B-A3B",
+          "developer": "Qwen",
+          "quantization": "UD-Q4_K_S",
+          "weights": "unsloth/Qwen4-35B-A3B-GGUF",
+          "files": [
+            {
+              "file": "Qwen4-35B-A3B-UD-Q4_K_S-00001-of-00002.gguf",
+              "sha256": "abc32169ddeeec56f2a246a9372d2456ffe03073b5ef0fd901a9f38fe77f3080"
+            },
+            {
+              "file": "Qwen4-35B-A3B-UD-Q4_K_S-00002-of-00002.gguf",
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 16384,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "16384",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}",
+            "llm.load.llama.keepModelInMemory": "false",
+            "llm.load.llama.speculativeDecoding.draftMtp": "true"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "qwen4-35b-a3b.chat.adapted",
+          "answeredBy": "qwen4-35b-a3b",
+          "content": "42",
+          "reasoningTokens": 0,
+          "problem": null,
+          "note": null
+        },
+        {
+          "item": "qwen4-35b-a3b.durability.no-thinking",
+          "answeredBy": "qwen4-35b-a3b",
+          "content": "42",
+          "reasoningTokens": 0,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "run",
+      "load": {
+        "model": "qwen4-35b-a3b",
+        "contextLength": 53248,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 220
+      },
+      "startedAt": "2027-01-01T06:50:38.9720996Z",
+      "readyAt": "2027-01-01T06:50:54.3964288Z",
+      "cardMiBBefore": 27405,
+      "cardMiBAfter": 28153,
+      "warmupTokensPerSecond": 287.9,
+      "provenance": {
+        "code": {
+          "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "qwen4-35b-a3b",
+          "id": "Qwen/Qwen4-35B-A3B",
+          "name": "Qwen4 35B-A3B",
+          "developer": "Qwen",
+          "quantization": "UD-Q4_K_S",
+          "weights": "unsloth/Qwen4-35B-A3B-GGUF",
+          "files": [
+            {
+              "file": "Qwen4-35B-A3B-UD-Q4_K_S-00001-of-00002.gguf",
+              "sha256": "abc32169ddeeec56f2a246a9372d2456ffe03073b5ef0fd901a9f38fe77f3080"
+            },
+            {
+              "file": "Qwen4-35B-A3B-UD-Q4_K_S-00002-of-00002.gguf",
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 53248,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "53248",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}",
+            "llm.load.llama.keepModelInMemory": "false",
+            "llm.load.llama.speculativeDecoding.draftMtp": "true"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "qwen4-35b-a3b.write-code.adapted",
+          "answeredBy": "qwen4-35b-a3b",
+          "content": "42",
+          "reasoningTokens": 29,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "grade",
+      "load": {
+        "model": "gemma-4-26b-a4b-it",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {},
+        "floor": 80
+      },
+      "startedAt": "2027-01-01T07:21:24.9895985Z",
+      "readyAt": "2027-01-01T07:21:41.8046183Z",
+      "cardMiBBefore": 28423,
+      "cardMiBAfter": 22879,
+      "warmupTokensPerSecond": 171.8,
+      "provenance": {
+        "code": {
+          "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "gemma-4-26b-a4b-it",
+          "id": "google/gemma-4-26B-A4B-it",
+          "name": "Gemma 4 26B-A4B",
+          "developer": "Google",
+          "quantization": "UD-Q4_K_S",
+          "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+          "files": [
+            {
+              "file": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+              "sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 40960,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "40960",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "gemma-facts",
+          "answeredBy": "gemma-4-26b-a4b-it",
+          "content": "42",
+          "reasoningTokens": 75,
+          "problem": null,
+          "note": null
+        },
+        {
+          "item": "gemma-chat",
+          "answeredBy": "gemma-4-26b-a4b-it",
+          "content": "42",
+          "reasoningTokens": 58,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "grade",
+      "load": {
+        "model": "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 340
+      },
+      "startedAt": "2027-01-01T07:30:55.6866835Z",
+      "readyAt": "2027-01-01T07:31:11.814968Z",
+      "cardMiBBefore": 23025,
+      "cardMiBAfter": 29335,
+      "warmupTokensPerSecond": 405.2,
+      "provenance": {
+        "code": {
+          "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "nvidia-nemotron-3.5-lightning-30b-a3b",
+          "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+          "name": "Nemotron 3.5 Lightning 30B-A3B",
+          "developer": "NVIDIA",
+          "quantization": "UD-Q4_K_S",
+          "weights": "unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+          "files": [
+            {
+              "file": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_S.gguf",
+              "sha256": "98f35cfb211ee7e777f3d2625ba78931b1df870395b175ec98d775caf15705c6"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 40960,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "40960",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "false",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}",
+            "llm.load.llama.speculativeDecoding.draftMtp": "true"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "lightning-facts",
+          "answeredBy": "nvidia-nemotron-3.5-lightning-30b-a3b",
+          "content": "42",
+          "reasoningTokens": 146,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    }
+  ]
+}

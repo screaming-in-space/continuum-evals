@@ -1,0 +1,107 @@
+{
+  "model": "qwen4-35b-a3b",
+  "configuration": "no-thinking",
+  "prompts": [
+    {
+      "prompt": "short",
+      "runs": 40,
+      "answerMsP95": 262.1,
+      "answerMsP99": null,
+      "firstTokenMsP95": 124.2,
+      "firstTokenMsP99": null,
+      "msPerTokenP95": 2.768,
+      "msPerTokenP99": null,
+      "tokensPerSecondP95": 361.3,
+      "durabilityMsP95": 30.7,
+      "durabilityMsP99": null,
+      "outputTokensMost": 51,
+      "distinctAnswers": 1,
+      "reasoned": false,
+      "path": "artifacts/durability/qwen4-35b-a3b/20261231-9/no-thinking/short/run-durability-qwen4-35b-a3b-20261231-9-no-thinking-short.json"
+    },
+    {
+      "prompt": "4k-document",
+      "runs": 40,
+      "answerMsP95": 992.7,
+      "answerMsP99": null,
+      "firstTokenMsP95": 582.6,
+      "firstTokenMsP99": null,
+      "msPerTokenP95": 3.449,
+      "msPerTokenP99": null,
+      "tokensPerSecondP95": 289.9,
+      "durabilityMsP95": 26.8,
+      "durabilityMsP99": null,
+      "outputTokensMost": 155,
+      "distinctAnswers": 70,
+      "reasoned": false,
+      "path": "artifacts/durability/qwen4-35b-a3b/20261231-9/no-thinking/context-heavy-4k/run-durability-qwen4-35b-a3b-20261231-9-no-thinking-context-heavy-4k.json"
+    }
+  ],
+  "memoryMiB": 27146,
+  "settings": {
+    "requestedId": "qwen4-35b-a3b",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0,
+      "repeat_penalty": 1,
+      "max_output_tokens": 256,
+      "seed": 42,
+      "reasoning_effort": "none"
+    },
+    "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/qwen4, read 2026-12-30), without its presence penalty of 1.5 when not thinking, which Continuum can't send yet and which works against quoting word for word, not thinking",
+    "instruments": "instruments/1",
+    "data": "durability-prompts/1, 40 runs, so no p99",
+    "warmupTokensPerSecond": 291.4,
+    "producedBy": {
+      "code": {
+        "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+        "source": "as committed"
+      },
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+      "model": {
+        "servedAs": "qwen4-35b-a3b",
+        "id": "Qwen/Qwen4-35B-A3B",
+        "name": "Qwen4 35B-A3B",
+        "developer": "Qwen",
+        "quantization": "UD-Q4_K_S",
+        "weights": "unsloth/Qwen4-35B-A3B-GGUF",
+        "files": [
+          {
+            "file": "Qwen4-35B-A3B-UD-Q4_K_S-00001-of-00002.gguf",
+            "sha256": "abc32169ddeeec56f2a246a9372d2456ffe03073b5ef0fd901a9f38fe77f3080"
+          },
+          {
+            "file": "Qwen4-35B-A3B-UD-Q4_K_S-00002-of-00002.gguf",
+            "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+          }
+        ],
+        "virtualModel": null
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "version": "2.91.0",
+        "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+        "readFrom": "the answer to a one-token request made before the run",
+        "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+      },
+      "load": {
+        "contextLength": 16384,
+        "slots": 1,
+        "fields": {
+          "llm.load.contextLength": "16384",
+          "llm.load.numParallelSessions": "1",
+          "llm.load.llama.flashAttention": "true",
+          "llm.load.offloadKVCacheToGpu": "true",
+          "llm.load.seed": "{\"checked\":true,\"value\":42}",
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        }
+      }
+    }
+  },
+  "run": "20261231-9",
+  "at": "2027-01-01T06:50:36.8407719Z"
+}

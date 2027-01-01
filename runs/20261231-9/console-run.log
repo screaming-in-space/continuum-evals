@@ -1,0 +1,229 @@
+[06:25:18.965868 INF] (Continuum.Models.ModelRegistry) Registered model capability 'chat': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[06:25:18.971314 INF] (Continuum.Models.ModelRegistry) Registered model capability 'embedding': text-embedding-qwen3-embedding-0.6b @ http://127.0.0.1:1234 (OpenAICompatible)
+[06:25:18.971363 INF] (Continuum.Models.ModelRegistry) Registered model capability 'extraction': nvidia-nemotron-3.5-lightning-30b-a3b @ http://127.0.0.1:1234 (OpenAICompatible)
+[06:25:18.971376 INF] (Continuum.Models.ModelRegistry) Registered model capability 'inference': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[06:25:18.971485 INF] (Continuum.Models.ModelRegistry) Registered model capability 'judge': qwen3.8-27b @ http://127.0.0.1:1234 (OpenAICompatible)
+[06:25:18.971512 INF] (Continuum.Models.ModelRegistry) ModelRegistry initialized — 5 capabilities registered
+[06:25:18.975623 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[06:25:18.977225 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[06:25:19.058659 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) write-code.cases...
+[06:25:27.612605 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) write-code.cases: done in 9 s.
+[06:25:27.612885 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading qwen4-35b-a3b at 12288, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true for 1 step(s).
+[06:25:28.112674 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading qwen4-35b-a3b (reloading with the table's settings).
+[06:25:28.112957 INF] (Continuum.Models.Runtime.LmsCli) lms unload qwen4-35b-a3b
+[06:25:30.479242 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 7 load settings for qwen4-35b-a3b.
+[06:25:30.479737 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading under-test: qwen4-35b-a3b
+[06:25:30.480102 INF] (Continuum.Models.Runtime.LmsCli) lms load qwen4-35b-a3b --yes --gpu max --context-length 12288 --identifier qwen4-35b-a3b --parallel 1
+[06:25:40.946171 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model qwen4-35b-a3b' loaded. Verifying.
+[06:25:40.969691 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK qwen4-35b-a3b context 12288 quant Q4_K_S (verified against the request)
+[06:25:41.066131 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"qwen4-35b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:25:41.828116 INF] (Continuum.Models.Runtime.WarmupProbe) qwen4-35b-a3b: 64 tokens at 223.9 tok/s (LM Studio), time to first token 0.44227s
+[06:25:41.828929 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"qwen4-35b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:25:42.118411 INF] (Continuum.Models.Runtime.WarmupProbe) qwen4-35b-a3b: 64 tokens at 264.1 tok/s (LM Studio), time to first token 0.034546999999999994s
+[06:25:42.438583 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"qwen4-35b-a3b"}
+[06:25:42.555378 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":0.7,"top_p":0.8,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":8192,"seed":42,"model":"qwen4-35b-a3b","top_k":20,"min_p":0,"repeat_penalty":1,"reasoning_effort":"none"}
+[06:25:42.684631 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.extract-prose.adapted.extract...
+[06:27:20.605688 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.extract-prose.adapted.extract: done in 98 s.
+[06:27:20.605836 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading qwen4-35b-a3b at 28672, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true for 1 step(s).
+[06:27:20.934220 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading qwen4-35b-a3b (reloading with the table's settings).
+[06:27:20.934313 INF] (Continuum.Models.Runtime.LmsCli) lms unload qwen4-35b-a3b
+[06:27:23.555792 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 7 load settings for qwen4-35b-a3b.
+[06:27:23.556023 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading under-test: qwen4-35b-a3b
+[06:27:23.556075 INF] (Continuum.Models.Runtime.LmsCli) lms load qwen4-35b-a3b --yes --gpu max --context-length 28672 --identifier qwen4-35b-a3b --parallel 1
+[06:27:34.328089 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model qwen4-35b-a3b' loaded. Verifying.
+[06:27:34.329595 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK qwen4-35b-a3b context 28672 quant Q4_K_S (verified against the request)
+[06:27:34.374654 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"qwen4-35b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:27:35.157598 INF] (Continuum.Models.Runtime.WarmupProbe) qwen4-35b-a3b: 64 tokens at 227.8 tok/s (LM Studio), time to first token 0.49996199999999996s
+[06:27:35.157970 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"qwen4-35b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:27:35.453699 INF] (Continuum.Models.Runtime.WarmupProbe) qwen4-35b-a3b: 64 tokens at 258.4 tok/s (LM Studio), time to first token 0.036287999999999994s
+[06:27:35.782482 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"qwen4-35b-a3b"}
+[06:27:35.879367 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":16384,"seed":42,"model":"qwen4-35b-a3b","top_k":20,"min_p":0,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[06:27:36.071250 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.extract-code.adapted.extract...
+[06:29:05.547056 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.extract-code.adapted.extract: done in 89 s.
+[06:29:05.547141 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading qwen4-35b-a3b at 32768, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true for 4 step(s).
+[06:29:05.864839 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading qwen4-35b-a3b (reloading with the table's settings).
+[06:29:05.864889 INF] (Continuum.Models.Runtime.LmsCli) lms unload qwen4-35b-a3b
+[06:29:08.273029 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 7 load settings for qwen4-35b-a3b.
+[06:29:08.273181 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading under-test: qwen4-35b-a3b
+[06:29:08.273199 INF] (Continuum.Models.Runtime.LmsCli) lms load qwen4-35b-a3b --yes --gpu max --context-length 32768 --identifier qwen4-35b-a3b --parallel 1
+[06:29:18.747638 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model qwen4-35b-a3b' loaded. Verifying.
+[06:29:18.749569 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK qwen4-35b-a3b context 32768 quant Q4_K_S (verified against the request)
+[06:29:18.799469 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"qwen4-35b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:29:19.571535 INF] (Continuum.Models.Runtime.WarmupProbe) qwen4-35b-a3b: 64 tokens at 264.1 tok/s (LM Studio), time to first token 0.5266000000000001s
+[06:29:19.571886 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"qwen4-35b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:29:19.856133 INF] (Continuum.Models.Runtime.WarmupProbe) qwen4-35b-a3b: 64 tokens at 269.4 tok/s (LM Studio), time to first token 0.035266s
+[06:29:20.178137 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"qwen4-35b-a3b"}
+[06:29:20.275125 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":17408,"seed":42,"model":"qwen4-35b-a3b","top_k":20,"min_p":0,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[06:29:20.439249 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":16384,"seed":42,"model":"qwen4-35b-a3b","top_k":20,"min_p":0,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[06:29:20.601321 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.judge-prose-facts.adapted.judge-1...
+[06:34:46.105677 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.judge-prose-facts.adapted.judge-1: done in 326 s.
+[06:34:46.107604 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.judge-prose-facts.adapted.judge-2...
+[06:41:17.847261 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.judge-prose-facts.adapted.judge-2: done in 392 s.
+[06:41:17.849512 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.judge-prose-facts.adapted.judge-3...
+[06:43:40.853476 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.judge-prose-facts.adapted.judge-3: done in 143 s.
+[06:43:40.855493 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.chat.thinking.answer...
+[06:47:11.376089 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.chat.thinking.answer: done in 211 s.
+[06:47:11.376217 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading qwen4-35b-a3b at 16384, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true for 3 step(s).
+[06:47:11.756515 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading qwen4-35b-a3b (reloading with the table's settings).
+[06:47:11.756561 INF] (Continuum.Models.Runtime.LmsCli) lms unload qwen4-35b-a3b
+[06:47:14.924483 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 7 load settings for qwen4-35b-a3b.
+[06:47:14.924631 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading under-test: qwen4-35b-a3b
+[06:47:14.924691 INF] (Continuum.Models.Runtime.LmsCli) lms load qwen4-35b-a3b --yes --gpu max --context-length 16384 --identifier qwen4-35b-a3b --parallel 1
+[06:47:25.621191 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model qwen4-35b-a3b' loaded. Verifying.
+[06:47:25.623504 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK qwen4-35b-a3b context 16384 quant Q4_K_S (verified against the request)
+[06:47:25.669563 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"qwen4-35b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:47:26.376811 INF] (Continuum.Models.Runtime.WarmupProbe) qwen4-35b-a3b: 64 tokens at 230.1 tok/s (LM Studio), time to first token 0.42673300000000003s
+[06:47:26.377095 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"qwen4-35b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:47:26.643605 INF] (Continuum.Models.Runtime.WarmupProbe) qwen4-35b-a3b: 64 tokens at 291.4 tok/s (LM Studio), time to first token 0.034652s
+[06:47:26.964631 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"qwen4-35b-a3b"}
+[06:47:27.069603 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":0.7,"top_p":0.8,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":8192,"seed":42,"model":"qwen4-35b-a3b","top_k":20,"min_p":0,"repeat_penalty":1,"reasoning_effort":"none"}
+[06:47:27.197081 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":0.7,"top_p":0.8,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":256,"seed":42,"model":"qwen4-35b-a3b","top_k":20,"min_p":0,"repeat_penalty":1,"reasoning_effort":"none"}
+[06:47:27.267764 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.chat.adapted.answer...
+[06:48:29.628234 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.chat.adapted.answer: done in 62 s.
+[06:48:29.630347 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.durability.no-thinking.short...
+[06:49:02.914086 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.durability.no-thinking.short: done in 33 s.
+[06:49:02.916187 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.durability.no-thinking.context-heavy-4k...
+[06:50:38.971846 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.durability.no-thinking.context-heavy-4k: done in 96 s.
+[06:50:38.972060 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading qwen4-35b-a3b at 53248, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true for 1 step(s).
+[06:50:39.309782 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading qwen4-35b-a3b (reloading with the table's settings).
+[06:50:39.309820 INF] (Continuum.Models.Runtime.LmsCli) lms unload qwen4-35b-a3b
+[06:50:42.347671 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 7 load settings for qwen4-35b-a3b.
+[06:50:42.347844 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading under-test: qwen4-35b-a3b
+[06:50:42.347866 INF] (Continuum.Models.Runtime.LmsCli) lms load qwen4-35b-a3b --yes --gpu max --context-length 53248 --identifier qwen4-35b-a3b --parallel 1
+[06:50:52.786946 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model qwen4-35b-a3b' loaded. Verifying.
+[06:50:52.788769 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK qwen4-35b-a3b context 53248 quant Q4_K_S (verified against the request)
+[06:50:52.834951 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"qwen4-35b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:50:53.528317 INF] (Continuum.Models.Runtime.WarmupProbe) qwen4-35b-a3b: 64 tokens at 244.4 tok/s (LM Studio), time to first token 0.429176s
+[06:50:53.528576 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"qwen4-35b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[06:50:53.798926 INF] (Continuum.Models.Runtime.WarmupProbe) qwen4-35b-a3b: 64 tokens at 287.9 tok/s (LM Studio), time to first token 0.035233s
+[06:50:54.126011 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"qwen4-35b-a3b"}
+[06:50:54.222703 DBG] (Continuum.Models.Clients.Wire.target:qwen4-35b-a3b) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":24576,"seed":42,"model":"qwen4-35b-a3b","top_k":20,"min_p":0,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[06:50:54.399819 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.write-code.adapted.write...
+[07:21:18.481343 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) qwen4-35b-a3b.write-code.adapted.write: done in 1824 s.
+── Run 20261231-9, the models' work ──
+╭───────────────────────────────────────────────────────┬───────┬────────┬─────────────────────────────────╮
+│ Step                                                  │ State │ Time   │ What was lost, or why it failed │
+├───────────────────────────────────────────────────────┼───────┼────────┼─────────────────────────────────┤
+│ qwen4-35b-a3b.extract-prose.adapted.extract           │ Done  │ 98 s   │                                 │
+│ qwen4-35b-a3b.extract-code.adapted.extract            │ Done  │ 89 s   │                                 │
+│ qwen4-35b-a3b.judge-prose-facts.adapted.judge-1       │ Done  │ 326 s  │                                 │
+│ qwen4-35b-a3b.judge-prose-facts.adapted.judge-2       │ Done  │ 392 s  │                                 │
+│ qwen4-35b-a3b.judge-prose-facts.adapted.judge-3       │ Done  │ 143 s  │                                 │
+│ qwen4-35b-a3b.chat.adapted.answer                     │ Done  │ 62 s   │                                 │
+│ qwen4-35b-a3b.chat.thinking.answer                    │ Done  │ 211 s  │                                 │
+│ write-code.cases                                      │ Done  │ 9 s    │                                 │
+│ qwen4-35b-a3b.write-code.adapted.write                │ Done  │ 1824 s │                                 │
+│ qwen4-35b-a3b.durability.no-thinking.short            │ Done  │ 33 s   │                                 │
+│ qwen4-35b-a3b.durability.no-thinking.context-heavy-4k │ Done  │ 96 s   │                                 │
+╰───────────────────────────────────────────────────────┴───────┴────────┴─────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬─────────────┬────────────┬───────────┬───────────────╮
+│ Loaded                                                                                                           │ Card before │ After      │ Warmup    │ First answers │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────────┼────────────┼───────────┼───────────────┤
+│ qwen4-35b-a3b at 12288, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true │ 27,357 MiB  │ 27,003 MiB │ 264 tok/s │ right         │
+│ qwen4-35b-a3b at 28672, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true │ 27,239 MiB  │ 27,446 MiB │ 258 tok/s │ right         │
+│ qwen4-35b-a3b at 32768, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true │ 27,694 MiB  │ 27,558 MiB │ 269 tok/s │ right         │
+│ qwen4-35b-a3b at 16384, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true │ 27,832 MiB  │ 27,146 MiB │ 291 tok/s │ right         │
+│ qwen4-35b-a3b at 53248, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true │ 27,405 MiB  │ 28,153 MiB │ 288 tok/s │ right         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┴─────────────┴────────────┴───────────┴───────────────╯
+✓ 11 done, 0 with items lost, 0 failed, 0 left.
+Next: continuum model-eval grade 20261231-9
+[07:21:20.607787 ERR] (ClickHouse.Driver.Command) Query (QueryId: f5735209-5b75-4405-94fc-ee734419c1e4) failed.
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:8123)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, Boolean isForHttp2, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.SocketsHttpHandler.<SendAsync>g__CreateHandlerAndSendAsync|122_0(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.PostSqlQueryAsync(String sql, ClickHouseParameterCollection parameters, QueryOptions options, Boolean rawBody, CancellationToken cancellationToken)
+[07:21:20.612468 WRN] (Continuum.Models.Usage.ModelCallRecorder) 22 model calls couldn't be recorded yet; retrying until they are.
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:8123)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, Boolean isForHttp2, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.SocketsHttpHandler.<SendAsync>g__CreateHandlerAndSendAsync|122_0(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.PostSqlQueryAsync(String sql, ClickHouseParameterCollection parameters, QueryOptions options, Boolean rawBody, CancellationToken cancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.ExecuteReaderAsync(String sql, ClickHouseParameterCollection parameters, QueryOptions options, CancellationToken cancellationToken)
+   at ClickHouse.Driver.Utility.SchemaResolver.LoadAsync(String table, QueryOptions options, IEnumerable`1 columns)
+   at ClickHouse.Driver.Utility.SchemaResolver.<>c__DisplayClass3_0.<<ResolveAsync>b__1>d.MoveNext()
+--- End of stack trace from previous location ---
+   at ClickHouse.Driver.Utility.SchemaResolver.ResolveAsync(String table, IEnumerable`1 columns, InsertOptions options)
+   at ClickHouse.Driver.ClickHouseClient.PrepareInsertAsync(String table, IEnumerable`1 columns, InsertOptions options)
+   at ClickHouse.Driver.ClickHouseClient.InsertBinaryAsync(String table, IEnumerable`1 columns, IEnumerable`1 rows, InsertOptions options, Action`1 onBatchSent, CancellationToken cancellationToken)
+   at Continuum.Repos.Events.ClickHouseModelCallLedger.AppendAsync(IReadOnlyList`1 calls, Guid deduplicationToken, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Repos\Continuum.Repos.Events\ClickHouseModelCallLedger.cs:line 47
+   at Continuum.Models.Usage.ModelCallRecorder.WriteAsync(List`1 batch, Int32 attempts, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Models\Continuum.Models\Usage\ModelCallRecorder.cs:line 143
+[07:21:24.649978 ERR] (ClickHouse.Driver.Command) Query (QueryId: b5072283-7525-4709-9fef-375042788c94) failed.
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:8123)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, Boolean isForHttp2, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.PostSqlQueryAsync(String sql, ClickHouseParameterCollection parameters, QueryOptions options, Boolean rawBody, CancellationToken cancellationToken)
+[07:21:24.650524 ERR] (Continuum.Models.Usage.ModelCallRecorder) 22 model calls couldn't be recorded, and are lost.
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:8123)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, Boolean isForHttp2, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.PostSqlQueryAsync(String sql, ClickHouseParameterCollection parameters, QueryOptions options, Boolean rawBody, CancellationToken cancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.ExecuteReaderAsync(String sql, ClickHouseParameterCollection parameters, QueryOptions options, CancellationToken cancellationToken)
+   at ClickHouse.Driver.Utility.SchemaResolver.LoadAsync(String table, QueryOptions options, IEnumerable`1 columns)
+   at ClickHouse.Driver.Utility.SchemaResolver.<>c__DisplayClass3_0.<<ResolveAsync>b__1>d.MoveNext()
+--- End of stack trace from previous location ---
+   at ClickHouse.Driver.Utility.SchemaResolver.ResolveAsync(String table, IEnumerable`1 columns, InsertOptions options)
+   at ClickHouse.Driver.ClickHouseClient.PrepareInsertAsync(String table, IEnumerable`1 columns, InsertOptions options)
+   at ClickHouse.Driver.ClickHouseClient.InsertBinaryAsync(String table, IEnumerable`1 columns, IEnumerable`1 rows, InsertOptions options, Action`1 onBatchSent, CancellationToken cancellationToken)
+   at Continuum.Repos.Events.ClickHouseModelCallLedger.AppendAsync(IReadOnlyList`1 calls, Guid deduplicationToken, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Repos\Continuum.Repos.Events\ClickHouseModelCallLedger.cs:line 47
+   at Continuum.Models.Usage.ModelCallRecorder.WriteAsync(List`1 batch, Int32 attempts, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Models\Continuum.Models\Usage\ModelCallRecorder.cs:line 143

@@ -86,7 +86,7 @@
     "control": "switchable",
     "requestedId": "qwen4-35b-a3b",
     "engine": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
-    "measuredAt": "2026-12-30T21:17:47.9010998Z",
+    "measuredAt": "2027-01-01T06:24:57.5679961Z",
     "observations": [
       {
         "asked": "none",
@@ -109,11 +109,12 @@
     ]
   },
   "tokensPerCharacter": 0.2747,
+  "answerFormatTokens": 0,
   "paces": [
     {
       "configuration": "no-thinking",
       "prompt": "ff360a4c4a6d22c5a4f8f18b874cb4741598f685e9c90ed9aee20c9fec69e624",
-      "seconds": 0.27,
+      "seconds": 0.26,
       "outputTokens": 51,
       "cutOff": false
     },
@@ -127,7 +128,7 @@
     {
       "configuration": "no-thinking",
       "prompt": "97401c31b877c2313c1eef255421cea0a8354157789352902d00674ef4890490",
-      "seconds": 1.21,
+      "seconds": 1.23,
       "outputTokens": 106,
       "cutOff": false
     },
@@ -141,17 +142,17 @@
     {
       "configuration": "thinking",
       "prompt": "4935706bd7756a275ffd76b33fb0bcd6898195c3b7c5bddd3e0c0f6d8d8e91f2",
-      "seconds": 6.39,
+      "seconds": 6.37,
       "outputTokens": 1572,
       "cutOff": false
     },
     {
       "configuration": "thinking",
       "prompt": "97401c31b877c2313c1eef255421cea0a8354157789352902d00674ef4890490",
-      "seconds": 1.29,
+      "seconds": 1.26,
       "outputTokens": 239,
       "cutOff": false
     }
   ],
-  "describedAt": "2026-12-30T21:19:46.4915364Z"
+  "describedAt": "2027-01-01T06:25:18.4824358Z"
 }
