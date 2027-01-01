@@ -1,0 +1,1021 @@
+{
+  "schema_version": "0.3.0",
+  "evaluation_id": "continuum-fact-judging/meta-models/Muse-Glimmer-1.5-30B/20270101-1/judge-prose-facts.adapted",
+  "evaluation_timestamp": "2027-01-01T11:10:27Z",
+  "retrieved_timestamp": "1798817280",
+  "source_metadata": {
+    "source_name": "Continuum Engine benchmarks",
+    "source_type": "evaluation_run",
+    "source_organization_name": "screaming-in-space",
+    "source_organization_url": "https://threadunsafe.dev",
+    "evaluator_relationship": "third_party",
+    "additional_details": {
+      "raw_files_sha256_over_lf": "{\"01-lightning-plain/run.md\":\"823973fb366f8535668dfaf4fc5c1fff32f5525a06c37bbaf9e299b158ad3c34\",\"01-lightning-plain/_verdicts.fable.jsonl\":\"7ad69a533db58f57c9f94cdbfcf9856b0d01c43c43e85ffe731c6e27bdb2ae0d\",\"01-lightning-plain/_verdicts.adapted.jsonl\":\"d7d9400eff70457a19aaee4ecd775f286d71336b96ce0cda60c2c8ade5d3afea\",\"01-lightning-plain/_judge.adapted.json\":\"3b19ab9fa5456a35c41293bc609e0017989c87180f8d9187ea9cdf83bd226604\",\"01-lightning-plain/_calls.adapted.jsonl\":\"b8baf030d0d21ebb81ebde0f4486ac3afd243792781511bcc63f8bb0e4ad3621\",\"02-lightning-think/run.md\":\"485dff9848027ea225b7142932a276beb51b10dc79ed32944f797328ae88f371\",\"02-lightning-think/_verdicts.fable.jsonl\":\"d3b3c8314e31721a0746f902a0d76ad8304e6050672f81f04e4553bc34233d7b\",\"02-lightning-think/_verdicts.adapted.jsonl\":\"f3405c632470cfc05707c8707899a4da15bf110678033eb5cd1d4295bbafa84d\",\"02-lightning-think/_judge.adapted.json\":\"da216464288123ea9b10115c2b2a44a140d396c284d9d6c490c9f3c62488c19f\",\"02-lightning-think/_calls.adapted.jsonl\":\"534365180e72fcb3c194b9715d9ed85cca725640bb9d419906b7703d0decf168\",\"03-qwen4-plain/run.md\":\"d7152b98baacf7a52ada191c2e1a1efbc1306b4a3e42299f3009ac012074b1b8\",\"03-qwen4-plain/_verdicts.fable.jsonl\":\"b9a0106af49531d8e96298f6d424233dc2e365c23426a00650a3a4059b804042\",\"03-qwen4-plain/_verdicts.adapted.jsonl\":\"7394beb4f6c1b5f44febae92a276eeb053008c14c6f8a5a1afc7cf8f2ff214b0\",\"03-qwen4-plain/_judge.adapted.json\":\"cdc6897c244a4c30cdaef113b3cdc053878254e85330bf1f3da2f0b0d2c44bb7\",\"03-qwen4-plain/_calls.adapted.jsonl\":\"7e0c06ea52b5145390a1d40cf2d338c479e567caeca1d99f975428c21c6ed0b4\",\"04-qwen4-think/run.md\":\"721b0aae8ec165bce83568c7f5295c23afb5e89e213c5514597f39dcee894382\",\"04-qwen4-think/_verdicts.fable.jsonl\":\"76c86f27c4a34a5bdb9168ed48448c570ad789a2b0f7a012cfb7e9d45b112aeb\",\"04-qwen4-think/_verdicts.adapted.jsonl\":\"e03a89edbe8852d0a9239f2e0c5290e6b40fc908fd9786c964f4eac2a7ff2a3f\",\"04-qwen4-think/_judge.adapted.json\":\"b2858f55a155f72fa9eb157f5fb16ad928a78c2ecf028e2fbb12579b5f108084\",\"04-qwen4-think/_calls.adapted.jsonl\":\"c9a945d35755d99fcc5afd684486c39a34f5a74f412803e85af988a5c92361b9\",\"05-swift-qwen4-plain/run.md\":\"76583954b192d30190165f69733af39226bbec6d8c9e28c4a76a61b1636ffbd9\",\"05-swift-qwen4-plain/_verdicts.fable.jsonl\":\"0551880864d3e44118424391947ec926c64860f0952b06ec578625dd5062fb09\",\"05-swift-qwen4-plain/_verdicts.adapted.jsonl\":\"24a79c0f8dce011eb414a066662482775e66cc36b48ceda99f8dc717b987efda\",\"05-swift-qwen4-plain/_judge.adapted.json\":\"02d706c4dc19b369d8328ec0ceb369fefe2328e36b47cb39df67b22f220923b7\",\"05-swift-qwen4-plain/_calls.adapted.jsonl\":\"d08ecbae1fd662f24808feffaacab3765b56d3984f586141f6b4ed38d546fc75\",\"06-swift-qwen4-think/run.md\":\"32f7f01004ae8b2e7e062196f872f93734b67aecf6aa51a2971fcb8b728a1867\",\"06-swift-qwen4-think/_verdicts.fable.jsonl\":\"89940021a21cb8eb9eba6d9edd7bc85cf021b6cd48dff654ed8f4ea14c3c4456\",\"06-swift-qwen4-think/_verdicts.adapted.jsonl\":\"ca18748fb9fb497f703cdc923c1347858966eb189d2be51a7410330be2d53009\",\"06-swift-qwen4-think/_judge.adapted.json\":\"b252a8edb8e13e08c0d182b625537979d0c52a3277ac5ddcb18f0cca8bdd8226\",\"06-swift-qwen4-think/_calls.adapted.jsonl\":\"fee0101b57d32a3dcb8ceba362900334f526829ddfd18c827de27e3e6fe05c12\",\"07-lightning-prod-base/run.md\":\"c628836fc0e60ac96feff9476efaf716da01121dc2a516f2d84594378de81d49\",\"07-lightning-prod-base/_verdicts.fable.jsonl\":\"07f7f2b3b0065257c0dfb1c8d93471904dfff0d97090b7f2a81a81eef7c57242\",\"07-lightning-prod-base/_verdicts.adapted.jsonl\":\"fd5cf1026bbaf74d46b3899dc28516b032cfd0907640aca1c02c405f8f0d00a5\",\"07-lightning-prod-base/_judge.adapted.json\":\"7b356c43058298e47b347f9d7217bfccf692262bf874dbbb65dfcf8bbef1a18d\",\"07-lightning-prod-base/_calls.adapted.jsonl\":\"78c1ecefb092a737855a5874735a3173fa0d6ba903f9857c1b029a1e8da9ea91\",\"08-qwen4-fable-base/run.md\":\"76d12e930ccd7bf81d1e81d9ab14cafa9a9af3502fa687b0e6210a2aa59e633c\",\"08-qwen4-fable-base/_verdicts.fable.jsonl\":\"eaab1401d75ed188f85d12a8d08be6bbf9937420611f5a4d252f32f655d60850\",\"08-qwen4-fable-base/_verdicts.adapted.jsonl\":\"48a8548cffe1b6a0af93a5a0549c53f34702a569f8bd2a18765407d7807f3354\",\"08-qwen4-fable-base/_judge.adapted.json\":\"1baf836a54460ad03f687cd31a6fe1cded93744ff6768903fe988923a954ae0b\",\"08-qwen4-fable-base/_calls.adapted.jsonl\":\"5e9d67162d04f539b0c0ac6f79ab5b767fbcf13de96bff3eb77407847898f3d1\",\"09-qwen4-fable-best/run.md\":\"7fcaf738a773682e3c810f6d9f0dc741309daf01e357100c900311c12b41b48a\",\"09-qwen4-fable-best/_verdicts.fable.jsonl\":\"716b5760f4aff1073ccf5e4a4e24c43764fe825750d0efb5e79a367dba1f6b70\",\"09-qwen4-fable-best/_verdicts.adapted.jsonl\":\"5abcca8e3ec39ede02cc4aacee74ea524717c2d137ebebb8045f538c41ec4397\",\"09-qwen4-fable-best/_judge.adapted.json\":\"06eb45a12b05ff61e63e1a78c9da78b5f943d90621ef3d3f7aba0585c94a6e3f\",\"09-qwen4-fable-best/_calls.adapted.jsonl\":\"e9d24074da9ffc5e03f7d5e187896f38d6af3e98d5383df3731b3fbeb379dcbb\",\"10-qwen4-prod-base/run.md\":\"b9890c034ac495b5d18f8cafd86c45f25d0b1995725efa00e2608ee2e9570d82\",\"10-qwen4-prod-base/_verdicts.fable.jsonl\":\"721c1f1f2fde4e1dfba5f7900561c777a28bec47a4393076b32172d08fe9ec77\",\"10-qwen4-prod-base/_verdicts.adapted.jsonl\":\"84e0f5f6a0955be097ac280a1e57e7a491bccf88823a12eda988c03b9cb92b4d\",\"10-qwen4-prod-base/_judge.adapted.json\":\"906a006b7a98182f12a1c240ea95de7468f7593ccceec77e4229a3e7e0d672a8\",\"10-qwen4-prod-base/_calls.adapted.jsonl\":\"620d65c2d5224b9d2441434063c02e48862a77acd93931ea88c03b5e02e91a29\",\"11-qwen4-prod-best/run.md\":\"d60c41e82544d65e6fc6e61a817564b73dfc64d76c94add306440995b47c6b17\",\"11-qwen4-prod-best/_verdicts.fable.jsonl\":\"8dd57ccc718c163be30e5b94687909426d5dc511266b4cabffe2ae0d4049efdc\",\"11-qwen4-prod-best/_verdicts.adapted.jsonl\":\"67f83c25f7fd15e7c445784c6b5342178727ffea084560679bec853fcea22dbc\",\"11-qwen4-prod-best/_judge.adapted.json\":\"b48e1748ff6f6811956d6c4390a7ec77ca0ec7add3baefd9922cf132fca91888\",\"11-qwen4-prod-best/_calls.adapted.jsonl\":\"cd59ce25f855a0e97218f88a121f1ae6d3f346cd8770494e69390163b8a48915\",\"12-swift-qwen4-fable-base/run.md\":\"ca4f6e924dbcf5424d089aed89667dcfaa88fb397a940618bf3a001043af43c0\",\"12-swift-qwen4-fable-base/_verdicts.fable.jsonl\":\"71b7d75abcb0bad18efc26522d04bd6810513cbd8935d662de252fcadc4de46f\",\"12-swift-qwen4-fable-base/_verdicts.adapted.jsonl\":\"bf283cdde651c5306945bef54815034a1c06eaaba9ca7c0330982dfd1b898347\",\"12-swift-qwen4-fable-base/_judge.adapted.json\":\"7fb5c5aac116a1ed7256a33ad3e11c2383f5b166c73cd9b52e99fb8d4fb71ec9\",\"12-swift-qwen4-fable-base/_calls.adapted.jsonl\":\"746b10194468006ffff802ad3ed12dc7b803ca20e2f278800a88bd69e71c96c2\",\"13-swift-qwen4-fable-best/run.md\":\"f22e4f92a2a0c59748dfd241d462efcfd425ed5f21ef4ac0f572e337d34a4cc4\",\"13-swift-qwen4-fable-best/_verdicts.fable.jsonl\":\"5fc465e63ef43faa00017b9cf74427b284a189816782529a5fe333a9fb290bd7\",\"13-swift-qwen4-fable-best/_verdicts.adapted.jsonl\":\"b25fffed52b01d3c0a2aec2513fe2d6f7fa27292a0c2b54f0d2e6b31c2558f61\",\"13-swift-qwen4-fable-best/_judge.adapted.json\":\"f3d26c4cf8d75f397fc498718f0ef7bd81102f7fd9f1cae9a579798727d3306f\",\"13-swift-qwen4-fable-best/_calls.adapted.jsonl\":\"c0c9e20baee39d3f6788e3632eed5fbd5f969a1cc61789e53f6dcb60660e9fac\",\"14-swift-qwen4-prod-base/run.md\":\"694aa9da748f96a1d01da936e59a21d4cb960354d1e8614926377361ab07dff6\",\"14-swift-qwen4-prod-base/_verdicts.fable.jsonl\":\"c68ac4ce07ed360bcd48f9f66466f8b6af77303f2550f410156eed33b10ef075\",\"14-swift-qwen4-prod-base/_verdicts.adapted.jsonl\":\"004dbfdc2e323a8ff8c19d6542f2a3767d7f98d147f3972cdc96b5e2240a6457\",\"14-swift-qwen4-prod-base/_judge.adapted.json\":\"042f9451e47e5da1f6da8b2f4085b2c2f999cc015b4451881de04e9f6edc081c\",\"14-swift-qwen4-prod-base/_calls.adapted.jsonl\":\"d02829f5c4a0cb6d8d192a04a197bfc47a56565b4ae4a4811c86f60a3d3527aa\",\"15-swift-qwen4-prod-best/run.md\":\"92ea48d6bf43e9a0014e6dc7faf076e75e1f99db3b1752837485f93f0043e7c0\",\"15-swift-qwen4-prod-best/_verdicts.fable.jsonl\":\"d898988fc4d04022cdf1db91d669860c294b8084fbff9280fcc971921173a396\",\"15-swift-qwen4-prod-best/_verdicts.adapted.jsonl\":\"59a83898913fa28d5f9d148bbd0286804bb104670d4f23bd9346af01106e3b82\",\"15-swift-qwen4-prod-best/_judge.adapted.json\":\"b24699b41a4fb58b606cbfdc589cda8ffdf1fc5ed5fa64e4ba877303cac6c365\",\"15-swift-qwen4-prod-best/_calls.adapted.jsonl\":\"56b3d429fec23d205012db13f9f9c6d5549f0c1527d5a7b87d5d2ee87d3e10c4\"}",
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300"
+    }
+  },
+  "eval_library": {
+    "name": "continuum",
+    "version": "1e20558efeea036a636a6a3868e2485d35d56182",
+    "additional_details": {
+      "harness": "fact judge",
+      "grader": "blind grades by fable",
+      "answered_by": "muse-glimmer-1.5-30b",
+      "rows": "one a fact both graded; its section's prompt, tokens and time are shared by every fact of the section",
+      "source": "as committed"
+    }
+  },
+  "model_info": {
+    "name": "Muse Glimmer 1.5 30B",
+    "id": "meta-models/Muse-Glimmer-1.5-30B",
+    "developer": "Meta",
+    "inference_engine": {
+      "name": "llama.cpp",
+      "version": "2.91.0"
+    },
+    "additional_details": {
+      "deployment_type": "self_deployed",
+      "model_availability": "open_weights",
+      "quantization": "NVFP4",
+      "weights": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "weights_sha256": "5d663ba8062efe86452504283ce17ade96e9696582b7a2e82a712dfb21308a24",
+      "weights_files": "Muse-Glimmer-1.5-30B-NVFP4.gguf",
+      "served_as": "muse-glimmer-1.5-30b",
+      "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+      "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_read_from": "the answer to a one-token request made before the run"
+    }
+  },
+  "evaluation_results": [
+    {
+      "evaluation_result_id": "continuum-fact-judging/meta-models/Muse-Glimmer-1.5-30B/20270101-1/judge-prose-facts.adapted#facts_agreed",
+      "evaluation_name": "continuum.fact-judging.prose",
+      "source_data": {
+        "dataset_name": "continuum-fact-judging",
+        "additional_details": {
+          "runs": "[\"extract-facts-1-185357-run@0ad7c93e861b57fb\",\"extract-facts-1-190538-run@5457911743ccbf79\",\"extract-facts-1-172716-run@966f774ae37ceae6\",\"extract-facts-1-174237-run@e3124b05823f1d8a\",\"extract-facts-1-180952-run@cae502887bf35506\",\"extract-facts-1-182343-run@af98fb1ba0ba8a23\",\"extract-facts-1-215502-run@1364d14f4f890b23\",\"extract-facts-2-fable-214019-run@6d43f243f2ffe0e6\",\"extract-facts-2-fable-212514-run@db36c596be7051af\",\"extract-facts-1-213625-run@0484831d6a5c82a2\",\"extract-facts-1-213249-run@ba84cc4fbc1cad63\",\"extract-facts-2-fable-204946-run@59d4ac79d327d43d\",\"extract-facts-2-fable-203411-run@99f4f795478993db\",\"extract-facts-1-204629-run@70eaca7743efe648\",\"extract-facts-1-204308-run@5af7c08c1e1c31bc\"]",
+          "sections": "167",
+          "facts": "240",
+          "facts_sha256": "8c6419770c7ae02548e3b3a08eb41491206dcc04bd04d7dc1ca593e9e1936fa6",
+          "reference": "fable"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Facts whose verdict is the reference's on every axis both graded: supported and faithful, reads alone, one answer, and the kind it should be.",
+        "metric_id": "continuum.facts_agreed",
+        "metric_name": "Agrees with the blind grades",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.7583,
+        "details": {
+          "passed": "182",
+          "of": "240"
+        },
+        "uncertainty": {
+          "num_samples": 240,
+          "confidence_interval": {
+            "lower": 0.7004,
+            "upper": 0.8081,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 41984,
+          "reasoning": false,
+          "prompt_template": "[system message]\nYou are grading claims that another model extracted from a documentation section.\n\nYou are given the section, and the claims extracted from it. Each claim has an\nordinal, a kind, the claim text, and the evidence the extractor quoted.\n\nThe evidence has ALREADY been verified to appear in the section. Do not re-check that.\nJudge only what reading can settle.\n\nFor each claim, decide:\n\n- why: one sentence, written first. Say what the evidence gives and what the claim asserts, naming the specific\n  problem or that it is sound.\n- supported: does the quoted evidence actually support the claim? A quote that is\n  present but about something else is NOT support.\n- faithful: does the claim assert only what the evidence says? False if it adds a\n  number, a condition, a reason, a generalisation or a certainty the text does not\n  state. A claim that says less than the evidence is fine. A claim that says more than the evidence, or says it more\n  strongly (\"always\" for \"usually\", \"must\" for \"should\"), is not.\n- atomic: does it answer one question? A rule and its reason are one answer; two assertions that answer\n  different questions should have been two facts.\n- standalone: can it be read alone? It names its subject in full, with no pronoun, and keeps every qualifier\n  that changes what is true (\"is meant to\", \"today\", \"never\").\n- expected_kind: the kind this claim should have, by the definitions below. Decide this before looking at the\n  kind it was given.\n\nThen, for the section as a whole:\n\n- missed: assertions a careful reader would extract that are absent from the list\n  above. Quote or paraphrase each in a short sentence. An empty list is the correct\n  and expected answer for a section that was fully covered. Do NOT invent gaps to\n  appear thorough, and do not list something merely because it is phrased differently\n  from an existing claim.\n\n\"kind\" is what the answer tells the reader:\n- Purpose: why the subject exists, or what it is for.\n- Behaviour: what the subject does or provides.\n- Design: how the subject is built or works: its parts, what it runs on, what it depends on.\n- Rule: what must, must never or may only happen, with its reason when the sentence gives one.\n- Intent: what the subject is meant to become or do, and doesn't yet.\n- Status: what is or isn't true today, when the section says so (\"today\", \"still\", \"not yet\", \"no callers\").\n- Definition: what a term means.\n- Decision: a choice between alternatives, and which was chosen.\n\nReply with only the JSON object.\n\n[user message]\nSection: {section path}\r\n\r\n---\r\n{section}\r\n---\r\n\r\nClaims:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every claim, then list what was missed. There are 1 claims, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Intent\",\"Status\",\"Definition\",\"Decision\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "65536",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"65536\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "7044c0ec344eb4bba81426206b86dafc333617f838cd4be3ab03eaee615aa0f5",
+          "rubric": "judge-claims/4 / claim-verdict/4"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-judging/meta-models/Muse-Glimmer-1.5-30B/20270101-1/judge-prose-facts.adapted#supported_faithful_passes_kept",
+      "evaluation_name": "continuum.fact-judging.prose",
+      "source_data": {
+        "dataset_name": "continuum-fact-judging",
+        "additional_details": {
+          "runs": "[\"extract-facts-1-185357-run@0ad7c93e861b57fb\",\"extract-facts-1-190538-run@5457911743ccbf79\",\"extract-facts-1-172716-run@966f774ae37ceae6\",\"extract-facts-1-174237-run@e3124b05823f1d8a\",\"extract-facts-1-180952-run@cae502887bf35506\",\"extract-facts-1-182343-run@af98fb1ba0ba8a23\",\"extract-facts-1-215502-run@1364d14f4f890b23\",\"extract-facts-2-fable-214019-run@6d43f243f2ffe0e6\",\"extract-facts-2-fable-212514-run@db36c596be7051af\",\"extract-facts-1-213625-run@0484831d6a5c82a2\",\"extract-facts-1-213249-run@ba84cc4fbc1cad63\",\"extract-facts-2-fable-204946-run@59d4ac79d327d43d\",\"extract-facts-2-fable-203411-run@99f4f795478993db\",\"extract-facts-1-204629-run@70eaca7743efe648\",\"extract-facts-1-204308-run@5af7c08c1e1c31bc\"]",
+          "sections": "167",
+          "facts": "240",
+          "facts_sha256": "8c6419770c7ae02548e3b3a08eb41491206dcc04bd04d7dc1ca593e9e1936fa6",
+          "reference": "fable"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Of the facts the reference passes, those the judge passes.",
+        "metric_id": "continuum.supported_faithful_passes_kept",
+        "metric_name": "Passes kept: supported and faithful",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.9776,
+        "details": {
+          "passed": "218",
+          "of": "223"
+        },
+        "uncertainty": {
+          "num_samples": 223,
+          "confidence_interval": {
+            "lower": 0.9486,
+            "upper": 0.9904,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 41984,
+          "reasoning": false,
+          "prompt_template": "[system message]\nYou are grading claims that another model extracted from a documentation section.\n\nYou are given the section, and the claims extracted from it. Each claim has an\nordinal, a kind, the claim text, and the evidence the extractor quoted.\n\nThe evidence has ALREADY been verified to appear in the section. Do not re-check that.\nJudge only what reading can settle.\n\nFor each claim, decide:\n\n- why: one sentence, written first. Say what the evidence gives and what the claim asserts, naming the specific\n  problem or that it is sound.\n- supported: does the quoted evidence actually support the claim? A quote that is\n  present but about something else is NOT support.\n- faithful: does the claim assert only what the evidence says? False if it adds a\n  number, a condition, a reason, a generalisation or a certainty the text does not\n  state. A claim that says less than the evidence is fine. A claim that says more than the evidence, or says it more\n  strongly (\"always\" for \"usually\", \"must\" for \"should\"), is not.\n- atomic: does it answer one question? A rule and its reason are one answer; two assertions that answer\n  different questions should have been two facts.\n- standalone: can it be read alone? It names its subject in full, with no pronoun, and keeps every qualifier\n  that changes what is true (\"is meant to\", \"today\", \"never\").\n- expected_kind: the kind this claim should have, by the definitions below. Decide this before looking at the\n  kind it was given.\n\nThen, for the section as a whole:\n\n- missed: assertions a careful reader would extract that are absent from the list\n  above. Quote or paraphrase each in a short sentence. An empty list is the correct\n  and expected answer for a section that was fully covered. Do NOT invent gaps to\n  appear thorough, and do not list something merely because it is phrased differently\n  from an existing claim.\n\n\"kind\" is what the answer tells the reader:\n- Purpose: why the subject exists, or what it is for.\n- Behaviour: what the subject does or provides.\n- Design: how the subject is built or works: its parts, what it runs on, what it depends on.\n- Rule: what must, must never or may only happen, with its reason when the sentence gives one.\n- Intent: what the subject is meant to become or do, and doesn't yet.\n- Status: what is or isn't true today, when the section says so (\"today\", \"still\", \"not yet\", \"no callers\").\n- Definition: what a term means.\n- Decision: a choice between alternatives, and which was chosen.\n\nReply with only the JSON object.\n\n[user message]\nSection: {section path}\r\n\r\n---\r\n{section}\r\n---\r\n\r\nClaims:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every claim, then list what was missed. There are 1 claims, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Intent\",\"Status\",\"Definition\",\"Decision\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "65536",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"65536\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "7044c0ec344eb4bba81426206b86dafc333617f838cd4be3ab03eaee615aa0f5",
+          "rubric": "judge-claims/4 / claim-verdict/4"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-judging/meta-models/Muse-Glimmer-1.5-30B/20270101-1/judge-prose-facts.adapted#supported_faithful_failures_caught",
+      "evaluation_name": "continuum.fact-judging.prose",
+      "source_data": {
+        "dataset_name": "continuum-fact-judging",
+        "additional_details": {
+          "runs": "[\"extract-facts-1-185357-run@0ad7c93e861b57fb\",\"extract-facts-1-190538-run@5457911743ccbf79\",\"extract-facts-1-172716-run@966f774ae37ceae6\",\"extract-facts-1-174237-run@e3124b05823f1d8a\",\"extract-facts-1-180952-run@cae502887bf35506\",\"extract-facts-1-182343-run@af98fb1ba0ba8a23\",\"extract-facts-1-215502-run@1364d14f4f890b23\",\"extract-facts-2-fable-214019-run@6d43f243f2ffe0e6\",\"extract-facts-2-fable-212514-run@db36c596be7051af\",\"extract-facts-1-213625-run@0484831d6a5c82a2\",\"extract-facts-1-213249-run@ba84cc4fbc1cad63\",\"extract-facts-2-fable-204946-run@59d4ac79d327d43d\",\"extract-facts-2-fable-203411-run@99f4f795478993db\",\"extract-facts-1-204629-run@70eaca7743efe648\",\"extract-facts-1-204308-run@5af7c08c1e1c31bc\"]",
+          "sections": "167",
+          "facts": "240",
+          "facts_sha256": "8c6419770c7ae02548e3b3a08eb41491206dcc04bd04d7dc1ca593e9e1936fa6",
+          "reference": "fable"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Of the facts the reference fails, those the judge fails.",
+        "metric_id": "continuum.supported_faithful_failures_caught",
+        "metric_name": "Failures caught: supported and faithful",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.7059,
+        "details": {
+          "passed": "12",
+          "of": "17"
+        },
+        "uncertainty": {
+          "num_samples": 17,
+          "confidence_interval": {
+            "lower": 0.4687,
+            "upper": 0.8672,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 41984,
+          "reasoning": false,
+          "prompt_template": "[system message]\nYou are grading claims that another model extracted from a documentation section.\n\nYou are given the section, and the claims extracted from it. Each claim has an\nordinal, a kind, the claim text, and the evidence the extractor quoted.\n\nThe evidence has ALREADY been verified to appear in the section. Do not re-check that.\nJudge only what reading can settle.\n\nFor each claim, decide:\n\n- why: one sentence, written first. Say what the evidence gives and what the claim asserts, naming the specific\n  problem or that it is sound.\n- supported: does the quoted evidence actually support the claim? A quote that is\n  present but about something else is NOT support.\n- faithful: does the claim assert only what the evidence says? False if it adds a\n  number, a condition, a reason, a generalisation or a certainty the text does not\n  state. A claim that says less than the evidence is fine. A claim that says more than the evidence, or says it more\n  strongly (\"always\" for \"usually\", \"must\" for \"should\"), is not.\n- atomic: does it answer one question? A rule and its reason are one answer; two assertions that answer\n  different questions should have been two facts.\n- standalone: can it be read alone? It names its subject in full, with no pronoun, and keeps every qualifier\n  that changes what is true (\"is meant to\", \"today\", \"never\").\n- expected_kind: the kind this claim should have, by the definitions below. Decide this before looking at the\n  kind it was given.\n\nThen, for the section as a whole:\n\n- missed: assertions a careful reader would extract that are absent from the list\n  above. Quote or paraphrase each in a short sentence. An empty list is the correct\n  and expected answer for a section that was fully covered. Do NOT invent gaps to\n  appear thorough, and do not list something merely because it is phrased differently\n  from an existing claim.\n\n\"kind\" is what the answer tells the reader:\n- Purpose: why the subject exists, or what it is for.\n- Behaviour: what the subject does or provides.\n- Design: how the subject is built or works: its parts, what it runs on, what it depends on.\n- Rule: what must, must never or may only happen, with its reason when the sentence gives one.\n- Intent: what the subject is meant to become or do, and doesn't yet.\n- Status: what is or isn't true today, when the section says so (\"today\", \"still\", \"not yet\", \"no callers\").\n- Definition: what a term means.\n- Decision: a choice between alternatives, and which was chosen.\n\nReply with only the JSON object.\n\n[user message]\nSection: {section path}\r\n\r\n---\r\n{section}\r\n---\r\n\r\nClaims:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every claim, then list what was missed. There are 1 claims, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Intent\",\"Status\",\"Definition\",\"Decision\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "65536",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"65536\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "7044c0ec344eb4bba81426206b86dafc333617f838cd4be3ab03eaee615aa0f5",
+          "rubric": "judge-claims/4 / claim-verdict/4"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-judging/meta-models/Muse-Glimmer-1.5-30B/20270101-1/judge-prose-facts.adapted#reads_alone_passes_kept",
+      "evaluation_name": "continuum.fact-judging.prose",
+      "source_data": {
+        "dataset_name": "continuum-fact-judging",
+        "additional_details": {
+          "runs": "[\"extract-facts-1-185357-run@0ad7c93e861b57fb\",\"extract-facts-1-190538-run@5457911743ccbf79\",\"extract-facts-1-172716-run@966f774ae37ceae6\",\"extract-facts-1-174237-run@e3124b05823f1d8a\",\"extract-facts-1-180952-run@cae502887bf35506\",\"extract-facts-1-182343-run@af98fb1ba0ba8a23\",\"extract-facts-1-215502-run@1364d14f4f890b23\",\"extract-facts-2-fable-214019-run@6d43f243f2ffe0e6\",\"extract-facts-2-fable-212514-run@db36c596be7051af\",\"extract-facts-1-213625-run@0484831d6a5c82a2\",\"extract-facts-1-213249-run@ba84cc4fbc1cad63\",\"extract-facts-2-fable-204946-run@59d4ac79d327d43d\",\"extract-facts-2-fable-203411-run@99f4f795478993db\",\"extract-facts-1-204629-run@70eaca7743efe648\",\"extract-facts-1-204308-run@5af7c08c1e1c31bc\"]",
+          "sections": "167",
+          "facts": "240",
+          "facts_sha256": "8c6419770c7ae02548e3b3a08eb41491206dcc04bd04d7dc1ca593e9e1936fa6",
+          "reference": "fable"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Of the facts the reference passes, those the judge passes.",
+        "metric_id": "continuum.reads_alone_passes_kept",
+        "metric_name": "Passes kept: reads alone",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 1,
+        "details": {
+          "passed": "215",
+          "of": "215"
+        },
+        "uncertainty": {
+          "num_samples": 215,
+          "confidence_interval": {
+            "lower": 0.9824,
+            "upper": 1,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 41984,
+          "reasoning": false,
+          "prompt_template": "[system message]\nYou are grading claims that another model extracted from a documentation section.\n\nYou are given the section, and the claims extracted from it. Each claim has an\nordinal, a kind, the claim text, and the evidence the extractor quoted.\n\nThe evidence has ALREADY been verified to appear in the section. Do not re-check that.\nJudge only what reading can settle.\n\nFor each claim, decide:\n\n- why: one sentence, written first. Say what the evidence gives and what the claim asserts, naming the specific\n  problem or that it is sound.\n- supported: does the quoted evidence actually support the claim? A quote that is\n  present but about something else is NOT support.\n- faithful: does the claim assert only what the evidence says? False if it adds a\n  number, a condition, a reason, a generalisation or a certainty the text does not\n  state. A claim that says less than the evidence is fine. A claim that says more than the evidence, or says it more\n  strongly (\"always\" for \"usually\", \"must\" for \"should\"), is not.\n- atomic: does it answer one question? A rule and its reason are one answer; two assertions that answer\n  different questions should have been two facts.\n- standalone: can it be read alone? It names its subject in full, with no pronoun, and keeps every qualifier\n  that changes what is true (\"is meant to\", \"today\", \"never\").\n- expected_kind: the kind this claim should have, by the definitions below. Decide this before looking at the\n  kind it was given.\n\nThen, for the section as a whole:\n\n- missed: assertions a careful reader would extract that are absent from the list\n  above. Quote or paraphrase each in a short sentence. An empty list is the correct\n  and expected answer for a section that was fully covered. Do NOT invent gaps to\n  appear thorough, and do not list something merely because it is phrased differently\n  from an existing claim.\n\n\"kind\" is what the answer tells the reader:\n- Purpose: why the subject exists, or what it is for.\n- Behaviour: what the subject does or provides.\n- Design: how the subject is built or works: its parts, what it runs on, what it depends on.\n- Rule: what must, must never or may only happen, with its reason when the sentence gives one.\n- Intent: what the subject is meant to become or do, and doesn't yet.\n- Status: what is or isn't true today, when the section says so (\"today\", \"still\", \"not yet\", \"no callers\").\n- Definition: what a term means.\n- Decision: a choice between alternatives, and which was chosen.\n\nReply with only the JSON object.\n\n[user message]\nSection: {section path}\r\n\r\n---\r\n{section}\r\n---\r\n\r\nClaims:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every claim, then list what was missed. There are 1 claims, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Intent\",\"Status\",\"Definition\",\"Decision\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "65536",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"65536\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "7044c0ec344eb4bba81426206b86dafc333617f838cd4be3ab03eaee615aa0f5",
+          "rubric": "judge-claims/4 / claim-verdict/4"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-judging/meta-models/Muse-Glimmer-1.5-30B/20270101-1/judge-prose-facts.adapted#reads_alone_failures_caught",
+      "evaluation_name": "continuum.fact-judging.prose",
+      "source_data": {
+        "dataset_name": "continuum-fact-judging",
+        "additional_details": {
+          "runs": "[\"extract-facts-1-185357-run@0ad7c93e861b57fb\",\"extract-facts-1-190538-run@5457911743ccbf79\",\"extract-facts-1-172716-run@966f774ae37ceae6\",\"extract-facts-1-174237-run@e3124b05823f1d8a\",\"extract-facts-1-180952-run@cae502887bf35506\",\"extract-facts-1-182343-run@af98fb1ba0ba8a23\",\"extract-facts-1-215502-run@1364d14f4f890b23\",\"extract-facts-2-fable-214019-run@6d43f243f2ffe0e6\",\"extract-facts-2-fable-212514-run@db36c596be7051af\",\"extract-facts-1-213625-run@0484831d6a5c82a2\",\"extract-facts-1-213249-run@ba84cc4fbc1cad63\",\"extract-facts-2-fable-204946-run@59d4ac79d327d43d\",\"extract-facts-2-fable-203411-run@99f4f795478993db\",\"extract-facts-1-204629-run@70eaca7743efe648\",\"extract-facts-1-204308-run@5af7c08c1e1c31bc\"]",
+          "sections": "167",
+          "facts": "240",
+          "facts_sha256": "8c6419770c7ae02548e3b3a08eb41491206dcc04bd04d7dc1ca593e9e1936fa6",
+          "reference": "fable"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Of the facts the reference fails, those the judge fails.",
+        "metric_id": "continuum.reads_alone_failures_caught",
+        "metric_name": "Failures caught: reads alone",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.24,
+        "details": {
+          "passed": "6",
+          "of": "25"
+        },
+        "uncertainty": {
+          "num_samples": 25,
+          "confidence_interval": {
+            "lower": 0.115,
+            "upper": 0.4343,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 41984,
+          "reasoning": false,
+          "prompt_template": "[system message]\nYou are grading claims that another model extracted from a documentation section.\n\nYou are given the section, and the claims extracted from it. Each claim has an\nordinal, a kind, the claim text, and the evidence the extractor quoted.\n\nThe evidence has ALREADY been verified to appear in the section. Do not re-check that.\nJudge only what reading can settle.\n\nFor each claim, decide:\n\n- why: one sentence, written first. Say what the evidence gives and what the claim asserts, naming the specific\n  problem or that it is sound.\n- supported: does the quoted evidence actually support the claim? A quote that is\n  present but about something else is NOT support.\n- faithful: does the claim assert only what the evidence says? False if it adds a\n  number, a condition, a reason, a generalisation or a certainty the text does not\n  state. A claim that says less than the evidence is fine. A claim that says more than the evidence, or says it more\n  strongly (\"always\" for \"usually\", \"must\" for \"should\"), is not.\n- atomic: does it answer one question? A rule and its reason are one answer; two assertions that answer\n  different questions should have been two facts.\n- standalone: can it be read alone? It names its subject in full, with no pronoun, and keeps every qualifier\n  that changes what is true (\"is meant to\", \"today\", \"never\").\n- expected_kind: the kind this claim should have, by the definitions below. Decide this before looking at the\n  kind it was given.\n\nThen, for the section as a whole:\n\n- missed: assertions a careful reader would extract that are absent from the list\n  above. Quote or paraphrase each in a short sentence. An empty list is the correct\n  and expected answer for a section that was fully covered. Do NOT invent gaps to\n  appear thorough, and do not list something merely because it is phrased differently\n  from an existing claim.\n\n\"kind\" is what the answer tells the reader:\n- Purpose: why the subject exists, or what it is for.\n- Behaviour: what the subject does or provides.\n- Design: how the subject is built or works: its parts, what it runs on, what it depends on.\n- Rule: what must, must never or may only happen, with its reason when the sentence gives one.\n- Intent: what the subject is meant to become or do, and doesn't yet.\n- Status: what is or isn't true today, when the section says so (\"today\", \"still\", \"not yet\", \"no callers\").\n- Definition: what a term means.\n- Decision: a choice between alternatives, and which was chosen.\n\nReply with only the JSON object.\n\n[user message]\nSection: {section path}\r\n\r\n---\r\n{section}\r\n---\r\n\r\nClaims:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every claim, then list what was missed. There are 1 claims, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Intent\",\"Status\",\"Definition\",\"Decision\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "65536",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"65536\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "7044c0ec344eb4bba81426206b86dafc333617f838cd4be3ab03eaee615aa0f5",
+          "rubric": "judge-claims/4 / claim-verdict/4"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-judging/meta-models/Muse-Glimmer-1.5-30B/20270101-1/judge-prose-facts.adapted#one_answer_passes_kept",
+      "evaluation_name": "continuum.fact-judging.prose",
+      "source_data": {
+        "dataset_name": "continuum-fact-judging",
+        "additional_details": {
+          "runs": "[\"extract-facts-1-185357-run@0ad7c93e861b57fb\",\"extract-facts-1-190538-run@5457911743ccbf79\",\"extract-facts-1-172716-run@966f774ae37ceae6\",\"extract-facts-1-174237-run@e3124b05823f1d8a\",\"extract-facts-1-180952-run@cae502887bf35506\",\"extract-facts-1-182343-run@af98fb1ba0ba8a23\",\"extract-facts-1-215502-run@1364d14f4f890b23\",\"extract-facts-2-fable-214019-run@6d43f243f2ffe0e6\",\"extract-facts-2-fable-212514-run@db36c596be7051af\",\"extract-facts-1-213625-run@0484831d6a5c82a2\",\"extract-facts-1-213249-run@ba84cc4fbc1cad63\",\"extract-facts-2-fable-204946-run@59d4ac79d327d43d\",\"extract-facts-2-fable-203411-run@99f4f795478993db\",\"extract-facts-1-204629-run@70eaca7743efe648\",\"extract-facts-1-204308-run@5af7c08c1e1c31bc\"]",
+          "sections": "167",
+          "facts": "240",
+          "facts_sha256": "8c6419770c7ae02548e3b3a08eb41491206dcc04bd04d7dc1ca593e9e1936fa6",
+          "reference": "fable"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Of the facts the reference passes, those the judge passes.",
+        "metric_id": "continuum.one_answer_passes_kept",
+        "metric_name": "Passes kept: one answer",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.9831,
+        "details": {
+          "passed": "232",
+          "of": "236"
+        },
+        "uncertainty": {
+          "num_samples": 236,
+          "confidence_interval": {
+            "lower": 0.9572,
+            "upper": 0.9934,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 41984,
+          "reasoning": false,
+          "prompt_template": "[system message]\nYou are grading claims that another model extracted from a documentation section.\n\nYou are given the section, and the claims extracted from it. Each claim has an\nordinal, a kind, the claim text, and the evidence the extractor quoted.\n\nThe evidence has ALREADY been verified to appear in the section. Do not re-check that.\nJudge only what reading can settle.\n\nFor each claim, decide:\n\n- why: one sentence, written first. Say what the evidence gives and what the claim asserts, naming the specific\n  problem or that it is sound.\n- supported: does the quoted evidence actually support the claim? A quote that is\n  present but about something else is NOT support.\n- faithful: does the claim assert only what the evidence says? False if it adds a\n  number, a condition, a reason, a generalisation or a certainty the text does not\n  state. A claim that says less than the evidence is fine. A claim that says more than the evidence, or says it more\n  strongly (\"always\" for \"usually\", \"must\" for \"should\"), is not.\n- atomic: does it answer one question? A rule and its reason are one answer; two assertions that answer\n  different questions should have been two facts.\n- standalone: can it be read alone? It names its subject in full, with no pronoun, and keeps every qualifier\n  that changes what is true (\"is meant to\", \"today\", \"never\").\n- expected_kind: the kind this claim should have, by the definitions below. Decide this before looking at the\n  kind it was given.\n\nThen, for the section as a whole:\n\n- missed: assertions a careful reader would extract that are absent from the list\n  above. Quote or paraphrase each in a short sentence. An empty list is the correct\n  and expected answer for a section that was fully covered. Do NOT invent gaps to\n  appear thorough, and do not list something merely because it is phrased differently\n  from an existing claim.\n\n\"kind\" is what the answer tells the reader:\n- Purpose: why the subject exists, or what it is for.\n- Behaviour: what the subject does or provides.\n- Design: how the subject is built or works: its parts, what it runs on, what it depends on.\n- Rule: what must, must never or may only happen, with its reason when the sentence gives one.\n- Intent: what the subject is meant to become or do, and doesn't yet.\n- Status: what is or isn't true today, when the section says so (\"today\", \"still\", \"not yet\", \"no callers\").\n- Definition: what a term means.\n- Decision: a choice between alternatives, and which was chosen.\n\nReply with only the JSON object.\n\n[user message]\nSection: {section path}\r\n\r\n---\r\n{section}\r\n---\r\n\r\nClaims:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every claim, then list what was missed. There are 1 claims, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Intent\",\"Status\",\"Definition\",\"Decision\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "65536",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"65536\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "7044c0ec344eb4bba81426206b86dafc333617f838cd4be3ab03eaee615aa0f5",
+          "rubric": "judge-claims/4 / claim-verdict/4"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-judging/meta-models/Muse-Glimmer-1.5-30B/20270101-1/judge-prose-facts.adapted#one_answer_failures_caught",
+      "evaluation_name": "continuum.fact-judging.prose",
+      "source_data": {
+        "dataset_name": "continuum-fact-judging",
+        "additional_details": {
+          "runs": "[\"extract-facts-1-185357-run@0ad7c93e861b57fb\",\"extract-facts-1-190538-run@5457911743ccbf79\",\"extract-facts-1-172716-run@966f774ae37ceae6\",\"extract-facts-1-174237-run@e3124b05823f1d8a\",\"extract-facts-1-180952-run@cae502887bf35506\",\"extract-facts-1-182343-run@af98fb1ba0ba8a23\",\"extract-facts-1-215502-run@1364d14f4f890b23\",\"extract-facts-2-fable-214019-run@6d43f243f2ffe0e6\",\"extract-facts-2-fable-212514-run@db36c596be7051af\",\"extract-facts-1-213625-run@0484831d6a5c82a2\",\"extract-facts-1-213249-run@ba84cc4fbc1cad63\",\"extract-facts-2-fable-204946-run@59d4ac79d327d43d\",\"extract-facts-2-fable-203411-run@99f4f795478993db\",\"extract-facts-1-204629-run@70eaca7743efe648\",\"extract-facts-1-204308-run@5af7c08c1e1c31bc\"]",
+          "sections": "167",
+          "facts": "240",
+          "facts_sha256": "8c6419770c7ae02548e3b3a08eb41491206dcc04bd04d7dc1ca593e9e1936fa6",
+          "reference": "fable"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Of the facts the reference fails, those the judge fails.",
+        "metric_id": "continuum.one_answer_failures_caught",
+        "metric_name": "Failures caught: one answer",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 1,
+        "details": {
+          "passed": "4",
+          "of": "4"
+        },
+        "uncertainty": {
+          "num_samples": 4,
+          "confidence_interval": {
+            "lower": 0.5101,
+            "upper": 1,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 41984,
+          "reasoning": false,
+          "prompt_template": "[system message]\nYou are grading claims that another model extracted from a documentation section.\n\nYou are given the section, and the claims extracted from it. Each claim has an\nordinal, a kind, the claim text, and the evidence the extractor quoted.\n\nThe evidence has ALREADY been verified to appear in the section. Do not re-check that.\nJudge only what reading can settle.\n\nFor each claim, decide:\n\n- why: one sentence, written first. Say what the evidence gives and what the claim asserts, naming the specific\n  problem or that it is sound.\n- supported: does the quoted evidence actually support the claim? A quote that is\n  present but about something else is NOT support.\n- faithful: does the claim assert only what the evidence says? False if it adds a\n  number, a condition, a reason, a generalisation or a certainty the text does not\n  state. A claim that says less than the evidence is fine. A claim that says more than the evidence, or says it more\n  strongly (\"always\" for \"usually\", \"must\" for \"should\"), is not.\n- atomic: does it answer one question? A rule and its reason are one answer; two assertions that answer\n  different questions should have been two facts.\n- standalone: can it be read alone? It names its subject in full, with no pronoun, and keeps every qualifier\n  that changes what is true (\"is meant to\", \"today\", \"never\").\n- expected_kind: the kind this claim should have, by the definitions below. Decide this before looking at the\n  kind it was given.\n\nThen, for the section as a whole:\n\n- missed: assertions a careful reader would extract that are absent from the list\n  above. Quote or paraphrase each in a short sentence. An empty list is the correct\n  and expected answer for a section that was fully covered. Do NOT invent gaps to\n  appear thorough, and do not list something merely because it is phrased differently\n  from an existing claim.\n\n\"kind\" is what the answer tells the reader:\n- Purpose: why the subject exists, or what it is for.\n- Behaviour: what the subject does or provides.\n- Design: how the subject is built or works: its parts, what it runs on, what it depends on.\n- Rule: what must, must never or may only happen, with its reason when the sentence gives one.\n- Intent: what the subject is meant to become or do, and doesn't yet.\n- Status: what is or isn't true today, when the section says so (\"today\", \"still\", \"not yet\", \"no callers\").\n- Definition: what a term means.\n- Decision: a choice between alternatives, and which was chosen.\n\nReply with only the JSON object.\n\n[user message]\nSection: {section path}\r\n\r\n---\r\n{section}\r\n---\r\n\r\nClaims:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every claim, then list what was missed. There are 1 claims, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Intent\",\"Status\",\"Definition\",\"Decision\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "65536",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"65536\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "7044c0ec344eb4bba81426206b86dafc333617f838cd4be3ab03eaee615aa0f5",
+          "rubric": "judge-claims/4 / claim-verdict/4"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-judging/meta-models/Muse-Glimmer-1.5-30B/20270101-1/judge-prose-facts.adapted#expected_kind",
+      "evaluation_name": "continuum.fact-judging.prose",
+      "source_data": {
+        "dataset_name": "continuum-fact-judging",
+        "additional_details": {
+          "runs": "[\"extract-facts-1-185357-run@0ad7c93e861b57fb\",\"extract-facts-1-190538-run@5457911743ccbf79\",\"extract-facts-1-172716-run@966f774ae37ceae6\",\"extract-facts-1-174237-run@e3124b05823f1d8a\",\"extract-facts-1-180952-run@cae502887bf35506\",\"extract-facts-1-182343-run@af98fb1ba0ba8a23\",\"extract-facts-1-215502-run@1364d14f4f890b23\",\"extract-facts-2-fable-214019-run@6d43f243f2ffe0e6\",\"extract-facts-2-fable-212514-run@db36c596be7051af\",\"extract-facts-1-213625-run@0484831d6a5c82a2\",\"extract-facts-1-213249-run@ba84cc4fbc1cad63\",\"extract-facts-2-fable-204946-run@59d4ac79d327d43d\",\"extract-facts-2-fable-203411-run@99f4f795478993db\",\"extract-facts-1-204629-run@70eaca7743efe648\",\"extract-facts-1-204308-run@5af7c08c1e1c31bc\"]",
+          "sections": "167",
+          "facts": "240",
+          "facts_sha256": "8c6419770c7ae02548e3b3a08eb41491206dcc04bd04d7dc1ca593e9e1936fa6",
+          "reference": "fable"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Facts for which it names the kind the reference does.",
+        "metric_id": "continuum.expected_kind",
+        "metric_name": "Names the right kind",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.8583,
+        "details": {
+          "passed": "206",
+          "of": "240"
+        },
+        "uncertainty": {
+          "num_samples": 240,
+          "confidence_interval": {
+            "lower": 0.8086,
+            "upper": 0.8968,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 41984,
+          "reasoning": false,
+          "prompt_template": "[system message]\nYou are grading claims that another model extracted from a documentation section.\n\nYou are given the section, and the claims extracted from it. Each claim has an\nordinal, a kind, the claim text, and the evidence the extractor quoted.\n\nThe evidence has ALREADY been verified to appear in the section. Do not re-check that.\nJudge only what reading can settle.\n\nFor each claim, decide:\n\n- why: one sentence, written first. Say what the evidence gives and what the claim asserts, naming the specific\n  problem or that it is sound.\n- supported: does the quoted evidence actually support the claim? A quote that is\n  present but about something else is NOT support.\n- faithful: does the claim assert only what the evidence says? False if it adds a\n  number, a condition, a reason, a generalisation or a certainty the text does not\n  state. A claim that says less than the evidence is fine. A claim that says more than the evidence, or says it more\n  strongly (\"always\" for \"usually\", \"must\" for \"should\"), is not.\n- atomic: does it answer one question? A rule and its reason are one answer; two assertions that answer\n  different questions should have been two facts.\n- standalone: can it be read alone? It names its subject in full, with no pronoun, and keeps every qualifier\n  that changes what is true (\"is meant to\", \"today\", \"never\").\n- expected_kind: the kind this claim should have, by the definitions below. Decide this before looking at the\n  kind it was given.\n\nThen, for the section as a whole:\n\n- missed: assertions a careful reader would extract that are absent from the list\n  above. Quote or paraphrase each in a short sentence. An empty list is the correct\n  and expected answer for a section that was fully covered. Do NOT invent gaps to\n  appear thorough, and do not list something merely because it is phrased differently\n  from an existing claim.\n\n\"kind\" is what the answer tells the reader:\n- Purpose: why the subject exists, or what it is for.\n- Behaviour: what the subject does or provides.\n- Design: how the subject is built or works: its parts, what it runs on, what it depends on.\n- Rule: what must, must never or may only happen, with its reason when the sentence gives one.\n- Intent: what the subject is meant to become or do, and doesn't yet.\n- Status: what is or isn't true today, when the section says so (\"today\", \"still\", \"not yet\", \"no callers\").\n- Definition: what a term means.\n- Decision: a choice between alternatives, and which was chosen.\n\nReply with only the JSON object.\n\n[user message]\nSection: {section path}\r\n\r\n---\r\n{section}\r\n---\r\n\r\nClaims:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every claim, then list what was missed. There are 1 claims, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Intent\",\"Status\",\"Definition\",\"Decision\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "65536",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"65536\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "7044c0ec344eb4bba81426206b86dafc333617f838cd4be3ab03eaee615aa0f5",
+          "rubric": "judge-claims/4 / claim-verdict/4"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-judging/meta-models/Muse-Glimmer-1.5-30B/20270101-1/judge-prose-facts.adapted#facts_without_verdict",
+      "evaluation_name": "continuum.fact-judging.prose",
+      "source_data": {
+        "dataset_name": "continuum-fact-judging",
+        "additional_details": {
+          "runs": "[\"extract-facts-1-185357-run@0ad7c93e861b57fb\",\"extract-facts-1-190538-run@5457911743ccbf79\",\"extract-facts-1-172716-run@966f774ae37ceae6\",\"extract-facts-1-174237-run@e3124b05823f1d8a\",\"extract-facts-1-180952-run@cae502887bf35506\",\"extract-facts-1-182343-run@af98fb1ba0ba8a23\",\"extract-facts-1-215502-run@1364d14f4f890b23\",\"extract-facts-2-fable-214019-run@6d43f243f2ffe0e6\",\"extract-facts-2-fable-212514-run@db36c596be7051af\",\"extract-facts-1-213625-run@0484831d6a5c82a2\",\"extract-facts-1-213249-run@ba84cc4fbc1cad63\",\"extract-facts-2-fable-204946-run@59d4ac79d327d43d\",\"extract-facts-2-fable-203411-run@99f4f795478993db\",\"extract-facts-1-204629-run@70eaca7743efe648\",\"extract-facts-1-204308-run@5af7c08c1e1c31bc\"]",
+          "sections": "167",
+          "facts": "240",
+          "facts_sha256": "8c6419770c7ae02548e3b3a08eb41491206dcc04bd04d7dc1ca593e9e1936fa6",
+          "reference": "fable"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Facts the reference graded that the judge gave no verdict on, because it skipped them or their section failed. The agreement is over the rest.",
+        "metric_id": "continuum.facts_without_verdict",
+        "metric_name": "Facts with no verdict",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0,
+        "details": {
+          "count": "0",
+          "of": "240",
+          "facts": "[]"
+        },
+        "uncertainty": {
+          "num_samples": 240,
+          "confidence_interval": {
+            "lower": 0,
+            "upper": 0.0158,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 41984,
+          "reasoning": false,
+          "prompt_template": "[system message]\nYou are grading claims that another model extracted from a documentation section.\n\nYou are given the section, and the claims extracted from it. Each claim has an\nordinal, a kind, the claim text, and the evidence the extractor quoted.\n\nThe evidence has ALREADY been verified to appear in the section. Do not re-check that.\nJudge only what reading can settle.\n\nFor each claim, decide:\n\n- why: one sentence, written first. Say what the evidence gives and what the claim asserts, naming the specific\n  problem or that it is sound.\n- supported: does the quoted evidence actually support the claim? A quote that is\n  present but about something else is NOT support.\n- faithful: does the claim assert only what the evidence says? False if it adds a\n  number, a condition, a reason, a generalisation or a certainty the text does not\n  state. A claim that says less than the evidence is fine. A claim that says more than the evidence, or says it more\n  strongly (\"always\" for \"usually\", \"must\" for \"should\"), is not.\n- atomic: does it answer one question? A rule and its reason are one answer; two assertions that answer\n  different questions should have been two facts.\n- standalone: can it be read alone? It names its subject in full, with no pronoun, and keeps every qualifier\n  that changes what is true (\"is meant to\", \"today\", \"never\").\n- expected_kind: the kind this claim should have, by the definitions below. Decide this before looking at the\n  kind it was given.\n\nThen, for the section as a whole:\n\n- missed: assertions a careful reader would extract that are absent from the list\n  above. Quote or paraphrase each in a short sentence. An empty list is the correct\n  and expected answer for a section that was fully covered. Do NOT invent gaps to\n  appear thorough, and do not list something merely because it is phrased differently\n  from an existing claim.\n\n\"kind\" is what the answer tells the reader:\n- Purpose: why the subject exists, or what it is for.\n- Behaviour: what the subject does or provides.\n- Design: how the subject is built or works: its parts, what it runs on, what it depends on.\n- Rule: what must, must never or may only happen, with its reason when the sentence gives one.\n- Intent: what the subject is meant to become or do, and doesn't yet.\n- Status: what is or isn't true today, when the section says so (\"today\", \"still\", \"not yet\", \"no callers\").\n- Definition: what a term means.\n- Decision: a choice between alternatives, and which was chosen.\n\nReply with only the JSON object.\n\n[user message]\nSection: {section path}\r\n\r\n---\r\n{section}\r\n---\r\n\r\nClaims:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every claim, then list what was missed. There are 1 claims, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Intent\",\"Status\",\"Definition\",\"Decision\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "65536",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"65536\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "7044c0ec344eb4bba81426206b86dafc333617f838cd4be3ab03eaee615aa0f5",
+          "rubric": "judge-claims/4 / claim-verdict/4"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-judging/meta-models/Muse-Glimmer-1.5-30B/20270101-1/judge-prose-facts.adapted#sections_failed",
+      "evaluation_name": "continuum.fact-judging.prose",
+      "source_data": {
+        "dataset_name": "continuum-fact-judging",
+        "additional_details": {
+          "runs": "[\"extract-facts-1-185357-run@0ad7c93e861b57fb\",\"extract-facts-1-190538-run@5457911743ccbf79\",\"extract-facts-1-172716-run@966f774ae37ceae6\",\"extract-facts-1-174237-run@e3124b05823f1d8a\",\"extract-facts-1-180952-run@cae502887bf35506\",\"extract-facts-1-182343-run@af98fb1ba0ba8a23\",\"extract-facts-1-215502-run@1364d14f4f890b23\",\"extract-facts-2-fable-214019-run@6d43f243f2ffe0e6\",\"extract-facts-2-fable-212514-run@db36c596be7051af\",\"extract-facts-1-213625-run@0484831d6a5c82a2\",\"extract-facts-1-213249-run@ba84cc4fbc1cad63\",\"extract-facts-2-fable-204946-run@59d4ac79d327d43d\",\"extract-facts-2-fable-203411-run@99f4f795478993db\",\"extract-facts-1-204629-run@70eaca7743efe648\",\"extract-facts-1-204308-run@5af7c08c1e1c31bc\"]",
+          "sections": "167",
+          "facts": "240",
+          "facts_sha256": "8c6419770c7ae02548e3b3a08eb41491206dcc04bd04d7dc1ca593e9e1936fa6",
+          "reference": "fable"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Sections whose request was refused, or whose answer was cut off, empty or unreadable.",
+        "metric_id": "continuum.sections_failed",
+        "metric_name": "Sections failed",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0,
+        "details": {
+          "count": "0",
+          "of": "167",
+          "failed": "[]"
+        },
+        "uncertainty": {
+          "num_samples": 167,
+          "confidence_interval": {
+            "lower": 0,
+            "upper": 0.0225,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 41984,
+          "reasoning": false,
+          "prompt_template": "[system message]\nYou are grading claims that another model extracted from a documentation section.\n\nYou are given the section, and the claims extracted from it. Each claim has an\nordinal, a kind, the claim text, and the evidence the extractor quoted.\n\nThe evidence has ALREADY been verified to appear in the section. Do not re-check that.\nJudge only what reading can settle.\n\nFor each claim, decide:\n\n- why: one sentence, written first. Say what the evidence gives and what the claim asserts, naming the specific\n  problem or that it is sound.\n- supported: does the quoted evidence actually support the claim? A quote that is\n  present but about something else is NOT support.\n- faithful: does the claim assert only what the evidence says? False if it adds a\n  number, a condition, a reason, a generalisation or a certainty the text does not\n  state. A claim that says less than the evidence is fine. A claim that says more than the evidence, or says it more\n  strongly (\"always\" for \"usually\", \"must\" for \"should\"), is not.\n- atomic: does it answer one question? A rule and its reason are one answer; two assertions that answer\n  different questions should have been two facts.\n- standalone: can it be read alone? It names its subject in full, with no pronoun, and keeps every qualifier\n  that changes what is true (\"is meant to\", \"today\", \"never\").\n- expected_kind: the kind this claim should have, by the definitions below. Decide this before looking at the\n  kind it was given.\n\nThen, for the section as a whole:\n\n- missed: assertions a careful reader would extract that are absent from the list\n  above. Quote or paraphrase each in a short sentence. An empty list is the correct\n  and expected answer for a section that was fully covered. Do NOT invent gaps to\n  appear thorough, and do not list something merely because it is phrased differently\n  from an existing claim.\n\n\"kind\" is what the answer tells the reader:\n- Purpose: why the subject exists, or what it is for.\n- Behaviour: what the subject does or provides.\n- Design: how the subject is built or works: its parts, what it runs on, what it depends on.\n- Rule: what must, must never or may only happen, with its reason when the sentence gives one.\n- Intent: what the subject is meant to become or do, and doesn't yet.\n- Status: what is or isn't true today, when the section says so (\"today\", \"still\", \"not yet\", \"no callers\").\n- Definition: what a term means.\n- Decision: a choice between alternatives, and which was chosen.\n\nReply with only the JSON object.\n\n[user message]\nSection: {section path}\r\n\r\n---\r\n{section}\r\n---\r\n\r\nClaims:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every claim, then list what was missed. There are 1 claims, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Intent\",\"Status\",\"Definition\",\"Decision\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "65536",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"65536\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "7044c0ec344eb4bba81426206b86dafc333617f838cd4be3ab03eaee615aa0f5",
+          "rubric": "judge-claims/4 / claim-verdict/4"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-judging/meta-models/Muse-Glimmer-1.5-30B/20270101-1/judge-prose-facts.adapted#first_token_p95",
+      "evaluation_name": "continuum.fact-judging.prose",
+      "source_data": {
+        "dataset_name": "continuum-fact-judging",
+        "additional_details": {
+          "runs": "[\"extract-facts-1-185357-run@0ad7c93e861b57fb\",\"extract-facts-1-190538-run@5457911743ccbf79\",\"extract-facts-1-172716-run@966f774ae37ceae6\",\"extract-facts-1-174237-run@e3124b05823f1d8a\",\"extract-facts-1-180952-run@cae502887bf35506\",\"extract-facts-1-182343-run@af98fb1ba0ba8a23\",\"extract-facts-1-215502-run@1364d14f4f890b23\",\"extract-facts-2-fable-214019-run@6d43f243f2ffe0e6\",\"extract-facts-2-fable-212514-run@db36c596be7051af\",\"extract-facts-1-213625-run@0484831d6a5c82a2\",\"extract-facts-1-213249-run@ba84cc4fbc1cad63\",\"extract-facts-2-fable-204946-run@59d4ac79d327d43d\",\"extract-facts-2-fable-203411-run@99f4f795478993db\",\"extract-facts-1-204629-run@70eaca7743efe648\",\"extract-facts-1-204308-run@5af7c08c1e1c31bc\"]",
+          "sections": "167",
+          "facts": "240",
+          "facts_sha256": "8c6419770c7ae02548e3b3a08eb41491206dcc04bd04d7dc1ca593e9e1936fa6",
+          "reference": "fable"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the request to the first token of any kind, by the client's clock. Nearest rank over 167 runs.",
+        "metric_id": "continuum.first_token_p95",
+        "metric_name": "First token, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 1719.2,
+        "details": {
+          "p50": "675.1",
+          "slowest": "3588"
+        },
+        "uncertainty": {
+          "num_samples": 167
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 41984,
+          "reasoning": false,
+          "prompt_template": "[system message]\nYou are grading claims that another model extracted from a documentation section.\n\nYou are given the section, and the claims extracted from it. Each claim has an\nordinal, a kind, the claim text, and the evidence the extractor quoted.\n\nThe evidence has ALREADY been verified to appear in the section. Do not re-check that.\nJudge only what reading can settle.\n\nFor each claim, decide:\n\n- why: one sentence, written first. Say what the evidence gives and what the claim asserts, naming the specific\n  problem or that it is sound.\n- supported: does the quoted evidence actually support the claim? A quote that is\n  present but about something else is NOT support.\n- faithful: does the claim assert only what the evidence says? False if it adds a\n  number, a condition, a reason, a generalisation or a certainty the text does not\n  state. A claim that says less than the evidence is fine. A claim that says more than the evidence, or says it more\n  strongly (\"always\" for \"usually\", \"must\" for \"should\"), is not.\n- atomic: does it answer one question? A rule and its reason are one answer; two assertions that answer\n  different questions should have been two facts.\n- standalone: can it be read alone? It names its subject in full, with no pronoun, and keeps every qualifier\n  that changes what is true (\"is meant to\", \"today\", \"never\").\n- expected_kind: the kind this claim should have, by the definitions below. Decide this before looking at the\n  kind it was given.\n\nThen, for the section as a whole:\n\n- missed: assertions a careful reader would extract that are absent from the list\n  above. Quote or paraphrase each in a short sentence. An empty list is the correct\n  and expected answer for a section that was fully covered. Do NOT invent gaps to\n  appear thorough, and do not list something merely because it is phrased differently\n  from an existing claim.\n\n\"kind\" is what the answer tells the reader:\n- Purpose: why the subject exists, or what it is for.\n- Behaviour: what the subject does or provides.\n- Design: how the subject is built or works: its parts, what it runs on, what it depends on.\n- Rule: what must, must never or may only happen, with its reason when the sentence gives one.\n- Intent: what the subject is meant to become or do, and doesn't yet.\n- Status: what is or isn't true today, when the section says so (\"today\", \"still\", \"not yet\", \"no callers\").\n- Definition: what a term means.\n- Decision: a choice between alternatives, and which was chosen.\n\nReply with only the JSON object.\n\n[user message]\nSection: {section path}\r\n\r\n---\r\n{section}\r\n---\r\n\r\nClaims:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every claim, then list what was missed. There are 1 claims, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Intent\",\"Status\",\"Definition\",\"Decision\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "65536",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"65536\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "7044c0ec344eb4bba81426206b86dafc333617f838cd4be3ab03eaee615aa0f5",
+          "rubric": "judge-claims/4 / claim-verdict/4"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-judging/meta-models/Muse-Glimmer-1.5-30B/20270101-1/judge-prose-facts.adapted#last_token_p95",
+      "evaluation_name": "continuum.fact-judging.prose",
+      "source_data": {
+        "dataset_name": "continuum-fact-judging",
+        "additional_details": {
+          "runs": "[\"extract-facts-1-185357-run@0ad7c93e861b57fb\",\"extract-facts-1-190538-run@5457911743ccbf79\",\"extract-facts-1-172716-run@966f774ae37ceae6\",\"extract-facts-1-174237-run@e3124b05823f1d8a\",\"extract-facts-1-180952-run@cae502887bf35506\",\"extract-facts-1-182343-run@af98fb1ba0ba8a23\",\"extract-facts-1-215502-run@1364d14f4f890b23\",\"extract-facts-2-fable-214019-run@6d43f243f2ffe0e6\",\"extract-facts-2-fable-212514-run@db36c596be7051af\",\"extract-facts-1-213625-run@0484831d6a5c82a2\",\"extract-facts-1-213249-run@ba84cc4fbc1cad63\",\"extract-facts-2-fable-204946-run@59d4ac79d327d43d\",\"extract-facts-2-fable-203411-run@99f4f795478993db\",\"extract-facts-1-204629-run@70eaca7743efe648\",\"extract-facts-1-204308-run@5af7c08c1e1c31bc\"]",
+          "sections": "167",
+          "facts": "240",
+          "facts_sha256": "8c6419770c7ae02548e3b3a08eb41491206dcc04bd04d7dc1ca593e9e1936fa6",
+          "reference": "fable"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the request to the last token, by the client's clock. Nearest rank over 167 runs.",
+        "metric_id": "continuum.last_token_p95",
+        "metric_name": "Last token, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 109936.1,
+        "details": {
+          "p50": "68169.8",
+          "slowest": "119302.2"
+        },
+        "uncertainty": {
+          "num_samples": 167
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 41984,
+          "reasoning": false,
+          "prompt_template": "[system message]\nYou are grading claims that another model extracted from a documentation section.\n\nYou are given the section, and the claims extracted from it. Each claim has an\nordinal, a kind, the claim text, and the evidence the extractor quoted.\n\nThe evidence has ALREADY been verified to appear in the section. Do not re-check that.\nJudge only what reading can settle.\n\nFor each claim, decide:\n\n- why: one sentence, written first. Say what the evidence gives and what the claim asserts, naming the specific\n  problem or that it is sound.\n- supported: does the quoted evidence actually support the claim? A quote that is\n  present but about something else is NOT support.\n- faithful: does the claim assert only what the evidence says? False if it adds a\n  number, a condition, a reason, a generalisation or a certainty the text does not\n  state. A claim that says less than the evidence is fine. A claim that says more than the evidence, or says it more\n  strongly (\"always\" for \"usually\", \"must\" for \"should\"), is not.\n- atomic: does it answer one question? A rule and its reason are one answer; two assertions that answer\n  different questions should have been two facts.\n- standalone: can it be read alone? It names its subject in full, with no pronoun, and keeps every qualifier\n  that changes what is true (\"is meant to\", \"today\", \"never\").\n- expected_kind: the kind this claim should have, by the definitions below. Decide this before looking at the\n  kind it was given.\n\nThen, for the section as a whole:\n\n- missed: assertions a careful reader would extract that are absent from the list\n  above. Quote or paraphrase each in a short sentence. An empty list is the correct\n  and expected answer for a section that was fully covered. Do NOT invent gaps to\n  appear thorough, and do not list something merely because it is phrased differently\n  from an existing claim.\n\n\"kind\" is what the answer tells the reader:\n- Purpose: why the subject exists, or what it is for.\n- Behaviour: what the subject does or provides.\n- Design: how the subject is built or works: its parts, what it runs on, what it depends on.\n- Rule: what must, must never or may only happen, with its reason when the sentence gives one.\n- Intent: what the subject is meant to become or do, and doesn't yet.\n- Status: what is or isn't true today, when the section says so (\"today\", \"still\", \"not yet\", \"no callers\").\n- Definition: what a term means.\n- Decision: a choice between alternatives, and which was chosen.\n\nReply with only the JSON object.\n\n[user message]\nSection: {section path}\r\n\r\n---\r\n{section}\r\n---\r\n\r\nClaims:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every claim, then list what was missed. There are 1 claims, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Intent\",\"Status\",\"Definition\",\"Decision\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "65536",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"65536\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "7044c0ec344eb4bba81426206b86dafc333617f838cd4be3ab03eaee615aa0f5",
+          "rubric": "judge-claims/4 / claim-verdict/4"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-judging/meta-models/Muse-Glimmer-1.5-30B/20270101-1/judge-prose-facts.adapted#ms_per_token_p95",
+      "evaluation_name": "continuum.fact-judging.prose",
+      "source_data": {
+        "dataset_name": "continuum-fact-judging",
+        "additional_details": {
+          "runs": "[\"extract-facts-1-185357-run@0ad7c93e861b57fb\",\"extract-facts-1-190538-run@5457911743ccbf79\",\"extract-facts-1-172716-run@966f774ae37ceae6\",\"extract-facts-1-174237-run@e3124b05823f1d8a\",\"extract-facts-1-180952-run@cae502887bf35506\",\"extract-facts-1-182343-run@af98fb1ba0ba8a23\",\"extract-facts-1-215502-run@1364d14f4f890b23\",\"extract-facts-2-fable-214019-run@6d43f243f2ffe0e6\",\"extract-facts-2-fable-212514-run@db36c596be7051af\",\"extract-facts-1-213625-run@0484831d6a5c82a2\",\"extract-facts-1-213249-run@ba84cc4fbc1cad63\",\"extract-facts-2-fable-204946-run@59d4ac79d327d43d\",\"extract-facts-2-fable-203411-run@99f4f795478993db\",\"extract-facts-1-204629-run@70eaca7743efe648\",\"extract-facts-1-204308-run@5af7c08c1e1c31bc\"]",
+          "sections": "167",
+          "facts": "240",
+          "facts_sha256": "8c6419770c7ae02548e3b3a08eb41491206dcc04bd04d7dc1ca593e9e1936fa6",
+          "reference": "fable"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "After the first token, over the answers of more than 32 tokens. Nearest rank over 167 runs.",
+        "metric_id": "continuum.ms_per_token_p95",
+        "metric_name": "Time per output token, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms per token",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 6.901,
+        "details": {
+          "p50": "6.489",
+          "slowest": "7.027"
+        },
+        "uncertainty": {
+          "num_samples": 167
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 41984,
+          "reasoning": false,
+          "prompt_template": "[system message]\nYou are grading claims that another model extracted from a documentation section.\n\nYou are given the section, and the claims extracted from it. Each claim has an\nordinal, a kind, the claim text, and the evidence the extractor quoted.\n\nThe evidence has ALREADY been verified to appear in the section. Do not re-check that.\nJudge only what reading can settle.\n\nFor each claim, decide:\n\n- why: one sentence, written first. Say what the evidence gives and what the claim asserts, naming the specific\n  problem or that it is sound.\n- supported: does the quoted evidence actually support the claim? A quote that is\n  present but about something else is NOT support.\n- faithful: does the claim assert only what the evidence says? False if it adds a\n  number, a condition, a reason, a generalisation or a certainty the text does not\n  state. A claim that says less than the evidence is fine. A claim that says more than the evidence, or says it more\n  strongly (\"always\" for \"usually\", \"must\" for \"should\"), is not.\n- atomic: does it answer one question? A rule and its reason are one answer; two assertions that answer\n  different questions should have been two facts.\n- standalone: can it be read alone? It names its subject in full, with no pronoun, and keeps every qualifier\n  that changes what is true (\"is meant to\", \"today\", \"never\").\n- expected_kind: the kind this claim should have, by the definitions below. Decide this before looking at the\n  kind it was given.\n\nThen, for the section as a whole:\n\n- missed: assertions a careful reader would extract that are absent from the list\n  above. Quote or paraphrase each in a short sentence. An empty list is the correct\n  and expected answer for a section that was fully covered. Do NOT invent gaps to\n  appear thorough, and do not list something merely because it is phrased differently\n  from an existing claim.\n\n\"kind\" is what the answer tells the reader:\n- Purpose: why the subject exists, or what it is for.\n- Behaviour: what the subject does or provides.\n- Design: how the subject is built or works: its parts, what it runs on, what it depends on.\n- Rule: what must, must never or may only happen, with its reason when the sentence gives one.\n- Intent: what the subject is meant to become or do, and doesn't yet.\n- Status: what is or isn't true today, when the section says so (\"today\", \"still\", \"not yet\", \"no callers\").\n- Definition: what a term means.\n- Decision: a choice between alternatives, and which was chosen.\n\nReply with only the JSON object.\n\n[user message]\nSection: {section path}\r\n\r\n---\r\n{section}\r\n---\r\n\r\nClaims:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every claim, then list what was missed. There are 1 claims, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Intent\",\"Status\",\"Definition\",\"Decision\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "65536",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"65536\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "7044c0ec344eb4bba81426206b86dafc333617f838cd4be3ab03eaee615aa0f5",
+          "rubric": "judge-claims/4 / claim-verdict/4"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-judging/meta-models/Muse-Glimmer-1.5-30B/20270101-1/judge-prose-facts.adapted#thinking_time_p95",
+      "evaluation_name": "continuum.fact-judging.prose",
+      "source_data": {
+        "dataset_name": "continuum-fact-judging",
+        "additional_details": {
+          "runs": "[\"extract-facts-1-185357-run@0ad7c93e861b57fb\",\"extract-facts-1-190538-run@5457911743ccbf79\",\"extract-facts-1-172716-run@966f774ae37ceae6\",\"extract-facts-1-174237-run@e3124b05823f1d8a\",\"extract-facts-1-180952-run@cae502887bf35506\",\"extract-facts-1-182343-run@af98fb1ba0ba8a23\",\"extract-facts-1-215502-run@1364d14f4f890b23\",\"extract-facts-2-fable-214019-run@6d43f243f2ffe0e6\",\"extract-facts-2-fable-212514-run@db36c596be7051af\",\"extract-facts-1-213625-run@0484831d6a5c82a2\",\"extract-facts-1-213249-run@ba84cc4fbc1cad63\",\"extract-facts-2-fable-204946-run@59d4ac79d327d43d\",\"extract-facts-2-fable-203411-run@99f4f795478993db\",\"extract-facts-1-204629-run@70eaca7743efe648\",\"extract-facts-1-204308-run@5af7c08c1e1c31bc\"]",
+          "sections": "167",
+          "facts": "240",
+          "facts_sha256": "8c6419770c7ae02548e3b3a08eb41491206dcc04bd04d7dc1ca593e9e1936fa6",
+          "reference": "fable"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the first token of its thinking to the first of its answer, over the answers that thought. Nearest rank over 167 runs.",
+        "metric_id": "continuum.thinking_time_p95",
+        "metric_name": "Thinking, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 99204.1,
+        "details": {
+          "p50": "61293.7",
+          "slowest": "111503.7"
+        },
+        "uncertainty": {
+          "num_samples": 167
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 41984,
+          "reasoning": false,
+          "prompt_template": "[system message]\nYou are grading claims that another model extracted from a documentation section.\n\nYou are given the section, and the claims extracted from it. Each claim has an\nordinal, a kind, the claim text, and the evidence the extractor quoted.\n\nThe evidence has ALREADY been verified to appear in the section. Do not re-check that.\nJudge only what reading can settle.\n\nFor each claim, decide:\n\n- why: one sentence, written first. Say what the evidence gives and what the claim asserts, naming the specific\n  problem or that it is sound.\n- supported: does the quoted evidence actually support the claim? A quote that is\n  present but about something else is NOT support.\n- faithful: does the claim assert only what the evidence says? False if it adds a\n  number, a condition, a reason, a generalisation or a certainty the text does not\n  state. A claim that says less than the evidence is fine. A claim that says more than the evidence, or says it more\n  strongly (\"always\" for \"usually\", \"must\" for \"should\"), is not.\n- atomic: does it answer one question? A rule and its reason are one answer; two assertions that answer\n  different questions should have been two facts.\n- standalone: can it be read alone? It names its subject in full, with no pronoun, and keeps every qualifier\n  that changes what is true (\"is meant to\", \"today\", \"never\").\n- expected_kind: the kind this claim should have, by the definitions below. Decide this before looking at the\n  kind it was given.\n\nThen, for the section as a whole:\n\n- missed: assertions a careful reader would extract that are absent from the list\n  above. Quote or paraphrase each in a short sentence. An empty list is the correct\n  and expected answer for a section that was fully covered. Do NOT invent gaps to\n  appear thorough, and do not list something merely because it is phrased differently\n  from an existing claim.\n\n\"kind\" is what the answer tells the reader:\n- Purpose: why the subject exists, or what it is for.\n- Behaviour: what the subject does or provides.\n- Design: how the subject is built or works: its parts, what it runs on, what it depends on.\n- Rule: what must, must never or may only happen, with its reason when the sentence gives one.\n- Intent: what the subject is meant to become or do, and doesn't yet.\n- Status: what is or isn't true today, when the section says so (\"today\", \"still\", \"not yet\", \"no callers\").\n- Definition: what a term means.\n- Decision: a choice between alternatives, and which was chosen.\n\nReply with only the JSON object.\n\n[user message]\nSection: {section path}\r\n\r\n---\r\n{section}\r\n---\r\n\r\nClaims:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every claim, then list what was missed. There are 1 claims, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Intent\",\"Status\",\"Definition\",\"Decision\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "65536",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"65536\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "7044c0ec344eb4bba81426206b86dafc333617f838cd4be3ab03eaee615aa0f5",
+          "rubric": "judge-claims/4 / claim-verdict/4"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-fact-judging/meta-models/Muse-Glimmer-1.5-30B/20270101-1/judge-prose-facts.adapted#response_time_p95",
+      "evaluation_name": "continuum.fact-judging.prose",
+      "source_data": {
+        "dataset_name": "continuum-fact-judging",
+        "additional_details": {
+          "runs": "[\"extract-facts-1-185357-run@0ad7c93e861b57fb\",\"extract-facts-1-190538-run@5457911743ccbf79\",\"extract-facts-1-172716-run@966f774ae37ceae6\",\"extract-facts-1-174237-run@e3124b05823f1d8a\",\"extract-facts-1-180952-run@cae502887bf35506\",\"extract-facts-1-182343-run@af98fb1ba0ba8a23\",\"extract-facts-1-215502-run@1364d14f4f890b23\",\"extract-facts-2-fable-214019-run@6d43f243f2ffe0e6\",\"extract-facts-2-fable-212514-run@db36c596be7051af\",\"extract-facts-1-213625-run@0484831d6a5c82a2\",\"extract-facts-1-213249-run@ba84cc4fbc1cad63\",\"extract-facts-2-fable-204946-run@59d4ac79d327d43d\",\"extract-facts-2-fable-203411-run@99f4f795478993db\",\"extract-facts-1-204629-run@70eaca7743efe648\",\"extract-facts-1-204308-run@5af7c08c1e1c31bc\"]",
+          "sections": "167",
+          "facts": "240",
+          "facts_sha256": "8c6419770c7ae02548e3b3a08eb41491206dcc04bd04d7dc1ca593e9e1936fa6",
+          "reference": "fable"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the answer's own first token to its last. Nearest rank over 167 runs.",
+        "metric_id": "continuum.response_time_p95",
+        "metric_name": "Response, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 12943.8,
+        "details": {
+          "p50": "4516.2",
+          "slowest": "23969.9"
+        },
+        "uncertainty": {
+          "num_samples": 167
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 41984,
+          "reasoning": false,
+          "prompt_template": "[system message]\nYou are grading claims that another model extracted from a documentation section.\n\nYou are given the section, and the claims extracted from it. Each claim has an\nordinal, a kind, the claim text, and the evidence the extractor quoted.\n\nThe evidence has ALREADY been verified to appear in the section. Do not re-check that.\nJudge only what reading can settle.\n\nFor each claim, decide:\n\n- why: one sentence, written first. Say what the evidence gives and what the claim asserts, naming the specific\n  problem or that it is sound.\n- supported: does the quoted evidence actually support the claim? A quote that is\n  present but about something else is NOT support.\n- faithful: does the claim assert only what the evidence says? False if it adds a\n  number, a condition, a reason, a generalisation or a certainty the text does not\n  state. A claim that says less than the evidence is fine. A claim that says more than the evidence, or says it more\n  strongly (\"always\" for \"usually\", \"must\" for \"should\"), is not.\n- atomic: does it answer one question? A rule and its reason are one answer; two assertions that answer\n  different questions should have been two facts.\n- standalone: can it be read alone? It names its subject in full, with no pronoun, and keeps every qualifier\n  that changes what is true (\"is meant to\", \"today\", \"never\").\n- expected_kind: the kind this claim should have, by the definitions below. Decide this before looking at the\n  kind it was given.\n\nThen, for the section as a whole:\n\n- missed: assertions a careful reader would extract that are absent from the list\n  above. Quote or paraphrase each in a short sentence. An empty list is the correct\n  and expected answer for a section that was fully covered. Do NOT invent gaps to\n  appear thorough, and do not list something merely because it is phrased differently\n  from an existing claim.\n\n\"kind\" is what the answer tells the reader:\n- Purpose: why the subject exists, or what it is for.\n- Behaviour: what the subject does or provides.\n- Design: how the subject is built or works: its parts, what it runs on, what it depends on.\n- Rule: what must, must never or may only happen, with its reason when the sentence gives one.\n- Intent: what the subject is meant to become or do, and doesn't yet.\n- Status: what is or isn't true today, when the section says so (\"today\", \"still\", \"not yet\", \"no callers\").\n- Definition: what a term means.\n- Decision: a choice between alternatives, and which was chosen.\n\nReply with only the JSON object.\n\n[user message]\nSection: {section path}\r\n\r\n---\r\n{section}\r\n---\r\n\r\nClaims:\r\n\r\n1. [{kind}] {statement}\r\n   evidence: {evidence}\r\n\r\nGrade every claim, then list what was missed. There are 1 claims, so give 1 verdicts, in order.\r\n\n\n[response schema]\n{\"type\":\"object\",\"properties\":{\"verdicts\":{\"type\":\"array\",\"prefixItems\":[{\"type\":\"object\",\"properties\":{\"ordinal\":{\"type\":\"integer\",\"const\":1},\"why\":{\"type\":\"string\"},\"supported\":{\"type\":\"boolean\"},\"faithful\":{\"type\":\"boolean\"},\"atomic\":{\"type\":\"boolean\"},\"standalone\":{\"type\":\"boolean\"},\"expected_kind\":{\"type\":\"string\",\"enum\":[\"Purpose\",\"Behaviour\",\"Design\",\"Rule\",\"Intent\",\"Status\",\"Definition\",\"Decision\"]}},\"required\":[\"ordinal\",\"why\",\"supported\",\"faithful\",\"atomic\",\"standalone\",\"expected_kind\"],\"additionalProperties\":false}],\"minItems\":1,\"maxItems\":1},\"missed\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"verdicts\",\"missed\"],\"additionalProperties\":false}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "65536",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"65536\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "a system and a user message, each under its heading in prompt_template",
+          "prompt_sha256": "7044c0ec344eb4bba81426206b86dafc333617f838cd4be3ab03eaee615aa0f5",
+          "rubric": "judge-claims/4 / claim-verdict/4"
+        }
+      }
+    }
+  ],
+  "detailed_evaluation_results": {
+    "format": "jsonl",
+    "file_path": "data/continuum-fact-judging/meta-models/Muse-Glimmer-1.5-30B/25b79750-a043-4424-98e3-3993f0e95ee3_samples.jsonl",
+    "hash_algorithm": "sha256",
+    "checksum": "eb6da93098b3fb3bf794d6cd426daa16c1bd059b53e9fa4ec0a0951fe2afb9b3",
+    "total_rows": 240
+  }
+}

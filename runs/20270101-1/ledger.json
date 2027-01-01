@@ -1,12 +1,12 @@
 {
   "run": "20270101-1",
-  "planSha256": "14edd2eb573b951b0876ed995db037e4e761f47e974580b1e13f4ad522f207f1",
+  "planSha256": "b902d3ca3e2c362e587ca64c5ea5b69c1a711566e82cd8a40597301056718fd6",
   "steps": {
     "write-code.cases": {
       "state": "done",
       "attempt": 1,
-      "startedAt": "2027-01-01T10:17:06.9263765Z",
-      "finishedAt": "2027-01-01T10:17:14.7097313Z",
+      "startedAt": "2027-01-01T10:48:45.9953868Z",
+      "finishedAt": "2027-01-01T10:48:55.1438106Z",
       "command": [
         "node",
         "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/experiments/code-generation/harness\\cases.mjs",
@@ -18,10 +18,10 @@
       "note": null
     },
     "muse-glimmer-1.5-30b.extract-prose.adapted.extract": {
-      "state": "running",
+      "state": "done",
       "attempt": 1,
-      "startedAt": "2027-01-01T10:17:45.6080544Z",
-      "finishedAt": null,
+      "startedAt": "2027-01-01T10:49:11.3519464Z",
+      "finishedAt": "2027-01-01T11:03:51.1944075Z",
       "command": [
         "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
         "fact",
@@ -39,9 +39,526 @@
         "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-prose/ax/README.md",
         "--headless"
       ],
-      "exitCode": null,
+      "exitCode": 0,
       "log": "logs/muse-glimmer-1.5-30b.extract-prose.adapted.extract.log",
       "artifact": "artifacts/extract-prose/muse-glimmer-1.5-30b/20270101-1/adapted",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.extract-code.adapted.extract": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T11:04:08.953328Z",
+      "finishedAt": "2027-01-01T11:10:09.0461851Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "extract",
+        "--dry-run",
+        "--model",
+        "muse-glimmer-1.5-30b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,max_output_tokens=40960,seed=42,thinking_budget_tokens=32768",
+        "--run",
+        "artifacts/extract-code/muse-glimmer-1.5-30b/20270101-1/adapted",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/StreamAccumulatorContext.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/StreamAccumulatorResult.cs",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/muse-glimmer-1.5-30b.extract-code.adapted.extract.log",
+      "artifact": "artifacts/extract-code/muse-glimmer-1.5-30b/20270101-1/adapted",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-1": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T11:10:26.1270248Z",
+      "finishedAt": "2027-01-01T11:26:21.5622722Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/01-lightning-plain",
+        "--model",
+        "muse-glimmer-1.5-30b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-1.log",
+      "artifact": "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/01-lightning-plain",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-2": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T11:26:21.5651075Z",
+      "finishedAt": "2027-01-01T11:47:19.692457Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/02-lightning-think",
+        "--model",
+        "muse-glimmer-1.5-30b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-2.log",
+      "artifact": "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/02-lightning-think",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-3": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T11:47:19.6951168Z",
+      "finishedAt": "2027-01-01T12:09:41.5225388Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/03-qwen4-plain",
+        "--model",
+        "muse-glimmer-1.5-30b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-3.log",
+      "artifact": "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/03-qwen4-plain",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-4": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T12:09:41.5256483Z",
+      "finishedAt": "2027-01-01T12:29:24.011236Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/04-qwen4-think",
+        "--model",
+        "muse-glimmer-1.5-30b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-4.log",
+      "artifact": "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/04-qwen4-think",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-5": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T12:29:24.0140559Z",
+      "finishedAt": "2027-01-01T12:48:39.580308Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/05-swift-qwen4-plain",
+        "--model",
+        "muse-glimmer-1.5-30b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-5.log",
+      "artifact": "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/05-swift-qwen4-plain",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-6": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T12:48:39.5833976Z",
+      "finishedAt": "2027-01-01T13:13:27.1073396Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/06-swift-qwen4-think",
+        "--model",
+        "muse-glimmer-1.5-30b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-6.log",
+      "artifact": "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/06-swift-qwen4-think",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-7": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T13:13:27.1113753Z",
+      "finishedAt": "2027-01-01T13:20:02.6806966Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/07-lightning-prod-base",
+        "--model",
+        "muse-glimmer-1.5-30b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-7.log",
+      "artifact": "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/07-lightning-prod-base",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-8": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T13:20:02.6841862Z",
+      "finishedAt": "2027-01-01T13:26:38.2429094Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/08-qwen4-fable-base",
+        "--model",
+        "muse-glimmer-1.5-30b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-8.log",
+      "artifact": "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/08-qwen4-fable-base",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-9": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T13:26:38.2470255Z",
+      "finishedAt": "2027-01-01T13:36:32.9560696Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/09-qwen4-fable-best",
+        "--model",
+        "muse-glimmer-1.5-30b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-9.log",
+      "artifact": "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/09-qwen4-fable-best",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-10": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T13:36:32.9592551Z",
+      "finishedAt": "2027-01-01T13:41:59.3337157Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/10-qwen4-prod-base",
+        "--model",
+        "muse-glimmer-1.5-30b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-10.log",
+      "artifact": "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/10-qwen4-prod-base",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-11": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T13:41:59.3370986Z",
+      "finishedAt": "2027-01-01T13:50:06.2861758Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/11-qwen4-prod-best",
+        "--model",
+        "muse-glimmer-1.5-30b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-11.log",
+      "artifact": "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/11-qwen4-prod-best",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-12": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T13:50:06.2895136Z",
+      "finishedAt": "2027-01-01T13:57:27.0500823Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/12-swift-qwen4-fable-base",
+        "--model",
+        "muse-glimmer-1.5-30b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-12.log",
+      "artifact": "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/12-swift-qwen4-fable-base",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-13": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T13:57:27.0526303Z",
+      "finishedAt": "2027-01-01T14:03:57.954786Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/13-swift-qwen4-fable-best",
+        "--model",
+        "muse-glimmer-1.5-30b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-13.log",
+      "artifact": "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/13-swift-qwen4-fable-best",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-14": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T14:03:57.9575433Z",
+      "finishedAt": "2027-01-01T14:09:10.7578193Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/14-swift-qwen4-prod-base",
+        "--model",
+        "muse-glimmer-1.5-30b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-14.log",
+      "artifact": "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/14-swift-qwen4-prod-base",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-15": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T14:09:10.7605588Z",
+      "finishedAt": "2027-01-01T14:15:45.2583804Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/15-swift-qwen4-prod-best",
+        "--model",
+        "muse-glimmer-1.5-30b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,max_output_tokens=41984,seed=42,thinking_budget_tokens=32768",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-15.log",
+      "artifact": "artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20270101-1/adapted/15-swift-qwen4-prod-best",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.write-code.adapted.write": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T14:16:02.9854109Z",
+      "finishedAt": "2027-01-01T15:13:18.9856269Z",
+      "command": [
+        "node",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/experiments/code-generation/harness\\arm.mjs",
+        "--continuum",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "--url",
+        "http://127.0.0.1:1234",
+        "--model",
+        "muse-glimmer-1.5-30b",
+        "--arm",
+        "adapted",
+        "--settings",
+        "{\"temperature\":1,\"top_p\":0.95,\"top_k\":64,\"min_p\":0,\"repeat_penalty\":1,\"max_tokens\":49152,\"seed\":42,\"thinking_budget_tokens\":32768}",
+        "--out",
+        "artifacts/write-code/muse-glimmer-1.5-30b/20270101-1",
+        "--cases",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20270101-1\\cases",
+        "--work",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20270101-1\\work\\muse-glimmer-1.5-30b"
+      ],
+      "exitCode": 0,
+      "log": "logs/muse-glimmer-1.5-30b.write-code.adapted.write.log",
+      "artifact": "artifacts/write-code/muse-glimmer-1.5-30b/20270101-1/adapted",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.extract-prose.adapted.grade": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T15:13:40.5010055Z",
+      "finishedAt": "2027-01-01T15:23:34.5584667Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/extract-prose/muse-glimmer-1.5-30b/20270101-1/adapted",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "gemma-facts",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,thinking_budget_tokens=8192,max_output_tokens=17408,seed=42",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/muse-glimmer-1.5-30b.extract-prose.adapted.grade.log",
+      "artifact": null,
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.extract-code.adapted.grade": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T15:23:54.2366226Z",
+      "finishedAt": "2027-01-01T15:28:00.1540962Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/extract-code/muse-glimmer-1.5-30b/20270101-1/adapted",
+        "--model",
+        "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "--label",
+        "lightning-facts",
+        "--sampling",
+        "temperature=0.6,top_p=0.95,top_k=0,min_p=0.01,repeat_penalty=1,reasoning_effort=high,thinking_budget_tokens=8192,max_output_tokens=17408,seed=42",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/muse-glimmer-1.5-30b.extract-code.adapted.grade.log",
+      "artifact": null,
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.extract-prose.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T15:28:00.1603074Z",
+      "finishedAt": "2027-01-01T15:28:00.2938345Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\muse-glimmer-1.5-30b\\measurements\\extract-prose.adapted.json",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.extract-code.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T15:28:00.2953237Z",
+      "finishedAt": "2027-01-01T15:28:00.4263365Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\muse-glimmer-1.5-30b\\measurements\\extract-code.adapted.json",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.judge-prose-facts.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T15:28:00.427931Z",
+      "finishedAt": "2027-01-01T15:28:01.0229806Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\muse-glimmer-1.5-30b\\measurements\\judge-prose-facts.adapted.json",
+      "note": null
+    },
+    "muse-glimmer-1.5-30b.write-code.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T15:28:01.0245236Z",
+      "finishedAt": "2027-01-01T15:28:01.1189137Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\muse-glimmer-1.5-30b\\measurements\\write-code.adapted.json",
       "note": null
     }
   },
@@ -59,14 +576,14 @@
         },
         "floor": 100
       },
-      "startedAt": "2027-01-01T10:17:14.7157085Z",
-      "readyAt": "2027-01-01T10:17:45.6028257Z",
-      "cardMiBBefore": 28555,
-      "cardMiBAfter": 23998,
-      "warmupTokensPerSecond": 187.5,
+      "startedAt": "2027-01-01T10:48:55.1489753Z",
+      "readyAt": "2027-01-01T10:49:11.344447Z",
+      "cardMiBBefore": 2589,
+      "cardMiBAfter": 24590,
+      "warmupTokensPerSecond": 158.5,
       "provenance": {
         "code": {
-          "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+          "commit": "1e20558efeea036a636a6a3868e2485d35d56182",
           "source": "as committed"
         },
         "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
@@ -114,6 +631,372 @@
           "answeredBy": "muse-glimmer-1.5-30b",
           "content": "42",
           "reasoningTokens": 129,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "run",
+      "load": {
+        "model": "muse-glimmer-1.5-30b",
+        "contextLength": 49152,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+          "llm.load.speculativeDecoding.draftModel": "unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf"
+        },
+        "floor": 100
+      },
+      "startedAt": "2027-01-01T11:03:51.1962067Z",
+      "readyAt": "2027-01-01T11:04:08.9503811Z",
+      "cardMiBBefore": 24357,
+      "cardMiBAfter": 24257,
+      "warmupTokensPerSecond": 178.2,
+      "provenance": {
+        "code": {
+          "commit": "1e20558efeea036a636a6a3868e2485d35d56182",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "muse-glimmer-1.5-30b",
+          "id": "meta-models/Muse-Glimmer-1.5-30B",
+          "name": "Muse Glimmer 1.5 30B",
+          "developer": "Meta",
+          "quantization": "NVFP4",
+          "weights": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+          "files": [
+            {
+              "file": "Muse-Glimmer-1.5-30B-NVFP4.gguf",
+              "sha256": "5d663ba8062efe86452504283ce17ade96e9696582b7a2e82a712dfb21308a24"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 49152,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "49152",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}",
+            "llm.load.llama.keepModelInMemory": "false",
+            "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+            "llm.load.speculativeDecoding.draftModel": "\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\""
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "muse-glimmer-1.5-30b.extract-code.adapted",
+          "answeredBy": "muse-glimmer-1.5-30b",
+          "content": "42",
+          "reasoningTokens": 129,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "run",
+      "load": {
+        "model": "muse-glimmer-1.5-30b",
+        "contextLength": 65536,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+          "llm.load.speculativeDecoding.draftModel": "unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf"
+        },
+        "floor": 100
+      },
+      "startedAt": "2027-01-01T11:10:09.0476395Z",
+      "readyAt": "2027-01-01T11:10:26.1241224Z",
+      "cardMiBBefore": 24357,
+      "cardMiBAfter": 24413,
+      "warmupTokensPerSecond": 180,
+      "provenance": {
+        "code": {
+          "commit": "1e20558efeea036a636a6a3868e2485d35d56182",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "muse-glimmer-1.5-30b",
+          "id": "meta-models/Muse-Glimmer-1.5-30B",
+          "name": "Muse Glimmer 1.5 30B",
+          "developer": "Meta",
+          "quantization": "NVFP4",
+          "weights": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+          "files": [
+            {
+              "file": "Muse-Glimmer-1.5-30B-NVFP4.gguf",
+              "sha256": "5d663ba8062efe86452504283ce17ade96e9696582b7a2e82a712dfb21308a24"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 65536,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "65536",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}",
+            "llm.load.llama.keepModelInMemory": "false",
+            "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+            "llm.load.speculativeDecoding.draftModel": "\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\""
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "muse-glimmer-1.5-30b.judge-prose-facts.adapted",
+          "answeredBy": "muse-glimmer-1.5-30b",
+          "content": "42",
+          "reasoningTokens": 129,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "run",
+      "load": {
+        "model": "muse-glimmer-1.5-30b",
+        "contextLength": 102400,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+          "llm.load.speculativeDecoding.draftModel": "unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf"
+        },
+        "floor": 100
+      },
+      "startedAt": "2027-01-01T14:15:45.2599815Z",
+      "readyAt": "2027-01-01T14:16:02.9829176Z",
+      "cardMiBBefore": 24601,
+      "cardMiBAfter": 24915,
+      "warmupTokensPerSecond": 178.5,
+      "provenance": {
+        "code": {
+          "commit": "1e20558efeea036a636a6a3868e2485d35d56182",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "muse-glimmer-1.5-30b",
+          "id": "meta-models/Muse-Glimmer-1.5-30B",
+          "name": "Muse Glimmer 1.5 30B",
+          "developer": "Meta",
+          "quantization": "NVFP4",
+          "weights": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+          "files": [
+            {
+              "file": "Muse-Glimmer-1.5-30B-NVFP4.gguf",
+              "sha256": "5d663ba8062efe86452504283ce17ade96e9696582b7a2e82a712dfb21308a24"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 102400,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "102400",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}",
+            "llm.load.llama.keepModelInMemory": "false",
+            "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+            "llm.load.speculativeDecoding.draftModel": "\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\""
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "muse-glimmer-1.5-30b.write-code.adapted",
+          "answeredBy": "muse-glimmer-1.5-30b",
+          "content": "42",
+          "reasoningTokens": 129,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "grade",
+      "load": {
+        "model": "gemma-4-26b-a4b-it",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {},
+        "floor": 80
+      },
+      "startedAt": "2027-01-01T15:13:19.7289933Z",
+      "readyAt": "2027-01-01T15:13:40.4874674Z",
+      "cardMiBBefore": 25072,
+      "cardMiBAfter": 22454,
+      "warmupTokensPerSecond": 147.3,
+      "provenance": {
+        "code": {
+          "commit": "1e20558efeea036a636a6a3868e2485d35d56182",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "gemma-4-26b-a4b-it",
+          "id": "google/gemma-4-26B-A4B-it",
+          "name": "Gemma 4 26B-A4B",
+          "developer": "Google",
+          "quantization": "UD-Q4_K_S",
+          "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+          "files": [
+            {
+              "file": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+              "sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 40960,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "40960",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "gemma-facts",
+          "answeredBy": "gemma-4-26b-a4b-it",
+          "content": "42",
+          "reasoningTokens": 75,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "grade",
+      "load": {
+        "model": "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 340
+      },
+      "startedAt": "2027-01-01T15:23:34.5611605Z",
+      "readyAt": "2027-01-01T15:23:54.2328599Z",
+      "cardMiBBefore": 22584,
+      "cardMiBAfter": 28900,
+      "warmupTokensPerSecond": 351.6,
+      "provenance": {
+        "code": {
+          "commit": "1e20558efeea036a636a6a3868e2485d35d56182",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "nvidia-nemotron-3.5-lightning-30b-a3b",
+          "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+          "name": "Nemotron 3.5 Lightning 30B-A3B",
+          "developer": "NVIDIA",
+          "quantization": "UD-Q4_K_S",
+          "weights": "unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+          "files": [
+            {
+              "file": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_S.gguf",
+              "sha256": "98f35cfb211ee7e777f3d2625ba78931b1df870395b175ec98d775caf15705c6"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 40960,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "40960",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "false",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}",
+            "llm.load.llama.speculativeDecoding.draftMtp": "true"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "lightning-facts",
+          "answeredBy": "nvidia-nemotron-3.5-lightning-30b-a3b",
+          "content": "42",
+          "reasoningTokens": 146,
           "problem": null,
           "note": null
         }

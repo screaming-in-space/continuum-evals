@@ -1,0 +1,394 @@
+# Judgement — TASK_QUEUES.md
+
+Extractor `muse-glimmer-1.5-30b` (extract-facts/1), judge `gemma-4-26b-a4b-it`, rubric judge-claims/4.
+
+---
+
+## TASK_QUEUES.md > Task queues: where slow work blocks fast work
+
+- **PASS** The analysis was written on 2026-09-27.
+  - The evidence explicitly provides the date the analysis was written.
+- **PASS** The fact-extraction dogfood run hit slow work blocking fast work on task queues twice in one morning.
+  - The evidence states the dogfood run hit 'it' (the topic/document) twice, which the claim correctly identifies as the task queue issue.
+- **PASS** The user asked for an analysis of any other room for improvement on task queues getting blocked by slow activities.
+  - The evidence is a direct quote of the user's request.
+- **PASS** Task queues getting blocked by slow activities is a common recurrence.
+  - The evidence contains a direct quote from the user stating the issue is a common recurrence.
+- **PASS** The user wishes the assistant were proactive about task queues getting blocked by slow activities, like the user is.
+  - The evidence is a direct quote of the user's expressed wish.
+- **PASS** In task queues, not everything needs to be a single worker.
+  - The evidence is a direct quote of the user's assertion/decision regarding architecture.
+- **PASS** The analysis is from the code and one live run.
+  - The evidence explicitly identifies the sources used for the analysis.
+- **PASS** In Task queues: where slow work blocks fast work, extraction and projection are fixed.
+  - The evidence explicitly states that extraction and projection are fixed.
+- **PASS** In Task queues: where slow work blocks fast work, the rest besides extraction and projection are proposals.
+  - The evidence explicitly states that the remaining items are proposals.
+
+---
+
+## TASK_QUEUES.md > Task queues: where slow work blocks fast work > The three ways a queue blocks
+
+- **PASS** A worker runs up to 100 activities at once, which is the SDK's default.
+  - The evidence states the worker's activity limit and that it is the SDK default.
+- **PASS** A model has a few slots.
+  - The evidence explicitly states that a model has a few slots.
+- **PASS** The runtime is oversubscribed because a worker runs up to 100 activities at once while a model has a few slots.
+  - The evidence explains the oversubscription state as a result of the worker capacity vs model capacity.
+- **FAIL** Under runtime oversubscription, the excess queues inside LM Studio. — unsupported, unfaithful
+  - The claim is a sentence fragment and fails to make a complete assertion.
+- **FAIL** Each activity's StartToClose is already running while the excess queues inside LM Studio. — unsupported, unfaithful
+  - The claim is ungrammatical and garbles the relationship between the running activities and the queues.
+- **FAIL** A burst times out and retries into the same queue because each activity's StartToClose is already running while the excess queues inside LM Studio. — unsupported, unfaithful
+  - The claim is ungrammatical and fails to clearly convey the causal relationship described in the evidence.
+- **PASS** Waiting belongs at Temporal, where no StartToClose runs.
+  - The evidence states where waiting should occur and the condition of that location.
+- **PASS** No StartToClose runs at Temporal.
+  - The evidence states that no StartToClose runs at Temporal.
+- **PASS** FIFO backlog is when a task queue serves in order, so a fast task scheduled after a burst of slow ones waits for all of the slow ones.
+  - The evidence defines FIFO backlog and its consequence.
+- **PASS** A fast task scheduled after a burst of slow ones waits for all of the slow ones because a task queue serves in order.
+  - The evidence explains why a fast task waits due to FIFO order.
+- **PASS** Today, 760 fact records were queued behind 760 extractions.
+  - The evidence states the specific number of queued records found today.
+- **PASS** Today, no fact landed for 13 minutes.
+  - The evidence states how long no facts landed.
+- **PASS** Slot starvation is when a slow activity holds one of the worker's slots for its whole run.
+  - The evidence defines slot starvation.
+- **PASS** A slow activity holds one of the worker's slots for its whole run.
+  - The evidence describes the behavior of a slow activity during slot starvation.
+- **PASS** Under slot starvation, when enough slow activities hold slots, the fast activities on the same queue can't get a slot.
+  - The evidence describes the result of enough slow activities holding slots.
+- **PASS** Queue blocking is found first in schedule-to-start latency per queue and the queue's backlog.
+  - The evidence identifies the metrics used to find queue blocking first.
+- **PASS** Nothing in Continuum reports schedule-to-start latency per queue or a queue's backlog yet.
+  - The evidence states that Continuum does not yet report these metrics.
+- **PASS** The dogfood run was watched through Temporal's HTTP API by hand.
+  - The evidence describes how the dogfood run was monitored.
+
+**Missed**
+- Under runtime oversubscription, a burst of activities times out and retries into the same queue because their StartToClose is already running in LM Studio.
+
+---
+
+## TASK_QUEUES.md > Task queues: where slow work blocks fast work > Every queue, as built
+
+- **PASS** The `context` (extraction) queue runs on Swarm.
+  - The evidence explicitly states the worker for the context queue is Swarm.
+- **PASS** The slow work on the `context` queue is `ExtractFacts`, a Lightning call lasting 5-20 s and up to 5 min.
+  - The evidence identifies ExtractFacts as the slow work for the context queue and includes the provided duration.
+- **PASS** The `context` queue has no fast work now.
+  - The evidence says 'none now' for fast work on the context queue.
+- **PASS** The concurrency of the `context` queue is 2, fixed today.
+  - The evidence specifies the concurrency as 2 and mentions it was fixed today.
+- **PASS** The `context` queue previously had concurrency 100 against 1 slot.
+  - The evidence states the previous concurrency was 100 against 1 slot.
+- **PASS** The risk on the `context` queue is fixed.
+  - The evidence lists the risk for the context queue as 'fixed'.
+- **PASS** The `context-record` queue runs on Swarm.
+  - The evidence identifies Swarm as the worker for the context-record queue.
+- **PASS** The `context-record` queue has no slow work.
+  - The evidence says 'none' for slow work on the context-record queue.
+- **PASS** The fast work on the `context-record` queue is `RecordFacts`.
+  - The evidence identifies RecordFacts as the fast work for the context-record queue.
+- **PASS** The concurrency of the `context-record` queue is 100.
+  - The evidence states the concurrency for the context-record queue is 100.
+- **PASS** The `context-record` queue was fixed today because records had queued behind extractions.
+  - The evidence notes the risk was fixed today because records had queued behind extractions.
+- **PASS** The `projection` / `projection-embed` queues run on Swarm.
+  - The evidence states the worker for the projection/projection-embed queues is Swarm.
+- **PASS** The slow work on the `projection` / `projection-embed` queues is `Embed` for entries and facts using the compute-bound embedder, plus the orphan sweep lasting up to 10 min.
+  - The evidence lists Embed and the orphan sweep as slow work and provides the duration for the sweep.
+- **PASS** The fast work on the `projection` / `projection-embed` queues is Qdrant and FalkorDB writes, marking projected, and the drift query.
+  - The evidence lists Qdrant/FalkorDB writes, marking projected, and the drift query as fast work.
+- **PASS** The concurrency of the `projection` / `projection-embed` queues is 2 for embedding, fixed today, and 100 for the rest.
+  - The evidence specifies two different concurrency values for the projection/projection-embed queues.
+- **PASS** Live, 761 entry projections and 77 fact projections on the `projection` / `projection-embed` queues were started by the ingest while the embedder was unloaded.
+  - The evidence states that 761 entry projections and 77 fact projections were started by ingest while the embedder was unloaded.
+- **PASS** 761 entry projections on the `projection` / `projection-embed` queues have failed.
+  - The evidence explicitly states that 761 have failed.
+- **PASS** When the embedder loads, retries and sweeps for the `projection` / `projection-embed` queues arrive at once, uncapped, against an embedder that gains nothing from parallel requests.
+  - The evidence describes what happens when the embedder loads regarding retries and sweeps.
+- **PASS** The sweeps on the `projection` / `projection-embed` queues wait behind the bulk.
+  - The evidence states that the sweeps wait behind the bulk.
+- **PASS** Repair of the `projection` / `projection-embed` backlog is slow: the context sweep takes 100 per 15 minutes, about 2 hours for the backlog.
+  - The evidence explains the speed of the repair and the time for the backlog.
+- **PASS** The `inference` queue runs on Swarm.
+  - The evidence identifies Swarm as the worker for the inference queue.
+- **PASS** The slow work on the `inference` queue is `ExecuteInference`, the chat model, streamed, lasting up to 5 min.
+  - The evidence identifies ExecuteInference as the slow work and includes the duration.
+- **PASS** The `inference` queue has no fast work; the rest are local activities.
+  - The evidence says 'none (the rest are local activities)' for fast work on the inference queue.
+- **PASS** The concurrency of the `inference` queue is 100.
+  - The evidence states the concurrency for the inference queue is 100.
+- **PASS** `chat-perf` has 4 slots.
+  - The evidence states that chat-perf has 4 slots.
+- **PASS** A burst beyond 4 on the `inference` queue queues in LM Studio.
+  - The evidence states that a burst beyond 4 queues in LM Studio occurs.
+- **PASS** The `chat` queue runs on Swarm.
+  - The evidence identifies Swarm as the worker for the chat queue.
+- **PASS** The slow work on the `chat` queue is `GenerateResponse` and the title, both model calls.
+  - The evidence identifies GenerateResponse and the title as the slow work.
+- **PASS** The fast work on the `chat` queue is purge activities.
+  - The evidence identifies purge activities as the fast work for the chat queue.
+- **PASS** The concurrency of the `chat` queue is 100.
+  - The evidence states the concurrency for the chat queue is 100.
+- **PASS** The `chat` queue uses the same 4 slots.
+  - The evidence mentions 'the same 4 slots' in the context of the chat queue's risk.
+- **PASS** On the `chat` queue, a title waits in the same line as a person's reply.
+  - The evidence states that a title waits in the same line as a person's reply.
+- **PASS** The `agent` queue runs on Swarm.
+  - The evidence identifies Swarm as the worker for the agent queue.
+- **PASS** The slow work on the `agent` queue is `CallLlm` and tools that ingest documents.
+  - The evidence identifies CallLlm and document ingestion tools as slow work.
+- **PASS** The fast work on the `agent` queue is other tools.
+  - The evidence identifies 'other tools' as the fast work for the agent queue.
+- **PASS** The concurrency of the `agent` queue is 100.
+  - The evidence states the concurrency for the agent queue is 100.
+- **PASS** The `agent` queue has risk 1 for the model.
+  - The evidence states the risk for the agent queue is 1 for the model.
+- **PASS** Tool calls on the `agent` queue are mixed.
+  - The evidence states tool calls are mixed.
+- **PASS** The `sessions` queue runs on Swarm.
+  - The evidence identifies Swarm as the worker for the sessions queue.
+- **PASS** The slow work on the `sessions` queue is `RunTurn`, a Claude Code CLI turn lasting up to 20 min.
+  - The evidence identifies RunTurn as the slow work and includes the duration.
+- **PASS** The fast work on the `sessions` queue is `Preflight`.
+  - The evidence identifies Preflight as the fast work for the sessions queue.
+- **PASS** The concurrency of the `sessions` queue is 100.
+  - The evidence states the concurrency for the sessions queue is 100.
+- **PASS** The risk on the `sessions` queue is low today.
+  - The evidence describes the risk for the sessions queue as 'low today'.
+- **PASS** `Preflight` on the `sessions` queue can load models while a benchmark holds the card under the GPU lease.
+  - The evidence states that preflight can load models while a benchmark holds the card.
+- **PASS** The `recall` queue runs on Swarm (model).
+  - The evidence identifies Swarm (model) as the worker for the recall queue.
+- **PASS** The slow work on the `recall` queue is `RecallCommand`, the bot's `/recall`, one embedding call then the stores.
+  - The evidence identifies RecallCommand as the slow work and includes its process.
+- **PASS** The `recall` queue has no fast work.
+  - The evidence says 'none' for fast work on the recall queue.
+- **PASS** The concurrency of the `recall` queue is 4, sized to the embedder.
+  - The evidence states the concurrency is 4 and it is sized to the embedder.
+- **PASS** The `recall` queue was built with the capacity set on 2026-09-27.
+  - The evidence states the recall queue was built with the capacity set on 2026-09-27.
+- **PASS** The `evaluation` queue runs on Swarm (model).
+  - The evidence identifies Swarm (model) as the worker for the evaluation queue.
+- **PASS** The slow work on the `evaluation` queue is an experiment's retrieval per trial, one query embedding then the stores, and the trace retention sweep, one `DELETE` batch per activity.
+  - The evidence identifies retrieval per trial and the trace retention sweep as the slow work.
+- **PASS** The fast work on the `evaluation` queue is the experiment workflow.
+  - The evidence identifies the experiment workflow as the fast work.
+- **PASS** The concurrency of the `evaluation` queue is 2, sized to the embedder.
+  - The evidence states the concurrency is 2 and it is sized to the embedder.
+- **PASS** Each trial's answer on the `evaluation` queue runs on `model-chat`, one at a time per experiment.
+  - The evidence states each trial's answer runs on model-chat, one at a time per experiment.
+- **PASS** The `evaluation` queue was built on 2026-09-28.
+  - The evidence states the evaluation queue was built on 2026-09-28.
+- **PASS** The embedder's cap is shared, not set once, across `projection-embed` (2, ingest role), `recall` (4) and `evaluation` (2), which can reach the embedder's cap together.
+  - The evidence states the embedder's cap is shared among projection-embed, recall, and evaluation.
+- **PASS** Every chat turn's recall has no cap.
+  - The evidence states every chat turn's recall has no cap of its own.
+- **PASS** The embedder's cap is measured nowhere.
+  - The evidence states the embedder's cap is measured nowhere.
+- **PASS** The fix for the shared embedder cap is one embedding queue or an embedder lease, not a cap per queue.
+  - The evidence states the fix is one embedding queue or an embedder lease, not a cap per queue.
+- **PASS** The trace retention sweep sits on the `evaluation` queue rather than on `maintenance`.
+  - The evidence states the retention sweep sits on the evaluation queue rather than on maintenance.
+- **PASS** The `maintenance` worker is built inside `Continuum.Workflows.Projection`.
+  - The evidence states the maintenance worker is built inside Continuum.Workflows.Projection.
+- **PASS** The `ingest` queue runs on Swarm (ingest).
+  - The evidence identifies Swarm (ingest) as the worker for the ingest queue.
+- **PASS** The slow work on the `ingest` queue is `IngestCommand`, the bot's `/ingest`, a download and a split.
+  - The evidence identifies IngestCommand as the slow work for the ingest queue.
+- **PASS** The fast work on the `ingest` queue is `RememberCommand`, a few Postgres writes.
+  - The evidence identifies RememberCommand as the fast work for the ingest queue.
+- **PASS** The concurrency of the `ingest` queue is 4.
+  - The evidence states the concurrency for the ingest queue is 4.
+- **PASS** The `ingest` queue was built with the capacity set on 2026-09-27.
+  - The evidence states the ingest queue was built with the capacity set on 2026-09-27.
+- **PASS** The `ingest` queue has no model call.
+  - The evidence states there is no model call on the ingest queue.
+- **PASS** The `messaging` queue runs on Events.
+  - The evidence identifies Events as the worker for the messaging queue.
+- **PASS** The slow work on the `messaging` queue is `AwaitChatReply`, polling Postgres every 500 ms, lasting up to 15 min.
+  - The evidence identifies AwaitChatReply as the slow work and includes its polling frequency and duration.
+- **PASS** The fast work on the `messaging` queue is deliveries, catch-up, and `SendSessionReply`.
+  - The evidence identifies deliveries, catch-up, and SendSessionReply as the fast work.
+- **PASS** The concurrency of the `messaging` queue is 100.
+  - The evidence states the concurrency for the messaging queue is 100.
+- **PASS** Every chat turn on a channel holds a `messaging` queue slot for the whole reply.
+  - The evidence states every chat turn on a channel holds a slot for its whole reply.
+- **PASS** A hundred concurrent chats would take every `messaging` queue slot.
+  - The evidence states that a hundred concurrent chats would take every slot.
+- **PASS** Agents' messages and catch-up would wait behind a hundred concurrent chats on the `messaging` queue.
+  - The evidence states that agents' messages and catch-up would wait behind a hundred concurrent chats.
+- **PASS** Workflow tasks are not the problem anywhere.
+  - The evidence states workflow tasks aren't the problem anywhere.
+- **PASS** Workflow tasks are short.
+  - The evidence states that workflow tasks are short.
+- **PASS** Each worker has a separate pool.
+  - The evidence states each worker has its own pool.
+
+---
+
+## TASK_QUEUES.md > Task queues: where slow work blocks fast work > What to change > The rule
+
+- **PASS** In task queues, a bounded resource sets its worker's concurrency.
+  - The evidence explicitly states that a bounded resource sets its worker's concurrency.
+- **PASS** In task queues, fast work never shares a queue with slow work.
+  - The evidence explicitly states that fast work never shares a queue with slow work.
+- **FAIL** In task queues, every activity that calls a model runs on a queue whose `MaxConcurrentActivities` is that model's slots. — wrong kind (should be Design)
+  - The evidence states that activities calling a model run on a queue with concurrency equal to the model's slots.
+- **PASS** In task queues, the runtime table knows the model slots as `chat-perf` 4 and extraction 1.
+  - The evidence provides specific slot counts for 'chat-perf' and 'extraction' in the runtime table.
+- **PASS** In task queues, one extra slot is included to keep the next request ready.
+  - The evidence explains that an extra slot is used to keep the next request ready.
+- **FAIL** In task queues, writes, notifications, deliveries and sweeps get queues of their own. — wrong kind (should be Design)
+  - The evidence states that writes, notifications, deliveries, and sweeps have their own queues.
+- **PASS** In task queues, the queues for writes, notifications, deliveries and sweeps are uncapped or capped by their store.
+  - The evidence specifies that the queues for these tasks are either uncapped or capped by their store.
+- **FAIL** In task queues, anything that waits for something else, such as a chat reply or a person, waits by signal. — wrong kind (should be Behaviour)
+  - The evidence states that things waiting for other things wait by signal.
+- **PASS** In task queues, anything that waits for something else never holds a slot while waiting.
+  - The evidence states that waiting things do not hold a slot.
+
+---
+
+## TASK_QUEUES.md > Task queues: where slow work blocks fast work > What to change > In order
+
+- **PASS** The `Embed` activity runs on its own queue, `projection-embed`, done on 2026-09-27.
+  - The evidence confirms the Embed task was moved to the projection-embed queue and completed on the specified date.
+- **PASS** `projection-embed` is capped at 2 by `Continuum:Projection:MaxConcurrentEmbeddings`, runs `Embed` for entries and facts, and is behind `Workflow.Patched`.
+  - The evidence directly lists the capacity, purpose, and workflow dependency for the projection-embed queue.
+- **PASS** `projection-embed` has no schedule-to-close, since `projection-embed` may wait behind a bulk.
+  - The evidence states the queue has no schedule-to-close and provides the reason why.
+- **PASS** The context sweep's batch is 2,000, and the live schedule carries 2,000.
+  - The evidence confirms both the batch size and the fact that the live schedule reflects it.
+- **PASS** The scheduler now updates an existing schedule to the current definition instead of leaving it alone, so a changed sweep reaches it.
+  - The evidence describes the scheduler's new behavior and its purpose.
+- **PASS** The reconcile sweep and the orphan sweep start on the `maintenance` queue, done on 2026-09-27, as read back from the live schedule.
+  - The evidence confirms the queue location, the completion date, and the verification method for the sweeps.
+- **PASS** The reconcile and orphan sweeps start their repairs on `projection` by name.
+  - The evidence specifies where the sweeps perform their repairs.
+- **PASS** In the long term, step 1's ingestion workflow is meant to embed a source's sections in batches, not one workflow each.
+  - The evidence describes the long-term goal for the ingestion workflow.
+- **PASS** The replacement of `AwaitChatReply`'s poll with a signal was built on 2026-09-27 and is not yet run live.
+  - The evidence provides the build date and the current deployment status of the messaging change.
+- **PASS** The chat turn signals `ChatReplyReady` to the conversation workflow named in its prompt.
+  - The evidence describes the signaling behavior of the chat turn.
+- **PASS** The conversation workflow waits on durable timers with a 10-second typing activity between ticks, then records the reply in one short activity, behind `Workflow.Patched("chat-reply-by-signal")`.
+  - The evidence details the mechanism and dependencies of the conversation workflow.
+- **PASS** In the task-queue changes, no slot is held while a model writes.
+  - The evidence confirms that model writing does not hold a slot.
+- **PASS** The chat turn stays in the chat workflow rather than a child, because the chat turn only had to tell its waiter.
+  - The evidence explains the reasoning behind the decision to keep the chat turn in the chat workflow.
+- **PASS** Chat-model calls were put on the `model-chat` queue capped at `chat-perf`'s 4 slots, done on 2026-09-27 and proven live at 12:00.
+  - The evidence provides the queue details, capacity, and live status of the chat-model calls.
+- **PASS** `ExecuteInference`, `GenerateResponse`, the title and `CallLlm` run on `model-chat` behind `Workflow.Patched`.
+  - The evidence lists the activities running on the model-chat queue and their dependency.
+- **PASS** `model-chat` is capped at 4 by `Continuum:Workers:ModelChatConcurrency` via `ModelQueues`.
+  - The evidence describes the capacity constraints and the configuration paths for the model-chat queue.
+- **PASS** One worker serves `model-chat`, composed by the Swarm Worker's host, because a queue's activities must all be registered on the worker that polls the queue.
+  - The evidence identifies the worker serving the queue and the reason for this architectural design.
+- **PASS** Titles share `model-chat`.
+  - The evidence confirms that titles use the same queue as replies.
+- **PASS** A title is scheduled after its reply, so a title waits behind replies and never ahead of replies.
+  - The evidence describes the scheduling relationship between titles and replies.
+- **PASS** `continuum ops queues` and MCP `ops_status`'s `queues` scope read each queue's pollers, backlog, oldest wait and rates from `DescribeTaskQueue`.
+  - The evidence details what data is read by the visibility tools.
+- **PASS** `continuum ops queues` exits 1 when work waits with nobody polling.
+  - The evidence specifies the exit condition for the ops queues command.
+- **PASS** `continuum ops sweep` (`ops_sweep`) runs the reconcile sweeps now.
+  - The evidence confirms the current function of the ops sweep tool.
+- **PASS** `continuum ops queues` and `continuum ops sweep` replaced the hand-run polls.
+  - The evidence states that the new tools replaced the old manual processes.
+- **PASS** In the task-queue changes, the SDK's metrics (`temporal_activity_schedule_to_start_latency`) go through OpenTelemetry to the same place as the rest of the metrics.
+  - The evidence describes how SDK metrics are routed.
+- **PASS** `continuum lease take|release|list` manages GPU leases, also available over MCP as `lease_*`, done on 2026-09-27 and proven live.
+  - The evidence details the GPU lease commands, their MCP availability, and their live status.
+- **PASS** In the task-queue changes, a load, unload or restart refuses while another owner holds `gpu`.
+  - The evidence specifies the condition under which load/unload/restart operations are refused.
+- **PASS** The session preflight reports `gpu` as busy.
+  - The evidence confirms the session preflight reports the busy state.
+
+---
+
+## TASK_QUEUES.md > Task queues: where slow work blocks fast work > What to change > Workers, not one worker
+
+- **FAIL** Tristan proposed spinning up multiple workers with arguments for role. — wrong kind (should be Intent)
+  - The claim describes a proposal made by Tristan, which is an expression of intent rather than a description of how a subject is built or works.
+- **PASS** Multiple workers spun up with arguments for role make for poor visibility from an infrastructure standpoint because all workers look like one app externally.
+  - The claim accurately paraphrases Tristan's reasoning regarding the infrastructure visibility of the proposed design.
+- **PASS** On 2026-09-27, three worker roles were built and proven live: `model`, `ingest` and `sessions`.
+  - The evidence explicitly states the date, the number of roles, and their names.
+- **PASS** The `model`, `ingest` and `sessions` roles run as `continuum-swarm-worker`, `continuum-ingest-worker` and `continuum-sessions-worker` respectively.
+  - The evidence maps the three roles to their respective worker names.
+- **PASS** After the restart, every queue showed exactly one poller.
+  - The evidence directly states the observation following the restart.
+- **PASS** The built three-role split is coarser than the five-role split because `model-chat`'s activities need the model role's registrations in the same process.
+  - The claim captures one of the reasons provided for the coarseness of the three-role split.
+- **PASS** Extraction, with its records and embedding, shares the ingest role until a second model host makes the split worth it.
+  - The claim describes the current state of the extraction/embedding role sharing as described in the text.
+- **PASS** The AppHost starts the Swarm Worker several times, each instance with a role naming the queues it serves, configured by `Continuum__Worker__Roles`.
+  - The evidence describes the AppHost's action of starting the Swarm Worker with specific role configurations.
+- **PASS** Each Swarm Worker role is its own resource: `continuum-worker-model-chat`, `continuum-worker-extraction`, `continuum-worker-embedding`, `continuum-worker-store`, `continuum-worker-sessions`.
+  - The evidence provides the specific list of resources associated with the worker roles.
+- **FAIL** The dashboard, the health tree and the traces are meant to show each workload apart, including its restarts and its load. — wrong kind (should be Behaviour)
+  - The evidence describes what the tools show as a result of the design, making this a description of their behaviour rather than just an intent.
+- **PASS** Today the dashboard, the health tree and the traces all read as one app.
+  - The evidence explicitly mentions the current status of how the tools read.
+- **PASS** The one-binary, many-roles approach costs no new project.
+  - The claim describes a property (cost) of the specified approach.
+- **PASS** In the one-binary, many-roles approach, a role moves to another machine by starting the role on the other machine.
+  - The claim describes how a role moves between machines, which is a behaviour of the system.
+- **PASS** The Swarm Worker runs every queue in one process.
+  - The claim describes the operational structure of the Swarm Worker.
+- **PASS** Queues already give each workload its own slots.
+  - The claim describes a property of the queues' design.
+- **PASS** Processes give each workload its own failure, memory and scaling.
+  - The claim describes the properties provided by processes.
+- **PASS** Model workers are one per model host.
+  - The claim states the quantity of model workers per host.
+- **PASS** Today the 5090 is a model host for a model worker.
+  - The evidence confirms the 5090 is a current model host.
+- **PASS** The laptop's GPU is a later model host for a model worker.
+  - The claim describes a future intended state for the laptop's GPU.
+- **PASS** Model workers run only the model-calling queues.
+  - The claim states the specific limitation/rule for model workers.
+- **PASS** Each model worker is capped at its model's slots.
+  - The claim describes the capacity constraint for model workers.
+- **FAIL** Adding a GPU is adding a worker. — wrong kind (should be Behaviour)
+  - The claim describes the relationship between adding hardware and adding workers.
+- **PASS** In the proposed worker split, the store worker handles records, projections' writes, purges and sweeps.
+  - The claim lists the tasks handled by the store worker.
+- **PASS** In the proposed worker split, the store worker is CPU and I/O bound and uncapped.
+  - The claim describes the operational characteristics (bounds) of the store worker.
+- **PASS** The Events Worker exists.
+  - The evidence explicitly states that the Events Worker exists.
+- **PASS** The Events Worker handles signals and deliveries.
+  - The claim describes what the Events Worker does.
+- **PASS** The Events Worker has no model code.
+  - The claim describes a design property of the Events Worker.
+- **PASS** In the proposed worker split, the Sessions worker handles Claude Code turns.
+  - The claim describes the task handled by the Sessions worker.
+- **PASS** Claude Code turns run for minutes.
+  - The claim describes the duration of Claude Code turns.
+- **PASS** Claude Code turns spawn processes.
+  - The claim describes the side effect of Claude Code turns.
+- **PASS** Each model worker then polls only the queues its model serves.
+  - The claim describes the polling behavior of model workers.
+- **PASS** Each model worker polls only the queues its model serves, so the runtime is never offered more than it has slots for, wherever the work comes from.
+  - The claim provides a rule and its consequence, which is considered a single atomic assertion in the instructions.
+
+---
+
+## TASK_QUEUES.md > Task queues: where slow work blocks fast work > What to change > To verify before relying on it
+
+- **PASS** Task queue priority is a priority key on an activity, so a record or a title jumps ahead in one queue.
+  - The evidence provides the parenthetical definition exactly as stated in the claim.
+- **PASS** Task queue priority is in newer Temporal servers and SDKs.
+  - The evidence explicitly states that the feature is present in newer versions.
+- **PASS** Whether the dev server and `Temporalio` here support Task queue priority is unchecked.
+  - The evidence explicitly states that support for these specific entities is unchecked.
+- **PASS** Separate queues work today either way, whether or not the dev server and `Temporalio` here support Task queue priority.
+  - The evidence states that separate queues work regardless of the support status mentioned in the previous clause.
+

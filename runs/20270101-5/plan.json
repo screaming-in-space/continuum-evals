@@ -1,15 +1,15 @@
 {
   "run": "20270101-5",
-  "plannedAt": "2027-01-01T09:59:02.8773542Z",
+  "plannedAt": "2027-01-01T10:46:35.8081479Z",
   "code": {
-    "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+    "commit": "1e20558efeea036a636a6a3868e2485d35d56182",
     "source": "as committed"
   },
   "engine": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
   "suite": "roles/1",
   "suitePath": "C:\\GitHub\\screaming-in-space\\continuum-engine\\context\\models\\suites\\roles-1.json",
   "instruments": "instruments/1",
-  "instrumentsPath": "C:\\GitHub\\screaming-in-space\\continuum-evals\\suites\\instruments-1-long-thinking.json",
+  "instrumentsPath": "C:\\GitHub\\screaming-in-space\\continuum-engine\\context\\models\\suites\\instruments-1.json",
   "modelsDirectory": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models",
   "reportsDirectory": "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
   "items": [

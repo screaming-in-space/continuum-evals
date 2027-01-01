@@ -1,25 +1,134 @@
-[10:17:06.840622 INF] (Continuum.Models.ModelRegistry) Registered model capability 'chat': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
-[10:17:06.846389 INF] (Continuum.Models.ModelRegistry) Registered model capability 'embedding': text-embedding-qwen3-embedding-0.6b @ http://127.0.0.1:1234 (OpenAICompatible)
-[10:17:06.846454 INF] (Continuum.Models.ModelRegistry) Registered model capability 'extraction': nvidia-nemotron-3.5-lightning-30b-a3b @ http://127.0.0.1:1234 (OpenAICompatible)
-[10:17:06.846468 INF] (Continuum.Models.ModelRegistry) Registered model capability 'inference': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
-[10:17:06.846733 INF] (Continuum.Models.ModelRegistry) Registered model capability 'judge': qwen3.8-27b @ http://127.0.0.1:1234 (OpenAICompatible)
-[10:17:06.846775 INF] (Continuum.Models.ModelRegistry) ModelRegistry initialized — 5 capabilities registered
-[10:17:06.850873 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
-[10:17:06.852631 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
-[10:17:06.938894 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) write-code.cases...
-[10:17:14.713167 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) write-code.cases: done in 8 s.
-[10:17:14.713466 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading muse-glimmer-1.5-30b at 45056, llm.load.llama.keepModelInMemory=false, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf for 1 step(s).
-[10:17:15.166588 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading qwen4-35b-a3b (not in this profile).
-[10:17:15.166838 INF] (Continuum.Models.Runtime.LmsCli) lms unload qwen4-35b-a3b
-[10:17:17.815063 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 8 load settings for muse-glimmer-1.5-30b.
-[10:17:17.815384 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading under-test: muse-glimmer-1.5-30b
-[10:17:17.815689 INF] (Continuum.Models.Runtime.LmsCli) lms load muse-glimmer-1.5-30b --yes --gpu max --context-length 45056 --identifier muse-glimmer-1.5-30b --parallel 1
-[10:17:43.041014 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model muse-glimmer-1.5-30b' loaded. Verifying.
-[10:17:43.062868 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK muse-glimmer-1.5-30b context 45056 quant null (verified against the request)
-[10:17:43.161033 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"muse-glimmer-1.5-30b","top_k":0,"min_p":0,"repeat_penalty":1}
-[10:17:43.920530 INF] (Continuum.Models.Runtime.WarmupProbe) muse-glimmer-1.5-30b: 64 tokens at 116.6 tok/s (LM Studio), time to first token 0.180804s
-[10:17:43.921393 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"muse-glimmer-1.5-30b","top_k":0,"min_p":0,"repeat_penalty":1}
-[10:17:44.319784 INF] (Continuum.Models.Runtime.WarmupProbe) muse-glimmer-1.5-30b: 64 tokens at 187.5 tok/s (LM Studio), time to first token 0.054286s
-[10:17:44.699765 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"muse-glimmer-1.5-30b"}
-[10:17:44.825609 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":40960,"seed":42,"model":"muse-glimmer-1.5-30b","top_k":64,"min_p":0,"repeat_penalty":1,"thinking_budget_tokens":32768}
-[10:17:45.609645 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.extract-prose.adapted.extract...
+[10:48:45.890933 INF] (Continuum.Models.ModelRegistry) Registered model capability 'chat': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[10:48:45.898786 INF] (Continuum.Models.ModelRegistry) Registered model capability 'embedding': text-embedding-qwen3-embedding-0.6b @ http://127.0.0.1:1234 (OpenAICompatible)
+[10:48:45.898864 INF] (Continuum.Models.ModelRegistry) Registered model capability 'extraction': nvidia-nemotron-3.5-lightning-30b-a3b @ http://127.0.0.1:1234 (OpenAICompatible)
+[10:48:45.898881 INF] (Continuum.Models.ModelRegistry) Registered model capability 'inference': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[10:48:45.899549 INF] (Continuum.Models.ModelRegistry) Registered model capability 'judge': qwen3.8-27b @ http://127.0.0.1:1234 (OpenAICompatible)
+[10:48:45.899584 INF] (Continuum.Models.ModelRegistry) ModelRegistry initialized — 5 capabilities registered
+[10:48:45.904850 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[10:48:45.906951 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[10:48:46.008188 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) write-code.cases...
+[10:48:55.145866 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) write-code.cases: done in 9 s.
+[10:48:55.146235 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading muse-glimmer-1.5-30b at 45056, llm.load.llama.keepModelInMemory=false, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf for 1 step(s).
+[10:48:55.735726 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 8 load settings for muse-glimmer-1.5-30b.
+[10:48:55.736236 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading under-test: muse-glimmer-1.5-30b
+[10:48:55.736781 INF] (Continuum.Models.Runtime.LmsCli) lms load muse-glimmer-1.5-30b --yes --gpu max --context-length 45056 --identifier muse-glimmer-1.5-30b --parallel 1
+[10:49:08.254733 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model muse-glimmer-1.5-30b' loaded. Verifying.
+[10:49:08.283650 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK muse-glimmer-1.5-30b context 45056 quant null (verified against the request)
+[10:49:08.415467 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"muse-glimmer-1.5-30b","top_k":0,"min_p":0,"repeat_penalty":1}
+[10:49:09.240859 INF] (Continuum.Models.Runtime.WarmupProbe) muse-glimmer-1.5-30b: 64 tokens at 107.5 tok/s (LM Studio), time to first token 0.176911s
+[10:49:09.242087 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"muse-glimmer-1.5-30b","top_k":0,"min_p":0,"repeat_penalty":1}
+[10:49:09.714669 INF] (Continuum.Models.Runtime.WarmupProbe) muse-glimmer-1.5-30b: 64 tokens at 158.5 tok/s (LM Studio), time to first token 0.059262s
+[10:49:10.235953 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"muse-glimmer-1.5-30b"}
+[10:49:10.401557 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":40960,"seed":42,"model":"muse-glimmer-1.5-30b","top_k":64,"min_p":0,"repeat_penalty":1,"thinking_budget_tokens":32768}
+[10:49:11.354419 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.extract-prose.adapted.extract...
+[11:03:51.195880 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.extract-prose.adapted.extract: done in 880 s.
+[11:03:51.196065 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading muse-glimmer-1.5-30b at 49152, llm.load.llama.keepModelInMemory=false, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf for 1 step(s).
+[11:03:51.613053 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading muse-glimmer-1.5-30b (reloading with the table's settings).
+[11:03:51.613369 INF] (Continuum.Models.Runtime.LmsCli) lms unload muse-glimmer-1.5-30b
+[11:03:54.003011 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 8 load settings for muse-glimmer-1.5-30b.
+[11:03:54.003120 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading under-test: muse-glimmer-1.5-30b
+[11:03:54.003166 INF] (Continuum.Models.Runtime.LmsCli) lms load muse-glimmer-1.5-30b --yes --gpu max --context-length 49152 --identifier muse-glimmer-1.5-30b --parallel 1
+[11:04:06.378818 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model muse-glimmer-1.5-30b' loaded. Verifying.
+[11:04:06.381670 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK muse-glimmer-1.5-30b context 49152 quant null (verified against the request)
+[11:04:06.439952 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"muse-glimmer-1.5-30b","top_k":0,"min_p":0,"repeat_penalty":1}
+[11:04:07.157576 INF] (Continuum.Models.Runtime.WarmupProbe) muse-glimmer-1.5-30b: 64 tokens at 120.6 tok/s (LM Studio), time to first token 0.184332s
+[11:04:07.157992 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"muse-glimmer-1.5-30b","top_k":0,"min_p":0,"repeat_penalty":1}
+[11:04:07.575557 INF] (Continuum.Models.Runtime.WarmupProbe) muse-glimmer-1.5-30b: 64 tokens at 178.2 tok/s (LM Studio), time to first token 0.054405s
+[11:04:07.987157 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"muse-glimmer-1.5-30b"}
+[11:04:08.104143 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":40960,"seed":42,"model":"muse-glimmer-1.5-30b","top_k":64,"min_p":0,"repeat_penalty":1,"thinking_budget_tokens":32768}
+[11:04:08.954720 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.extract-code.adapted.extract...
+[11:10:09.047380 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.extract-code.adapted.extract: done in 360 s.
+[11:10:09.047598 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading muse-glimmer-1.5-30b at 65536, llm.load.llama.keepModelInMemory=false, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf for 15 step(s).
+[11:10:09.425048 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading muse-glimmer-1.5-30b (reloading with the table's settings).
+[11:10:09.425123 INF] (Continuum.Models.Runtime.LmsCli) lms unload muse-glimmer-1.5-30b
+[11:10:11.861637 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 8 load settings for muse-glimmer-1.5-30b.
+[11:10:11.861696 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading under-test: muse-glimmer-1.5-30b
+[11:10:11.861731 INF] (Continuum.Models.Runtime.LmsCli) lms load muse-glimmer-1.5-30b --yes --gpu max --context-length 65536 --identifier muse-glimmer-1.5-30b --parallel 1
+[11:10:23.713083 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model muse-glimmer-1.5-30b' loaded. Verifying.
+[11:10:23.715250 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK muse-glimmer-1.5-30b context 65536 quant null (verified against the request)
+[11:10:23.760687 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"muse-glimmer-1.5-30b","top_k":0,"min_p":0,"repeat_penalty":1}
+[11:10:24.418817 INF] (Continuum.Models.Runtime.WarmupProbe) muse-glimmer-1.5-30b: 64 tokens at 122.4 tok/s (LM Studio), time to first token 0.13514500000000002s
+[11:10:24.419131 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"muse-glimmer-1.5-30b","top_k":0,"min_p":0,"repeat_penalty":1}
+[11:10:24.830294 INF] (Continuum.Models.Runtime.WarmupProbe) muse-glimmer-1.5-30b: 64 tokens at 180.0 tok/s (LM Studio), time to first token 0.052764000000000005s
+[11:10:25.188982 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"muse-glimmer-1.5-30b"}
+[11:10:25.295553 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":41984,"seed":42,"model":"muse-glimmer-1.5-30b","top_k":64,"min_p":0,"repeat_penalty":1,"thinking_budget_tokens":32768}
+[11:10:26.128172 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-1...
+[11:26:21.563754 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-1: done in 955 s.
+[11:26:21.566153 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-2...
+[11:47:19.693839 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-2: done in 1258 s.
+[11:47:19.696336 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-3...
+[12:09:41.524132 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-3: done in 1342 s.
+[12:09:41.526912 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-4...
+[12:29:24.012669 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-4: done in 1182 s.
+[12:29:24.015389 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-5...
+[12:48:39.581923 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-5: done in 1156 s.
+[12:48:39.584814 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-6...
+[13:13:27.109289 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-6: done in 1488 s.
+[13:13:27.113129 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-7...
+[13:20:02.682318 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-7: done in 396 s.
+[13:20:02.685638 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-8...
+[13:26:38.245293 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-8: done in 396 s.
+[13:26:38.248923 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-9...
+[13:36:32.957661 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-9: done in 595 s.
+[13:36:32.960741 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-10...
+[13:41:59.335520 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-10: done in 326 s.
+[13:41:59.338813 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-11...
+[13:50:06.288012 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-11: done in 487 s.
+[13:50:06.291067 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-12...
+[13:57:27.051499 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-12: done in 441 s.
+[13:57:27.053849 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-13...
+[14:03:57.956229 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-13: done in 391 s.
+[14:03:57.958886 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-14...
+[14:09:10.759271 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-14: done in 313 s.
+[14:09:10.762075 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-15...
+[14:15:45.259616 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-15: done in 394 s.
+[14:15:45.259926 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading muse-glimmer-1.5-30b at 102400, llm.load.llama.keepModelInMemory=false, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf for 1 step(s).
+[14:15:45.642147 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading muse-glimmer-1.5-30b (reloading with the table's settings).
+[14:15:45.642228 INF] (Continuum.Models.Runtime.LmsCli) lms unload muse-glimmer-1.5-30b
+[14:15:47.958771 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 8 load settings for muse-glimmer-1.5-30b.
+[14:15:47.958813 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading under-test: muse-glimmer-1.5-30b
+[14:15:47.958823 INF] (Continuum.Models.Runtime.LmsCli) lms load muse-glimmer-1.5-30b --yes --gpu max --context-length 102400 --identifier muse-glimmer-1.5-30b --parallel 1
+[14:16:00.486183 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model muse-glimmer-1.5-30b' loaded. Verifying.
+[14:16:00.489094 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK muse-glimmer-1.5-30b context 102400 quant null (verified against the request)
+[14:16:00.544604 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"muse-glimmer-1.5-30b","top_k":0,"min_p":0,"repeat_penalty":1}
+[14:16:01.246902 INF] (Continuum.Models.Runtime.WarmupProbe) muse-glimmer-1.5-30b: 64 tokens at 114.8 tok/s (LM Studio), time to first token 0.143674s
+[14:16:01.247274 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"muse-glimmer-1.5-30b","top_k":0,"min_p":0,"repeat_penalty":1}
+[14:16:01.661884 INF] (Continuum.Models.Runtime.WarmupProbe) muse-glimmer-1.5-30b: 64 tokens at 178.5 tok/s (LM Studio), time to first token 0.052768999999999996s
+[14:16:02.044877 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"muse-glimmer-1.5-30b"}
+[14:16:02.149311 DBG] (Continuum.Models.Clients.Wire.target:muse-glimmer-1.5-30b) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":49152,"seed":42,"model":"muse-glimmer-1.5-30b","top_k":64,"min_p":0,"repeat_penalty":1,"thinking_budget_tokens":32768}
+[14:16:02.986666 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.write-code.adapted.write...
+[15:13:18.987105 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) muse-glimmer-1.5-30b.write-code.adapted.write: done in 3436 s.
+── Run 20270101-1, the models' work ──
+╭─────────────────────────────────────────────────────────┬───────┬────────┬─────────────────────────────────╮
+│ Step                                                    │ State │ Time   │ What was lost, or why it failed │
+├─────────────────────────────────────────────────────────┼───────┼────────┼─────────────────────────────────┤
+│ muse-glimmer-1.5-30b.extract-prose.adapted.extract      │ Done  │ 880 s  │                                 │
+│ muse-glimmer-1.5-30b.extract-code.adapted.extract       │ Done  │ 360 s  │                                 │
+│ muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-1  │ Done  │ 955 s  │                                 │
+│ muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-2  │ Done  │ 1258 s │                                 │
+│ muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-3  │ Done  │ 1342 s │                                 │
+│ muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-4  │ Done  │ 1182 s │                                 │
+│ muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-5  │ Done  │ 1156 s │                                 │
+│ muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-6  │ Done  │ 1488 s │                                 │
+│ muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-7  │ Done  │ 396 s  │                                 │
+│ muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-8  │ Done  │ 396 s  │                                 │
+│ muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-9  │ Done  │ 595 s  │                                 │
+│ muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-10 │ Done  │ 326 s  │                                 │
+│ muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-11 │ Done  │ 487 s  │                                 │
+│ muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-12 │ Done  │ 441 s  │                                 │
+│ muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-13 │ Done  │ 391 s  │                                 │
+│ muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-14 │ Done  │ 313 s  │                                 │
+│ muse-glimmer-1.5-30b.judge-prose-facts.adapted.judge-15 │ Done  │ 394 s  │                                 │
+│ write-code.cases                                        │ Done  │ 9 s    │                                 │
+│ muse-glimmer-1.5-30b.write-code.adapted.write           │ Done  │ 3436 s │                                 │
+╰─────────────────────────────────────────────────────────┴───────┴────────┴─────────────────────────────────╯
+╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬─────────────┬────────────┬───────────┬───────────────╮
+│ Loaded                                                                                                                                                                                                                                          │ Card before │ After      │ Warmup    │ First answers │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼─────────────┼────────────┼───────────┼───────────────┤
+│ muse-glimmer-1.5-30b at 45056, llm.load.llama.keepModelInMemory=false, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf  │ 2,589 MiB   │ 24,590 MiB │ 158 tok/s │ right         │
+│ muse-glimmer-1.5-30b at 49152, llm.load.llama.keepModelInMemory=false, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf  │ 24,357 MiB  │ 24,257 MiB │ 178 tok/s │ right         │
+│ muse-glimmer-1.5-30b at 65536, llm.load.llama.keepModelInMemory=false, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf  │ 24,357 MiB  │ 24,413 MiB │ 180 tok/s │ right         │
+│ muse-glimmer-1.5-30b at 102400, llm.load.llama.keepModelInMemory=false, llm.load.speculativeDecoding.draftDflashSidecar=true, llm.load.speculativeDecoding.draftModel=unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf │ 24,601 MiB  │ 24,915 MiB │ 178 tok/s │ right         │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┴─────────────┴────────────┴───────────┴───────────────╯
+✓ 19 done, 0 with items lost, 0 failed, 0 left.
+Next: continuum model-eval grade 20270101-1

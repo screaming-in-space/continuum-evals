@@ -197,6 +197,7 @@
         "thinkingRoom": null,
         "thinkingUsedP95": 0,
         "thinkingAtLimit": null,
+        "thought": null,
         "items": 23
       },
       "settings": {
@@ -470,6 +471,7 @@
         "thinkingRoom": null,
         "thinkingUsedP95": 0,
         "thinkingAtLimit": null,
+        "thought": null,
         "items": 60
       },
       "settings": {
@@ -733,6 +735,7 @@
         "thinkingRoom": 8192,
         "thinkingUsedP95": 1648,
         "thinkingAtLimit": 0,
+        "thought": null,
         "items": 60
       },
       "settings": {

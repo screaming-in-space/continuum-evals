@@ -1,0 +1,295 @@
+{
+  "suite": "roles/1",
+  "model": "muse-glimmer-1.5-30b",
+  "role": "write-code",
+  "configuration": "adapted",
+  "settings": {
+    "requestedId": "muse-glimmer-1.5-30b",
+    "sampling": {
+      "temperature": 1,
+      "top_p": 0.95,
+      "top_k": 64,
+      "min_p": 0,
+      "repeat_penalty": 1,
+      "max_tokens": 49152,
+      "seed": 42,
+      "thinking_budget_tokens": 32768
+    },
+    "arm": "adapted",
+    "run": "20270101-1",
+    "instruments": "instruments/1",
+    "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/muse-glimmer, read 2026-12-30), without a lower thinking effort for quick questions, which LM Studio drops for its weights, its own thinking, room for 50,992 tokens in, 16,384 out and 32,768 to think",
+    "warmupTokensPerSecond": 178.5,
+    "producedBy": {
+      "code": {
+        "commit": "1e20558efeea036a636a6a3868e2485d35d56182",
+        "source": "as committed"
+      },
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+      "model": {
+        "servedAs": "muse-glimmer-1.5-30b",
+        "id": "meta-models/Muse-Glimmer-1.5-30B",
+        "name": "Muse Glimmer 1.5 30B",
+        "developer": "Meta",
+        "quantization": "NVFP4",
+        "weights": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+        "files": [
+          {
+            "file": "Muse-Glimmer-1.5-30B-NVFP4.gguf",
+            "sha256": "5d663ba8062efe86452504283ce17ade96e9696582b7a2e82a712dfb21308a24"
+          }
+        ],
+        "virtualModel": null
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "version": "2.91.0",
+        "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+        "readFrom": "the answer to a one-token request made before the run",
+        "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+      },
+      "load": {
+        "contextLength": 102400,
+        "slots": 1,
+        "fields": {
+          "llm.load.contextLength": "102400",
+          "llm.load.numParallelSessions": "1",
+          "llm.load.llama.flashAttention": "true",
+          "llm.load.offloadKVCacheToGpu": "true",
+          "llm.load.seed": "{\"checked\":true,\"value\":42}",
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+          "llm.load.speculativeDecoding.draftModel": "\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\""
+        }
+      }
+    }
+  },
+  "grader": {
+    "kind": "hidden cases, run by the challenge's own runner"
+  },
+  "data": {
+    "name": "coding challenge",
+    "hash": null,
+    "clusteredBy": "task"
+  },
+  "components": {
+    "compiles-first-time": {
+      "passed": 30,
+      "graded": 32
+    },
+    "right-after-repair": {
+      "passed": 32,
+      "graded": 32
+    },
+    "right-first-time": {
+      "passed": 28,
+      "graded": 32
+    }
+  },
+  "notMeasured": null,
+  "clusters": [
+    {
+      "id": "bookings",
+      "components": {
+        "compiles-first-time": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 3,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "build",
+      "components": {
+        "compiles-first-time": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 4,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "cache",
+      "components": {
+        "compiles-first-time": {
+          "passed": 3,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 3,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "csv",
+      "components": {
+        "compiles-first-time": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 3,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "expr",
+      "components": {
+        "compiles-first-time": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 4,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "limiter",
+      "components": {
+        "compiles-first-time": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 4,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "pool",
+      "components": {
+        "compiles-first-time": {
+          "passed": 3,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 3,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "semver",
+      "components": {
+        "compiles-first-time": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-after-repair": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-first-time": {
+          "passed": 4,
+          "graded": 4
+        }
+      }
+    }
+  ],
+  "gates": null,
+  "cost": {
+    "itemSecondsP95": 201.291,
+    "itemSecondsP99": null,
+    "items": 32,
+    "reasoningTokensP95": 30233,
+    "decodeTokensPerSecond": null,
+    "firstTokenSecondsP95": null,
+    "memoryMiB": 24915,
+    "loadsAlone": null
+  },
+  "times": {
+    "answers": 36,
+    "firstTokenMs": {
+      "value": 679.8,
+      "p99": null,
+      "answers": 36
+    },
+    "lastTokenMs": {
+      "value": 222268.6,
+      "p99": null,
+      "answers": 36
+    },
+    "tokensPerSecond": {
+      "value": 136,
+      "p99": null,
+      "answers": 36
+    },
+    "thinkingMs": {
+      "value": 210996.3,
+      "p99": null,
+      "answers": 36
+    },
+    "responseMs": {
+      "value": 11042.9,
+      "p99": null,
+      "answers": 36
+    }
+  },
+  "needs": {
+    "contextLength": 102400,
+    "contextUsed": 34838,
+    "answerCap": 49152,
+    "answerUsed": 2444,
+    "thinkingRoom": 32768,
+    "thinkingUsedP95": 30233,
+    "thinkingAtLimit": 1,
+    "thought": 36,
+    "items": 36
+  },
+  "anomalies": {
+    "loops": 0,
+    "thinking-cut-short": 1,
+    "grader-cut-short": 0,
+    "thought-when-off": 0
+  },
+  "leftOut": {
+    "not tested by the runner": 0
+  },
+  "run": {
+    "at": "2027-01-01T15:13:18.815Z",
+    "paths": [
+      "artifacts/write-code/muse-glimmer-1.5-30b/20270101-1/adapted/results.json"
+    ],
+    "collector": "write-code"
+  }
+}

@@ -10,19 +10,6 @@ Suite `roles/1` ([what a score means](../ROLE_EVALUATION.md)). Built by `continu
 
 A score marked * is provisional: part of the role's weight isn't measured. An interval is the score's before any cap.
 
-<!-- thinking-level: checks/lmstudio.py -->
-## Thinking level
-
-What LM Studio ran, which is not always what was asked: full thinking; its medium mode can't be reached through LM Studio. The settings further down are as they were sent.
-
-| Roles | Asked for | Ran at |
-|---|---|---|
-| chat (thinking) | high | full |
-| chat, extract-prose | none | off |
-
-**No conclusion can be drawn from a thinking level:** no test compared one level with another. Chat compares thinking with not thinking, and nothing finer.
-<!-- /thinking-level -->
-
 ## Speed
 
 The roles' own items, one request at a time, each token timed as it arrived. A figure is the p95, or, from under 40 answers, the slowest. Beside the scores and never in them.
@@ -71,9 +58,9 @@ What a durable workflow adds around a model call: the same request made directly
 
 **What it needed** (tokens)
 
-| Context, most used | Longest answer | Thinking, p95 | Answers that used all their thinking room |
-|---|---|---|---|
-| 9,107 of 16,384 | 5,877 of 8,192 | 0 | - |
+| Context, most used | Longest answer | Thinking, p95 | Answers that thought | Answers that used all their thinking room |
+|---|---|---|---|---|
+| 9,107 of 16,384 | 5,877 of 8,192 | 0 | - | - |
 
 **Settings**
 
@@ -229,9 +216,9 @@ What a durable workflow adds around a model call: the same request made directly
 
 **What it needed** (tokens)
 
-| Context, most used | Longest answer | Thinking, p95 | Answers that used all their thinking room |
-|---|---|---|---|
-| 5,191 of 20,480 | 1,066 of 8,192 | 0 | - |
+| Context, most used | Longest answer | Thinking, p95 | Answers that thought | Answers that used all their thinking room |
+|---|---|---|---|---|
+| 5,191 of 20,480 | 1,066 of 8,192 | 0 | - | - |
 
 **Settings**
 
@@ -362,9 +349,9 @@ What a durable workflow adds around a model call: the same request made directly
 
 **What it needed** (tokens)
 
-| Context, most used | Longest answer | Thinking, p95 | Answers that used all their thinking room |
-|---|---|---|---|
-| 9,050 of 32,768 | 1,017 of 8,192 | 1,507 of 8,192 | 1 of 60 |
+| Context, most used | Longest answer | Thinking, p95 | Answers that thought | Answers that used all their thinking room |
+|---|---|---|---|---|
+| 9,050 of 32,768 | 1,017 of 8,192 | 1,507 of 8,192 | - | 1 of 60 |
 
 **Settings**
 

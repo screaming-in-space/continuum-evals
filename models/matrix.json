@@ -179,10 +179,201 @@
         "thinkingRoom": null,
         "thinkingUsedP95": 0,
         "thinkingAtLimit": null,
+        "thought": null,
         "items": 21
       },
       "suite": "roles/1",
       "runAt": "2026-12-31T10:09:19.8509457Z"
+    },
+    {
+      "model": "muse-glimmer-1.5-30b",
+      "role": "extract-prose",
+      "configuration": "adapted",
+      "score": 98.36,
+      "uncappedScore": 98.36,
+      "interval": {
+        "low": 96.38,
+        "high": 99.46
+      },
+      "provisional": true,
+      "measuredWeight": 85,
+      "gatesFailed": [],
+      "verdict": "Take it",
+      "difference": {
+        "points": 7.72,
+        "interval": {
+          "low": 3.07,
+          "high": 13.59
+        },
+        "toldApart": true,
+        "sharedClusters": 20,
+        "components": [
+          "supported-faithful",
+          "reads-alone",
+          "one-answer",
+          "right-kind",
+          "accepted"
+        ],
+        "noInterval": null
+      },
+      "settings": {
+        "requestedId": "muse-glimmer-1.5-30b",
+        "prompt": [
+          "extract-facts/1"
+        ],
+        "schema": [
+          "fact/1"
+        ],
+        "sampling": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "max_completion_tokens": 40960,
+          "seed": 42,
+          "top_k": 64,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "none",
+          "thinking_budget_tokens": 32768
+        },
+        "promptSha256": [
+          "12dc5ce718b0db01"
+        ],
+        "producedBy": {
+          "code": {
+            "commit": "1e20558efeea036a636a6a3868e2485d35d56182",
+            "source": "as committed"
+          },
+          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+          "model": {
+            "servedAs": "muse-glimmer-1.5-30b",
+            "id": "meta-models/Muse-Glimmer-1.5-30B",
+            "name": "Muse Glimmer 1.5 30B",
+            "developer": "Meta",
+            "quantization": "NVFP4",
+            "weights": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+            "files": [
+              {
+                "file": "Muse-Glimmer-1.5-30B-NVFP4.gguf",
+                "sha256": "5d663ba8062efe86452504283ce17ade96e9696582b7a2e82a712dfb21308a24"
+              }
+            ],
+            "virtualModel": null
+          },
+          "engine": {
+            "name": "llama.cpp",
+            "version": "2.91.0",
+            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+            "readFrom": "the answer to a one-token request made before the run",
+            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+          },
+          "load": {
+            "contextLength": 45056,
+            "slots": 1,
+            "fields": {
+              "llm.load.contextLength": "45056",
+              "llm.load.numParallelSessions": "1",
+              "llm.load.llama.flashAttention": "true",
+              "llm.load.offloadKVCacheToGpu": "true",
+              "llm.load.seed": "{\"checked\":true,\"value\":42}",
+              "llm.load.llama.keepModelInMemory": "false",
+              "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+              "llm.load.speculativeDecoding.draftModel": "\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\""
+            }
+          }
+        },
+        "run": "20270101-1",
+        "instruments": "instruments/1",
+        "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/muse-glimmer, read 2026-12-30), without a lower thinking effort for quick questions, which LM Studio drops for its weights, its own thinking, room for 3,819 tokens in, 8,192 out and 32,768 to think",
+        "warmupTokensPerSecond": 158.5
+      },
+      "grader": {
+        "label": "gemma-facts",
+        "model": "gemma-4-26b-a4b-it",
+        "answeredBy": "gemma-4-26b-a4b-it",
+        "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "rubrics": [
+          "judge-claims/4 / claim-verdict/4"
+        ],
+        "sampling": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "thinking_budget_tokens": 8192,
+          "max_output_tokens": 17408,
+          "seed": 42
+        },
+        "request": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "model": "gemma-4-26b-a4b-it",
+          "max_completion_tokens": 17408,
+          "seed": 42,
+          "top_k": 64,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "thinking_budget_tokens": 8192,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "cost": {
+        "itemSecondsP95": 81.761,
+        "itemSecondsP99": null,
+        "items": 20,
+        "reasoningTokensP95": 9927,
+        "decodeTokensPerSecond": null,
+        "firstTokenSecondsP95": null,
+        "memoryMiB": 24590,
+        "loadsAlone": null
+      },
+      "times": {
+        "answers": 21,
+        "firstTokenMs": {
+          "value": 607.2,
+          "p99": null,
+          "answers": 21
+        },
+        "lastTokenMs": {
+          "value": 112413.5,
+          "p99": null,
+          "answers": 21
+        },
+        "tokensPerSecond": {
+          "value": 140.3,
+          "p99": null,
+          "answers": 21
+        },
+        "thinkingMs": {
+          "value": 71963,
+          "p99": null,
+          "answers": 21
+        },
+        "responseMs": {
+          "value": 40091.8,
+          "p99": null,
+          "answers": 21
+        }
+      },
+      "needs": {
+        "contextLength": 45056,
+        "contextUsed": 23543,
+        "answerCap": 40960,
+        "answerUsed": 8140,
+        "thinkingRoom": 32768,
+        "thinkingUsedP95": 9927,
+        "thinkingAtLimit": 0,
+        "thought": 21,
+        "items": 21
+      },
+      "suite": "roles/1",
+      "runAt": "2027-01-01T15:23:34.2311852Z"
     },
     {
       "model": "nemotron-3-nano-4b",
@@ -365,6 +556,7 @@
         "thinkingRoom": null,
         "thinkingUsedP95": 0,
         "thinkingAtLimit": null,
+        "thought": null,
         "items": 24
       },
       "suite": "roles/1",
@@ -551,6 +743,7 @@
         "thinkingRoom": null,
         "thinkingUsedP95": 0,
         "thinkingAtLimit": null,
+        "thought": null,
         "items": 23
       },
       "suite": "roles/1",
@@ -720,6 +913,7 @@
         "thinkingRoom": null,
         "thinkingUsedP95": 0,
         "thinkingAtLimit": null,
+        "thought": null,
         "items": 23
       },
       "suite": "roles/1",
@@ -909,6 +1103,7 @@
         "thinkingRoom": null,
         "thinkingUsedP95": 0,
         "thinkingAtLimit": null,
+        "thought": null,
         "items": 21
       },
       "suite": "roles/1",
@@ -1096,6 +1291,7 @@
         "thinkingRoom": null,
         "thinkingUsedP95": 0,
         "thinkingAtLimit": null,
+        "thought": null,
         "items": 20
       },
       "suite": "roles/1",
@@ -1286,10 +1482,202 @@
         "thinkingRoom": 8192,
         "thinkingUsedP95": 7333,
         "thinkingAtLimit": 0,
+        "thought": null,
         "items": 11
       },
       "suite": "roles/1",
       "runAt": "2026-12-31T10:12:27.9960064Z"
+    },
+    {
+      "model": "muse-glimmer-1.5-30b",
+      "role": "extract-code",
+      "configuration": "adapted",
+      "score": 99.05,
+      "uncappedScore": 99.05,
+      "interval": {
+        "low": 98.31,
+        "high": 99.76
+      },
+      "provisional": true,
+      "measuredWeight": 90,
+      "gatesFailed": [],
+      "verdict": "Could take it",
+      "difference": {
+        "points": 0.84,
+        "interval": {
+          "low": -0.9,
+          "high": 2.52
+        },
+        "toldApart": false,
+        "sharedClusters": 15,
+        "components": [
+          "supported-faithful",
+          "reads-alone",
+          "named-in-full",
+          "one-answer",
+          "right-kind",
+          "accepted"
+        ],
+        "noInterval": null
+      },
+      "settings": {
+        "requestedId": "muse-glimmer-1.5-30b",
+        "prompt": [
+          "extract-code-facts/3+code-notes/csharp/1"
+        ],
+        "schema": [
+          "fact/1"
+        ],
+        "sampling": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "max_completion_tokens": 40960,
+          "seed": 42,
+          "top_k": 64,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "thinking_budget_tokens": 32768
+        },
+        "promptSha256": [
+          "e958b952afc656ad"
+        ],
+        "producedBy": {
+          "code": {
+            "commit": "1e20558efeea036a636a6a3868e2485d35d56182",
+            "source": "as committed"
+          },
+          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+          "model": {
+            "servedAs": "muse-glimmer-1.5-30b",
+            "id": "meta-models/Muse-Glimmer-1.5-30B",
+            "name": "Muse Glimmer 1.5 30B",
+            "developer": "Meta",
+            "quantization": "NVFP4",
+            "weights": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+            "files": [
+              {
+                "file": "Muse-Glimmer-1.5-30B-NVFP4.gguf",
+                "sha256": "5d663ba8062efe86452504283ce17ade96e9696582b7a2e82a712dfb21308a24"
+              }
+            ],
+            "virtualModel": null
+          },
+          "engine": {
+            "name": "llama.cpp",
+            "version": "2.91.0",
+            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+            "readFrom": "the answer to a one-token request made before the run",
+            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+          },
+          "load": {
+            "contextLength": 49152,
+            "slots": 1,
+            "fields": {
+              "llm.load.contextLength": "49152",
+              "llm.load.numParallelSessions": "1",
+              "llm.load.llama.flashAttention": "true",
+              "llm.load.offloadKVCacheToGpu": "true",
+              "llm.load.seed": "{\"checked\":true,\"value\":42}",
+              "llm.load.llama.keepModelInMemory": "false",
+              "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+              "llm.load.speculativeDecoding.draftModel": "\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\""
+            }
+          }
+        },
+        "run": "20270101-1",
+        "instruments": "instruments/1",
+        "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/muse-glimmer, read 2026-12-30), without a lower thinking effort for quick questions, which LM Studio drops for its weights, its own thinking, room for 8,174 tokens in, 8,192 out and 32,768 to think",
+        "warmupTokensPerSecond": 178.2
+      },
+      "grader": {
+        "label": "lightning-facts",
+        "model": "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "answeredBy": "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "rubrics": [
+          "judge-code-claims/4 / code-claim-verdict/2"
+        ],
+        "sampling": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 0,
+          "min_p": 0.01,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "thinking_budget_tokens": 8192,
+          "max_output_tokens": 17408,
+          "seed": 42
+        },
+        "request": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "model": "nvidia-nemotron-3.5-lightning-30b-a3b",
+          "max_completion_tokens": 17408,
+          "seed": 42,
+          "top_k": 0,
+          "min_p": 0.01,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "thinking_budget_tokens": 8192,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "cost": {
+        "itemSecondsP95": 65.501,
+        "itemSecondsP99": null,
+        "items": 11,
+        "reasoningTokensP95": 8288,
+        "decodeTokensPerSecond": null,
+        "firstTokenSecondsP95": null,
+        "memoryMiB": 24257,
+        "loadsAlone": null
+      },
+      "times": {
+        "answers": 11,
+        "firstTokenMs": {
+          "value": 493.2,
+          "p99": null,
+          "answers": 11
+        },
+        "lastTokenMs": {
+          "value": 65496.6,
+          "p99": null,
+          "answers": 11
+        },
+        "tokensPerSecond": {
+          "value": 151.9,
+          "p99": null,
+          "answers": 11
+        },
+        "thinkingMs": {
+          "value": 54005.3,
+          "p99": null,
+          "answers": 11
+        },
+        "responseMs": {
+          "value": 11159,
+          "p99": null,
+          "answers": 11
+        }
+      },
+      "needs": {
+        "contextLength": 49152,
+        "contextUsed": 13783,
+        "answerCap": 40960,
+        "answerUsed": 2477,
+        "thinkingRoom": 32768,
+        "thinkingUsedP95": 8288,
+        "thinkingAtLimit": 0,
+        "thought": 11,
+        "items": 11
+      },
+      "suite": "roles/1",
+      "runAt": "2027-01-01T15:27:59.8406309Z"
     },
     {
       "model": "nemotron-3-nano-4b",
@@ -1478,6 +1866,7 @@
         "thinkingRoom": 8192,
         "thinkingUsedP95": 2841,
         "thinkingAtLimit": 0,
+        "thought": null,
         "items": 11
       },
       "suite": "roles/1",
@@ -1673,6 +2062,7 @@
         "thinkingRoom": 8192,
         "thinkingUsedP95": 3209,
         "thinkingAtLimit": 0,
+        "thought": null,
         "items": 11
       },
       "suite": "roles/1",
@@ -1847,10 +2237,174 @@
         "thinkingRoom": 8192,
         "thinkingUsedP95": 8021,
         "thinkingAtLimit": 0,
+        "thought": null,
         "items": 11
       },
       "suite": "roles/1",
       "runAt": "2027-01-01T05:37:27.212991Z"
+    },
+    {
+      "model": "muse-glimmer-1.5-30b",
+      "role": "judge-prose-facts",
+      "configuration": "adapted",
+      "score": 64.36,
+      "uncappedScore": 64.36,
+      "interval": {
+        "low": 51.96,
+        "high": 75.47
+      },
+      "provisional": true,
+      "measuredWeight": 85,
+      "gatesFailed": [],
+      "verdict": "Could take it",
+      "difference": null,
+      "settings": {
+        "label": "adapted",
+        "model": "muse-glimmer-1.5-30b",
+        "answeredBy": "muse-glimmer-1.5-30b",
+        "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "rubrics": [
+          "judge-claims/4 / claim-verdict/4"
+        ],
+        "sampling": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "none",
+          "thinking_budget_tokens": 32768,
+          "max_output_tokens": 41984,
+          "seed": 42
+        },
+        "request": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "model": "muse-glimmer-1.5-30b",
+          "max_completion_tokens": 41984,
+          "seed": 42,
+          "top_k": 64,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "none",
+          "thinking_budget_tokens": 32768,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "run": "20270101-1",
+        "instruments": "instruments/1",
+        "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/muse-glimmer, read 2026-12-30), without a lower thinking effort for quick questions, which LM Studio drops for its weights, its own thinking, room for 23,131 tokens in, 9,216 out and 32,768 to think",
+        "warmupTokensPerSecond": 180,
+        "notes": [
+          "prose-reference/1 is development data: prompts or rubrics may have been tuned on it"
+        ],
+        "producedBy": {
+          "code": {
+            "commit": "1e20558efeea036a636a6a3868e2485d35d56182",
+            "source": "as committed"
+          },
+          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+          "model": {
+            "servedAs": "muse-glimmer-1.5-30b",
+            "id": "meta-models/Muse-Glimmer-1.5-30B",
+            "name": "Muse Glimmer 1.5 30B",
+            "developer": "Meta",
+            "quantization": "NVFP4",
+            "weights": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+            "files": [
+              {
+                "file": "Muse-Glimmer-1.5-30B-NVFP4.gguf",
+                "sha256": "5d663ba8062efe86452504283ce17ade96e9696582b7a2e82a712dfb21308a24"
+              }
+            ],
+            "virtualModel": null
+          },
+          "engine": {
+            "name": "llama.cpp",
+            "version": "2.91.0",
+            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+            "readFrom": "the answer to a one-token request made before the run",
+            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+          },
+          "load": {
+            "contextLength": 65536,
+            "slots": 1,
+            "fields": {
+              "llm.load.contextLength": "65536",
+              "llm.load.numParallelSessions": "1",
+              "llm.load.llama.flashAttention": "true",
+              "llm.load.offloadKVCacheToGpu": "true",
+              "llm.load.seed": "{\"checked\":true,\"value\":42}",
+              "llm.load.llama.keepModelInMemory": "false",
+              "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+              "llm.load.speculativeDecoding.draftModel": "\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\""
+            }
+          }
+        }
+      },
+      "grader": {
+        "kind": "a reference judgement",
+        "references": [
+          {
+            "label": "fable",
+            "note": "15 of 15 runs have no record of this judgement"
+          }
+        ]
+      },
+      "cost": {
+        "itemSecondsP95": null,
+        "itemSecondsP99": null,
+        "items": null,
+        "reasoningTokensP95": null,
+        "decodeTokensPerSecond": null,
+        "firstTokenSecondsP95": null,
+        "memoryMiB": 24413,
+        "loadsAlone": null
+      },
+      "times": {
+        "answers": 167,
+        "firstTokenMs": {
+          "value": 1719.2,
+          "p99": null,
+          "answers": 167
+        },
+        "lastTokenMs": {
+          "value": 109936.1,
+          "p99": null,
+          "answers": 167
+        },
+        "tokensPerSecond": {
+          "value": 144.9,
+          "p99": null,
+          "answers": 167
+        },
+        "thinkingMs": {
+          "value": 99204.1,
+          "p99": null,
+          "answers": 167
+        },
+        "responseMs": {
+          "value": 12943.8,
+          "p99": null,
+          "answers": 167
+        }
+      },
+      "needs": {
+        "contextLength": 65536,
+        "contextUsed": 39183,
+        "answerCap": 41984,
+        "answerUsed": 5187,
+        "thinkingRoom": 32768,
+        "thinkingUsedP95": 14491,
+        "thinkingAtLimit": 0,
+        "thought": 167,
+        "items": 167
+      },
+      "suite": "roles/1",
+      "runAt": "2027-01-01T14:15:45.08809Z"
     },
     {
       "model": "swift-qwen4-35b-a3b",
@@ -2014,6 +2568,7 @@
         "thinkingRoom": 8192,
         "thinkingUsedP95": 5722,
         "thinkingAtLimit": 1,
+        "thought": null,
         "items": 41
       },
       "suite": "roles/1",
@@ -2174,6 +2729,7 @@
         "thinkingRoom": null,
         "thinkingUsedP95": 0,
         "thinkingAtLimit": null,
+        "thought": null,
         "items": 60
       },
       "suite": "roles/1",
@@ -2339,6 +2895,7 @@
         "thinkingRoom": 8192,
         "thinkingUsedP95": 2855,
         "thinkingAtLimit": 1,
+        "thought": null,
         "items": 60
       },
       "suite": "roles/1",
@@ -2505,6 +3062,7 @@
         "thinkingRoom": 8192,
         "thinkingUsedP95": 3207,
         "thinkingAtLimit": 1,
+        "thought": null,
         "items": 60
       },
       "suite": "roles/1",
@@ -2652,6 +3210,7 @@
         "thinkingRoom": null,
         "thinkingUsedP95": 0,
         "thinkingAtLimit": null,
+        "thought": null,
         "items": 60
       },
       "suite": "roles/1",
@@ -2817,6 +3376,7 @@
         "thinkingRoom": 8192,
         "thinkingUsedP95": 878,
         "thinkingAtLimit": 0,
+        "thought": null,
         "items": 60
       },
       "suite": "roles/1",
@@ -2979,6 +3539,7 @@
         "thinkingRoom": null,
         "thinkingUsedP95": 0,
         "thinkingAtLimit": null,
+        "thought": null,
         "items": 60
       },
       "suite": "roles/1",
@@ -3146,6 +3707,7 @@
         "thinkingRoom": 8192,
         "thinkingUsedP95": 1507,
         "thinkingAtLimit": 1,
+        "thought": null,
         "items": 60
       },
       "suite": "roles/1",
@@ -3307,6 +3869,7 @@
         "thinkingRoom": null,
         "thinkingUsedP95": 0,
         "thinkingAtLimit": null,
+        "thought": null,
         "items": 60
       },
       "suite": "roles/1",
@@ -3473,6 +4036,7 @@
         "thinkingRoom": 8192,
         "thinkingUsedP95": 1648,
         "thinkingAtLimit": 0,
+        "thought": null,
         "items": 60
       },
       "suite": "roles/1",
@@ -3638,6 +4202,7 @@
         "thinkingRoom": null,
         "thinkingUsedP95": 0,
         "thinkingAtLimit": null,
+        "thought": null,
         "items": 60
       },
       "suite": "roles/1",
@@ -3808,6 +4373,7 @@
         "thinkingRoom": 8192,
         "thinkingUsedP95": 1738,
         "thinkingAtLimit": 1,
+        "thought": null,
         "items": 60
       },
       "suite": "roles/1",
@@ -3969,6 +4535,7 @@
         "thinkingRoom": null,
         "thinkingUsedP95": 0,
         "thinkingAtLimit": null,
+        "thought": null,
         "items": 60
       },
       "suite": "roles/1",
@@ -4135,175 +4702,11 @@
         "thinkingRoom": 8192,
         "thinkingUsedP95": 2569,
         "thinkingAtLimit": 0,
+        "thought": null,
         "items": 60
       },
       "suite": "roles/1",
       "runAt": "2027-01-01T04:32:52.9627045Z"
-    },
-    {
-      "model": "swift-qwen4-35b-a3b",
-      "role": "chat",
-      "configuration": "adapted",
-      "score": 94.76,
-      "uncappedScore": 94.76,
-      "interval": {
-        "low": 89.56,
-        "high": 98.75
-      },
-      "provisional": true,
-      "measuredWeight": 80,
-      "gatesFailed": [],
-      "verdict": "Take it",
-      "difference": {
-        "points": 27.09,
-        "interval": {
-          "low": 15.74,
-          "high": 38.9
-        },
-        "toldApart": true,
-        "sharedClusters": 60,
-        "components": [
-          "checked-answers",
-          "explanations"
-        ],
-        "noInterval": null
-      },
-      "settings": {
-        "requestedId": "swift-qwen4-35b-a3b",
-        "answeredBy": "swift-qwen4-35b-a3b",
-        "prompt": "the question alone, as one user message",
-        "thinkingApplied": "off",
-        "sampling": {
-          "temperature": 1,
-          "top_p": 0.95,
-          "max_completion_tokens": 8192,
-          "seed": 42,
-          "top_k": 20,
-          "min_p": 0,
-          "repeat_penalty": 1,
-          "reasoning_effort": "none"
-        },
-        "producedBy": {
-          "code": {
-            "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
-            "source": "as committed"
-          },
-          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
-          "model": {
-            "servedAs": "swift-qwen4-35b-a3b",
-            "id": "ukisai/Swift-Qwen4-35B-A3B",
-            "name": "Swift Qwen4 35B-A3B",
-            "developer": "UkisAI",
-            "quantization": "Q4_K_S",
-            "weights": "ukisai/Swift-Qwen4-35B-A3B-GGUF",
-            "files": [
-              {
-                "file": "Swift-Qwen4-35B-A3B-Q4_K_S-00001-of-00002.gguf",
-                "sha256": "c9faa11481a62cc888bd97ec2684aca68dc09f4b5786f83cd2d3f4820d9139fa"
-              },
-              {
-                "file": "Swift-Qwen4-35B-A3B-Q4_K_S-00002-of-00002.gguf",
-                "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
-              }
-            ],
-            "virtualModel": null
-          },
-          "engine": {
-            "name": "llama.cpp",
-            "version": "2.91.0",
-            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
-            "readFrom": "the answer to a one-token request made before the run",
-            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
-            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
-          },
-          "load": {
-            "contextLength": 16384,
-            "slots": 1,
-            "fields": {
-              "llm.load.contextLength": "16384",
-              "llm.load.numParallelSessions": "1",
-              "llm.load.llama.flashAttention": "true",
-              "llm.load.offloadKVCacheToGpu": "true",
-              "llm.load.seed": "{\"checked\":true,\"value\":42}",
-              "llm.load.llama.keepModelInMemory": "false",
-              "llm.load.llama.speculativeDecoding.draftMtp": "true"
-            }
-          }
-        },
-        "run": "20261231-8",
-        "instruments": "instruments/1",
-        "settingsFrom": "its maker's samplers, from its file, min_p and repeat_penalty neutral, since it names none, not thinking, room for 8,085 tokens in, 8,192 out",
-        "warmupTokensPerSecond": 258.7
-      },
-      "grader": {
-        "checked-answers": "automatic checks, by code",
-        "explanations": {
-          "label": "gemma-chat",
-          "model": "gemma-4-26b-a4b-it",
-          "rubrics": [
-            "judge-chat/5"
-          ],
-          "runtime": "llama.cpp 2.91.0",
-          "thinkingApplied": "off",
-          "sampling": {
-            "temperature": 0.2,
-            "top_p": 0.95,
-            "top_k": 0,
-            "min_p": 0,
-            "repeat_penalty": 1,
-            "reasoning_effort": "none",
-            "max_output_tokens": 2048,
-            "seed": 42
-          },
-          "note": null
-        }
-      },
-      "cost": {
-        "itemSecondsP95": 2.936,
-        "itemSecondsP99": null,
-        "items": 60,
-        "reasoningTokensP95": 0,
-        "decodeTokensPerSecond": null,
-        "firstTokenSecondsP95": 0.647,
-        "memoryMiB": 26209,
-        "loadsAlone": null
-      },
-      "times": {
-        "answers": 60,
-        "firstTokenMs": {
-          "value": 647,
-          "p99": null,
-          "answers": 60
-        },
-        "lastTokenMs": {
-          "value": 2926.5,
-          "p99": null,
-          "answers": 60
-        },
-        "tokensPerSecond": {
-          "value": 230.8,
-          "p99": null,
-          "answers": 43
-        },
-        "thinkingMs": null,
-        "responseMs": {
-          "value": 2802.4,
-          "p99": null,
-          "answers": 60
-        }
-      },
-      "needs": {
-        "contextLength": 16384,
-        "contextUsed": 5175,
-        "answerCap": 8192,
-        "answerUsed": 1081,
-        "thinkingRoom": null,
-        "thinkingUsedP95": 0,
-        "thinkingAtLimit": null,
-        "items": 60
-      },
-      "suite": "roles/1",
-      "runAt": "2027-01-01T05:54:51.1601409Z"
     },
     {
       "model": "swift-qwen4-35b-a3b",
@@ -4470,10 +4873,143 @@
         "thinkingRoom": 8192,
         "thinkingUsedP95": 1162,
         "thinkingAtLimit": 0,
+        "thought": null,
         "items": 60
       },
       "suite": "roles/1",
       "runAt": "2027-01-01T05:52:10.2890313Z"
+    },
+    {
+      "model": "muse-glimmer-1.5-30b",
+      "role": "write-code",
+      "configuration": "adapted",
+      "score": 91.88,
+      "uncappedScore": 91.88,
+      "interval": {
+        "low": 85.94,
+        "high": 98.12
+      },
+      "provisional": false,
+      "measuredWeight": 100,
+      "gatesFailed": [],
+      "verdict": "Could take it",
+      "difference": null,
+      "settings": {
+        "requestedId": "muse-glimmer-1.5-30b",
+        "sampling": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "max_tokens": 49152,
+          "seed": 42,
+          "thinking_budget_tokens": 32768
+        },
+        "arm": "adapted",
+        "run": "20270101-1",
+        "instruments": "instruments/1",
+        "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/muse-glimmer, read 2026-12-30), without a lower thinking effort for quick questions, which LM Studio drops for its weights, its own thinking, room for 50,992 tokens in, 16,384 out and 32,768 to think",
+        "warmupTokensPerSecond": 178.5,
+        "producedBy": {
+          "code": {
+            "commit": "1e20558efeea036a636a6a3868e2485d35d56182",
+            "source": "as committed"
+          },
+          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+          "model": {
+            "servedAs": "muse-glimmer-1.5-30b",
+            "id": "meta-models/Muse-Glimmer-1.5-30B",
+            "name": "Muse Glimmer 1.5 30B",
+            "developer": "Meta",
+            "quantization": "NVFP4",
+            "weights": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+            "files": [
+              {
+                "file": "Muse-Glimmer-1.5-30B-NVFP4.gguf",
+                "sha256": "5d663ba8062efe86452504283ce17ade96e9696582b7a2e82a712dfb21308a24"
+              }
+            ],
+            "virtualModel": null
+          },
+          "engine": {
+            "name": "llama.cpp",
+            "version": "2.91.0",
+            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+            "readFrom": "the answer to a one-token request made before the run",
+            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+          },
+          "load": {
+            "contextLength": 102400,
+            "slots": 1,
+            "fields": {
+              "llm.load.contextLength": "102400",
+              "llm.load.numParallelSessions": "1",
+              "llm.load.llama.flashAttention": "true",
+              "llm.load.offloadKVCacheToGpu": "true",
+              "llm.load.seed": "{\"checked\":true,\"value\":42}",
+              "llm.load.llama.keepModelInMemory": "false",
+              "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+              "llm.load.speculativeDecoding.draftModel": "\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\""
+            }
+          }
+        }
+      },
+      "grader": {
+        "kind": "hidden cases, run by the challenge's own runner"
+      },
+      "cost": {
+        "itemSecondsP95": 201.291,
+        "itemSecondsP99": null,
+        "items": 32,
+        "reasoningTokensP95": 30233,
+        "decodeTokensPerSecond": null,
+        "firstTokenSecondsP95": null,
+        "memoryMiB": 24915,
+        "loadsAlone": null
+      },
+      "times": {
+        "answers": 36,
+        "firstTokenMs": {
+          "value": 679.8,
+          "p99": null,
+          "answers": 36
+        },
+        "lastTokenMs": {
+          "value": 222268.6,
+          "p99": null,
+          "answers": 36
+        },
+        "tokensPerSecond": {
+          "value": 136,
+          "p99": null,
+          "answers": 36
+        },
+        "thinkingMs": {
+          "value": 210996.3,
+          "p99": null,
+          "answers": 36
+        },
+        "responseMs": {
+          "value": 11042.9,
+          "p99": null,
+          "answers": 36
+        }
+      },
+      "needs": {
+        "contextLength": 102400,
+        "contextUsed": 34838,
+        "answerCap": 49152,
+        "answerUsed": 2444,
+        "thinkingRoom": 32768,
+        "thinkingUsedP95": 30233,
+        "thinkingAtLimit": 1,
+        "thought": 36,
+        "items": 36
+      },
+      "suite": "roles/1",
+      "runAt": "2027-01-01T15:13:18.815Z"
     },
     {
       "model": "nemotron-3-nano-4b",
@@ -4601,6 +5137,7 @@
         "thinkingRoom": 8192,
         "thinkingUsedP95": 8006,
         "thinkingAtLimit": 2,
+        "thought": null,
         "items": 64
       },
       "suite": "roles/1",
@@ -4737,6 +5274,7 @@
         "thinkingRoom": 8192,
         "thinkingUsedP95": 8116,
         "thinkingAtLimit": 3,
+        "thought": null,
         "items": 53
       },
       "suite": "roles/1",

@@ -1,15 +1,15 @@
 {
   "run": "20270101-7",
-  "plannedAt": "2027-01-01T09:59:04.4865956Z",
+  "plannedAt": "2027-01-01T10:49:47.6758716Z",
   "code": {
-    "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+    "commit": "1e20558efeea036a636a6a3868e2485d35d56182",
     "source": "as committed"
   },
   "engine": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
   "suite": "roles/1",
   "suitePath": "C:\\GitHub\\screaming-in-space\\continuum-engine\\context\\models\\suites\\roles-1.json",
   "instruments": "instruments/1",
-  "instrumentsPath": "C:\\GitHub\\screaming-in-space\\continuum-evals\\suites\\instruments-1-long-thinking.json",
+  "instrumentsPath": "C:\\GitHub\\screaming-in-space\\continuum-engine\\context\\models\\suites\\instruments-1.json",
   "modelsDirectory": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models",
   "reportsDirectory": "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
   "items": [
@@ -73,6 +73,69 @@
       },
       "data": "unseen-code/1",
       "judge": "lightning-facts",
+      "addedAsIncumbent": false,
+      "notes": []
+    },
+    {
+      "id": "swift-qwen4-35b-a3b.chat.adapted",
+      "model": "swift-qwen4-35b-a3b",
+      "role": "chat",
+      "configuration": "adapted",
+      "settingsFrom": "its maker's samplers, from its file, min_p and repeat_penalty neutral, since it names none, not thinking, room for 8,085 tokens in, 8,192 out",
+      "sampling": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "none",
+        "max_output_tokens": 8192,
+        "seed": 42
+      },
+      "load": {
+        "model": "swift-qwen4-35b-a3b",
+        "contextLength": 16384,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 220
+      },
+      "data": "chat-v2",
+      "judge": "gemma-chat",
+      "addedAsIncumbent": false,
+      "notes": []
+    },
+    {
+      "id": "swift-qwen4-35b-a3b.chat.thinking",
+      "model": "swift-qwen4-35b-a3b",
+      "role": "chat",
+      "configuration": "thinking",
+      "settingsFrom": "its publisher's samplers (UkisAI's model card, which gives none for not thinking, read 2026-12-30), thinking, room for 8,085 tokens in, 8,192 out and 32,768 to think",
+      "sampling": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "repeat_penalty": 1,
+        "reasoning_effort": "high",
+        "max_output_tokens": 40960,
+        "seed": 42,
+        "thinking_budget_tokens": 32768
+      },
+      "load": {
+        "model": "swift-qwen4-35b-a3b",
+        "contextLength": 81920,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 220
+      },
+      "data": "chat-v2",
+      "judge": "gemma-chat",
       "addedAsIncumbent": false,
       "notes": []
     },
@@ -297,6 +360,192 @@
       "estimatedFrom": "20261231-9"
     },
     {
+      "id": "swift-qwen4-35b-a3b.chat.adapted.answer",
+      "item": "swift-qwen4-35b-a3b.chat.adapted",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "model-quality",
+        "answer",
+        "--battery",
+        "chat-v2",
+        "--instances",
+        "swift-qwen4-35b-a3b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42",
+        "--seeds",
+        "42",
+        "--run",
+        "{artifact}",
+        "--role",
+        "chat",
+        "--documents-for",
+        "16384/8192",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "swift-qwen4-35b-a3b",
+        "contextLength": 16384,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 220
+      },
+      "artifact": "artifacts/chat/swift-qwen4-35b-a3b/20270101-7/adapted",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "answer | swift-qwen4-35b-a3b at 16384, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42 | chat-v2",
+      "estimatedSeconds": 59.9131602,
+      "estimatedFrom": "20261231-8"
+    },
+    {
+      "id": "swift-qwen4-35b-a3b.chat.adapted.grade",
+      "item": "swift-qwen4-35b-a3b.chat.adapted",
+      "phase": "grade",
+      "program": "terminal",
+      "arguments": [
+        "model-quality",
+        "judge",
+        "--run",
+        "{artifact:swift-qwen4-35b-a3b.chat.adapted.answer}",
+        "--judge",
+        "gemma-4-26b-a4b-it",
+        "--as",
+        "gemma-chat",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "gemma-4-26b-a4b-it",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {},
+        "floor": 80
+      },
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "grade by gemma-chat | answer | swift-qwen4-35b-a3b at 16384, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42 | chat-v2",
+      "estimatedSeconds": 39.3357297,
+      "estimatedFrom": "20261231-8"
+    },
+    {
+      "id": "swift-qwen4-35b-a3b.chat.adapted.score",
+      "item": "swift-qwen4-35b-a3b.chat.adapted",
+      "phase": "score",
+      "program": "collector",
+      "arguments": [],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "score | chat-v2",
+      "estimatedSeconds": 0.015882,
+      "estimatedFrom": "20261231-9"
+    },
+    {
+      "id": "swift-qwen4-35b-a3b.chat.thinking.answer",
+      "item": "swift-qwen4-35b-a3b.chat.thinking",
+      "phase": "run",
+      "program": "terminal",
+      "arguments": [
+        "model-quality",
+        "answer",
+        "--battery",
+        "chat-v2",
+        "--instances",
+        "swift-qwen4-35b-a3b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=40960,seed=42,thinking_budget_tokens=32768",
+        "--seeds",
+        "42",
+        "--run",
+        "{artifact}",
+        "--role",
+        "chat",
+        "--documents-for",
+        "16384/8192",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "swift-qwen4-35b-a3b",
+        "contextLength": 81920,
+        "slots": null,
+        "set": {
+          "llm.load.llama.keepModelInMemory": "false",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 220
+      },
+      "artifact": "artifacts/chat/swift-qwen4-35b-a3b/20270101-7/thinking",
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "answer | swift-qwen4-35b-a3b at 81920, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=40960,seed=42,thinking_budget_tokens=32768 | chat-v2",
+      "estimatedSeconds": 166,
+      "estimatedFrom": "one timed answer a prompt"
+    },
+    {
+      "id": "swift-qwen4-35b-a3b.chat.thinking.grade",
+      "item": "swift-qwen4-35b-a3b.chat.thinking",
+      "phase": "grade",
+      "program": "terminal",
+      "arguments": [
+        "model-quality",
+        "judge",
+        "--run",
+        "{artifact:swift-qwen4-35b-a3b.chat.thinking.answer}",
+        "--judge",
+        "gemma-4-26b-a4b-it",
+        "--as",
+        "gemma-chat",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee"
+      ],
+      "load": {
+        "model": "gemma-4-26b-a4b-it",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {},
+        "floor": 80
+      },
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "grade by gemma-chat | answer | swift-qwen4-35b-a3b at 81920, llm.load.llama.keepModelInMemory=false, llm.load.llama.speculativeDecoding.draftMtp=true | temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=40960,seed=42,thinking_budget_tokens=32768 | chat-v2",
+      "estimatedSeconds": 39,
+      "estimatedFrom": "another model's time, by how fast each writes"
+    },
+    {
+      "id": "swift-qwen4-35b-a3b.chat.thinking.score",
+      "item": "swift-qwen4-35b-a3b.chat.thinking",
+      "phase": "score",
+      "program": "collector",
+      "arguments": [],
+      "load": null,
+      "artifact": null,
+      "carriesOn": false,
+      "after": null,
+      "copyOf": null,
+      "reference": null,
+      "work": "score | chat-v2",
+      "estimatedSeconds": 0.015882,
+      "estimatedFrom": "20261231-9"
+    },
+    {
       "id": "write-code.cases",
       "item": null,
       "phase": "run",
@@ -312,8 +561,8 @@
       "copyOf": null,
       "reference": null,
       "work": "the challenge's hidden cases",
-      "estimatedSeconds": 8.5630806,
-      "estimatedFrom": "20261231-9"
+      "estimatedSeconds": 9.1484238,
+      "estimatedFrom": "20270101-1"
     },
     {
       "id": "swift-qwen4-35b-a3b.write-code.adapted.write",

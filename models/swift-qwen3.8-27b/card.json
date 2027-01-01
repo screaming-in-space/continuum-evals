@@ -230,6 +230,7 @@
         "thinkingRoom": null,
         "thinkingUsedP95": 0,
         "thinkingAtLimit": null,
+        "thought": null,
         "items": 20
       },
       "settings": {
@@ -559,6 +560,7 @@
         "thinkingRoom": 8192,
         "thinkingUsedP95": 8021,
         "thinkingAtLimit": 0,
+        "thought": null,
         "items": 11
       },
       "settings": {
@@ -839,6 +841,7 @@
         "thinkingRoom": null,
         "thinkingUsedP95": 0,
         "thinkingAtLimit": null,
+        "thought": null,
         "items": 60
       },
       "settings": {
@@ -1102,6 +1105,7 @@
         "thinkingRoom": 8192,
         "thinkingUsedP95": 2569,
         "thinkingAtLimit": 0,
+        "thought": null,
         "items": 60
       },
       "settings": {

@@ -4,7 +4,8 @@
   fetch                         the questions and IFEval's own checker, checked against pins.json, into .tools/standard/
   selftest                      scores answers whose result is known. Loads no model
   run <model> <run> [--tests ifeval,gpqa-diamond] [--thinking 32768] [--limit N]
-                                loads the model alone, asks, scores. Takes the gpu lease and gives it back
+                                loads the model alone, asks, scores. Takes the gpu lease and gives it back. Run again after a stop, it asks
+                                only what has no answer yet; a damaged line counts as no answer
   score <model> <run> [--tests ...]
   table                         results/standard.md, from every model's scores
 
@@ -18,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.join(ROOT, '.tools', 'standard')
 PINS = os.path.join(ROOT, 'standard', 'pins.json')
 CONTINUUM = os.path.join(ROOT, '.tools', 'continuum', 'continuum.exe')
-INSTRUMENTS = os.path.join(ROOT, 'suites', 'instruments-1-long-thinking.json')
+INSTRUMENTS = os.path.join(ROOT, '..', 'continuum-engine', 'context', 'models', 'suites', 'instruments-1.json')
 GOOGLE = 'https://raw.githubusercontent.com/google-research/google-research/e6890f85757dd84e27ca6df2dd30651dafad28e0/instruction_following_eval/'
 GPQA = 'https://openaipublic.blob.core.windows.net/simple-evals/gpqa_diamond.csv'
 FILES = {'ifeval.jsonl': GOOGLE + 'data/input_data.jsonl', 'gpqa_diamond.csv': GPQA,
@@ -230,9 +231,83 @@ def configuration(model, thinking):
     return s['requestedId'], sampling, load
 
 
+def saved(path):
+    """The answers a file holds, by question. A failed call is asked again, and so is a line a sudden stop left unreadable."""
+    rows, damaged = {}, 0
+    if os.path.exists(path):
+        with open(path, 'rb') as f:
+            for line in filter(bytes.strip, f):
+                try:
+                    row = json.loads(line)
+                    if not row['result'].get('error'):
+                        rows.setdefault(row['questionId'], row)
+                except (ValueError, KeyError, TypeError, AttributeError):
+                    damaged += 1
+    if damaged:
+        print(f'{damaged} unreadable line(s) in {os.path.relpath(path, ROOT)}: those questions are asked again')
+    return rows
+
+
+def keep(path, rows):
+    """Writes the answers whole or not at all, and waits until they are on the disk."""
+    with open(path + '.new', 'w', encoding='utf-8', newline='\n') as f:
+        f.writelines(json.dumps(r, ensure_ascii=False) + '\n' for r in rows.values())
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(path + '.new', path)
+
+
+def same_settings(rows, sampling=None, room=None):
+    """Refuses to join answers made under different settings: a score is of one configuration."""
+    seen = {json.dumps({k: v for k, v in json.loads(r['result']['requestBody']).items() if k != 'messages'}, sort_keys=True) for r in rows.values()}
+    if len(seen) > 1:
+        raise RuntimeError('the saved answers and the new ones were made under different settings')
+    body = json.loads(next(iter(seen), '{}'))
+    now = {**(sampling or {}), **({'max_completion_tokens': room} if room else {})}
+    changed = [k for k, v in now.items() if k in body and float(body[k]) != float(v)]
+    if changed:
+        raise RuntimeError(f'the saved answers were made with another {", ".join(changed)}: move them away to start over')
+
+
+def resume(place):
+    """Gathers what earlier tries answered into earlier.jsonl, which leaves answers.jsonl to the questions still to ask."""
+    answers, earlier = os.path.join(place, 'answers.jsonl'), os.path.join(place, 'earlier.jsonl')
+    rows = {**saved(answers), **saved(earlier)}
+    if rows:
+        keep(earlier, rows)
+    if os.path.exists(answers):
+        os.remove(answers)
+    return rows
+
+
+def join(place):
+    """Puts the earlier answers and the new ones back in one file."""
+    answers, earlier = os.path.join(place, 'answers.jsonl'), os.path.join(place, 'earlier.jsonl')
+    if os.path.exists(earlier):
+        rows = {**saved(earlier), **saved(answers)}
+        same_settings(rows)
+        keep(answers, rows)
+        os.remove(earlier)
+
+
 def run(model, run_id, tests, thinking, limit):
     wanted, sampling, load = configuration(model, thinking)
     room = thinking + ANSWER_TOKENS
+    whole, left = {}, {}
+    for test in tests:
+        place, b = folder(test, model, run_id), json.loads(read(battery(test)))
+        if limit:
+            b |= {'name': f'{test}-first{limit}', 'questions': b['questions'][:limit]}
+        same_settings({**saved(os.path.join(place, 'answers.jsonl')), **saved(os.path.join(place, 'earlier.jsonl'))}, sampling, room)
+        whole[test] = b
+        done = resume(place)
+        left[test] = b | {'questions': [q for q in b['questions'] if q['id'] not in done]}
+        print(f'{test}: {len(b["questions"]) - len(left[test]["questions"])} answered before, {len(left[test]["questions"])} to ask')
+    if not any(b['questions'] for b in left.values()):
+        for test in tests:
+            join(folder(test, model, run_id))
+            score(model, run_id, test, limit)
+        return table()
     if call('lease', 'take', 'gpu', '--purpose', f'standard tests {run_id}, {model}', '--minutes', '600', check=False):
         sys.exit('The card is held: nothing was loaded.')
     try:
@@ -244,14 +319,18 @@ def run(model, run_id, tests, thinking, limit):
         if all(call('models', 'warmup', *floor, check=False) for _ in range(3)):
             raise RuntimeError(f'{model} stayed under its minimum speed')
         for test in tests:
-            b = json.loads(read(battery(test)))
-            if limit:
-                b |= {'name': f'{test}-first{limit}', 'questions': b['questions'][:limit]}
+            b = left[test]
+            if not b['questions']:
+                join(folder(test, model, run_id))
+                score(model, run_id, test, limit)
+                continue
             # The tool looks a question file up by name in its own folder, again once the answers are in.
             write(os.path.join(os.path.dirname(CONTINUUM), 'Quality', 'Batteries', f'{b["name"]}-v1.json'), json.dumps(b, ensure_ascii=False))
             call('model-quality', 'answer', '--battery', f'{b["name"]}-v1', '--instances', wanted, '--role', 'chat',
                  '--sampling', ','.join(f'{k}={v}' for k, v in sampling.items()), '--seeds', '42', '--max-output', str(room),
                  '--run', os.path.relpath(folder(test, model, run_id), ROOT), '--report-to', os.path.join(HOME, 'eee'))
+            write(os.path.join(os.path.dirname(CONTINUUM), 'Quality', 'Batteries', f'{b["name"]}-v1.json'), json.dumps(whole[test], ensure_ascii=False))
+            join(folder(test, model, run_id))
             score(model, run_id, test, limit)
     finally:
         call('lease', 'release', 'gpu', check=False)

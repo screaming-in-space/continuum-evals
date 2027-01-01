@@ -5,23 +5,9 @@ Suite `roles/1` ([what a score means](../ROLE_EVALUATION.md)). Built by `continu
 | Role | Configuration | Score (95%) | Verdict | Against the incumbent | Failed |
 |---|---|---|---|---|---|
 | judge-prose-facts | adapted | 59.0* (43.1 to 72.7) | Could take it | - | - |
-| chat | adapted | 94.8* (89.6 to 98.8) | Take it | +27.1 (15.7 to 38.9) | - |
 | chat | thinking | 98.4* (95.4 to 100.0) | Take it | +30.7 (19.6 to 42.7) | - |
 
 A score marked * is provisional: part of the role's weight isn't measured. An interval is the score's before any cap.
-
-<!-- thinking-level: checks/lmstudio.py -->
-## Thinking level
-
-What LM Studio ran, which is not always what was asked: LM Studio passes on or off only, and the template's level is then high. The settings further down are as they were sent.
-
-| Roles | Asked for | Ran at |
-|---|---|---|
-| chat (thinking), judge-prose-facts | high | high |
-| chat | none | off |
-
-**No conclusion can be drawn from a thinking level:** no test compared one level with another. Chat compares thinking with not thinking, and nothing finer.
-<!-- /thinking-level -->
 
 ## Speed
 
@@ -30,7 +16,6 @@ The roles' own items, one request at a time, each token timed as it arrived. A f
 | Role | Configuration | Answers | First token | Last token | Writes at | Thinks for | Then answers for |
 |---|---|---|---|---|---|---|---|
 | judge-prose-facts | adapted | 41 | 0.53 s | 25.1 s | 283.4 tokens/s | 21.26 s | 6.4 s |
-| chat | adapted | 60 | 0.65 s | 2.93 s | 230.8 tokens/s | - | 2.8 s |
 | chat | thinking | 60 | 0.67 s | 9.56 s | 236.6 tokens/s | 4.84 s | 4.57 s |
 
 ## Durability
@@ -68,9 +53,9 @@ What a durable workflow adds around a model call: the same request made directly
 
 **What it needed** (tokens)
 
-| Context, most used | Longest answer | Thinking, p95 | Answers that used all their thinking room |
-|---|---|---|---|
-| 12,883 of 32,768 | 3,178 of 9,216 | 5,722 of 8,192 | 1 of 41 |
+| Context, most used | Longest answer | Thinking, p95 | Answers that thought | Answers that used all their thinking room |
+|---|---|---|---|---|
+| 12,883 of 32,768 | 3,178 of 9,216 | 5,722 of 8,192 | - | 1 of 41 |
 
 **Settings**
 
@@ -193,142 +178,6 @@ What a durable workflow adds around a model call: the same request made directly
 - `strict`: 2 items it fails that the reference passes; for facts, as supported and faithful
 - `thinking-cut-short`: 1 answers whose thinking was stopped at its limit: more room might have changed them
 
-## chat, adapted
-
-**94.8* (89.6 to 98.8): Take it.** Beats the incumbent by more than the interval.
-
-| Component | Weight | Floor | Value | Counted | Points |
-|---|---|---|---|---|---|
-| Checked answers right | 50 | 0.0% | 91.8% | 45 of 49 | 45.9 |
-| Explanations | 30 | 0.0% | 99.6% | over 11 | 29.9 |
-| Grounded | 20 | 0.0% | not measured | no instrument yet | - |
-
-- **Measured:** 80 of 100 weight, over 60 clusters (question).
-- **Against the incumbent:** +27.1 (15.7 to 38.9), over 60 shared clusters, on checked-answers, explanations.
-- **Gate `inadmissible`** (at most 5.0%): passed at 0.0%, 0 of 60.
-- **Left out:** nothing recorded.
-- **Data:** chat-v2, `275f5eaaff3c199a`.
-- **Run:** 2027-01-01 05:54 UTC, `artifacts/chat/swift-qwen4-35b-a3b/20261231-8/adapted/judged-gemma-chat.jsonl`, `artifacts/chat/swift-qwen4-35b-a3b/20261231-8/adapted/run.json`.
-
-| Items | One item, p95 | One item, p99 | Reasoning tokens, p95 | Memory | Loads alone |
-|---|---|---|---|---|---|
-| 60 | 2.94 s | under 200 items | 0 | 26209 MiB | - |
-
-**What it needed** (tokens)
-
-| Context, most used | Longest answer | Thinking, p95 | Answers that used all their thinking room |
-|---|---|---|---|
-| 5,175 of 16,384 | 1,081 of 8,192 | 0 | - |
-
-**Settings**
-
-```json
-{
-  "requestedId": "swift-qwen4-35b-a3b",
-  "answeredBy": "swift-qwen4-35b-a3b",
-  "prompt": "the question alone, as one user message",
-  "thinkingApplied": "off",
-  "sampling": {
-    "temperature": 1,
-    "top_p": 0.95,
-    "max_completion_tokens": 8192,
-    "seed": 42,
-    "top_k": 20,
-    "min_p": 0,
-    "repeat_penalty": 1,
-    "reasoning_effort": "none"
-  },
-  "producedBy": {
-    "code": {
-      "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
-      "source": "as committed"
-    },
-    "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
-    "model": {
-      "servedAs": "swift-qwen4-35b-a3b",
-      "id": "ukisai/Swift-Qwen4-35B-A3B",
-      "name": "Swift Qwen4 35B-A3B",
-      "developer": "UkisAI",
-      "quantization": "Q4_K_S",
-      "weights": "ukisai/Swift-Qwen4-35B-A3B-GGUF",
-      "files": [
-        {
-          "file": "Swift-Qwen4-35B-A3B-Q4_K_S-00001-of-00002.gguf",
-          "sha256": "c9faa11481a62cc888bd97ec2684aca68dc09f4b5786f83cd2d3f4820d9139fa"
-        },
-        {
-          "file": "Swift-Qwen4-35B-A3B-Q4_K_S-00002-of-00002.gguf",
-          "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
-        }
-      ],
-      "virtualModel": null
-    },
-    "engine": {
-      "name": "llama.cpp",
-      "version": "2.91.0",
-      "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
-      "readFrom": "the answer to a one-token request made before the run",
-      "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
-      "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
-    },
-    "load": {
-      "contextLength": 16384,
-      "slots": 1,
-      "fields": {
-        "llm.load.contextLength": "16384",
-        "llm.load.numParallelSessions": "1",
-        "llm.load.llama.flashAttention": "true",
-        "llm.load.offloadKVCacheToGpu": "true",
-        "llm.load.seed": "{\"checked\":true,\"value\":42}",
-        "llm.load.llama.keepModelInMemory": "false",
-        "llm.load.llama.speculativeDecoding.draftMtp": "true"
-      }
-    }
-  },
-  "run": "20261231-8",
-  "instruments": "instruments/1",
-  "settingsFrom": "its maker's samplers, from its file, min_p and repeat_penalty neutral, since it names none, not thinking, room for 8,085 tokens in, 8,192 out",
-  "warmupTokensPerSecond": 258.7
-}
-```
-
-**Grader**
-
-```json
-{
-  "checked-answers": "automatic checks, by code",
-  "explanations": {
-    "label": "gemma-chat",
-    "model": "gemma-4-26b-a4b-it",
-    "rubrics": [
-      "judge-chat/5"
-    ],
-    "runtime": "llama.cpp 2.91.0",
-    "thinkingApplied": "off",
-    "sampling": {
-      "temperature": 0.2,
-      "top_p": 0.95,
-      "top_k": 0,
-      "min_p": 0,
-      "repeat_penalty": 1,
-      "reasoning_effort": "none",
-      "max_output_tokens": 2048,
-      "seed": 42
-    },
-    "note": null
-  }
-}
-```
-
-**Strengths**
-
-- Checked answers right: 18.4 points above the incumbent (95% 4.3 to 31.9)
-- Explanations: 41.6 points above the incumbent (95% 20.9 to 65.9)
-
-**Weaknesses**: none.
-
-**Anomalies**: none.
-
 ## chat, thinking
 
 **98.4* (95.4 to 100.0): Take it.** Beats the incumbent by more than the interval.
@@ -352,9 +201,9 @@ What a durable workflow adds around a model call: the same request made directly
 
 **What it needed** (tokens)
 
-| Context, most used | Longest answer | Thinking, p95 | Answers that used all their thinking room |
-|---|---|---|---|
-| 8,109 of 32,768 | 1,571 of 8,192 | 1,162 of 8,192 | 0 of 60 |
+| Context, most used | Longest answer | Thinking, p95 | Answers that thought | Answers that used all their thinking room |
+|---|---|---|---|---|
+| 8,109 of 32,768 | 1,571 of 8,192 | 1,162 of 8,192 | - | 0 of 60 |
 
 **Settings**
 

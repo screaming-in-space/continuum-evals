@@ -1,0 +1,877 @@
+{
+  "schema_version": "0.3.0",
+  "evaluation_id": "continuum-coding-challenge/meta-models/Muse-Glimmer-1.5-30B/20270101-1/write-code.adapted",
+  "evaluation_timestamp": "2027-01-01T15:13:18Z",
+  "retrieved_timestamp": "1798817281",
+  "source_metadata": {
+    "source_name": "Continuum Engine benchmarks",
+    "source_type": "evaluation_run",
+    "source_organization_name": "screaming-in-space",
+    "source_organization_url": "https://threadunsafe.dev",
+    "evaluator_relationship": "third_party",
+    "additional_details": {
+      "raw_files_sha256_over_lf": "{\"results.json\":\"a296efed47d0e6715334c7d063be85d4d986efd6eb2ed9c24ff1087a6bfd0305\",\"cache.csharp.first.json\":\"3e0c92803a9308d93c068804a7f0099645f196148cd04675dc9926a544653827\",\"cache.go.first.json\":\"ed983b92defef4bdbe438df4f19aec9713be597dd3ef1d386f3878b3debf6004\",\"cache.java.first.json\":\"ceebd71108190b82fc316f314082f36385604a32cdec259eb59b0b3f47d22860\",\"cache.rust.first.json\":\"da9b651ed0e40607a9f1abf99d8bd98504644bdb621187d9741d22da4927a321\",\"cache.rust.repair.json\":\"1d518933c56901ff770674278896705af7619dc7fe8b3525ed527b9292d9050e\",\"expr.csharp.first.json\":\"43b839ecbefec55c5aa684e126b1851f620bb9afe31fcc4c65490c62211342a0\",\"expr.go.first.json\":\"8e6a4b0794f5f19763877fe4714b7aebd7dc85cd9f74f141289cd6c08a658016\",\"expr.java.first.json\":\"7b94451b62cc92c3a8a1a809eecc96b7386d984cbff73a1cae0638e282fae22a\",\"expr.rust.first.json\":\"83cfed77103fc2c915d8c9e67fbc43b61930f20e08de70bd0728c7f30109df01\",\"csv.csharp.first.json\":\"5781930e341f122f8033f44daf4fef067e1fbc1c6390400fb9c99a451cd5fef6\",\"csv.csharp.repair.json\":\"6d59ed8b7ff634b00806e306dc0a384ec91af4d99a5b64f72206e1bfe90e19bf\",\"csv.go.first.json\":\"3b7ea6d258c7815b3102fe12e75decd7224e69be93bd19fc18e764b71ad192bc\",\"csv.java.first.json\":\"fc2f50cdba0fa4ab5ba248f02f60458ac9d259e307c1e5a50104b4f6120b60a5\",\"csv.rust.first.json\":\"e5e6be02997348b3a73368616c0a14c39f74c757f1cba7111dd593151d30c080\",\"bookings.csharp.first.json\":\"e6555559fa1596fefe3fbae55abdfe88bdd853437b5f6ab22b011dd3d75f1d11\",\"bookings.csharp.repair.json\":\"9db76d563939ac8cb9777ca3fcef7a8a633f32add95a0dc41627c513d60daefe\",\"bookings.go.first.json\":\"167a4743ca478cee2176f49c12ba5111431f35ab9b1951b2e82fa5f7d8477545\",\"bookings.java.first.json\":\"8359450d430a3e9b4ce8543fa5ecd57174bd4fc57626615ac1ff0bee0fd4c344\",\"bookings.rust.first.json\":\"34e31db4a80e2ed3e2be70a914a31ec6732c5230a236689591b3eac9d9a9262c\",\"limiter.csharp.first.json\":\"38a5ff94cdc5c75de8507557ca8e6c074d7432ece6f8ecba59ef0c2b8a099b49\",\"limiter.go.first.json\":\"c8d3e70fa780e2859195275b9c1092d0349bbf89f10806c75cf725855f9ea249\",\"limiter.java.first.json\":\"625f879bb8d0fba9a0d5e75bb9fc8e897e2eaaabbd9ad7bab88ea029163e6162\",\"limiter.rust.first.json\":\"0510926124c93317a94e15399875983962b60c2235391769ebc5abbb71145c6f\",\"build.csharp.first.json\":\"02c065eb2eb5c69e0de8ca9ca78756292b9ba7d135d4f77611add367105cb428\",\"build.go.first.json\":\"f0d87130060e00a060e3bdc27396c83e0dba41fa61504a248881f858381af5c8\",\"build.java.first.json\":\"1493e0406610e29e20c9a17b64f4634e913a003656171846edccbf14cb7416c3\",\"build.rust.first.json\":\"db3636c0ac335b84b375d286266d34a50571540caaebc2ec737f02a2cd651033\",\"semver.csharp.first.json\":\"dd30dde8c021ecd4bed41a969d40a028107b0afb2ed8ddfc5784a5402fa1eefc\",\"semver.go.first.json\":\"efd7fe2469f5aa64c8f78f5b778dec3488e9a119dede0e2cd92874a2c3fab0fc\",\"semver.java.first.json\":\"28313cdf699fce74b73b93f9a47ed99fee67d6faa752f25f8162fbaae7a9b9ee\",\"semver.rust.first.json\":\"dc4d4850a648c817f6cb5419aec3d49b636f21a179daabed52e0b5451dd42667\",\"pool.csharp.first.json\":\"f908f899d3b86c4197a0da44a3c06d3695aebbee2345b95f78012e810b48ed27\",\"pool.csharp.repair.json\":\"3b741e1568dfb5a01749b3856ac88c9edf03395152799faf3cb2954b215f2005\",\"pool.go.first.json\":\"cb6c6c26dfa2d7a657bd780e978051921d6d4f578f65008586bd87d6797c65a6\",\"pool.java.first.json\":\"7e4702222c029b1f0e82f681813af92587e5ed92bfdab421f30ed46e53eb19e0\",\"pool.rust.first.json\":\"635f6847c7552055f99ce8bd07a75c2ec7c63a1625ba48f1275bd56dfd7ce1f7\"}",
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300"
+    }
+  },
+  "eval_library": {
+    "name": "continuum",
+    "version": "1e20558efeea036a636a6a3868e2485d35d56182",
+    "additional_details": {
+      "harness": "context/experiments/code-generation/harness/arm.mjs",
+      "grader": "hidden cases, run by the challenge's own runner",
+      "rows": "one a program, its first answer; a repair's answer is in the raw file its name ends .repair.json",
+      "source": "as committed"
+    }
+  },
+  "model_info": {
+    "name": "Muse Glimmer 1.5 30B",
+    "id": "meta-models/Muse-Glimmer-1.5-30B",
+    "developer": "Meta",
+    "inference_engine": {
+      "name": "llama.cpp",
+      "version": "2.91.0"
+    },
+    "additional_details": {
+      "deployment_type": "self_deployed",
+      "model_availability": "open_weights",
+      "quantization": "NVFP4",
+      "weights": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "weights_sha256": "5d663ba8062efe86452504283ce17ade96e9696582b7a2e82a712dfb21308a24",
+      "weights_files": "Muse-Glimmer-1.5-30B-NVFP4.gguf",
+      "served_as": "muse-glimmer-1.5-30b",
+      "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+      "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_read_from": "the answer to a one-token request made before the run"
+    }
+  },
+  "evaluation_results": [
+    {
+      "evaluation_result_id": "continuum-coding-challenge/meta-models/Muse-Glimmer-1.5-30B/20270101-1/write-code.adapted#right_first_time",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs whose first answer compiled and passed every hidden case.",
+        "metric_id": "continuum.right_first_time",
+        "metric_name": "Right first time",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.875,
+        "details": {
+          "passed": "28",
+          "of": "32"
+        },
+        "uncertainty": {
+          "num_samples": 32,
+          "confidence_interval": {
+            "lower": 0.7193,
+            "upper": 0.9503,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 49152,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "102400",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"102400\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/meta-models/Muse-Glimmer-1.5-30B/20270101-1/write-code.adapted#right_after_repair",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs right first time, or after one turn with what failed.",
+        "metric_id": "continuum.right_after_repair",
+        "metric_name": "Right after one repair",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 1,
+        "details": {
+          "passed": "32",
+          "of": "32"
+        },
+        "uncertainty": {
+          "num_samples": 32,
+          "confidence_interval": {
+            "lower": 0.8928,
+            "upper": 1,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 49152,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "102400",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"102400\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/meta-models/Muse-Glimmer-1.5-30B/20270101-1/write-code.adapted#compiles_first_time",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs whose first answer compiled.",
+        "metric_id": "continuum.compiles_first_time",
+        "metric_name": "Compiles first time",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.9375,
+        "details": {
+          "passed": "30",
+          "of": "32"
+        },
+        "uncertainty": {
+          "num_samples": 32,
+          "confidence_interval": {
+            "lower": 0.7985,
+            "upper": 0.9827,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 49152,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "102400",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"102400\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/meta-models/Muse-Glimmer-1.5-30B/20270101-1/write-code.adapted#right_first_time.csharp",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs in this language whose first answer passed every hidden case.",
+        "metric_id": "continuum.right_first_time.csharp",
+        "metric_name": "Right first time: csharp",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.625,
+        "details": {
+          "passed": "5",
+          "of": "8"
+        },
+        "uncertainty": {
+          "num_samples": 8,
+          "confidence_interval": {
+            "lower": 0.3057,
+            "upper": 0.8632,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 49152,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "102400",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"102400\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/meta-models/Muse-Glimmer-1.5-30B/20270101-1/write-code.adapted#right_first_time.go",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs in this language whose first answer passed every hidden case.",
+        "metric_id": "continuum.right_first_time.go",
+        "metric_name": "Right first time: go",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 1,
+        "details": {
+          "passed": "8",
+          "of": "8"
+        },
+        "uncertainty": {
+          "num_samples": 8,
+          "confidence_interval": {
+            "lower": 0.6756,
+            "upper": 1,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 49152,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "102400",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"102400\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/meta-models/Muse-Glimmer-1.5-30B/20270101-1/write-code.adapted#right_first_time.java",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs in this language whose first answer passed every hidden case.",
+        "metric_id": "continuum.right_first_time.java",
+        "metric_name": "Right first time: java",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 1,
+        "details": {
+          "passed": "8",
+          "of": "8"
+        },
+        "uncertainty": {
+          "num_samples": 8,
+          "confidence_interval": {
+            "lower": 0.6756,
+            "upper": 1,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 49152,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "102400",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"102400\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/meta-models/Muse-Glimmer-1.5-30B/20270101-1/write-code.adapted#right_first_time.rust",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Programs in this language whose first answer passed every hidden case.",
+        "metric_id": "continuum.right_first_time.rust",
+        "metric_name": "Right first time: rust",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.875,
+        "details": {
+          "passed": "7",
+          "of": "8"
+        },
+        "uncertainty": {
+          "num_samples": 8,
+          "confidence_interval": {
+            "lower": 0.5291,
+            "upper": 0.9776,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 49152,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "102400",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"102400\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/meta-models/Muse-Glimmer-1.5-30B/20270101-1/write-code.adapted#truncation_rate",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "First answers that ran to the token cap.",
+        "metric_id": "continuum.truncation_rate",
+        "metric_name": "First answers cut off",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0,
+        "details": {
+          "count": "0",
+          "of": "32",
+          "programs": "[]"
+        },
+        "uncertainty": {
+          "num_samples": 32,
+          "confidence_interval": {
+            "lower": 0,
+            "upper": 0.1072,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 49152,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "102400",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"102400\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/meta-models/Muse-Glimmer-1.5-30B/20270101-1/write-code.adapted#answer_time_slowest",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "One first answer, one at a time. The slowest of 32 runs.",
+        "metric_id": "continuum.answer_time_slowest",
+        "metric_name": "Time per program, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 222283,
+        "details": {
+          "p50": "83083",
+          "slowest": "222283"
+        },
+        "uncertainty": {
+          "num_samples": 32
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 49152,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "102400",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"102400\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/meta-models/Muse-Glimmer-1.5-30B/20270101-1/write-code.adapted#first_token_slowest",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the request to the first token of any kind, by the client's clock. The slowest of 32 runs.",
+        "metric_id": "continuum.first_token_slowest",
+        "metric_name": "First token, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 273.9,
+        "details": {
+          "p50": "202.1",
+          "slowest": "273.9"
+        },
+        "uncertainty": {
+          "num_samples": 32
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 49152,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "102400",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"102400\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/meta-models/Muse-Glimmer-1.5-30B/20270101-1/write-code.adapted#last_token_slowest",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the request to the last token, by the client's clock. The slowest of 32 runs.",
+        "metric_id": "continuum.last_token_slowest",
+        "metric_name": "Last token, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 222268.6,
+        "details": {
+          "p50": "83077.4",
+          "slowest": "222268.6"
+        },
+        "uncertainty": {
+          "num_samples": 32
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 49152,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "102400",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"102400\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/meta-models/Muse-Glimmer-1.5-30B/20270101-1/write-code.adapted#ms_per_token_slowest",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "After the first token, over the answers of more than 32 tokens. The slowest of 32 runs.",
+        "metric_id": "continuum.ms_per_token_slowest",
+        "metric_name": "Time per output token, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms per token",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 7.353,
+        "details": {
+          "p50": "6.498",
+          "slowest": "7.353"
+        },
+        "uncertainty": {
+          "num_samples": 32
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 49152,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "102400",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"102400\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/meta-models/Muse-Glimmer-1.5-30B/20270101-1/write-code.adapted#thinking_time_slowest",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the first token of its thinking to the first of its answer, over the answers that thought. The slowest of 32 runs.",
+        "metric_id": "continuum.thinking_time_slowest",
+        "metric_name": "Thinking, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 210996.3,
+        "details": {
+          "p50": "75946.9",
+          "slowest": "210996.3"
+        },
+        "uncertainty": {
+          "num_samples": 32
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 49152,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "102400",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"102400\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-coding-challenge/meta-models/Muse-Glimmer-1.5-30B/20270101-1/write-code.adapted#response_time_slowest",
+      "evaluation_name": "continuum.coding-challenge",
+      "source_data": {
+        "dataset_name": "continuum-coding-challenge",
+        "additional_details": {
+          "tasks": "[\"cache\",\"expr\",\"csv\",\"bookings\",\"limiter\",\"build\",\"semver\",\"pool\"]",
+          "languages": "[\"csharp\",\"go\",\"java\",\"rust\"]",
+          "prompts_sha256": "1141a164e601272f0f1ea0302f90d795b88b443ae82c14266c4acdd515bfbb8f"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the answer's own first token to its last. The slowest of 32 runs.",
+        "metric_id": "continuum.response_time_slowest",
+        "metric_name": "Response, slowest",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 11042.9,
+        "details": {
+          "p50": "6311",
+          "slowest": "11042.9"
+        },
+        "uncertainty": {
+          "num_samples": 32
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "max_tokens": 49152,
+          "reasoning": true,
+          "prompt_template": "{task}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "102400",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "not sent, so the model's default",
+          "load": "{\"llm.load.contextLength\":\"102400\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"false\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\",\"llm.load.speculativeDecoding.draftDflashSidecar\":\"true\",\"llm.load.speculativeDecoding.draftModel\":\"\\\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\\\"\"}",
+          "thinking_budget_tokens": "32768",
+          "messages": "one user message holding the task, as each row gives it; a failed program gets one more turn with the compiler's words or the first failing case"
+        }
+      }
+    }
+  ],
+  "detailed_evaluation_results": {
+    "format": "jsonl",
+    "file_path": "data/continuum-coding-challenge/meta-models/Muse-Glimmer-1.5-30B/d6ac5ee3-6521-4ba9-bae5-b59b5bbad823_samples.jsonl",
+    "hash_algorithm": "sha256",
+    "checksum": "35fc97104683c430e7e240b58edc3e15ee9174a1984ce514bb0a163bda50b26a",
+    "total_rows": 32
+  }
+}

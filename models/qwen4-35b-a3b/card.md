@@ -12,19 +12,6 @@ Suite `roles/1` ([what a score means](../ROLE_EVALUATION.md)). Built by `continu
 
 A score marked * is provisional: part of the role's weight isn't measured. An interval is the score's before any cap.
 
-<!-- thinking-level: checks/lmstudio.py -->
-## Thinking level
-
-What LM Studio ran, which is not always what was asked: LM Studio passes on or off only, and the template's level is then high. The settings further down are as they were sent.
-
-| Roles | Asked for | Ran at |
-|---|---|---|
-| chat (thinking), extract-code, write-code | high | high |
-| chat, extract-prose | none | off |
-
-**No conclusion can be drawn from a thinking level:** no test compared one level with another. Chat compares thinking with not thinking, and nothing finer.
-<!-- /thinking-level -->
-
 ## Speed
 
 The roles' own items, one request at a time, each token timed as it arrived. A figure is the p95, or, from under 40 answers, the slowest. Beside the scores and never in them.
@@ -75,9 +62,9 @@ What a durable workflow adds around a model call: the same request made directly
 
 **What it needed** (tokens)
 
-| Context, most used | Longest answer | Thinking, p95 | Answers that used all their thinking room |
-|---|---|---|---|
-| 10,932 of 12,288 | 7,752 of 8,192 | 0 | - |
+| Context, most used | Longest answer | Thinking, p95 | Answers that thought | Answers that used all their thinking room |
+|---|---|---|---|---|
+| 10,932 of 12,288 | 7,752 of 8,192 | 0 | - | - |
 
 **Settings**
 
@@ -243,9 +230,9 @@ What a durable workflow adds around a model call: the same request made directly
 
 **What it needed** (tokens)
 
-| Context, most used | Longest answer | Thinking, p95 | Answers that used all their thinking room |
-|---|---|---|---|
-| 7,218 of 28,672 | 2,458 of 8,192 | 3,209 of 8,192 | 0 of 11 |
+| Context, most used | Longest answer | Thinking, p95 | Answers that thought | Answers that used all their thinking room |
+|---|---|---|---|---|
+| 7,218 of 28,672 | 2,458 of 8,192 | 3,209 of 8,192 | - | 0 of 11 |
 
 **Settings**
 
@@ -405,9 +392,9 @@ What a durable workflow adds around a model call: the same request made directly
 
 **What it needed** (tokens)
 
-| Context, most used | Longest answer | Thinking, p95 | Answers that used all their thinking room |
-|---|---|---|---|
-| 5,223 of 16,384 | 1,187 of 8,192 | 0 | - |
+| Context, most used | Longest answer | Thinking, p95 | Answers that thought | Answers that used all their thinking room |
+|---|---|---|---|---|
+| 5,223 of 16,384 | 1,187 of 8,192 | 0 | - | - |
 
 **Settings**
 
@@ -541,9 +528,9 @@ What a durable workflow adds around a model call: the same request made directly
 
 **What it needed** (tokens)
 
-| Context, most used | Longest answer | Thinking, p95 | Answers that used all their thinking room |
-|---|---|---|---|
-| 13,426 of 32,768 | 1,890 of 8,192 | 1,738 of 8,192 | 1 of 60 |
+| Context, most used | Longest answer | Thinking, p95 | Answers that thought | Answers that used all their thinking room |
+|---|---|---|---|---|
+| 13,426 of 32,768 | 1,890 of 8,192 | 1,738 of 8,192 | - | 1 of 60 |
 
 **Settings**
 
@@ -679,9 +666,9 @@ What a durable workflow adds around a model call: the same request made directly
 
 **What it needed** (tokens)
 
-| Context, most used | Longest answer | Thinking, p95 | Answers that used all their thinking room |
-|---|---|---|---|
-| 31,280 of 53,248 | 16,493 of 16,384 | 8,116 of 8,192 | 3 of 53 |
+| Context, most used | Longest answer | Thinking, p95 | Answers that thought | Answers that used all their thinking room |
+|---|---|---|---|---|
+| 31,280 of 53,248 | 16,493 of 16,384 | 8,116 of 8,192 | - | 3 of 53 |
 
 **Settings**
 
