@@ -1,0 +1,23 @@
+[02:00:15.647395 INF] (Continuum.Models.ModelRegistry) Registered model capability 'chat': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[02:00:15.652980 INF] (Continuum.Models.ModelRegistry) Registered model capability 'embedding': text-embedding-qwen3-embedding-0.6b @ http://127.0.0.1:1234 (OpenAICompatible)
+[02:00:15.653029 INF] (Continuum.Models.ModelRegistry) Registered model capability 'extraction': nvidia-nemotron-3.5-lightning-30b-a3b @ http://127.0.0.1:1234 (OpenAICompatible)
+[02:00:15.653042 INF] (Continuum.Models.ModelRegistry) Registered model capability 'inference': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[02:00:15.653588 INF] (Continuum.Models.ModelRegistry) Registered model capability 'judge': qwen3.8-27b @ http://127.0.0.1:1234 (OpenAICompatible)
+[02:00:15.653620 INF] (Continuum.Models.ModelRegistry) ModelRegistry initialized — 5 capabilities registered
+[02:00:15.657748 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[02:00:15.659483 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[02:00:16.285139 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationScorer) muse-glimmer-1.5-30b.judge-prose-facts.adapted: C:/GitHub/screaming-in-space/continuum-evals/results/eee/data/continuum-fact-judging/meta-models/Muse-Glimmer-1.5-30B/f8b1bd38-83a2-4166-8ff9-01dd2dc36d32.json, 240 rows.
+[02:00:17.218999 INF] (Continuum.Models.Quality.Roles.RoleCardService) gemma-4-26b-a4b-it: 6 role row(s) written.
+[02:00:17.220574 INF] (Continuum.Models.Quality.Roles.RoleCardService) muse-glimmer-1.5-30b: 5 role row(s) written.
+[02:00:17.222175 INF] (Continuum.Models.Quality.Roles.RoleCardService) nemotron-3-nano-4b: 5 role row(s) written.
+[02:00:17.223645 INF] (Continuum.Models.Quality.Roles.RoleCardService) nemotron-3.5-bolt-74b-a9b: 5 role row(s) written.
+[02:00:17.225503 INF] (Continuum.Models.Quality.Roles.RoleCardService) nemotron-3.5-lightning-30b-a3b: 5 role row(s) written.
+── Run 20261231-15, the grading ──
+╭──────────────────────────────────────────────────────┬───────┬──────┬─────────────────────────────────╮
+│ Step                                                 │ State │ Time │ What was lost, or why it failed │
+├──────────────────────────────────────────────────────┼───────┼──────┼─────────────────────────────────┤
+│ muse-glimmer-1.5-30b.judge-prose-facts.adapted.score │ Done  │ 1 s  │                                 │
+╰──────────────────────────────────────────────────────┴───────┴──────┴─────────────────────────────────╯
+✓ 1 done, 0 with items lost, 0 failed, 0 left.
+Card: C:\GitHub\screaming-in-space\continuum-evals\models\muse-glimmer-1.5-30b\card.md
+Matrix: C:\GitHub\screaming-in-space\continuum-evals\models\matrix.json. The card still holds the last judge: continuum models up --profile system puts the system's models back.

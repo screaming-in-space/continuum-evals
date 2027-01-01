@@ -6,6 +6,7 @@ Suite `roles/1` ([what a score means](../ROLE_EVALUATION.md)). Built by `continu
 |---|---|---|---|---|---|
 | extract-prose | adapted | 98.7* (96.9 to 99.7) | Take it | +8.1 (3.1 to 14.2) | - |
 | extract-code | adapted | 97.5* (94.8 to 99.1) | Could take it | - | - |
+| judge-prose-facts | adapted | 67.1* (54.4 to 78.4) | Take it | +13.6 (4.7 to 24.3) | - |
 | chat | adapted | 98.7* (95.9 to 100.0) | Take it | +31.1 (20.9 to 42.7) | - |
 | write-code | adapted | 91.3 (84.7 to 97.8) | Could take it | - | - |
 
@@ -19,6 +20,7 @@ The roles' own items, one request at a time, each token timed as it arrived. A f
 |---|---|---|---|---|---|---|---|
 | extract-prose | adapted | 20 | 0.53 s (slowest of 20) | 74.85 s (slowest of 20) | 147.9 tokens/s (slowest of 20) | 46.06 s (slowest of 20) | 31.35 s (slowest of 20) |
 | extract-code | adapted | 11 | 0.45 s (slowest of 11) | 55.56 s (slowest of 11) | 163.2 tokens/s (slowest of 11) | 47.2 s (slowest of 11) | 9.07 s (slowest of 11) |
+| judge-prose-facts | adapted | 167 | 1.7 s | 67.51 s | 144.5 tokens/s | 58.09 s | 11.93 s |
 | chat | adapted | 60 | 0.86 s | 29.56 s | 140.8 tokens/s | 24.58 s | 5.61 s |
 | write-code | adapted | 36 | 0.9 s (slowest of 36) | 68.86 s (slowest of 36) | 158.3 tokens/s (slowest of 36) | 55.65 s (slowest of 36) | 16.33 s (slowest of 36) |
 
@@ -358,6 +360,153 @@ What a durable workflow adds around a model call: the same request made directly
 - `needs-its-subject`: 1 facts that don't read alone, or name a member without its type
 - `thinking-cut-short`: 2 answers whose thinking was stopped at its limit: more room might have changed them
 - `wrong-kind`: 2 facts whose kind isn't the expected one
+
+## judge-prose-facts, adapted
+
+**67.1* (54.4 to 78.4): Take it.** Beats the incumbent by more than the interval.
+
+| Component | Weight | Floor | Value | Counted | Points |
+|---|---|---|---|---|---|
+| Agrees on supported and faithful | 40 | 50.0% | 84.2% | passes kept 218 of 223, failures caught 12 of 17 | 27.3 |
+| Agrees on reads alone | 20 | 50.0% | 68.0% | passes kept 215 of 215, failures caught 9 of 25 | 7.2 |
+| Agrees on atomic | 15 | 50.0% | not measured | the reference has 4 failures, under 10: passes kept 229 of 236, failures caught 4 of 4 | - |
+| Expected kind matches the reference's | 15 | 12.5% | 85.4% | 205 of 240 | 12.5 |
+| Every claim graded once | 10 | 0.0% | 100.0% | 2901 of 2901 | 10.0 |
+
+- **Measured:** 85 of 100 weight, over 167 clusters (section).
+- **Against the incumbent:** +13.6 (4.7 to 24.3), over 167 shared clusters, on supported-faithful, reads-alone, expected-kind, graded-once.
+- **Gate `items-skipped`** (at most 1.0%): passed at 0.0%, 0 of 2901.
+- **Left out:** 2661 graded only by the candidate.
+- **Data:** prose-reference/1 + prose-reference/2, `8702daec618bfe33`.
+- **Run:** 2027-01-01 02:00 UTC, `artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20261231-15/adapted/01-lightning-plain/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20261231-15/adapted/02-lightning-think/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20261231-15/adapted/03-qwen4-plain/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20261231-15/adapted/04-qwen4-think/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20261231-15/adapted/05-swift-qwen4-plain/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20261231-15/adapted/06-swift-qwen4-think/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20261231-15/adapted/07-lightning-prod-base/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20261231-15/adapted/08-qwen4-fable-base/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20261231-15/adapted/09-qwen4-fable-best/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20261231-15/adapted/10-qwen4-prod-base/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20261231-15/adapted/11-qwen4-prod-best/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20261231-15/adapted/12-swift-qwen4-fable-base/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20261231-15/adapted/13-swift-qwen4-fable-best/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20261231-15/adapted/14-swift-qwen4-prod-base/_verdicts.adapted.jsonl`, `artifacts/judge-prose-facts/muse-glimmer-1.5-30b/20261231-15/adapted/15-swift-qwen4-prod-best/_verdicts.adapted.jsonl`.
+
+| Items | One item, p95 | One item, p99 | Reasoning tokens, p95 | Memory | Loads alone |
+|---|---|---|---|---|---|
+| - | - | under 200 items | - | 24685 MiB | - |
+
+**What it needed** (tokens)
+
+| Context, most used | Longest answer | Thinking, p95 | Answers that used all their thinking room |
+|---|---|---|---|
+| 34,178 of 40,960 | 4,340 of 9,216 | 8,192 of 8,192 | 93 of 167 |
+
+**Settings**
+
+```json
+{
+  "label": "adapted",
+  "model": "muse-glimmer-1.5-30b",
+  "answeredBy": "muse-glimmer-1.5-30b",
+  "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+  "rubrics": [
+    "judge-claims/4 / claim-verdict/4"
+  ],
+  "sampling": {
+    "temperature": 1,
+    "top_p": 0.95,
+    "top_k": 64,
+    "min_p": 0,
+    "repeat_penalty": 1,
+    "reasoning_effort": "none",
+    "thinking_budget_tokens": 8192,
+    "max_output_tokens": 17408,
+    "seed": 42
+  },
+  "request": {
+    "temperature": 1,
+    "top_p": 0.95,
+    "model": "muse-glimmer-1.5-30b",
+    "max_completion_tokens": 17408,
+    "seed": 42,
+    "top_k": 64,
+    "min_p": 0,
+    "repeat_penalty": 1,
+    "reasoning_effort": "none",
+    "thinking_budget_tokens": 8192,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "run": "20261231-15",
+  "instruments": "instruments/1",
+  "settingsFrom": "its publisher's samplers (unsloth.ai/docs/models/muse-glimmer, read 2026-12-30), without a lower thinking effort for quick questions, which LM Studio drops for its weights, its own thinking, room for 23,131 tokens in, 9,216 out and 8,192 to think",
+  "warmupTokensPerSecond": 172.4,
+  "notes": [
+    "prose-reference/1 is development data: prompts or rubrics may have been tuned on it"
+  ],
+  "producedBy": {
+    "code": {
+      "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+      "source": "as committed"
+    },
+    "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+    "model": {
+      "servedAs": "muse-glimmer-1.5-30b",
+      "id": "meta-models/Muse-Glimmer-1.5-30B",
+      "name": "Muse Glimmer 1.5 30B",
+      "developer": "Meta",
+      "quantization": "NVFP4",
+      "weights": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "files": [
+        {
+          "file": "Muse-Glimmer-1.5-30B-NVFP4.gguf",
+          "sha256": "5d663ba8062efe86452504283ce17ade96e9696582b7a2e82a712dfb21308a24"
+        }
+      ],
+      "virtualModel": null
+    },
+    "engine": {
+      "name": "llama.cpp",
+      "version": "2.91.0",
+      "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+      "readFrom": "the answer to a one-token request made before the run",
+      "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+    },
+    "load": {
+      "contextLength": 40960,
+      "slots": 1,
+      "fields": {
+        "llm.load.contextLength": "40960",
+        "llm.load.numParallelSessions": "1",
+        "llm.load.llama.flashAttention": "true",
+        "llm.load.offloadKVCacheToGpu": "true",
+        "llm.load.seed": "{\"checked\":true,\"value\":42}",
+        "llm.load.llama.keepModelInMemory": "false",
+        "llm.load.speculativeDecoding.draftDflashSidecar": "true",
+        "llm.load.speculativeDecoding.draftModel": "\"unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf\""
+      }
+    }
+  }
+}
+```
+
+**Grader**
+
+```json
+{
+  "kind": "a reference judgement",
+  "references": [
+    {
+      "label": "fable",
+      "note": "15 of 15 runs have no record of this judgement"
+    }
+  ]
+}
+```
+
+**Strengths**
+
+- Agrees on reads alone: 16.0 points above the incumbent (95% 7.1 to 25.0)
+
+**Weaknesses**: none.
+
+**Anomalies**
+
+- `lenient`: 5 items it passes that the reference fails; for facts, as supported and faithful
+- `strict`: 5 items it fails that the reference passes; for facts, as supported and faithful
+- `thinking-cut-short`: 93 answers whose thinking was stopped at its limit: more room might have changed them
 
 ## chat, adapted
 
