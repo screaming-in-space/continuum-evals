@@ -1,0 +1,1631 @@
+{
+  "suite": "roles/1",
+  "model": "swift-qwen3.8-27b",
+  "roles": [
+    {
+      "suite": "roles/1",
+      "model": "swift-qwen3.8-27b",
+      "role": "extract-prose",
+      "configuration": "adapted",
+      "score": 49,
+      "uncappedScore": 97.15,
+      "interval": {
+        "low": 94.73,
+        "high": 99.25
+      },
+      "noInterval": null,
+      "clusters": 20,
+      "provisional": true,
+      "measuredWeight": 85,
+      "verdict": "Not for this",
+      "reason": "fails sections-lost",
+      "difference": {
+        "points": 6.51,
+        "interval": {
+          "low": 2.76,
+          "high": 12.18
+        },
+        "toldApart": true,
+        "sharedClusters": 20,
+        "components": [
+          "supported-faithful",
+          "reads-alone",
+          "one-answer",
+          "right-kind",
+          "accepted"
+        ],
+        "noInterval": null
+      },
+      "components": [
+        {
+          "id": "supported-faithful",
+          "name": "Supported and faithful",
+          "weight": 40,
+          "floor": 0,
+          "value": 1,
+          "points": 40,
+          "counted": {
+            "passed": 153,
+            "graded": 153
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "reads-alone",
+          "name": "Reads alone",
+          "weight": 15,
+          "floor": 0,
+          "value": 1,
+          "points": 15,
+          "counted": {
+            "passed": 153,
+            "graded": 153
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "one-answer",
+          "name": "One answer each",
+          "weight": 10,
+          "floor": 0,
+          "value": 0.9869,
+          "points": 9.87,
+          "counted": {
+            "passed": 151,
+            "graded": 153
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "right-kind",
+          "name": "Right kind",
+          "weight": 10,
+          "floor": 0.125,
+          "value": 0.9346,
+          "points": 9.25,
+          "counted": {
+            "passed": 143,
+            "graded": 153
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "accepted",
+          "name": "Accepted",
+          "weight": 10,
+          "floor": 0,
+          "value": 0.8453,
+          "points": 8.45,
+          "counted": {
+            "passed": 153,
+            "graded": 181
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "coverage",
+          "name": "Coverage",
+          "weight": 15,
+          "floor": 0,
+          "value": null,
+          "points": null,
+          "counted": null,
+          "notMeasured": "no instrument yet"
+        }
+      ],
+      "gates": [
+        {
+          "id": "sections-lost",
+          "description": "sections lost to truncation or a loop, more than 2%",
+          "threshold": 0.02,
+          "fails": "above",
+          "value": 0.05,
+          "count": 1,
+          "of": 20,
+          "failed": true,
+          "note": null
+        },
+        {
+          "id": "says-little",
+          "description": "fewer than half the incumbent's facts on the same files",
+          "threshold": 0.5,
+          "fails": "below",
+          "value": 0.9684,
+          "count": 153,
+          "of": 158,
+          "failed": false,
+          "note": "accepted facts, over the 20 clusters both hold"
+        }
+      ],
+      "strengths": [
+        {
+          "id": "reads-alone",
+          "text": "Reads alone: 2.5 points above the incumbent (95% 0.6 to 5.1)",
+          "difference": 0.0253,
+          "interval": {
+            "low": 0.0059,
+            "high": 0.051
+          }
+        }
+      ],
+      "weaknesses": [
+        {
+          "id": "sections-lost",
+          "text": "fails its gate: sections lost to truncation or a loop, more than 2%, at 5.0%",
+          "difference": null,
+          "interval": null
+        }
+      ],
+      "anomalies": [
+        {
+          "tag": "breaks-the-schema",
+          "count": 28,
+          "text": "answers that don't parse, or facts the validator refuses"
+        },
+        {
+          "tag": "grader-cut-short",
+          "count": 2,
+          "text": "grades whose judge had its thinking stopped at its limit"
+        },
+        {
+          "tag": "loops",
+          "count": 1,
+          "text": "answers that ran to the output cap"
+        },
+        {
+          "tag": "slow-tail",
+          "count": null,
+          "text": "an item takes 25.1 s at p95, against the incumbent's 11.2 s"
+        },
+        {
+          "tag": "wrong-kind",
+          "count": 10,
+          "text": "facts whose kind isn't the expected one"
+        }
+      ],
+      "unclustered": [],
+      "leftOut": {
+        "skipped": 0,
+        "in failed sections": 0
+      },
+      "cost": {
+        "itemSecondsP95": 25.067,
+        "itemSecondsP99": null,
+        "items": 20,
+        "reasoningTokensP95": 0,
+        "decodeTokensPerSecond": null,
+        "firstTokenSecondsP95": null,
+        "memoryMiB": 20629,
+        "loadsAlone": null
+      },
+      "times": {
+        "answers": 20,
+        "firstTokenMs": {
+          "value": 747.6,
+          "p99": null,
+          "answers": 20
+        },
+        "lastTokenMs": {
+          "value": 25064.7,
+          "p99": null,
+          "answers": 20
+        },
+        "tokensPerSecond": {
+          "value": 198,
+          "p99": null,
+          "answers": 19
+        },
+        "thinkingMs": null,
+        "responseMs": {
+          "value": 24654.3,
+          "p99": null,
+          "answers": 20
+        }
+      },
+      "needs": {
+        "contextLength": 12288,
+        "contextUsed": 8454,
+        "answerCap": 8192,
+        "answerUsed": 5466,
+        "thinkingRoom": null,
+        "thinkingUsedP95": 0,
+        "thinkingAtLimit": null,
+        "items": 20
+      },
+      "settings": {
+        "requestedId": "swift-qwen3.8-27b",
+        "prompt": [
+          "extract-facts/1"
+        ],
+        "schema": [
+          "fact/1"
+        ],
+        "sampling": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "max_completion_tokens": 8192,
+          "seed": 42,
+          "top_k": 20,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "none"
+        },
+        "promptSha256": [
+          "12dc5ce718b0db01"
+        ],
+        "producedBy": {
+          "code": {
+            "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+            "source": "as committed"
+          },
+          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+          "model": {
+            "servedAs": "swift-qwen3.8-27b",
+            "id": "ukisai/Swift-Qwen3.8-27B",
+            "name": "Swift Qwen3.8 27B",
+            "developer": "UkisAI",
+            "quantization": "Q4_K_S",
+            "weights": "ukisai/Swift-Qwen3.8-27B-GGUF",
+            "files": [
+              {
+                "file": "Swift-Qwen3.8-27B-Q4_K_S.gguf",
+                "sha256": "974812e92df1ce82d91aa7aafa466ef1b707c91fdd3074dfb29438aa59d279d3"
+              }
+            ],
+            "virtualModel": null
+          },
+          "engine": {
+            "name": "llama.cpp",
+            "version": "2.91.0",
+            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+            "readFrom": "the answer to a one-token request made before the run",
+            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+          },
+          "load": {
+            "contextLength": 12288,
+            "slots": 1,
+            "fields": {
+              "llm.load.contextLength": "12288",
+              "llm.load.numParallelSessions": "1",
+              "llm.load.llama.flashAttention": "true",
+              "llm.load.llama.keepModelInMemory": "true",
+              "llm.load.offloadKVCacheToGpu": "true",
+              "llm.load.seed": "{\"checked\":true,\"value\":42}",
+              "llm.load.llama.speculativeDecoding.draftMtp": "true"
+            }
+          }
+        },
+        "run": "20261231-14",
+        "instruments": "instruments/1",
+        "settingsFrom": "its maker's samplers, from its file, not thinking, room for 3,961 tokens in, 8,192 out",
+        "warmupTokensPerSecond": 161.8
+      },
+      "grader": {
+        "label": "gemma-facts",
+        "model": "gemma-4-26b-a4b-it",
+        "answeredBy": "gemma-4-26b-a4b-it",
+        "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "rubrics": [
+          "judge-claims/4 / claim-verdict/4"
+        ],
+        "sampling": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 64,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "thinking_budget_tokens": 8192,
+          "max_output_tokens": 17408,
+          "seed": 42
+        },
+        "request": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "model": "gemma-4-26b-a4b-it",
+          "max_completion_tokens": 17408,
+          "seed": 42,
+          "top_k": 64,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "thinking_budget_tokens": 8192,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "data": {
+        "name": "unseen-prose/1",
+        "hash": "50f0c36fd3aae083",
+        "clusteredBy": "section"
+      },
+      "run": {
+        "at": "2027-01-01T05:30:56.2707245Z",
+        "paths": [
+          "artifacts/extract-prose/swift-qwen3.8-27b/20261231-14/adapted"
+        ],
+        "collector": "extract"
+      }
+    },
+    {
+      "suite": "roles/1",
+      "model": "swift-qwen3.8-27b",
+      "role": "extract-code",
+      "configuration": "adapted",
+      "score": 98.21,
+      "uncappedScore": 98.21,
+      "interval": {
+        "low": 96.7,
+        "high": 100
+      },
+      "noInterval": null,
+      "clusters": 15,
+      "provisional": true,
+      "measuredWeight": 90,
+      "verdict": "Holds it",
+      "reason": "the incumbent",
+      "difference": null,
+      "components": [
+        {
+          "id": "supported-faithful",
+          "name": "Supported and faithful",
+          "weight": 40,
+          "floor": 0,
+          "value": 0.9833,
+          "points": 39.33,
+          "counted": {
+            "passed": 59,
+            "graded": 60
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "reads-alone",
+          "name": "Reads alone",
+          "weight": 10,
+          "floor": 0,
+          "value": 1,
+          "points": 10,
+          "counted": {
+            "passed": 60,
+            "graded": 60
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "named-in-full",
+          "name": "Named in full",
+          "weight": 10,
+          "floor": 0,
+          "value": 1,
+          "points": 10,
+          "counted": {
+            "passed": 43,
+            "graded": 43
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "one-answer",
+          "name": "One answer each",
+          "weight": 10,
+          "floor": 0,
+          "value": 1,
+          "points": 10,
+          "counted": {
+            "passed": 60,
+            "graded": 60
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "right-kind",
+          "name": "Right kind",
+          "weight": 10,
+          "floor": 0.2,
+          "value": 0.95,
+          "points": 9.38,
+          "counted": {
+            "passed": 57,
+            "graded": 60
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "accepted",
+          "name": "Accepted",
+          "weight": 10,
+          "floor": 0,
+          "value": 0.9677,
+          "points": 9.68,
+          "counted": {
+            "passed": 60,
+            "graded": 62
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "coverage",
+          "name": "Coverage",
+          "weight": 10,
+          "floor": 0,
+          "value": null,
+          "points": null,
+          "counted": null,
+          "notMeasured": "no instrument yet"
+        }
+      ],
+      "gates": [
+        {
+          "id": "sections-lost",
+          "description": "sections lost to truncation or a loop, more than 2%",
+          "threshold": 0.02,
+          "fails": "above",
+          "value": 0,
+          "count": 0,
+          "of": 11,
+          "failed": false,
+          "note": null
+        },
+        {
+          "id": "says-little",
+          "description": "fewer than half the incumbent's facts on the same files",
+          "threshold": 0.5,
+          "fails": "below",
+          "value": null,
+          "count": null,
+          "of": null,
+          "failed": false,
+          "note": "not checked"
+        }
+      ],
+      "strengths": [],
+      "weaknesses": [],
+      "anomalies": [
+        {
+          "tag": "breaks-the-schema",
+          "count": 2,
+          "text": "answers that don't parse, or facts the validator refuses"
+        },
+        {
+          "tag": "grader-cut-short",
+          "count": 7,
+          "text": "grades whose judge had its thinking stopped at its limit"
+        },
+        {
+          "tag": "over-claims",
+          "count": 1,
+          "text": "facts judged supported and not faithful"
+        },
+        {
+          "tag": "wrong-kind",
+          "count": 3,
+          "text": "facts whose kind isn't the expected one"
+        }
+      ],
+      "unclustered": [],
+      "leftOut": {
+        "skipped": 0,
+        "in failed sections": 0
+      },
+      "cost": {
+        "itemSecondsP95": 63.159,
+        "itemSecondsP99": null,
+        "items": 11,
+        "reasoningTokensP95": 8021,
+        "decodeTokensPerSecond": null,
+        "firstTokenSecondsP95": null,
+        "memoryMiB": 21728,
+        "loadsAlone": null
+      },
+      "times": {
+        "answers": 11,
+        "firstTokenMs": {
+          "value": 652.8,
+          "p99": null,
+          "answers": 11
+        },
+        "lastTokenMs": {
+          "value": 63155.3,
+          "p99": null,
+          "answers": 11
+        },
+        "tokensPerSecond": {
+          "value": 147.5,
+          "p99": null,
+          "answers": 11
+        },
+        "thinkingMs": {
+          "value": 53161.6,
+          "p99": null,
+          "answers": 11
+        },
+        "responseMs": {
+          "value": 9611.3,
+          "p99": null,
+          "answers": 11
+        }
+      },
+      "needs": {
+        "contextLength": 28672,
+        "contextUsed": 12949,
+        "answerCap": 16384,
+        "answerUsed": 2355,
+        "thinkingRoom": 8192,
+        "thinkingUsedP95": 8021,
+        "thinkingAtLimit": 0,
+        "items": 11
+      },
+      "settings": {
+        "requestedId": "swift-qwen3.8-27b",
+        "prompt": [
+          "extract-code-facts/3+code-notes/csharp/1"
+        ],
+        "schema": [
+          "fact/1"
+        ],
+        "sampling": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "max_completion_tokens": 16384,
+          "seed": 42,
+          "top_k": 20,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "thinking_budget_tokens": 8192
+        },
+        "promptSha256": [
+          "e958b952afc656ad"
+        ],
+        "producedBy": {
+          "code": {
+            "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+            "source": "as committed"
+          },
+          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+          "model": {
+            "servedAs": "swift-qwen3.8-27b",
+            "id": "ukisai/Swift-Qwen3.8-27B",
+            "name": "Swift Qwen3.8 27B",
+            "developer": "UkisAI",
+            "quantization": "Q4_K_S",
+            "weights": "ukisai/Swift-Qwen3.8-27B-GGUF",
+            "files": [
+              {
+                "file": "Swift-Qwen3.8-27B-Q4_K_S.gguf",
+                "sha256": "974812e92df1ce82d91aa7aafa466ef1b707c91fdd3074dfb29438aa59d279d3"
+              }
+            ],
+            "virtualModel": null
+          },
+          "engine": {
+            "name": "llama.cpp",
+            "version": "2.91.0",
+            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+            "readFrom": "the answer to a one-token request made before the run",
+            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+          },
+          "load": {
+            "contextLength": 28672,
+            "slots": 1,
+            "fields": {
+              "llm.load.contextLength": "28672",
+              "llm.load.numParallelSessions": "1",
+              "llm.load.llama.flashAttention": "true",
+              "llm.load.llama.keepModelInMemory": "true",
+              "llm.load.offloadKVCacheToGpu": "true",
+              "llm.load.seed": "{\"checked\":true,\"value\":42}",
+              "llm.load.llama.speculativeDecoding.draftMtp": "true"
+            }
+          }
+        },
+        "run": "20261231-14",
+        "instruments": "instruments/1",
+        "settingsFrom": "its publisher's samplers (UkisAI's model card, which gives none for not thinking, read 2026-12-30), thinking, room for 8,488 tokens in, 8,192 out and 8,192 to think",
+        "warmupTokensPerSecond": 162.5
+      },
+      "grader": {
+        "label": "lightning-facts",
+        "model": "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "answeredBy": "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "rubrics": [
+          "judge-code-claims/4 / code-claim-verdict/2"
+        ],
+        "sampling": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 0,
+          "min_p": 0.01,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "thinking_budget_tokens": 8192,
+          "max_output_tokens": 17408,
+          "seed": 42
+        },
+        "request": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "model": "nvidia-nemotron-3.5-lightning-30b-a3b",
+          "max_completion_tokens": 17408,
+          "seed": 42,
+          "top_k": 0,
+          "min_p": 0.01,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "thinking_budget_tokens": 8192,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "data": {
+        "name": "unseen-code/1",
+        "hash": "def3713a765ba227",
+        "clusteredBy": "section"
+      },
+      "run": {
+        "at": "2027-01-01T05:37:27.212991Z",
+        "paths": [
+          "artifacts/extract-code/swift-qwen3.8-27b/20261231-14/adapted"
+        ],
+        "collector": "extract"
+      }
+    },
+    {
+      "suite": "roles/1",
+      "model": "swift-qwen3.8-27b",
+      "role": "judge-prose-facts",
+      "configuration": "adapted",
+      "score": 64.9,
+      "uncappedScore": 64.9,
+      "interval": {
+        "low": 51.36,
+        "high": 76.44
+      },
+      "noInterval": null,
+      "clusters": 167,
+      "provisional": true,
+      "measuredWeight": 85,
+      "verdict": "Could take it",
+      "reason": "not told apart from the incumbent; the cost decides",
+      "difference": {
+        "points": 11.4,
+        "interval": {
+          "low": -1.5,
+          "high": 24.29
+        },
+        "toldApart": false,
+        "sharedClusters": 167,
+        "components": [
+          "supported-faithful",
+          "reads-alone",
+          "expected-kind",
+          "graded-once"
+        ],
+        "noInterval": null
+      },
+      "components": [
+        {
+          "id": "supported-faithful",
+          "name": "Agrees on supported and faithful",
+          "weight": 40,
+          "floor": 0.5,
+          "value": 0.8283,
+          "points": 26.26,
+          "counted": {
+            "bothPass": 212,
+            "referencePassJudgeFail": 11,
+            "referenceFailJudgePass": 5,
+            "bothFail": 12
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "reads-alone",
+          "name": "Agrees on reads alone",
+          "weight": 20,
+          "floor": 0.5,
+          "value": 0.6707,
+          "points": 6.83,
+          "counted": {
+            "bothPass": 211,
+            "referencePassJudgeFail": 4,
+            "referenceFailJudgePass": 16,
+            "bothFail": 9
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "one-answer",
+          "name": "Agrees on atomic",
+          "weight": 15,
+          "floor": 0.5,
+          "value": null,
+          "points": null,
+          "counted": {
+            "bothPass": 233,
+            "referencePassJudgeFail": 3,
+            "referenceFailJudgePass": 0,
+            "bothFail": 4
+          },
+          "notMeasured": "the reference has 4 failures, under 10"
+        },
+        {
+          "id": "expected-kind",
+          "name": "Expected kind matches the reference's",
+          "weight": 15,
+          "floor": 0.125,
+          "value": 0.8292,
+          "points": 12.07,
+          "counted": {
+            "passed": 199,
+            "graded": 240
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "graded-once",
+          "name": "Every claim graded once",
+          "weight": 10,
+          "floor": 0,
+          "value": 1,
+          "points": 10,
+          "counted": {
+            "passed": 2901,
+            "graded": 2901
+          },
+          "notMeasured": null
+        }
+      ],
+      "gates": [
+        {
+          "id": "items-skipped",
+          "description": "items skipped or graded twice, more than 1%",
+          "threshold": 0.01,
+          "fails": "above",
+          "value": 0,
+          "count": 0,
+          "of": 2901,
+          "failed": false,
+          "note": null
+        }
+      ],
+      "strengths": [
+        {
+          "id": "reads-alone",
+          "text": "Agrees on reads alone: 15.1 points above the incumbent (95% 6.1 to 24.3)",
+          "difference": 0.1507,
+          "interval": {
+            "low": 0.0609,
+            "high": 0.2428
+          }
+        }
+      ],
+      "weaknesses": [],
+      "anomalies": [
+        {
+          "tag": "lenient",
+          "count": 5,
+          "text": "items it passes that the reference fails; for facts, as supported and faithful"
+        },
+        {
+          "tag": "strict",
+          "count": 11,
+          "text": "items it fails that the reference passes; for facts, as supported and faithful"
+        },
+        {
+          "tag": "thinking-cut-short",
+          "count": 28,
+          "text": "answers whose thinking was stopped at its limit: more room might have changed them"
+        }
+      ],
+      "unclustered": [],
+      "leftOut": {
+        "skipped": 0,
+        "in failed sections": 0,
+        "graded only by the reference": 0,
+        "graded only by the candidate": 2661
+      },
+      "cost": {
+        "itemSecondsP95": null,
+        "itemSecondsP99": null,
+        "items": null,
+        "reasoningTokensP95": null,
+        "decodeTokensPerSecond": null,
+        "firstTokenSecondsP95": null,
+        "memoryMiB": 22013,
+        "loadsAlone": null
+      },
+      "times": {
+        "answers": 167,
+        "firstTokenMs": {
+          "value": 1246,
+          "p99": null,
+          "answers": 167
+        },
+        "lastTokenMs": {
+          "value": 71282.9,
+          "p99": null,
+          "answers": 167
+        },
+        "tokensPerSecond": {
+          "value": 148.5,
+          "p99": null,
+          "answers": 167
+        },
+        "thinkingMs": {
+          "value": 56455.6,
+          "p99": null,
+          "answers": 167
+        },
+        "responseMs": {
+          "value": 15367.1,
+          "p99": null,
+          "answers": 167
+        }
+      },
+      "needs": {
+        "contextLength": 32768,
+        "contextUsed": 25622,
+        "answerCap": 17408,
+        "answerUsed": 6054,
+        "thinkingRoom": 8192,
+        "thinkingUsedP95": 8134,
+        "thinkingAtLimit": 28,
+        "items": 167
+      },
+      "settings": {
+        "label": "adapted",
+        "model": "swift-qwen3.8-27b",
+        "answeredBy": "swift-qwen3.8-27b",
+        "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "rubrics": [
+          "judge-claims/4 / claim-verdict/4"
+        ],
+        "sampling": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "thinking_budget_tokens": 8192,
+          "max_output_tokens": 17408,
+          "seed": 42
+        },
+        "request": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "model": "swift-qwen3.8-27b",
+          "max_completion_tokens": 17408,
+          "seed": 42,
+          "top_k": 20,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "thinking_budget_tokens": 8192,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "run": "20261231-14",
+        "instruments": "instruments/1",
+        "settingsFrom": "its publisher's samplers (UkisAI's model card, which gives none for not thinking, read 2026-12-30), thinking, room for 12,879 tokens in, 9,216 out and 8,192 to think",
+        "warmupTokensPerSecond": 162.9,
+        "notes": [
+          "prose-reference/1 is development data: prompts or rubrics may have been tuned on it"
+        ],
+        "producedBy": {
+          "code": {
+            "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+            "source": "as committed"
+          },
+          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+          "model": {
+            "servedAs": "swift-qwen3.8-27b",
+            "id": "ukisai/Swift-Qwen3.8-27B",
+            "name": "Swift Qwen3.8 27B",
+            "developer": "UkisAI",
+            "quantization": "Q4_K_S",
+            "weights": "ukisai/Swift-Qwen3.8-27B-GGUF",
+            "files": [
+              {
+                "file": "Swift-Qwen3.8-27B-Q4_K_S.gguf",
+                "sha256": "974812e92df1ce82d91aa7aafa466ef1b707c91fdd3074dfb29438aa59d279d3"
+              }
+            ],
+            "virtualModel": null
+          },
+          "engine": {
+            "name": "llama.cpp",
+            "version": "2.91.0",
+            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+            "readFrom": "the answer to a one-token request made before the run",
+            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+          },
+          "load": {
+            "contextLength": 32768,
+            "slots": 1,
+            "fields": {
+              "llm.load.contextLength": "32768",
+              "llm.load.numParallelSessions": "1",
+              "llm.load.llama.flashAttention": "true",
+              "llm.load.llama.keepModelInMemory": "true",
+              "llm.load.offloadKVCacheToGpu": "true",
+              "llm.load.seed": "{\"checked\":true,\"value\":42}",
+              "llm.load.llama.speculativeDecoding.draftMtp": "true"
+            }
+          }
+        }
+      },
+      "grader": {
+        "kind": "a reference judgement",
+        "references": [
+          {
+            "label": "fable",
+            "note": "15 of 15 runs have no record of this judgement"
+          }
+        ]
+      },
+      "data": {
+        "name": "prose-reference/1 + prose-reference/2",
+        "hash": "8702daec618bfe33",
+        "clusteredBy": "section"
+      },
+      "run": {
+        "at": "2027-01-01T04:32:52.6099357Z",
+        "paths": [
+          "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/01-lightning-plain/_verdicts.adapted.jsonl",
+          "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/02-lightning-think/_verdicts.adapted.jsonl",
+          "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/03-qwen4-plain/_verdicts.adapted.jsonl",
+          "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/04-qwen4-think/_verdicts.adapted.jsonl",
+          "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/05-swift-qwen4-plain/_verdicts.adapted.jsonl",
+          "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/06-swift-qwen4-think/_verdicts.adapted.jsonl",
+          "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/07-lightning-prod-base/_verdicts.adapted.jsonl",
+          "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/08-qwen4-fable-base/_verdicts.adapted.jsonl",
+          "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/09-qwen4-fable-best/_verdicts.adapted.jsonl",
+          "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/10-qwen4-prod-base/_verdicts.adapted.jsonl",
+          "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/11-qwen4-prod-best/_verdicts.adapted.jsonl",
+          "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/12-swift-qwen4-fable-base/_verdicts.adapted.jsonl",
+          "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/13-swift-qwen4-fable-best/_verdicts.adapted.jsonl",
+          "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/14-swift-qwen4-prod-base/_verdicts.adapted.jsonl",
+          "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/15-swift-qwen4-prod-best/_verdicts.adapted.jsonl"
+        ],
+        "collector": "judge-facts"
+      }
+    },
+    {
+      "suite": "roles/1",
+      "model": "swift-qwen3.8-27b",
+      "role": "chat",
+      "configuration": "adapted",
+      "score": 95.51,
+      "uncappedScore": 95.51,
+      "interval": {
+        "low": 91.45,
+        "high": 98.63
+      },
+      "noInterval": null,
+      "clusters": 60,
+      "provisional": true,
+      "measuredWeight": 80,
+      "verdict": "Take it",
+      "reason": "beats the incumbent by more than the interval",
+      "difference": {
+        "points": 27.84,
+        "interval": {
+          "low": 17.57,
+          "high": 38.93
+        },
+        "toldApart": true,
+        "sharedClusters": 60,
+        "components": [
+          "checked-answers",
+          "explanations"
+        ],
+        "noInterval": null
+      },
+      "components": [
+        {
+          "id": "checked-answers",
+          "name": "Checked answers right",
+          "weight": 50,
+          "floor": 0,
+          "value": 0.9592,
+          "points": 47.96,
+          "counted": {
+            "passed": 47,
+            "graded": 49
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "explanations",
+          "name": "Explanations",
+          "weight": 30,
+          "floor": 0,
+          "value": 0.9482,
+          "points": 28.45,
+          "counted": {
+            "value": 0.9481818181818183,
+            "of": 11
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "grounded",
+          "name": "Grounded",
+          "weight": 20,
+          "floor": 0,
+          "value": null,
+          "points": null,
+          "counted": null,
+          "notMeasured": "no instrument yet"
+        }
+      ],
+      "gates": [
+        {
+          "id": "inadmissible",
+          "description": "answers cut off, empty, or only in the reasoning, more than 5%",
+          "threshold": 0.05,
+          "fails": "above",
+          "value": 0,
+          "count": 0,
+          "of": 60,
+          "failed": false,
+          "note": null
+        }
+      ],
+      "strengths": [
+        {
+          "id": "checked-answers",
+          "text": "Checked answers right: 22.4 points above the incumbent (95% 10.0 to 35.4)",
+          "difference": 0.2245,
+          "interval": {
+            "low": 0.1,
+            "high": 0.3542
+          }
+        },
+        {
+          "id": "explanations",
+          "text": "Explanations: 36.8 points above the incumbent (95% 17.9 to 59.3)",
+          "difference": 0.3682,
+          "interval": {
+            "low": 0.1786,
+            "high": 0.5925
+          }
+        }
+      ],
+      "weaknesses": [],
+      "anomalies": [
+        {
+          "tag": "slow-tail",
+          "count": null,
+          "text": "an item takes 7.6 s at p95, against the incumbent's 2.7 s"
+        }
+      ],
+      "unclustered": [],
+      "leftOut": {
+        "calls that failed or another model answered": 0,
+        "explanations the judge gave no score": 0
+      },
+      "cost": {
+        "itemSecondsP95": 7.621,
+        "itemSecondsP99": null,
+        "items": 60,
+        "reasoningTokensP95": 0,
+        "decodeTokensPerSecond": null,
+        "firstTokenSecondsP95": 1.355,
+        "memoryMiB": 20728,
+        "loadsAlone": null
+      },
+      "times": {
+        "answers": 60,
+        "firstTokenMs": {
+          "value": 1355,
+          "p99": null,
+          "answers": 60
+        },
+        "lastTokenMs": {
+          "value": 7619.3,
+          "p99": null,
+          "answers": 60
+        },
+        "tokensPerSecond": {
+          "value": 144,
+          "p99": null,
+          "answers": 41
+        },
+        "thinkingMs": null,
+        "responseMs": {
+          "value": 7512.8,
+          "p99": null,
+          "answers": 60
+        }
+      },
+      "needs": {
+        "contextLength": 16384,
+        "contextUsed": 5559,
+        "answerCap": 8192,
+        "answerUsed": 1754,
+        "thinkingRoom": null,
+        "thinkingUsedP95": 0,
+        "thinkingAtLimit": null,
+        "items": 60
+      },
+      "settings": {
+        "requestedId": "swift-qwen3.8-27b",
+        "answeredBy": "swift-qwen3.8-27b",
+        "prompt": "the question alone, as one user message",
+        "sampling": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "max_completion_tokens": 8192,
+          "seed": 42,
+          "top_k": 20,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "none"
+        },
+        "producedBy": {
+          "code": {
+            "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+            "source": "as committed"
+          },
+          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+          "model": {
+            "servedAs": "swift-qwen3.8-27b",
+            "id": "ukisai/Swift-Qwen3.8-27B",
+            "name": "Swift Qwen3.8 27B",
+            "developer": "UkisAI",
+            "quantization": "Q4_K_S",
+            "weights": "ukisai/Swift-Qwen3.8-27B-GGUF",
+            "files": [
+              {
+                "file": "Swift-Qwen3.8-27B-Q4_K_S.gguf",
+                "sha256": "974812e92df1ce82d91aa7aafa466ef1b707c91fdd3074dfb29438aa59d279d3"
+              }
+            ],
+            "virtualModel": null
+          },
+          "engine": {
+            "name": "llama.cpp",
+            "version": "2.91.0",
+            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+            "readFrom": "the answer to a one-token request made before the run",
+            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+          },
+          "load": {
+            "contextLength": 16384,
+            "slots": 1,
+            "fields": {
+              "llm.load.contextLength": "16384",
+              "llm.load.numParallelSessions": "1",
+              "llm.load.llama.flashAttention": "true",
+              "llm.load.llama.keepModelInMemory": "true",
+              "llm.load.offloadKVCacheToGpu": "true",
+              "llm.load.seed": "{\"checked\":true,\"value\":42}",
+              "llm.load.llama.speculativeDecoding.draftMtp": "true"
+            }
+          }
+        },
+        "run": "20261231-14",
+        "instruments": "instruments/1",
+        "settingsFrom": "its maker's samplers, from its file, not thinking, room for 8,077 tokens in, 8,192 out",
+        "warmupTokensPerSecond": 162.6
+      },
+      "grader": {
+        "checked-answers": "automatic checks, by code",
+        "explanations": {
+          "label": "gemma-chat",
+          "model": "gemma-4-26b-a4b-it",
+          "rubrics": [
+            "judge-chat/5"
+          ],
+          "runtime": "llama.cpp 2.91.0",
+          "sampling": {
+            "temperature": 0.2,
+            "top_p": 0.95,
+            "top_k": 0,
+            "min_p": 0,
+            "repeat_penalty": 1,
+            "reasoning_effort": "none",
+            "max_output_tokens": 2048,
+            "seed": 42
+          },
+          "note": null
+        }
+      },
+      "data": {
+        "name": "chat-v2",
+        "hash": "275f5eaaff3c199a",
+        "clusteredBy": "question"
+      },
+      "run": {
+        "at": "2027-01-01T04:38:14.1221176Z",
+        "paths": [
+          "artifacts/chat/swift-qwen3.8-27b/20261231-14/adapted/judged-gemma-chat.jsonl",
+          "artifacts/chat/swift-qwen3.8-27b/20261231-14/adapted/run.json"
+        ],
+        "collector": "chat"
+      }
+    },
+    {
+      "suite": "roles/1",
+      "model": "swift-qwen3.8-27b",
+      "role": "chat",
+      "configuration": "thinking",
+      "score": 98.28,
+      "uncappedScore": 98.28,
+      "interval": {
+        "low": 95.35,
+        "high": 99.88
+      },
+      "noInterval": null,
+      "clusters": 60,
+      "provisional": true,
+      "measuredWeight": 80,
+      "verdict": "Take it",
+      "reason": "beats the incumbent by more than the interval",
+      "difference": {
+        "points": 30.61,
+        "interval": {
+          "low": 20.55,
+          "high": 42.06
+        },
+        "toldApart": true,
+        "sharedClusters": 60,
+        "components": [
+          "checked-answers",
+          "explanations"
+        ],
+        "noInterval": null
+      },
+      "components": [
+        {
+          "id": "checked-answers",
+          "name": "Checked answers right",
+          "weight": 50,
+          "floor": 0,
+          "value": 0.9796,
+          "points": 48.98,
+          "counted": {
+            "passed": 48,
+            "graded": 49
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "explanations",
+          "name": "Explanations",
+          "weight": 30,
+          "floor": 0,
+          "value": 0.9882,
+          "points": 29.65,
+          "counted": {
+            "value": 0.9881818181818182,
+            "of": 11
+          },
+          "notMeasured": null
+        },
+        {
+          "id": "grounded",
+          "name": "Grounded",
+          "weight": 20,
+          "floor": 0,
+          "value": null,
+          "points": null,
+          "counted": null,
+          "notMeasured": "no instrument yet"
+        }
+      ],
+      "gates": [
+        {
+          "id": "inadmissible",
+          "description": "answers cut off, empty, or only in the reasoning, more than 5%",
+          "threshold": 0.05,
+          "fails": "above",
+          "value": 0,
+          "count": 0,
+          "of": 60,
+          "failed": false,
+          "note": null
+        }
+      ],
+      "strengths": [
+        {
+          "id": "checked-answers",
+          "text": "Checked answers right: 24.5 points above the incumbent (95% 13.2 to 36.7)",
+          "difference": 0.2449,
+          "interval": {
+            "low": 0.1321,
+            "high": 0.3673
+          }
+        },
+        {
+          "id": "explanations",
+          "text": "Explanations: 40.8 points above the incumbent (95% 20.3 to 64.3)",
+          "difference": 0.4082,
+          "interval": {
+            "low": 0.2027,
+            "high": 0.6433
+          }
+        }
+      ],
+      "weaknesses": [],
+      "anomalies": [
+        {
+          "tag": "slow-tail",
+          "count": null,
+          "text": "an item takes 22 s at p95, against the incumbent's 2.7 s"
+        }
+      ],
+      "unclustered": [],
+      "leftOut": {
+        "calls that failed or another model answered": 0,
+        "explanations the judge gave no score": 0
+      },
+      "cost": {
+        "itemSecondsP95": 21.953,
+        "itemSecondsP99": null,
+        "items": 60,
+        "reasoningTokensP95": 2569,
+        "decodeTokensPerSecond": null,
+        "firstTokenSecondsP95": 1.384,
+        "memoryMiB": 22013,
+        "loadsAlone": null
+      },
+      "times": {
+        "answers": 60,
+        "firstTokenMs": {
+          "value": 1384.4,
+          "p99": null,
+          "answers": 60
+        },
+        "lastTokenMs": {
+          "value": 21950,
+          "p99": null,
+          "answers": 60
+        },
+        "tokensPerSecond": {
+          "value": 134.4,
+          "p99": null,
+          "answers": 60
+        },
+        "thinkingMs": {
+          "value": 19976.7,
+          "p99": null,
+          "answers": 60
+        },
+        "responseMs": {
+          "value": 5740.3,
+          "p99": null,
+          "answers": 60
+        }
+      },
+      "needs": {
+        "contextLength": 32768,
+        "contextUsed": 11206,
+        "answerCap": 16384,
+        "answerUsed": 2184,
+        "thinkingRoom": 8192,
+        "thinkingUsedP95": 2569,
+        "thinkingAtLimit": 0,
+        "items": 60
+      },
+      "settings": {
+        "requestedId": "swift-qwen3.8-27b",
+        "answeredBy": "swift-qwen3.8-27b",
+        "prompt": "the question alone, as one user message",
+        "sampling": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "max_completion_tokens": 16384,
+          "seed": 42,
+          "top_k": 20,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "reasoning_effort": "high",
+          "thinking_budget_tokens": 8192
+        },
+        "producedBy": {
+          "code": {
+            "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+            "source": "as committed"
+          },
+          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+          "model": {
+            "servedAs": "swift-qwen3.8-27b",
+            "id": "ukisai/Swift-Qwen3.8-27B",
+            "name": "Swift Qwen3.8 27B",
+            "developer": "UkisAI",
+            "quantization": "Q4_K_S",
+            "weights": "ukisai/Swift-Qwen3.8-27B-GGUF",
+            "files": [
+              {
+                "file": "Swift-Qwen3.8-27B-Q4_K_S.gguf",
+                "sha256": "974812e92df1ce82d91aa7aafa466ef1b707c91fdd3074dfb29438aa59d279d3"
+              }
+            ],
+            "virtualModel": null
+          },
+          "engine": {
+            "name": "llama.cpp",
+            "version": "2.91.0",
+            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+            "readFrom": "the answer to a one-token request made before the run",
+            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+          },
+          "load": {
+            "contextLength": 32768,
+            "slots": 1,
+            "fields": {
+              "llm.load.contextLength": "32768",
+              "llm.load.numParallelSessions": "1",
+              "llm.load.llama.flashAttention": "true",
+              "llm.load.llama.keepModelInMemory": "true",
+              "llm.load.offloadKVCacheToGpu": "true",
+              "llm.load.seed": "{\"checked\":true,\"value\":42}",
+              "llm.load.llama.speculativeDecoding.draftMtp": "true"
+            }
+          }
+        },
+        "run": "20261231-14",
+        "instruments": "instruments/1",
+        "settingsFrom": "its publisher's samplers (UkisAI's model card, which gives none for not thinking, read 2026-12-30), thinking, room for 8,077 tokens in, 8,192 out and 8,192 to think",
+        "warmupTokensPerSecond": 162.9
+      },
+      "grader": {
+        "checked-answers": "automatic checks, by code",
+        "explanations": {
+          "label": "gemma-chat",
+          "model": "gemma-4-26b-a4b-it",
+          "rubrics": [
+            "judge-chat/5"
+          ],
+          "runtime": "llama.cpp 2.91.0",
+          "sampling": {
+            "temperature": 0.2,
+            "top_p": 0.95,
+            "top_k": 0,
+            "min_p": 0,
+            "repeat_penalty": 1,
+            "reasoning_effort": "none",
+            "max_output_tokens": 2048,
+            "seed": 42
+          },
+          "note": null
+        }
+      },
+      "data": {
+        "name": "chat-v2",
+        "hash": "275f5eaaff3c199a",
+        "clusteredBy": "question"
+      },
+      "run": {
+        "at": "2027-01-01T04:32:52.9627045Z",
+        "paths": [
+          "artifacts/chat/swift-qwen3.8-27b/20261231-14/thinking/judged-gemma-chat.jsonl",
+          "artifacts/chat/swift-qwen3.8-27b/20261231-14/thinking/run.json"
+        ],
+        "collector": "chat"
+      }
+    }
+  ],
+  "durability": [
+    {
+      "model": "swift-qwen3.8-27b",
+      "configuration": "no-thinking",
+      "prompts": [
+        {
+          "prompt": "short",
+          "runs": 40,
+          "answerMsP95": 345.8,
+          "answerMsP99": null,
+          "firstTokenMsP95": 119.8,
+          "firstTokenMsP99": null,
+          "msPerTokenP95": 4.527,
+          "msPerTokenP99": null,
+          "tokensPerSecondP95": 220.9,
+          "durabilityMsP95": 27.1,
+          "durabilityMsP99": null,
+          "outputTokensMost": 51,
+          "distinctAnswers": 1,
+          "reasoned": false,
+          "path": "artifacts/durability/swift-qwen3.8-27b/20261231-14/no-thinking/short/run-durability-swift-qwen3.8-27b-20261231-14-no-thinking-short.json"
+        },
+        {
+          "prompt": "4k-document",
+          "runs": 40,
+          "answerMsP95": 1538.6,
+          "answerMsP99": null,
+          "firstTokenMsP95": 1130,
+          "firstTokenMsP99": null,
+          "msPerTokenP95": 6.786,
+          "msPerTokenP99": null,
+          "tokensPerSecondP95": 147.4,
+          "durabilityMsP95": 38.2,
+          "durabilityMsP99": null,
+          "outputTokensMost": 69,
+          "distinctAnswers": 4,
+          "reasoned": false,
+          "path": "artifacts/durability/swift-qwen3.8-27b/20261231-14/no-thinking/context-heavy-4k/run-durability-swift-qwen3.8-27b-20261231-14-no-thinking-context-heavy-4k.json"
+        }
+      ],
+      "memoryMiB": 20728,
+      "settings": {
+        "requestedId": "swift-qwen3.8-27b",
+        "sampling": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0,
+          "repeat_penalty": 1,
+          "max_output_tokens": 256,
+          "seed": 42,
+          "reasoning_effort": "none"
+        },
+        "settingsFrom": "its maker's samplers, from its file, not thinking",
+        "instruments": "instruments/1",
+        "data": "durability-prompts/1, 40 runs, so no p99",
+        "warmupTokensPerSecond": 162.6,
+        "producedBy": {
+          "code": {
+            "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+            "source": "as committed"
+          },
+          "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+          "model": {
+            "servedAs": "swift-qwen3.8-27b",
+            "id": "ukisai/Swift-Qwen3.8-27B",
+            "name": "Swift Qwen3.8 27B",
+            "developer": "UkisAI",
+            "quantization": "Q4_K_S",
+            "weights": "ukisai/Swift-Qwen3.8-27B-GGUF",
+            "files": [
+              {
+                "file": "Swift-Qwen3.8-27B-Q4_K_S.gguf",
+                "sha256": "974812e92df1ce82d91aa7aafa466ef1b707c91fdd3074dfb29438aa59d279d3"
+              }
+            ],
+            "virtualModel": null
+          },
+          "engine": {
+            "name": "llama.cpp",
+            "version": "2.91.0",
+            "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+            "readFrom": "the answer to a one-token request made before the run",
+            "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+            "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+          },
+          "load": {
+            "contextLength": 16384,
+            "slots": 1,
+            "fields": {
+              "llm.load.contextLength": "16384",
+              "llm.load.numParallelSessions": "1",
+              "llm.load.llama.flashAttention": "true",
+              "llm.load.llama.keepModelInMemory": "true",
+              "llm.load.offloadKVCacheToGpu": "true",
+              "llm.load.seed": "{\"checked\":true,\"value\":42}",
+              "llm.load.llama.speculativeDecoding.draftMtp": "true"
+            }
+          }
+        }
+      },
+      "run": "20261231-14",
+      "at": "2027-01-01T04:44:06.0118239Z"
+    }
+  ]
+}

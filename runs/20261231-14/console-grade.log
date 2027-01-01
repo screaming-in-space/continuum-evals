@@ -1,0 +1,262 @@
+[05:22:43.184996 INF] (Continuum.Models.ModelRegistry) Registered model capability 'chat': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[05:22:43.190822 INF] (Continuum.Models.ModelRegistry) Registered model capability 'embedding': text-embedding-qwen3-embedding-0.6b @ http://127.0.0.1:1234 (OpenAICompatible)
+[05:22:43.190877 INF] (Continuum.Models.ModelRegistry) Registered model capability 'extraction': nvidia-nemotron-3.5-lightning-30b-a3b @ http://127.0.0.1:1234 (OpenAICompatible)
+[05:22:43.190892 INF] (Continuum.Models.ModelRegistry) Registered model capability 'inference': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[05:22:43.190988 INF] (Continuum.Models.ModelRegistry) Registered model capability 'judge': qwen3.8-27b @ http://127.0.0.1:1234 (OpenAICompatible)
+[05:22:43.191007 INF] (Continuum.Models.ModelRegistry) ModelRegistry initialized — 5 capabilities registered
+[05:22:43.195188 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[05:22:43.196895 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[05:22:43.349044 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading gemma-4-26b-a4b-it at 40960 for 3 step(s).
+[05:22:52.505279 WRN] (Continuum.Models.Quality.Roles.Runs.CardLease) The card's lease can't be read, so going ahead as if it were free.
+StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect (0-read, 0-sent) on localhost:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 2s ago, last-write: 2s ago, keep-alive: 60s, state: Connecting, last-heartbeat: never, global: 2s ago, v: 3.6.0.25857, command=GET, timeout: 5000, inst: 0, qu: 0, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Initializing, in: 0, in-pipe: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 1, serverEndpoint: localhost:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, clientName: LIONHEART(SE.Redis-v3.6.0.25857), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=0,Free=32767,Min=32,Max=32767), POOL: (Threads=5,QueuedItems=0,CompletedItems=146,Timers=5), v: 3.6.0.25857 (see https://seredis.dev/Timeouts for some common client-side issues that can cause timeouts)
+ ---> StackExchange.Redis.RedisConnectionException: UnableToConnect (0-read, 0-sent) on localhost:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 2s ago, last-write: 2s ago, keep-alive: 60s, state: Connecting, last-heartbeat: never, global: 2s ago, v: 3.6.0.25857
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at StackExchange.Redis.PhysicalConnection.BeginConnectAsync(ILogger log) in /_/src/StackExchange.Redis/PhysicalConnection.cs:line 435
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at Continuum.Operations.RedisResourceLeases.GetAsync(String resource, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Utilities\Continuum.Operations\RedisResourceLeases.cs:line 55
+   at Continuum.Models.Quality.Roles.Runs.CardLease.TakeAsync(String work, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Models\Continuum.Models\Quality\Roles\Runs\CardLease.cs:line 31
+[05:22:58.497372 WRN] (Continuum.Models.Runtime.ModelRuntimeService) Couldn't read the GPU's lease, so going ahead as if it were free.
+StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect (0-read, 0-sent) on localhost:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 2s ago, last-write: 2s ago, keep-alive: 60s, state: Connecting, last-heartbeat: never, global: 2s ago, v: 3.6.0.25857, command=GET, timeout: 5000, inst: 0, qu: 0, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Initializing, in: 0, in-pipe: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 2, serverEndpoint: localhost:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, clientName: LIONHEART(SE.Redis-v3.6.0.25857), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=0,Free=32767,Min=32,Max=32767), POOL: (Threads=5,QueuedItems=0,CompletedItems=171,Timers=5), v: 3.6.0.25857 (see https://seredis.dev/Timeouts for some common client-side issues that can cause timeouts)
+ ---> StackExchange.Redis.RedisConnectionException: UnableToConnect (0-read, 0-sent) on localhost:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 2s ago, last-write: 2s ago, keep-alive: 60s, state: Connecting, last-heartbeat: never, global: 2s ago, v: 3.6.0.25857
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at StackExchange.Redis.PhysicalConnection.BeginConnectAsync(ILogger log) in /_/src/StackExchange.Redis/PhysicalConnection.cs:line 435
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at Continuum.Operations.RedisResourceLeases.GetAsync(String resource, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Utilities\Continuum.Operations\RedisResourceLeases.cs:line 55
+   at Continuum.Models.Runtime.ModelRuntimeService.GpuHeldByOtherAsync(CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Models\Continuum.Models\Runtime\ModelRuntimeService.cs:line 505
+[05:22:58.840972 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading swift-qwen3.8-27b (not in this profile).
+[05:22:58.841402 INF] (Continuum.Models.Runtime.LmsCli) lms unload swift-qwen3.8-27b
+[05:23:00.871004 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 6 load settings for gemma-4-26b-a4b-it.
+[05:23:00.871701 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading under-test: gemma-4-26b-a4b-it
+[05:23:00.872033 INF] (Continuum.Models.Runtime.LmsCli) lms load gemma-4-26b-a4b-it --yes --gpu max --context-length 40960 --identifier gemma-4-26b-a4b-it --parallel 1
+[05:23:14.836102 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model gemma-4-26b-a4b-it' loaded. Verifying.
+[05:23:14.864584 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK gemma-4-26b-a4b-it context 40960 quant Q4_K_S (verified against the request)
+[05:23:15.229869 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":0,"min_p":0,"repeat_penalty":1}
+[05:23:16.101625 INF] (Continuum.Models.Runtime.WarmupProbe) gemma-4-26b-a4b-it: 64 tokens at 152.4 tok/s (LM Studio), time to first token 0.411334s
+[05:23:16.102670 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":0,"min_p":0,"repeat_penalty":1}
+[05:23:16.528091 INF] (Continuum.Models.Runtime.WarmupProbe) gemma-4-26b-a4b-it: 64 tokens at 163.0 tok/s (LM Studio), time to first token 0.027137s
+[05:23:16.923480 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"gemma-4-26b-a4b-it"}
+[05:23:17.303915 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":17408,"seed":42,"model":"gemma-4-26b-a4b-it","top_k":64,"min_p":0,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[05:23:17.683030 DBG] (Continuum.Models.Clients.Wire.target:gemma-4-26b-a4b-it) POST /chat/completions body: {"temperature":0.2,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":2048,"seed":42,"model":"gemma-4-26b-a4b-it"}
+[05:23:23.506371 WRN] (Continuum.Models.Quality.Roles.Runs.CardLease) The card's lease can't be read, so going ahead as if it were free.
+StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect (0-read, 0-sent) on localhost:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 2s ago, last-write: 2s ago, keep-alive: 60s, state: Connecting, last-heartbeat: never, global: 2s ago, v: 3.6.0.25857, command=GET, timeout: 5000, inst: 0, qu: 0, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Idle, in: 0, in-pipe: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 3, serverEndpoint: localhost:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, clientName: LIONHEART(SE.Redis-v3.6.0.25857), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=0,Free=32767,Min=32,Max=32767), POOL: (Threads=4,QueuedItems=0,CompletedItems=1482,Timers=7), v: 3.6.0.25857 (see https://seredis.dev/Timeouts for some common client-side issues that can cause timeouts)
+ ---> StackExchange.Redis.RedisConnectionException: UnableToConnect (0-read, 0-sent) on localhost:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 2s ago, last-write: 2s ago, keep-alive: 60s, state: Connecting, last-heartbeat: never, global: 2s ago, v: 3.6.0.25857
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at StackExchange.Redis.PhysicalConnection.BeginConnectAsync(ILogger log) in /_/src/StackExchange.Redis/PhysicalConnection.cs:line 435
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at Continuum.Operations.RedisResourceLeases.GetAsync(String resource, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Utilities\Continuum.Operations\RedisResourceLeases.cs:line 55
+   at Continuum.Models.Quality.Roles.Runs.CardLease.TakeAsync(String work, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Models\Continuum.Models\Quality\Roles\Runs\CardLease.cs:line 31
+[05:23:23.511860 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.extract-prose.adapted.grade...
+[05:31:02.542713 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.extract-prose.adapted.grade: done in 459 s.
+[05:31:08.492201 WRN] (Continuum.Models.Quality.Roles.Runs.CardLease) The card's lease can't be read, so going ahead as if it were free.
+StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect (0-read, 0-sent) on localhost:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 2s ago, last-write: 2s ago, keep-alive: 60s, state: Connecting, last-heartbeat: never, global: 2s ago, v: 3.6.0.25857, command=GET, timeout: 5000, inst: 0, qu: 0, qs: 0, aw: False, bw: CheckingForTimeout, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 4, serverEndpoint: localhost:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, clientName: LIONHEART(SE.Redis-v3.6.0.25857), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=0,Free=32767,Min=32,Max=32767), POOL: (Threads=4,QueuedItems=0,CompletedItems=3661,Timers=3), v: 3.6.0.25857 (see https://seredis.dev/Timeouts for some common client-side issues that can cause timeouts)
+ ---> StackExchange.Redis.RedisConnectionException: UnableToConnect (0-read, 0-sent) on localhost:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 2s ago, last-write: 2s ago, keep-alive: 60s, state: Connecting, last-heartbeat: never, global: 2s ago, v: 3.6.0.25857
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at StackExchange.Redis.PhysicalConnection.BeginConnectAsync(ILogger log) in /_/src/StackExchange.Redis/PhysicalConnection.cs:line 435
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at Continuum.Operations.RedisResourceLeases.GetAsync(String resource, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Utilities\Continuum.Operations\RedisResourceLeases.cs:line 55
+   at Continuum.Models.Quality.Roles.Runs.CardLease.TakeAsync(String work, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Models\Continuum.Models\Quality\Roles\Runs\CardLease.cs:line 31
+[05:31:08.493926 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.chat.adapted.grade...
+[05:31:48.728677 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.chat.adapted.grade: done in 40 s.
+[05:31:54.499735 WRN] (Continuum.Models.Quality.Roles.Runs.CardLease) The card's lease can't be read, so going ahead as if it were free.
+StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect (0-read, 0-sent) on localhost:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 2s ago, last-write: 2s ago, keep-alive: 60s, state: Connecting, last-heartbeat: never, global: 2s ago, v: 3.6.0.25857, command=GET, timeout: 5000, inst: 0, qu: 0, qs: 0, aw: False, bw: CheckingForTimeout, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 5, serverEndpoint: localhost:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, clientName: LIONHEART(SE.Redis-v3.6.0.25857), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=0,Free=32767,Min=32,Max=32767), POOL: (Threads=4,QueuedItems=0,CompletedItems=4838,Timers=3), v: 3.6.0.25857 (see https://seredis.dev/Timeouts for some common client-side issues that can cause timeouts)
+ ---> StackExchange.Redis.RedisConnectionException: UnableToConnect (0-read, 0-sent) on localhost:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 2s ago, last-write: 2s ago, keep-alive: 60s, state: Connecting, last-heartbeat: never, global: 2s ago, v: 3.6.0.25857
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at StackExchange.Redis.PhysicalConnection.BeginConnectAsync(ILogger log) in /_/src/StackExchange.Redis/PhysicalConnection.cs:line 435
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at Continuum.Operations.RedisResourceLeases.GetAsync(String resource, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Utilities\Continuum.Operations\RedisResourceLeases.cs:line 55
+   at Continuum.Models.Quality.Roles.Runs.CardLease.TakeAsync(String work, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Models\Continuum.Models\Quality\Roles\Runs\CardLease.cs:line 31
+[05:31:54.503852 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.chat.thinking.grade...
+[05:32:30.574618 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.chat.thinking.grade: done in 36 s.
+[05:32:30.574786 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading nvidia-nemotron-3.5-lightning-30b-a3b at 40960, llm.load.llama.speculativeDecoding.draftMtp=true for 1 step(s).
+[05:32:36.495531 WRN] (Continuum.Models.Quality.Roles.Runs.CardLease) The card's lease can't be read, so going ahead as if it were free.
+StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect (0-read, 0-sent) on localhost:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 2s ago, last-write: 2s ago, keep-alive: 60s, state: Connecting, last-heartbeat: never, global: 2s ago, v: 3.6.0.25857, command=GET, timeout: 5000, inst: 0, qu: 0, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Idle, in: 0, in-pipe: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 6, serverEndpoint: localhost:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, clientName: LIONHEART(SE.Redis-v3.6.0.25857), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=0,Free=32767,Min=32,Max=32767), POOL: (Threads=4,QueuedItems=0,CompletedItems=5940,Timers=4), v: 3.6.0.25857 (see https://seredis.dev/Timeouts for some common client-side issues that can cause timeouts)
+ ---> StackExchange.Redis.RedisConnectionException: UnableToConnect (0-read, 0-sent) on localhost:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 2s ago, last-write: 2s ago, keep-alive: 60s, state: Connecting, last-heartbeat: never, global: 2s ago, v: 3.6.0.25857
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at StackExchange.Redis.PhysicalConnection.BeginConnectAsync(ILogger log) in /_/src/StackExchange.Redis/PhysicalConnection.cs:line 435
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at Continuum.Operations.RedisResourceLeases.GetAsync(String resource, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Utilities\Continuum.Operations\RedisResourceLeases.cs:line 55
+   at Continuum.Models.Quality.Roles.Runs.CardLease.TakeAsync(String work, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Models\Continuum.Models\Quality\Roles\Runs\CardLease.cs:line 31
+[05:32:42.503306 WRN] (Continuum.Models.Runtime.ModelRuntimeService) Couldn't read the GPU's lease, so going ahead as if it were free.
+StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect (0-read, 0-sent) on localhost:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 2s ago, last-write: 2s ago, keep-alive: 60s, state: Connecting, last-heartbeat: never, global: 2s ago, v: 3.6.0.25857, command=GET, timeout: 5000, inst: 0, qu: 0, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Initializing, in: 0, in-pipe: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 7, serverEndpoint: localhost:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, clientName: LIONHEART(SE.Redis-v3.6.0.25857), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=1,Free=32766,Min=32,Max=32767), POOL: (Threads=4,QueuedItems=0,CompletedItems=5957,Timers=4), v: 3.6.0.25857 (see https://seredis.dev/Timeouts for some common client-side issues that can cause timeouts)
+ ---> StackExchange.Redis.RedisConnectionException: UnableToConnect (0-read, 0-sent) on localhost:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 2s ago, last-write: 2s ago, keep-alive: 60s, state: Connecting, last-heartbeat: never, global: 2s ago, v: 3.6.0.25857
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at StackExchange.Redis.PhysicalConnection.BeginConnectAsync(ILogger log) in /_/src/StackExchange.Redis/PhysicalConnection.cs:line 435
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at Continuum.Operations.RedisResourceLeases.GetAsync(String resource, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Utilities\Continuum.Operations\RedisResourceLeases.cs:line 55
+   at Continuum.Models.Runtime.ModelRuntimeService.GpuHeldByOtherAsync(CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Models\Continuum.Models\Runtime\ModelRuntimeService.cs:line 505
+[05:32:42.778060 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading gemma-4-26b-a4b-it (not in this profile).
+[05:32:42.778160 INF] (Continuum.Models.Runtime.LmsCli) lms unload gemma-4-26b-a4b-it
+[05:32:46.611138 WRN] (Continuum.Models.Runtime.ModelLoadPlan) Settings store unreachable for extraction (extraction v1); using the compiled table. Failed to connect to 127.0.0.1:5432
+[05:32:46.618326 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 7 load settings for nvidia-nemotron-3.5-lightning-30b-a3b.
+[05:32:46.618454 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading extraction: nvidia-nemotron-3.5-lightning-30b-a3b
+[05:32:46.618488 INF] (Continuum.Models.Runtime.LmsCli) lms load nvidia-nemotron-3.5-lightning-30b-a3b --yes --gpu max --context-length 40960 --identifier nvidia-nemotron-3.5-lightning-30b-a3b --parallel 1
+[05:32:57.300171 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model nvidia-nemotron-3.5-lightning-30b-a3b' loaded. Verifying.
+[05:32:57.302684 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK nvidia-nemotron-3.5-lightning-30b-a3b context 40960 quant Q4_K_S (verified against the request)
+[05:32:57.345186 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[05:32:57.982275 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3.5-lightning-30b-a3b: 64 tokens at 398.5 tok/s (LM Studio), time to first token 0.472644s
+[05:32:57.982594 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0,"repeat_penalty":1}
+[05:32:58.170166 INF] (Continuum.Models.Runtime.WarmupProbe) nvidia-nemotron-3.5-lightning-30b-a3b: 64 tokens at 416.4 tok/s (LM Studio), time to first token 0.021851s
+[05:32:58.497195 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"nvidia-nemotron-3.5-lightning-30b-a3b"}
+[05:32:58.569374 DBG] (Continuum.Models.Clients.Wire.target:nvidia-nemotron-3.5-lightning-30b-a3b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":17408,"seed":42,"model":"nvidia-nemotron-3.5-lightning-30b-a3b","top_k":0,"min_p":0.01,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[05:33:04.507026 WRN] (Continuum.Models.Quality.Roles.Runs.CardLease) The card's lease can't be read, so going ahead as if it were free.
+StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: UnableToConnect (0-read, 0-sent) on localhost:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 2s ago, last-write: 2s ago, keep-alive: 60s, state: Connecting, last-heartbeat: never, global: 2s ago, v: 3.6.0.25857, command=GET, timeout: 5000, inst: 0, qu: 0, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Idle, in: 0, in-pipe: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 8, serverEndpoint: localhost:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, clientName: LIONHEART(SE.Redis-v3.6.0.25857), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=0,Free=32767,Min=32,Max=32767), POOL: (Threads=4,QueuedItems=0,CompletedItems=7004,Timers=6), v: 3.6.0.25857 (see https://seredis.dev/Timeouts for some common client-side issues that can cause timeouts)
+ ---> StackExchange.Redis.RedisConnectionException: UnableToConnect (0-read, 0-sent) on localhost:6379/Interactive, Initializing/NotStarted, last: NONE, origin: BeginConnectAsync, outstanding: 0, last-read: 2s ago, last-write: 2s ago, keep-alive: 60s, state: Connecting, last-heartbeat: never, global: 2s ago, v: 3.6.0.25857
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at StackExchange.Redis.PhysicalConnection.BeginConnectAsync(ILogger log) in /_/src/StackExchange.Redis/PhysicalConnection.cs:line 435
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at Continuum.Operations.RedisResourceLeases.GetAsync(String resource, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Utilities\Continuum.Operations\RedisResourceLeases.cs:line 55
+   at Continuum.Models.Quality.Roles.Runs.CardLease.TakeAsync(String work, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Models\Continuum.Models\Quality\Roles\Runs\CardLease.cs:line 31
+[05:33:04.508832 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.extract-code.adapted.grade...
+[05:37:33.472584 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.extract-code.adapted.grade: done in 269 s.
+[05:37:34.375601 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationScorer) swift-qwen3.8-27b.judge-prose-facts.adapted: C:/GitHub/screaming-in-space/continuum-evals/results/eee/data/continuum-fact-judging/ukisai/Swift-Qwen3.8-27B/c71326fa-2072-40c7-a7b0-e3fe567a9610.json, 240 rows.
+[05:37:36.117209 INF] (Continuum.Models.Quality.Roles.RoleCardService) gemma-4-26b-a4b-it: 6 role row(s) written.
+[05:37:36.118536 INF] (Continuum.Models.Quality.Roles.RoleCardService) muse-glimmer-1.5-30b: 5 role row(s) written.
+[05:37:36.119925 INF] (Continuum.Models.Quality.Roles.RoleCardService) nemotron-3-nano-4b: 5 role row(s) written.
+[05:37:36.121274 INF] (Continuum.Models.Quality.Roles.RoleCardService) nemotron-3.5-bolt-74b-a9b: 5 role row(s) written.
+[05:37:36.122949 INF] (Continuum.Models.Quality.Roles.RoleCardService) nemotron-3.5-lightning-30b-a3b: 5 role row(s) written.
+[05:37:36.124516 INF] (Continuum.Models.Quality.Roles.RoleCardService) swift-qwen3.8-27b: 5 role row(s) written.
+── Run 20261231-14, the grading ──
+╭───────────────────────────────────────────────────┬─────────┬───────┬─────────────────────────────────╮
+│ Step                                              │ State   │ Time  │ What was lost, or why it failed │
+├───────────────────────────────────────────────────┼─────────┼───────┼─────────────────────────────────┤
+│ swift-qwen3.8-27b.extract-prose.adapted.grade     │ Done    │ 459 s │                                 │
+│ swift-qwen3.8-27b.extract-prose.adapted.score     │ Done    │ 0 s   │                                 │
+│ swift-qwen3.8-27b.extract-code.adapted.grade      │ Done    │ 269 s │                                 │
+│ swift-qwen3.8-27b.extract-code.adapted.score      │ Done    │ 0 s   │                                 │
+│ swift-qwen3.8-27b.judge-prose-facts.adapted.score │ Done    │ 1 s   │                                 │
+│ swift-qwen3.8-27b.chat.adapted.grade              │ Done    │ 40 s  │                                 │
+│ swift-qwen3.8-27b.chat.adapted.score              │ Done    │ 0 s   │                                 │
+│ swift-qwen3.8-27b.chat.thinking.grade             │ Done    │ 36 s  │                                 │
+│ swift-qwen3.8-27b.chat.thinking.score             │ Done    │ 0 s   │                                 │
+│ swift-qwen3.8-27b.write-code.adapted.score        │ Waiting │ -     │                                 │
+│ swift-qwen3.8-27b.durability.no-thinking.score    │ Done    │ 0 s   │                                 │
+╰───────────────────────────────────────────────────┴─────────┴───────┴─────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────────────┬─────────────┬────────────┬───────────┬───────────────╮
+│ Loaded                                                                                           │ Card before │ After      │ Warmup    │ First answers │
+├──────────────────────────────────────────────────────────────────────────────────────────────────┼─────────────┼────────────┼───────────┼───────────────┤
+│ gemma-4-26b-a4b-it at 40960                                                                      │ 23,366 MiB  │ 22,721 MiB │ 163 tok/s │ right         │
+│ nvidia-nemotron-3.5-lightning-30b-a3b at 40960, llm.load.llama.speculativeDecoding.draftMtp=true │ 22,856 MiB  │ 29,172 MiB │ 416 tok/s │ right         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────┴─────────────┴────────────┴───────────┴───────────────╯
+✗ 10 done, 0 with items lost, 0 failed, 1 left. The ledger is C:\GitHub\screaming-in-space\continuum-evals\runs\20261231-14\ledger.json.
+Card: C:\GitHub\screaming-in-space\continuum-evals\models\swift-qwen3.8-27b\card.md
+Matrix: C:\GitHub\screaming-in-space\continuum-evals\models\matrix.json. The card still holds the last judge: continuum models up --profile system puts the system's models back.
+[05:37:38.244793 ERR] (ClickHouse.Driver.Command) Query (QueryId: b9dcf0f8-d54e-46d8-91b8-9bf6553c46ea) failed.
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:8123)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, Boolean isForHttp2, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.SocketsHttpHandler.<SendAsync>g__CreateHandlerAndSendAsync|122_0(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.PostSqlQueryAsync(String sql, ClickHouseParameterCollection parameters, QueryOptions options, Boolean rawBody, CancellationToken cancellationToken)
+[05:37:38.246910 WRN] (Continuum.Models.Usage.ModelCallRecorder) 9 model calls couldn't be recorded yet; retrying until they are.
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:8123)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, Boolean isForHttp2, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.SocketsHttpHandler.<SendAsync>g__CreateHandlerAndSendAsync|122_0(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.PostSqlQueryAsync(String sql, ClickHouseParameterCollection parameters, QueryOptions options, Boolean rawBody, CancellationToken cancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.ExecuteReaderAsync(String sql, ClickHouseParameterCollection parameters, QueryOptions options, CancellationToken cancellationToken)
+   at ClickHouse.Driver.Utility.SchemaResolver.LoadAsync(String table, QueryOptions options, IEnumerable`1 columns)
+   at ClickHouse.Driver.Utility.SchemaResolver.<>c__DisplayClass3_0.<<ResolveAsync>b__1>d.MoveNext()
+--- End of stack trace from previous location ---
+   at ClickHouse.Driver.Utility.SchemaResolver.ResolveAsync(String table, IEnumerable`1 columns, InsertOptions options)
+   at ClickHouse.Driver.ClickHouseClient.PrepareInsertAsync(String table, IEnumerable`1 columns, InsertOptions options)
+   at ClickHouse.Driver.ClickHouseClient.InsertBinaryAsync(String table, IEnumerable`1 columns, IEnumerable`1 rows, InsertOptions options, Action`1 onBatchSent, CancellationToken cancellationToken)
+   at Continuum.Repos.Events.ClickHouseModelCallLedger.AppendAsync(IReadOnlyList`1 calls, Guid deduplicationToken, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Repos\Continuum.Repos.Events\ClickHouseModelCallLedger.cs:line 47
+   at Continuum.Models.Usage.ModelCallRecorder.WriteAsync(List`1 batch, Int32 attempts, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Models\Continuum.Models\Usage\ModelCallRecorder.cs:line 143
+[05:37:42.307932 ERR] (ClickHouse.Driver.Command) Query (QueryId: 98778413-3da5-467e-8ba8-d2724d486725) failed.
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:8123)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, Boolean isForHttp2, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.PostSqlQueryAsync(String sql, ClickHouseParameterCollection parameters, QueryOptions options, Boolean rawBody, CancellationToken cancellationToken)
+[05:37:42.308542 ERR] (Continuum.Models.Usage.ModelCallRecorder) 9 model calls couldn't be recorded, and are lost.
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:8123)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, Boolean isForHttp2, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.PostSqlQueryAsync(String sql, ClickHouseParameterCollection parameters, QueryOptions options, Boolean rawBody, CancellationToken cancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.ExecuteReaderAsync(String sql, ClickHouseParameterCollection parameters, QueryOptions options, CancellationToken cancellationToken)
+   at ClickHouse.Driver.Utility.SchemaResolver.LoadAsync(String table, QueryOptions options, IEnumerable`1 columns)
+   at ClickHouse.Driver.Utility.SchemaResolver.<>c__DisplayClass3_0.<<ResolveAsync>b__1>d.MoveNext()
+--- End of stack trace from previous location ---
+   at ClickHouse.Driver.Utility.SchemaResolver.ResolveAsync(String table, IEnumerable`1 columns, InsertOptions options)
+   at ClickHouse.Driver.ClickHouseClient.PrepareInsertAsync(String table, IEnumerable`1 columns, InsertOptions options)
+   at ClickHouse.Driver.ClickHouseClient.InsertBinaryAsync(String table, IEnumerable`1 columns, IEnumerable`1 rows, InsertOptions options, Action`1 onBatchSent, CancellationToken cancellationToken)
+   at Continuum.Repos.Events.ClickHouseModelCallLedger.AppendAsync(IReadOnlyList`1 calls, Guid deduplicationToken, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Repos\Continuum.Repos.Events\ClickHouseModelCallLedger.cs:line 47
+   at Continuum.Models.Usage.ModelCallRecorder.WriteAsync(List`1 batch, Int32 attempts, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Models\Continuum.Models\Usage\ModelCallRecorder.cs:line 143

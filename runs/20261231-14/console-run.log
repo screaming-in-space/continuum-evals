@@ -1,0 +1,235 @@
+[02:01:14.865026 INF] (Continuum.Models.ModelRegistry) Registered model capability 'chat': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[02:01:14.870545 INF] (Continuum.Models.ModelRegistry) Registered model capability 'embedding': text-embedding-qwen3-embedding-0.6b @ http://127.0.0.1:1234 (OpenAICompatible)
+[02:01:14.870595 INF] (Continuum.Models.ModelRegistry) Registered model capability 'extraction': nvidia-nemotron-3.5-lightning-30b-a3b @ http://127.0.0.1:1234 (OpenAICompatible)
+[02:01:14.870608 INF] (Continuum.Models.ModelRegistry) Registered model capability 'inference': nvidia-nemotron-3-nano-4b @ http://127.0.0.1:1234 (OpenAICompatible)
+[02:01:14.871099 INF] (Continuum.Models.ModelRegistry) Registered model capability 'judge': qwen3.8-27b @ http://127.0.0.1:1234 (OpenAICompatible)
+[02:01:14.871115 INF] (Continuum.Models.ModelRegistry) ModelRegistry initialized — 5 capabilities registered
+[02:01:14.875100 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[02:01:14.876771 INF] (ClickHouse.Driver.Connection) Creating default pooled HttpClientFactory.
+[02:01:14.961783 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) write-code.cases...
+[02:01:22.943182 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) write-code.cases: done in 8 s.
+[02:01:22.943511 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading swift-qwen3.8-27b at 12288, llm.load.llama.speculativeDecoding.draftMtp=true for 1 step(s).
+[02:01:23.465483 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading swift-qwen3.8-27b (reloading with the table's settings).
+[02:01:23.465753 INF] (Continuum.Models.Runtime.LmsCli) lms unload swift-qwen3.8-27b
+[02:01:25.704582 INF] (Continuum.Models.Runtime.ModelLoadPlan) Load settings for extraction:code from the database (extraction:code v1).
+[02:01:25.707929 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 7 load settings for swift-qwen3.8-27b.
+[02:01:25.708355 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading extraction:code: swift-qwen3.8-27b
+[02:01:25.708763 INF] (Continuum.Models.Runtime.LmsCli) lms load swift-qwen3.8-27b --yes --gpu max --context-length 12288 --identifier swift-qwen3.8-27b --parallel 1
+[02:01:33.870316 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model swift-qwen3.8-27b' loaded. Verifying.
+[02:01:33.893774 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK swift-qwen3.8-27b context 12288 quant Q4_K_S (verified against the request)
+[02:01:34.002046 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"swift-qwen3.8-27b","top_k":0,"min_p":0,"repeat_penalty":1}
+[02:01:34.873896 INF] (Continuum.Models.Runtime.WarmupProbe) swift-qwen3.8-27b: 64 tokens at 143.2 tok/s (LM Studio), time to first token 0.39310700000000004s
+[02:01:34.874613 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"swift-qwen3.8-27b","top_k":0,"min_p":0,"repeat_penalty":1}
+[02:01:35.334878 INF] (Continuum.Models.Runtime.WarmupProbe) swift-qwen3.8-27b: 64 tokens at 161.8 tok/s (LM Studio), time to first token 0.064858s
+[02:01:35.670111 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"swift-qwen3.8-27b"}
+[02:01:35.874777 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":8192,"seed":42,"model":"swift-qwen3.8-27b","top_k":20,"min_p":0,"repeat_penalty":1,"reasoning_effort":"none"}
+[02:01:36.029151 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.extract-prose.adapted.extract...
+[02:04:19.126458 WRN] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.extract-prose.adapted.extract: Incomplete, exit 2. No facts from TASK_QUEUES.md > Task queues: where slow work blocks fast work > Every queue, as built: The extraction of 'TASK_QUEUES.md > Task queues: where slow work blocks fast work > Every queue, as built' reached the token cap (8192 output tokens) and was cut off. Raise the extraction capability's max output tokens, or split the section.
+[02:04:19.126565 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading swift-qwen3.8-27b at 28672, llm.load.llama.speculativeDecoding.draftMtp=true for 1 step(s).
+[02:04:19.463826 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading swift-qwen3.8-27b (reloading with the table's settings).
+[02:04:19.464063 INF] (Continuum.Models.Runtime.LmsCli) lms unload swift-qwen3.8-27b
+[02:04:21.347043 INF] (Continuum.Models.Runtime.ModelLoadPlan) Load settings for extraction:code from the database (extraction:code v1).
+[02:04:21.348470 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 7 load settings for swift-qwen3.8-27b.
+[02:04:21.348662 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading extraction:code: swift-qwen3.8-27b
+[02:04:21.348712 INF] (Continuum.Models.Runtime.LmsCli) lms load swift-qwen3.8-27b --yes --gpu max --context-length 28672 --identifier swift-qwen3.8-27b --parallel 1
+[02:04:29.437354 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model swift-qwen3.8-27b' loaded. Verifying.
+[02:04:29.439455 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK swift-qwen3.8-27b context 28672 quant Q4_K_S (verified against the request)
+[02:04:29.483875 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"swift-qwen3.8-27b","top_k":0,"min_p":0,"repeat_penalty":1}
+[02:04:30.295090 INF] (Continuum.Models.Runtime.WarmupProbe) swift-qwen3.8-27b: 64 tokens at 154.0 tok/s (LM Studio), time to first token 0.395036s
+[02:04:30.295409 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"swift-qwen3.8-27b","top_k":0,"min_p":0,"repeat_penalty":1}
+[02:04:30.749076 INF] (Continuum.Models.Runtime.WarmupProbe) swift-qwen3.8-27b: 64 tokens at 162.5 tok/s (LM Studio), time to first token 0.060833s
+[02:04:31.069453 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"swift-qwen3.8-27b"}
+[02:04:31.222284 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":16384,"seed":42,"model":"swift-qwen3.8-27b","top_k":20,"min_p":0,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[02:04:31.527891 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.extract-code.adapted.extract...
+[02:10:49.916612 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.extract-code.adapted.extract: done in 378 s.
+[02:10:49.916774 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading swift-qwen3.8-27b at 32768, llm.load.llama.speculativeDecoding.draftMtp=true for 16 step(s).
+[02:10:50.279471 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading swift-qwen3.8-27b (reloading with the table's settings).
+[02:10:50.279566 INF] (Continuum.Models.Runtime.LmsCli) lms unload swift-qwen3.8-27b
+[02:10:52.359820 INF] (Continuum.Models.Runtime.ModelLoadPlan) Load settings for extraction:code from the database (extraction:code v1).
+[02:10:52.360805 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 7 load settings for swift-qwen3.8-27b.
+[02:10:52.360907 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading extraction:code: swift-qwen3.8-27b
+[02:10:52.360928 INF] (Continuum.Models.Runtime.LmsCli) lms load swift-qwen3.8-27b --yes --gpu max --context-length 32768 --identifier swift-qwen3.8-27b --parallel 1
+[02:11:00.712285 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model swift-qwen3.8-27b' loaded. Verifying.
+[02:11:00.714374 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK swift-qwen3.8-27b context 32768 quant Q4_K_S (verified against the request)
+[02:11:00.758066 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"swift-qwen3.8-27b","top_k":0,"min_p":0,"repeat_penalty":1}
+[02:11:01.546688 INF] (Continuum.Models.Runtime.WarmupProbe) swift-qwen3.8-27b: 64 tokens at 159.2 tok/s (LM Studio), time to first token 0.386187s
+[02:11:01.547095 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"swift-qwen3.8-27b","top_k":0,"min_p":0,"repeat_penalty":1}
+[02:11:01.999291 INF] (Continuum.Models.Runtime.WarmupProbe) swift-qwen3.8-27b: 64 tokens at 162.9 tok/s (LM Studio), time to first token 0.058684s
+[02:11:02.332311 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"swift-qwen3.8-27b"}
+[02:11:02.482205 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":17408,"seed":42,"model":"swift-qwen3.8-27b","top_k":20,"min_p":0,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[02:11:02.791553 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":16384,"seed":42,"model":"swift-qwen3.8-27b","top_k":20,"min_p":0,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[02:11:03.048787 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-1...
+[02:23:03.839020 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-1: done in 721 s.
+[02:23:03.841154 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-2...
+[02:38:16.344035 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-2: done in 913 s.
+[02:38:16.347158 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-3...
+[02:54:13.447604 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-3: done in 957 s.
+[02:54:13.449866 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-4...
+[03:10:07.285227 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-4: done in 954 s.
+[03:10:07.287427 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-5...
+[03:23:58.935101 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-5: done in 832 s.
+[03:23:58.937084 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-6...
+[03:44:02.163101 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-6: done in 1203 s.
+[03:44:02.165118 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-7...
+[03:49:25.134159 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-7: done in 323 s.
+[03:49:25.135966 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-8...
+[03:54:09.872604 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-8: done in 285 s.
+[03:54:09.874521 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-9...
+[04:00:44.852860 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-9: done in 395 s.
+[04:00:44.855242 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-10...
+[04:04:18.374715 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-10: done in 214 s.
+[04:04:18.376909 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-11...
+[04:11:34.510487 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-11: done in 436 s.
+[04:11:34.512787 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-12...
+[04:17:42.267088 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-12: done in 368 s.
+[04:17:42.269179 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-13...
+[04:23:29.663889 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-13: done in 347 s.
+[04:23:29.666073 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-14...
+[04:27:44.474222 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-14: done in 255 s.
+[04:27:44.476285 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-15...
+[04:32:52.764834 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.judge-prose-facts.adapted.judge-15: done in 308 s.
+[04:32:52.766996 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.chat.thinking.answer...
+[04:38:01.485896 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.chat.thinking.answer: done in 309 s.
+[04:38:01.485970 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading swift-qwen3.8-27b at 16384, llm.load.llama.speculativeDecoding.draftMtp=true for 3 step(s).
+[04:38:01.816196 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading swift-qwen3.8-27b (reloading with the table's settings).
+[04:38:01.816231 INF] (Continuum.Models.Runtime.LmsCli) lms unload swift-qwen3.8-27b
+[04:38:03.846072 INF] (Continuum.Models.Runtime.ModelLoadPlan) Load settings for extraction:code from the database (extraction:code v1).
+[04:38:03.847062 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 7 load settings for swift-qwen3.8-27b.
+[04:38:03.847137 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading extraction:code: swift-qwen3.8-27b
+[04:38:03.847163 INF] (Continuum.Models.Runtime.LmsCli) lms load swift-qwen3.8-27b --yes --gpu max --context-length 16384 --identifier swift-qwen3.8-27b --parallel 1
+[04:38:11.928365 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model swift-qwen3.8-27b' loaded. Verifying.
+[04:38:11.930670 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK swift-qwen3.8-27b context 16384 quant Q4_K_S (verified against the request)
+[04:38:11.971981 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"swift-qwen3.8-27b","top_k":0,"min_p":0,"repeat_penalty":1}
+[04:38:12.776466 INF] (Continuum.Models.Runtime.WarmupProbe) swift-qwen3.8-27b: 64 tokens at 151.0 tok/s (LM Studio), time to first token 0.380404s
+[04:38:12.776786 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"swift-qwen3.8-27b","top_k":0,"min_p":0,"repeat_penalty":1}
+[04:38:13.231496 INF] (Continuum.Models.Runtime.WarmupProbe) swift-qwen3.8-27b: 64 tokens at 162.6 tok/s (LM Studio), time to first token 0.061585s
+[04:38:13.561633 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"swift-qwen3.8-27b"}
+[04:38:13.716632 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":8192,"seed":42,"model":"swift-qwen3.8-27b","top_k":20,"min_p":0,"repeat_penalty":1,"reasoning_effort":"none"}
+[04:38:13.832596 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":256,"seed":42,"model":"swift-qwen3.8-27b","top_k":20,"min_p":0,"repeat_penalty":1,"reasoning_effort":"none"}
+[04:38:13.928732 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.chat.adapted.answer...
+[04:40:51.878320 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.chat.adapted.answer: done in 158 s.
+[04:40:51.880867 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.durability.no-thinking.short...
+[04:41:36.667010 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.durability.no-thinking.short: done in 45 s.
+[04:41:36.669159 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.durability.no-thinking.context-heavy-4k...
+[04:44:08.149570 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.durability.no-thinking.context-heavy-4k: done in 151 s.
+[04:44:08.149829 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) Loading swift-qwen3.8-27b at 53248, llm.load.llama.speculativeDecoding.draftMtp=true for 1 step(s).
+[04:44:08.489447 INF] (Continuum.Models.Runtime.ModelRuntimeService) Unloading swift-qwen3.8-27b (reloading with the table's settings).
+[04:44:08.489472 INF] (Continuum.Models.Runtime.LmsCli) lms unload swift-qwen3.8-27b
+[04:44:10.556025 INF] (Continuum.Models.Runtime.ModelLoadPlan) Load settings for extraction:code from the database (extraction:code v1).
+[04:44:10.556922 INF] (Continuum.Models.Runtime.LmStudioConfigWriter) Wrote 7 load settings for swift-qwen3.8-27b.
+[04:44:10.556995 INF] (Continuum.Models.Runtime.ModelRuntimeService) Loading extraction:code: swift-qwen3.8-27b
+[04:44:10.557005 INF] (Continuum.Models.Runtime.LmsCli) lms load swift-qwen3.8-27b --yes --gpu max --context-length 53248 --identifier swift-qwen3.8-27b --parallel 1
+[04:44:18.914046 INF] (Continuum.Models.Runtime.ModelRuntimeService) Profile 'model swift-qwen3.8-27b' loaded. Verifying.
+[04:44:18.916266 INF] (Continuum.Models.Runtime.ModelRuntimeService) OK swift-qwen3.8-27b context 53248 quant Q4_K_S (verified against the request)
+[04:44:18.960048 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"swift-qwen3.8-27b","top_k":0,"min_p":0,"repeat_penalty":1}
+[04:44:19.776886 INF] (Continuum.Models.Runtime.WarmupProbe) swift-qwen3.8-27b: 64 tokens at 150.4 tok/s (LM Studio), time to first token 0.39126299999999997s
+[04:44:19.777116 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":0.6,"top_p":0.95,"messages":[{"role":"user","content":"Count from 1 to 20, separated by spaces. Nothing else."}],"max_completion_tokens":64,"seed":42,"model":"swift-qwen3.8-27b","top_k":0,"min_p":0,"repeat_penalty":1}
+[04:44:20.227868 INF] (Continuum.Models.Runtime.WarmupProbe) swift-qwen3.8-27b: 64 tokens at 162.9 tok/s (LM Studio), time to first token 0.057965s
+[04:44:20.557442 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":0,"messages":[{"role":"user","content":"Reply with the word yes."}],"max_completion_tokens":1,"model":"swift-qwen3.8-27b"}
+[04:44:20.713754 DBG] (Continuum.Models.Clients.Wire.target:swift-qwen3.8-27b) POST /chat/completions body: {"temperature":1,"top_p":0.95,"messages":[{"role":"user","content":"What is 17 \u002B 25? Reply with the number alone."}],"max_completion_tokens":24576,"seed":42,"model":"swift-qwen3.8-27b","top_k":20,"min_p":0,"repeat_penalty":1,"reasoning_effort":"high","thinking_budget_tokens":8192}
+[04:44:21.023219 INF] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.write-code.adapted.write...
+[05:22:10.335989 WRN] (Continuum.Models.Quality.Roles.Runs.EvaluationExecutor) swift-qwen3.8-27b.write-code.adapted.write: Failed, exit 2. == adapted: stopped. 1 program(s) were never tested, so nothing was scored. The answers are kept: fix the runner and run the arm again.
+[05:22:37.818431 ERR] (ClickHouse.Driver.Command) Query (QueryId: 7cdc05a2-6a8e-4e14-8808-9a9277123a5c) failed.
+System.Net.Http.HttpRequestException: An error occurred while sending the request.
+ ---> System.Net.Http.HttpIOException: The response ended prematurely. (ResponseEnded)
+   at System.Net.Http.HttpConnection.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnection.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.SocketsHttpHandler.<SendAsync>g__CreateHandlerAndSendAsync|122_0(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.PostSqlQueryAsync(String sql, ClickHouseParameterCollection parameters, QueryOptions options, Boolean rawBody, CancellationToken cancellationToken)
+[05:22:37.823694 WRN] (Continuum.Models.Usage.ModelCallRecorder) 22 model calls couldn't be recorded yet; retrying until they are.
+System.Net.Http.HttpRequestException: An error occurred while sending the request.
+ ---> System.Net.Http.HttpIOException: The response ended prematurely. (ResponseEnded)
+   at System.Net.Http.HttpConnection.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnection.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.SocketsHttpHandler.<SendAsync>g__CreateHandlerAndSendAsync|122_0(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.PostSqlQueryAsync(String sql, ClickHouseParameterCollection parameters, QueryOptions options, Boolean rawBody, CancellationToken cancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.ExecuteReaderAsync(String sql, ClickHouseParameterCollection parameters, QueryOptions options, CancellationToken cancellationToken)
+   at ClickHouse.Driver.Utility.SchemaResolver.LoadAsync(String table, QueryOptions options, IEnumerable`1 columns)
+   at ClickHouse.Driver.Utility.SchemaResolver.<>c__DisplayClass3_0.<<ResolveAsync>b__1>d.MoveNext()
+--- End of stack trace from previous location ---
+   at ClickHouse.Driver.Utility.SchemaResolver.ResolveAsync(String table, IEnumerable`1 columns, InsertOptions options)
+   at ClickHouse.Driver.ClickHouseClient.PrepareInsertAsync(String table, IEnumerable`1 columns, InsertOptions options)
+   at ClickHouse.Driver.ClickHouseClient.InsertBinaryAsync(String table, IEnumerable`1 columns, IEnumerable`1 rows, InsertOptions options, Action`1 onBatchSent, CancellationToken cancellationToken)
+   at Continuum.Repos.Events.ClickHouseModelCallLedger.AppendAsync(IReadOnlyList`1 calls, Guid deduplicationToken, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Repos\Continuum.Repos.Events\ClickHouseModelCallLedger.cs:line 47
+   at Continuum.Models.Usage.ModelCallRecorder.WriteAsync(List`1 batch, Int32 attempts, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Models\Continuum.Models\Usage\ModelCallRecorder.cs:line 143
+[05:22:41.862780 ERR] (ClickHouse.Driver.Command) Query (QueryId: 2cec70c1-0a39-4395-b126-cfd642370c9b) failed.
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:8123)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, Boolean isForHttp2, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.PostSqlQueryAsync(String sql, ClickHouseParameterCollection parameters, QueryOptions options, Boolean rawBody, CancellationToken cancellationToken)
+[05:22:41.863742 ERR] (Continuum.Models.Usage.ModelCallRecorder) 22 model calls couldn't be recorded, and are lost.
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:8123)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, Int64 connectionId, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, Boolean isForHttp2, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpMessageHandlerStage.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.SendAsync(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationToken cancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.PostSqlQueryAsync(String sql, ClickHouseParameterCollection parameters, QueryOptions options, Boolean rawBody, CancellationToken cancellationToken)
+   at ClickHouse.Driver.ClickHouseClient.ExecuteReaderAsync(String sql, ClickHouseParameterCollection parameters, QueryOptions options, CancellationToken cancellationToken)
+   at ClickHouse.Driver.Utility.SchemaResolver.LoadAsync(String table, QueryOptions options, IEnumerable`1 columns)
+   at ClickHouse.Driver.Utility.SchemaResolver.<>c__DisplayClass3_0.<<ResolveAsync>b__1>d.MoveNext()
+--- End of stack trace from previous location ---
+   at ClickHouse.Driver.Utility.SchemaResolver.ResolveAsync(String table, IEnumerable`1 columns, InsertOptions options)
+   at ClickHouse.Driver.ClickHouseClient.PrepareInsertAsync(String table, IEnumerable`1 columns, InsertOptions options)
+   at ClickHouse.Driver.ClickHouseClient.InsertBinaryAsync(String table, IEnumerable`1 columns, IEnumerable`1 rows, InsertOptions options, Action`1 onBatchSent, CancellationToken cancellationToken)
+   at Continuum.Repos.Events.ClickHouseModelCallLedger.AppendAsync(IReadOnlyList`1 calls, Guid deduplicationToken, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Repos\Continuum.Repos.Events\ClickHouseModelCallLedger.cs:line 47
+   at Continuum.Models.Usage.ModelCallRecorder.WriteAsync(List`1 batch, Int32 attempts, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Models\Continuum.Models\Usage\ModelCallRecorder.cs:line 143
+Unhandled exception: StackExchange.Redis.RedisConnectionException: The message timed out in the backlog attempting to send because no connection became available (5000ms) - Last Connection Exception: It was not possible to connect to the redis server(s) localhost:6379/Interactive. ConnectTimeout, command=EVAL, timeout: 5000, inst: 0, qu: 0, qs: 0, aw: False, bw: CheckingForTimeout, rs: NotStarted, ws: Idle, in: 0, in-pipe: 0, last-in: 0, cur-in: 0, sync-ops: 0, async-ops: 34, serverEndpoint: localhost:6379, conn-sec: n/a, aoc: 0, mc: 1/1/0, clientName: LIONHEART(SE.Redis-v3.6.0.25857), IOCP: (Busy=0,Free=1000,Min=1,Max=1000), WORKER: (Busy=0,Free=32767,Min=32,Max=32767), POOL: (Threads=7,QueuedItems=0,CompletedItems=40903,Timers=3), v: 3.6.0.25857 (see https://seredis.dev/Timeouts for some common client-side issues that can cause timeouts)
+ ---> StackExchange.Redis.RedisConnectionException: It was not possible to connect to the redis server(s) localhost:6379/Interactive. ConnectTimeout
+   --- End of inner exception stack trace ---
+   at StackExchange.Redis.RedisDatabase.ScriptEvaluateAsync(String script, RedisKey[] keys, RedisValue[] values, CommandFlags flags) in /_/src/StackExchange.Redis/RedisDatabase.cs:line 2112
+   at Continuum.Operations.RedisResourceLeases.ReleaseAsync(String resource, String owner, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Utilities\Continuum.Operations\RedisResourceLeases.cs:line 49
+   at Continuum.Models.Quality.Roles.Runs.CardLease.ReleaseAsync(CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Models\Continuum.Models\Quality\Roles\Runs\CardLease.cs:line 51
+   at Continuum.Models.Quality.Roles.Runs.EvaluationExecutor.RunAsync(EvaluationRunFolder folder, StepPhase phase, Boolean retry, CancellationToken cancellationToken) in C:\GitHub\screaming-in-space\continuum-engine\src\Core\Models\Continuum.Models\Quality\Roles\Runs\EvaluationExecutor.cs:line 57
+   at Continuum.Terminal.ModelEval.RunCommand.<>c__DisplayClass2_1.<<Create>b__1>d.MoveNext() in C:\GitHub\screaming-in-space\continuum-engine\src\Apps\Continuum.Terminal\ModelEval\RunCommand.cs:line 31
+--- End of stack trace from previous location ---
+   at Continuum.CLI.ConsoleHost.<>c__DisplayClass1_0`1.<<RunAsync>b__0>d.MoveNext() in C:\GitHub\screaming-in-space\continuum-engine\src\Apps\Continuum.CLI\ConsoleHost.cs:line 38
+--- End of stack trace from previous location ---
+   at Continuum.CLI.ConsoleHost.<>c__DisplayClass1_0`1.<<RunAsync>b__0>d.MoveNext() in C:\GitHub\screaming-in-space\continuum-engine\src\Apps\Continuum.CLI\ConsoleHost.cs:line 38
+--- End of stack trace from previous location ---
+   at Continuum.CLI.ConsoleHost.RunAsync(ParseResult parse, Action`1 compose, Func`3 run, IReadOnlyDictionary`2 configuration) in C:\GitHub\screaming-in-space\continuum-engine\src\Apps\Continuum.CLI\ConsoleHost.cs:line 184
+   at Continuum.CLI.ConsoleHost.RunAsync(ParseResult parse, Action`1 compose, Func`3 run, IReadOnlyDictionary`2 configuration) in C:\GitHub\screaming-in-space\continuum-engine\src\Apps\Continuum.CLI\ConsoleHost.cs:line 199
+   at System.CommandLine.Invocation.InvocationPipeline.InvokeAsync(ParseResult parseResult, CancellationToken cancellationToken)

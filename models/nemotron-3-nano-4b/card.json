@@ -372,7 +372,7 @@
       "model": "nemotron-3-nano-4b",
       "role": "extract-code",
       "configuration": "adapted",
-      "score": 64.75,
+      "score": 49,
       "uncappedScore": 64.75,
       "interval": {
         "low": 54.31,
@@ -382,9 +382,26 @@
       "clusters": 15,
       "provisional": true,
       "measuredWeight": 90,
-      "verdict": "Could take it",
-      "reason": "the incumbent, swift-qwen3.8-27b (adapted), isn't measured",
-      "difference": null,
+      "verdict": "Not for this",
+      "reason": "fails says-little",
+      "difference": {
+        "points": -33.45,
+        "interval": {
+          "low": -44.72,
+          "high": -26.26
+        },
+        "toldApart": true,
+        "sharedClusters": 15,
+        "components": [
+          "supported-faithful",
+          "reads-alone",
+          "named-in-full",
+          "one-answer",
+          "right-kind",
+          "accepted"
+        ],
+        "noInterval": null
+      },
       "components": [
         {
           "id": "supported-faithful",
@@ -492,15 +509,40 @@
           "description": "fewer than half the incumbent's facts on the same files",
           "threshold": 0.5,
           "fails": "below",
-          "value": null,
-          "count": null,
-          "of": null,
-          "failed": false,
-          "note": "not checked"
+          "value": 0.35,
+          "count": 21,
+          "of": 60,
+          "failed": true,
+          "note": "accepted facts, over the 15 clusters both hold"
         }
       ],
       "strengths": [],
-      "weaknesses": [],
+      "weaknesses": [
+        {
+          "id": "supported-faithful",
+          "text": "Supported and faithful: 41.2 points below the incumbent (95% -53.3 to -27.3)",
+          "difference": -0.4119,
+          "interval": {
+            "low": -0.5333,
+            "high": -0.2727
+          }
+        },
+        {
+          "id": "accepted",
+          "text": "Accepted: 56.4 points below the incumbent (95% -72.3 to -41.7)",
+          "difference": -0.5639,
+          "interval": {
+            "low": -0.7234,
+            "high": -0.4173
+          }
+        },
+        {
+          "id": "says-little",
+          "text": "fails its gate: fewer than half the incumbent's facts on the same files, at 35.0%",
+          "difference": null,
+          "interval": null
+        }
+      ],
       "anomalies": [
         {
           "tag": "breaks-the-schema",
@@ -516,6 +558,11 @@
           "tag": "over-claims",
           "count": 2,
           "text": "facts judged supported and not faithful"
+        },
+        {
+          "tag": "says-little",
+          "count": null,
+          "text": "21 facts to the incumbent's 60: accepted facts, over the 15 clusters both hold"
         },
         {
           "tag": "wrong-kind",

@@ -1,0 +1,669 @@
+{
+  "schema_version": "0.3.0",
+  "evaluation_id": "continuum-chat-v2/ukisai/Swift-Qwen3.8-27B/chat-swift-qwen3.8-27b-20261231-14-adapted/t1-p0.95-k20-m0-r1-none",
+  "evaluation_timestamp": "2027-01-01T04:38:14Z",
+  "retrieved_timestamp": "1798778451",
+  "source_metadata": {
+    "source_name": "Continuum Engine benchmarks",
+    "source_type": "evaluation_run",
+    "source_organization_name": "screaming-in-space",
+    "source_organization_url": "https://threadunsafe.dev",
+    "evaluator_relationship": "third_party",
+    "additional_details": {
+      "raw_files_sha256_over_lf": "{\"answers.jsonl\":\"3cd27cc5f7e983ede99ba95d12e309cdf10e48a54b4cdb03376579a567d8be8a\",\"run.json\":\"898a8ce82d4b2f0ae7ebc5f83893dd919a27ac3eb8d8845aeec9a387f0bc6e98\"}",
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300"
+    }
+  },
+  "eval_library": {
+    "name": "continuum",
+    "version": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+    "additional_details": {
+      "harness": "model-quality answer",
+      "grader": "automatic checks, by code",
+      "battery": "chat/2",
+      "source": "as committed"
+    }
+  },
+  "model_info": {
+    "name": "Swift Qwen3.8 27B",
+    "id": "ukisai/Swift-Qwen3.8-27B",
+    "developer": "UkisAI",
+    "inference_engine": {
+      "name": "llama.cpp",
+      "version": "2.91.0"
+    },
+    "additional_details": {
+      "deployment_type": "self_deployed",
+      "model_availability": "open_weights",
+      "quantization": "Q4_K_S",
+      "weights": "ukisai/Swift-Qwen3.8-27B-GGUF",
+      "weights_sha256": "974812e92df1ce82d91aa7aafa466ef1b707c91fdd3074dfb29438aa59d279d3",
+      "weights_files": "Swift-Qwen3.8-27B-Q4_K_S.gguf",
+      "served_as": "swift-qwen3.8-27b",
+      "engine_host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+      "engine_build": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_pin": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+      "engine_read_from": "the answer to a one-token request made before the run"
+    }
+  },
+  "evaluation_results": [
+    {
+      "evaluation_result_id": "continuum-chat-v2/ukisai/Swift-Qwen3.8-27B/chat-swift-qwen3.8-27b-20261231-14-adapted/t1-p0.95-k20-m0-r1-none#continuum.chat-v2",
+      "evaluation_name": "continuum.chat-v2",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Questions whose answer passed an automatic check. An answer cut off at the token cap fails.",
+        "metric_id": "accuracy",
+        "metric_name": "Checks passed",
+        "metric_kind": "accuracy",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.9592,
+        "details": {
+          "passed": "47",
+          "of": "49",
+          "level": "overall, every checked question alike; the rows link to its parts",
+          "not_graded": "[\"i06-one-sentence\",\"w01-cap\",\"w02-exactly-once\",\"w03-btree-hash\",\"w04-bloom-filter\",\"w05-concurrency-control\",\"w06-more-threads\",\"w07-embeddings\",\"w08-latency-throughput\",\"w09-write-skew\",\"w10-actr-base-level\"]"
+        },
+        "uncertainty": {
+          "num_samples": 49,
+          "confidence_interval": {
+            "lower": 0.8629,
+            "upper": 0.9887,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/ukisai/Swift-Qwen3.8-27B/chat-swift-qwen3.8-27b-20261231-14-adapted/t1-p0.95-k20-m0-r1-none#continuum.chat-v2.reasoning",
+      "evaluation_name": "continuum.chat-v2.reasoning",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Questions whose answer passed an automatic check. An answer cut off at the token cap fails.",
+        "metric_id": "accuracy",
+        "metric_name": "Checks passed",
+        "metric_kind": "accuracy",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 1,
+        "details": {
+          "passed": "20",
+          "of": "20",
+          "level": "part"
+        },
+        "uncertainty": {
+          "num_samples": 20,
+          "confidence_interval": {
+            "lower": 0.8389,
+            "upper": 1,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/ukisai/Swift-Qwen3.8-27B/chat-swift-qwen3.8-27b-20261231-14-adapted/t1-p0.95-k20-m0-r1-none#continuum.chat-v2.following-instructions",
+      "evaluation_name": "continuum.chat-v2.following-instructions",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Questions whose answer passed an automatic check. An answer cut off at the token cap fails.",
+        "metric_id": "accuracy",
+        "metric_name": "Checks passed",
+        "metric_kind": "accuracy",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.9474,
+        "details": {
+          "passed": "18",
+          "of": "19",
+          "level": "part"
+        },
+        "uncertainty": {
+          "num_samples": 19,
+          "confidence_interval": {
+            "lower": 0.7536,
+            "upper": 0.9906,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/ukisai/Swift-Qwen3.8-27B/chat-swift-qwen3.8-27b-20261231-14-adapted/t1-p0.95-k20-m0-r1-none#continuum.chat-v2.long-documents",
+      "evaluation_name": "continuum.chat-v2.long-documents",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Questions whose answer passed an automatic check. An answer cut off at the token cap fails.",
+        "metric_id": "accuracy",
+        "metric_name": "Checks passed",
+        "metric_kind": "accuracy",
+        "metric_unit": "proportion",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0.9,
+        "details": {
+          "passed": "9",
+          "of": "10",
+          "level": "part"
+        },
+        "uncertainty": {
+          "num_samples": 10,
+          "confidence_interval": {
+            "lower": 0.5958,
+            "upper": 0.9821,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/ukisai/Swift-Qwen3.8-27B/chat-swift-qwen3.8-27b-20261231-14-adapted/t1-p0.95-k20-m0-r1-none#answer_time_p95",
+      "evaluation_name": "continuum.chat-v2",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "The client's wall time for a whole answer, one request at a time, over every question. Nearest rank over 60 runs.",
+        "metric_id": "continuum.answer_time_p95",
+        "metric_name": "Time per answer, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 7620.8,
+        "details": {
+          "p50": "1450.1",
+          "slowest": "11000.4"
+        },
+        "uncertainty": {
+          "num_samples": 60
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/ukisai/Swift-Qwen3.8-27B/chat-swift-qwen3.8-27b-20261231-14-adapted/t1-p0.95-k20-m0-r1-none#first_token_p95",
+      "evaluation_name": "continuum.chat-v2",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the request to the first token of any kind, by the client's clock. Nearest rank over 60 runs.",
+        "metric_id": "continuum.first_token_p95",
+        "metric_name": "First token, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 1355,
+        "details": {
+          "p50": "115.3",
+          "slowest": "1408"
+        },
+        "uncertainty": {
+          "num_samples": 60
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/ukisai/Swift-Qwen3.8-27B/chat-swift-qwen3.8-27b-20261231-14-adapted/t1-p0.95-k20-m0-r1-none#last_token_p95",
+      "evaluation_name": "continuum.chat-v2",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the request to the last token, by the client's clock. Nearest rank over 60 runs.",
+        "metric_id": "continuum.last_token_p95",
+        "metric_name": "Last token, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 7619.3,
+        "details": {
+          "p50": "1448.6",
+          "slowest": "10998.8"
+        },
+        "uncertainty": {
+          "num_samples": 60
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/ukisai/Swift-Qwen3.8-27B/chat-swift-qwen3.8-27b-20261231-14-adapted/t1-p0.95-k20-m0-r1-none#ms_per_token_p95",
+      "evaluation_name": "continuum.chat-v2",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "After the first token, over the answers of more than 32 tokens. Nearest rank over 41 runs.",
+        "metric_id": "continuum.ms_per_token_p95",
+        "metric_name": "Time per output token, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms per token",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 6.944,
+        "details": {
+          "p50": "4.985",
+          "slowest": "8.382"
+        },
+        "uncertainty": {
+          "num_samples": 41
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/ukisai/Swift-Qwen3.8-27B/chat-swift-qwen3.8-27b-20261231-14-adapted/t1-p0.95-k20-m0-r1-none#response_time_p95",
+      "evaluation_name": "continuum.chat-v2",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "From the answer's own first token to its last. Nearest rank over 60 runs.",
+        "metric_id": "continuum.response_time_p95",
+        "metric_name": "Response, p95",
+        "metric_kind": "latency",
+        "metric_unit": "ms",
+        "metric_parameters": {
+          "percentile": 95
+        },
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": "Infinity"
+      },
+      "score_details": {
+        "score": 7512.8,
+        "details": {
+          "p50": "1076.4",
+          "slowest": "10893.9"
+        },
+        "uncertainty": {
+          "num_samples": 60
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    },
+    {
+      "evaluation_result_id": "continuum-chat-v2/ukisai/Swift-Qwen3.8-27B/chat-swift-qwen3.8-27b-20261231-14-adapted/t1-p0.95-k20-m0-r1-none#truncation_rate",
+      "evaluation_name": "continuum.chat-v2",
+      "source_data": {
+        "dataset_name": "continuum-chat-v2",
+        "additional_details": {
+          "file": "chat-v2.json",
+          "sha256_over_lf": "be2ae96834591d6ad5e0b0052a534d9592ea70321a89fd3a9c06cb0866420536",
+          "questions": "60",
+          "checked_by_a_program": "49",
+          "drawn_from": "continuum 40, gsm8k 10, ifeval 10"
+        },
+        "source_type": "other"
+      },
+      "metric_config": {
+        "evaluation_description": "Answers cut off at the token cap, empty or failed, of every question.",
+        "metric_id": "continuum.truncation_rate",
+        "metric_name": "Answers that couldn't be graded",
+        "metric_kind": "rate",
+        "metric_unit": "proportion",
+        "lower_is_better": true,
+        "score_type": "continuous",
+        "min_score": 0,
+        "max_score": 1
+      },
+      "score_details": {
+        "score": 0,
+        "details": {
+          "count": "0",
+          "of": "60",
+          "questions": "[]"
+        },
+        "uncertainty": {
+          "num_samples": 60,
+          "confidence_interval": {
+            "lower": 0,
+            "upper": 0.0602,
+            "confidence_level": 0.95,
+            "method": "wilson"
+          }
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "max_tokens": 8192,
+          "reasoning": false,
+          "prompt_template": "{question}"
+        },
+        "additional_details": {
+          "seed": "42",
+          "context_length": "16384",
+          "slots": "1",
+          "min_p": "0",
+          "repeat_penalty": "1",
+          "reasoning_effort": "none",
+          "load": "{\"llm.load.contextLength\":\"16384\",\"llm.load.llama.flashAttention\":\"true\",\"llm.load.llama.keepModelInMemory\":\"true\",\"llm.load.llama.speculativeDecoding.draftMtp\":\"true\",\"llm.load.numParallelSessions\":\"1\",\"llm.load.offloadKVCacheToGpu\":\"true\",\"llm.load.seed\":\"{\\\"checked\\\":true,\\\"value\\\":42}\"}",
+          "messages": "one user message holding the question as input.raw gives it; no system message"
+        }
+      }
+    }
+  ],
+  "detailed_evaluation_results": {
+    "format": "jsonl",
+    "file_path": "data/continuum-chat-v2/ukisai/Swift-Qwen3.8-27B/fc80d1d5-cf91-45df-861b-210951539ba6_samples.jsonl",
+    "hash_algorithm": "sha256",
+    "checksum": "170e939b31c49347a13ba09fc4fcce67fc1acde2fea2a7c6249e85af72bc1572",
+    "total_rows": 49
+  }
+}

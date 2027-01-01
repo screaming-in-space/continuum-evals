@@ -5,7 +5,7 @@ Suite `roles/1` ([what a score means](../ROLE_EVALUATION.md)). Built by `continu
 | Role | Configuration | Score (95%) | Verdict | Against the incumbent | Failed |
 |---|---|---|---|---|---|
 | extract-prose | adapted | 49.0*, capped from 78.1 (66.4 to 89.0) | Not for this | -12.6 (-25.5 to 0.2), not told apart | sections-lost (5.0%, at most 2.0%) |
-| extract-code | adapted | 64.8* (54.3 to 71.1) | Could take it | - | - |
+| extract-code | adapted | 49.0*, capped from 64.8 (54.3 to 71.1) | Not for this | -33.5 (-44.7 to -26.3) | says-little (35.0%, at least 50.0%) |
 | chat | adapted | 67.7* (55.8 to 78.0) | Holds it | - | - |
 | chat | thinking | 84.5* (74.8 to 93.1) | Take it | +16.8 (8.2 to 25.7) | - |
 | write-code | adapted | 0.0 (0.0 to 0.0) | Not for this | - | - |
@@ -200,7 +200,7 @@ What a durable workflow adds around a model call: the same request made directly
 
 ## extract-code, adapted
 
-**64.8* (54.3 to 71.1): Could take it.** The incumbent, swift-qwen3.8-27b (adapted), isn't measured.
+**49.0*, capped from 64.8 (54.3 to 71.1): Not for this.** Fails says-little.
 
 | Component | Weight | Floor | Value | Counted | Points |
 |---|---|---|---|---|---|
@@ -213,8 +213,9 @@ What a durable workflow adds around a model call: the same request made directly
 | Coverage | 10 | 0.0% | not measured | no instrument yet | - |
 
 - **Measured:** 90 of 100 weight, over 15 clusters (section).
+- **Against the incumbent:** -33.5 (-44.7 to -26.3), over 15 shared clusters, on supported-faithful, reads-alone, named-in-full, one-answer, right-kind, accepted.
 - **Gate `sections-lost`** (at most 2.0%): passed at 0.0%, 0 of 11.
-- **Gate `says-little`** (at least 50.0%): not checked.
+- **Gate `says-little`** (at least 50.0%): failed at 35.0%, 21 of 60; accepted facts, over the 15 clusters both hold.
 - **Left out:** nothing recorded.
 - **Data:** unseen-code/1, `def3713a765ba227`.
 - **Run:** 2026-12-31 01:48 UTC, `artifacts/extract-code/nemotron-3-nano-4b/20261231-2/adapted`.
@@ -346,13 +347,18 @@ What a durable workflow adds around a model call: the same request made directly
 
 **Strengths**: none.
 
-**Weaknesses**: none.
+**Weaknesses**
+
+- Supported and faithful: 41.2 points below the incumbent (95% -53.3 to -27.3)
+- Accepted: 56.4 points below the incumbent (95% -72.3 to -41.7)
+- fails its gate: fewer than half the incumbent's facts on the same files, at 35.0%
 
 **Anomalies**
 
 - `breaks-the-schema`: 31 answers that don't parse, or facts the validator refuses
 - `needs-its-subject`: 4 facts that don't read alone, or name a member without its type
 - `over-claims`: 2 facts judged supported and not faithful
+- `says-little`: 21 facts to the incumbent's 60: accepted facts, over the 15 clusters both hold
 - `wrong-kind`: 6 facts whose kind isn't the expected one
 
 ## chat, adapted

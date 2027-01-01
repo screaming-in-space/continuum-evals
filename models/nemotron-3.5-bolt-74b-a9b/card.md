@@ -5,7 +5,7 @@ Suite `roles/1` ([what a score means](../ROLE_EVALUATION.md)). Built by `continu
 | Role | Configuration | Score (95%) | Verdict | Against the incumbent | Failed |
 |---|---|---|---|---|---|
 | extract-prose | adapted | 92.3* (86.8 to 96.4) | Could take it | +1.7 (-4.8 to 8.2), not told apart | - |
-| extract-code | adapted | 93.9* (88.7 to 98.5) | Could take it | - | - |
+| extract-code | adapted | 93.9* (88.7 to 98.5) | Could take it | -4.3 (-10.5 to 1.4), not told apart | - |
 | chat | adapted | 94.5* (89.3 to 98.7) | Take it | +26.8 (16.8 to 38.5) | - |
 | chat | thinking | 93.3* (85.3 to 99.2) | Take it | +25.7 (15.0 to 37.4) | - |
 | write-code | adapted | 18.4 (8.1 to 29.4) | Not for this | - | - |
@@ -197,7 +197,7 @@ What a durable workflow adds around a model call: the same request made directly
 
 ## extract-code, adapted
 
-**93.9* (88.7 to 98.5): Could take it.** The incumbent, swift-qwen3.8-27b (adapted), isn't measured.
+**93.9* (88.7 to 98.5): Could take it.** Not told apart from the incumbent; the cost decides.
 
 | Component | Weight | Floor | Value | Counted | Points |
 |---|---|---|---|---|---|
@@ -210,8 +210,9 @@ What a durable workflow adds around a model call: the same request made directly
 | Coverage | 10 | 0.0% | not measured | no instrument yet | - |
 
 - **Measured:** 90 of 100 weight, over 15 clusters (section).
+- **Against the incumbent:** -4.3 (-10.5 to 1.4), not told apart, over 15 shared clusters, on supported-faithful, reads-alone, named-in-full, one-answer, right-kind, accepted.
 - **Gate `sections-lost`** (at most 2.0%): passed at 0.0%, 0 of 11.
-- **Gate `says-little`** (at least 50.0%): not checked.
+- **Gate `says-little`** (at least 50.0%): passed at 88.3%, 53 of 60; accepted facts, over the 15 clusters both hold.
 - **Left out:** nothing recorded.
 - **Data:** unseen-code/1, `def3713a765ba227`.
 - **Run:** 2026-12-31 03:00 UTC, `artifacts/extract-code/nemotron-3.5-bolt-74b-a9b/20261231-3/adapted`.

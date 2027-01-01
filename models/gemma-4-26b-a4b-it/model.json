@@ -24,7 +24,7 @@
     "top_p": 0.95
   },
   "loadFields": {
-    "llm.load.contextLength": "36864",
+    "llm.load.contextLength": "53248",
     "llm.load.numParallelSessions": "1",
     "llm.load.llama.flashAttention": "true",
     "llm.load.llama.keepModelInMemory": "true",
@@ -83,6 +83,7 @@
     ]
   },
   "tokensPerCharacter": 0.2871,
+  "answerFormatTokens": null,
   "paces": [
     {
       "configuration": "no-thinking",
@@ -127,5 +128,5 @@
       "cutOff": false
     }
   ],
-  "describedAt": "2026-12-31T10:13:20.1544481Z"
+  "describedAt": "2027-01-01T02:01:14.4640613Z"
 }

@@ -5,7 +5,7 @@ Suite `roles/1` ([what a score means](../ROLE_EVALUATION.md)). Built by `continu
 | Role | Configuration | Score (95%) | Verdict | Against the incumbent | Failed |
 |---|---|---|---|---|---|
 | extract-prose | adapted | 90.6* (84.2 to 95.0) | Holds it | - | - |
-| extract-code | adapted | 92.5* (88.9 to 95.7) | Could take it | - | - |
+| extract-code | adapted | 92.5* (88.9 to 95.7) | Not for this | -5.7 (-10.2 to -1.7) | - |
 | chat | adapted | 92.6* (84.4 to 98.3) | Take it | +24.9 (15.2 to 35.6) | - |
 | chat | thinking | 96.4* (91.9 to 99.7) | Take it | +28.7 (19.5 to 39.4) | - |
 | write-code | adapted | 20.9 (4.1 to 41.6) | Not for this | - | - |
@@ -194,7 +194,7 @@ What a durable workflow adds around a model call: the same request made directly
 
 ## extract-code, adapted
 
-**92.5* (88.9 to 95.7): Could take it.** The incumbent, swift-qwen3.8-27b (adapted), isn't measured.
+**92.5* (88.9 to 95.7): Not for this.** Behind the incumbent by more than the interval.
 
 | Component | Weight | Floor | Value | Counted | Points |
 |---|---|---|---|---|---|
@@ -207,8 +207,9 @@ What a durable workflow adds around a model call: the same request made directly
 | Coverage | 10 | 0.0% | not measured | no instrument yet | - |
 
 - **Measured:** 90 of 100 weight, over 15 clusters (section).
+- **Against the incumbent:** -5.7 (-10.2 to -1.7), over 15 shared clusters, on supported-faithful, reads-alone, named-in-full, one-answer, right-kind, accepted.
 - **Gate `sections-lost`** (at most 2.0%): passed at 0.0%, 0 of 11.
-- **Gate `says-little`** (at least 50.0%): not checked.
+- **Gate `says-little`** (at least 50.0%): passed at 66.7%, 40 of 60; accepted facts, over the 15 clusters both hold.
 - **Left out:** nothing recorded.
 - **Data:** unseen-code/1, `def3713a765ba227`.
 - **Run:** 2026-12-31 07:39 UTC, `artifacts/extract-code/nemotron-3.5-lightning-30b-a3b/20261231-5/adapted`.
@@ -341,7 +342,10 @@ What a durable workflow adds around a model call: the same request made directly
 
 **Strengths**: none.
 
-**Weaknesses**: none.
+**Weaknesses**
+
+- Supported and faithful: 8.3 points below the incumbent (95% -16.0 to -2.6)
+- Accepted: 15.1 points below the incumbent (95% -37.7 to -0.5)
 
 **Anomalies**
 

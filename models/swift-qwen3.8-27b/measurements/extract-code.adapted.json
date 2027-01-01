@@ -1,0 +1,542 @@
+{
+  "suite": "roles/1",
+  "model": "swift-qwen3.8-27b",
+  "role": "extract-code",
+  "configuration": "adapted",
+  "settings": {
+    "requestedId": "swift-qwen3.8-27b",
+    "prompt": [
+      "extract-code-facts/3+code-notes/csharp/1"
+    ],
+    "schema": [
+      "fact/1"
+    ],
+    "sampling": {
+      "temperature": 1,
+      "top_p": 0.95,
+      "max_completion_tokens": 16384,
+      "seed": 42,
+      "top_k": 20,
+      "min_p": 0,
+      "repeat_penalty": 1,
+      "reasoning_effort": "high",
+      "thinking_budget_tokens": 8192
+    },
+    "promptSha256": [
+      "e958b952afc656ad"
+    ],
+    "producedBy": {
+      "code": {
+        "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+        "source": "as committed"
+      },
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+      "model": {
+        "servedAs": "swift-qwen3.8-27b",
+        "id": "ukisai/Swift-Qwen3.8-27B",
+        "name": "Swift Qwen3.8 27B",
+        "developer": "UkisAI",
+        "quantization": "Q4_K_S",
+        "weights": "ukisai/Swift-Qwen3.8-27B-GGUF",
+        "files": [
+          {
+            "file": "Swift-Qwen3.8-27B-Q4_K_S.gguf",
+            "sha256": "974812e92df1ce82d91aa7aafa466ef1b707c91fdd3074dfb29438aa59d279d3"
+          }
+        ],
+        "virtualModel": null
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "version": "2.91.0",
+        "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+        "readFrom": "the answer to a one-token request made before the run",
+        "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+      },
+      "load": {
+        "contextLength": 28672,
+        "slots": 1,
+        "fields": {
+          "llm.load.contextLength": "28672",
+          "llm.load.numParallelSessions": "1",
+          "llm.load.llama.flashAttention": "true",
+          "llm.load.llama.keepModelInMemory": "true",
+          "llm.load.offloadKVCacheToGpu": "true",
+          "llm.load.seed": "{\"checked\":true,\"value\":42}",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        }
+      }
+    },
+    "run": "20261231-14",
+    "instruments": "instruments/1",
+    "settingsFrom": "its publisher's samplers (UkisAI's model card, which gives none for not thinking, read 2026-12-30), thinking, room for 8,488 tokens in, 8,192 out and 8,192 to think",
+    "warmupTokensPerSecond": 162.5
+  },
+  "grader": {
+    "label": "lightning-facts",
+    "model": "nvidia-nemotron-3.5-lightning-30b-a3b",
+    "answeredBy": "nvidia-nemotron-3.5-lightning-30b-a3b",
+    "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+    "rubrics": [
+      "judge-code-claims/4 / code-claim-verdict/2"
+    ],
+    "sampling": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 0,
+      "min_p": 0.01,
+      "repeat_penalty": 1,
+      "reasoning_effort": "high",
+      "thinking_budget_tokens": 8192,
+      "max_output_tokens": 17408,
+      "seed": 42
+    },
+    "request": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "model": "nvidia-nemotron-3.5-lightning-30b-a3b",
+      "max_completion_tokens": 17408,
+      "seed": 42,
+      "top_k": 0,
+      "min_p": 0.01,
+      "repeat_penalty": 1,
+      "reasoning_effort": "high",
+      "thinking_budget_tokens": 8192,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    }
+  },
+  "data": {
+    "name": "unseen-code/1",
+    "hash": "def3713a765ba227",
+    "clusteredBy": "section"
+  },
+  "components": {
+    "accepted": {
+      "passed": 60,
+      "graded": 62
+    },
+    "one-answer": {
+      "passed": 60,
+      "graded": 60
+    },
+    "reads-alone": {
+      "passed": 60,
+      "graded": 60
+    },
+    "right-kind": {
+      "passed": 57,
+      "graded": 60
+    },
+    "supported-faithful": {
+      "passed": 59,
+      "graded": 60
+    },
+    "named-in-full": {
+      "passed": 43,
+      "graded": 43
+    }
+  },
+  "notMeasured": {
+    "coverage": "no instrument yet"
+  },
+  "clusters": [
+    {
+      "id": "InferenceStreamAccumulator.cs > InferenceStreamAccumulator.cs",
+      "components": {}
+    },
+    {
+      "id": "InferenceStreamAccumulator.cs > InferenceStreamAccumulator.cs > public sealed class InferenceStreamAccumulator(ILogger<InferenceStreamAccumulator> logger, IStreamWriter streamWriter, IConnectionMultiplexer redis, TimeSpan? flushInterval = null)",
+      "components": {
+        "accepted": {
+          "passed": 10,
+          "graded": 10
+        },
+        "one-answer": {
+          "passed": 10,
+          "graded": 10
+        },
+        "reads-alone": {
+          "passed": 10,
+          "graded": 10
+        },
+        "right-kind": {
+          "passed": 10,
+          "graded": 10
+        },
+        "supported-faithful": {
+          "passed": 10,
+          "graded": 10
+        }
+      }
+    },
+    {
+      "id": "InferenceStreamAccumulator.cs > InferenceStreamAccumulator.cs > public sealed class InferenceStreamAccumulator(ILogger<InferenceStreamAccumulator> logger, IStreamWriter streamWriter, IConnectionMultiplexer redis, TimeSpan? flushInterval = null) > private async Task FinalizeStreamsAsync(StreamAccumulatorContext context, long outputOffset, long collatingOffset, RedisChannel pubSubChannel, CancellationToken cancellationToken)",
+      "components": {
+        "accepted": {
+          "passed": 5,
+          "graded": 5
+        },
+        "named-in-full": {
+          "passed": 5,
+          "graded": 5
+        },
+        "one-answer": {
+          "passed": 5,
+          "graded": 5
+        },
+        "reads-alone": {
+          "passed": 5,
+          "graded": 5
+        },
+        "right-kind": {
+          "passed": 5,
+          "graded": 5
+        },
+        "supported-faithful": {
+          "passed": 5,
+          "graded": 5
+        }
+      }
+    },
+    {
+      "id": "InferenceStreamAccumulator.cs > InferenceStreamAccumulator.cs > public sealed class InferenceStreamAccumulator(ILogger<InferenceStreamAccumulator> logger, IStreamWriter streamWriter, IConnectionMultiplexer redis, TimeSpan? flushInterval = null) > private async Task PublishFragmentAsync(RedisChannel channel, ChatFragment fragment)",
+      "components": {
+        "accepted": {
+          "passed": 4,
+          "graded": 4
+        },
+        "named-in-full": {
+          "passed": 4,
+          "graded": 4
+        },
+        "one-answer": {
+          "passed": 4,
+          "graded": 4
+        },
+        "reads-alone": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-kind": {
+          "passed": 3,
+          "graded": 4
+        },
+        "supported-faithful": {
+          "passed": 4,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "InferenceStreamAccumulator.cs > InferenceStreamAccumulator.cs > public sealed class InferenceStreamAccumulator(ILogger<InferenceStreamAccumulator> logger, IStreamWriter streamWriter, IConnectionMultiplexer redis, TimeSpan? flushInterval = null) > private async Task<(long Output, long Collating)> WriteAsync(ChannelReader<Piece> reader, Task producerDone, StreamAccumulatorContext context, RedisChannel pubSubChannel, CancellationToken cancellationToken)",
+      "components": {
+        "accepted": {
+          "passed": 14,
+          "graded": 14
+        },
+        "named-in-full": {
+          "passed": 14,
+          "graded": 14
+        },
+        "one-answer": {
+          "passed": 14,
+          "graded": 14
+        },
+        "reads-alone": {
+          "passed": 14,
+          "graded": 14
+        },
+        "right-kind": {
+          "passed": 14,
+          "graded": 14
+        },
+        "supported-faithful": {
+          "passed": 13,
+          "graded": 14
+        }
+      }
+    },
+    {
+      "id": "InferenceStreamAccumulator.cs > InferenceStreamAccumulator.cs > public sealed class InferenceStreamAccumulator(ILogger<InferenceStreamAccumulator> logger, IStreamWriter streamWriter, IConnectionMultiplexer redis, TimeSpan? flushInterval = null) > private async Task<long> WriteAndPublishAsync(string text, string streamKey, long offset, Guid messageId, string? contentType, RedisChannel pubSubChannel, CancellationToken cancellationToken)",
+      "components": {
+        "accepted": {
+          "passed": 7,
+          "graded": 7
+        },
+        "named-in-full": {
+          "passed": 7,
+          "graded": 7
+        },
+        "one-answer": {
+          "passed": 7,
+          "graded": 7
+        },
+        "reads-alone": {
+          "passed": 7,
+          "graded": 7
+        },
+        "right-kind": {
+          "passed": 7,
+          "graded": 7
+        },
+        "supported-faithful": {
+          "passed": 7,
+          "graded": 7
+        }
+      }
+    },
+    {
+      "id": "InferenceStreamAccumulator.cs > InferenceStreamAccumulator.cs > public sealed class InferenceStreamAccumulator(ILogger<InferenceStreamAccumulator> logger, IStreamWriter streamWriter, IConnectionMultiplexer redis, TimeSpan? flushInterval = null) > private readonly record struct Piece(bool Collating, string Text)",
+      "components": {
+        "accepted": {
+          "passed": 1,
+          "graded": 1
+        },
+        "named-in-full": {
+          "passed": 1,
+          "graded": 1
+        },
+        "one-answer": {
+          "passed": 1,
+          "graded": 1
+        },
+        "reads-alone": {
+          "passed": 1,
+          "graded": 1
+        },
+        "right-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "supported-faithful": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "InferenceStreamAccumulator.cs > InferenceStreamAccumulator.cs > public sealed class InferenceStreamAccumulator(ILogger<InferenceStreamAccumulator> logger, IStreamWriter streamWriter, IConnectionMultiplexer redis, TimeSpan? flushInterval = null) > public async Task<StreamAccumulatorResult> AccumulateAsync(IAsyncEnumerable<ChatResponseUpdate> updates, StreamAccumulatorContext context, CancellationToken cancellationToken)",
+      "components": {
+        "accepted": {
+          "passed": 8,
+          "graded": 10
+        },
+        "named-in-full": {
+          "passed": 8,
+          "graded": 8
+        },
+        "one-answer": {
+          "passed": 8,
+          "graded": 8
+        },
+        "reads-alone": {
+          "passed": 8,
+          "graded": 8
+        },
+        "right-kind": {
+          "passed": 6,
+          "graded": 8
+        },
+        "supported-faithful": {
+          "passed": 8,
+          "graded": 8
+        }
+      }
+    },
+    {
+      "id": "InferenceStreamingExtensions.cs > InferenceStreamingExtensions.cs",
+      "components": {}
+    },
+    {
+      "id": "InferenceStreamingExtensions.cs > InferenceStreamingExtensions.cs > public static class InferenceStreamingExtensions",
+      "components": {
+        "accepted": {
+          "passed": 1,
+          "graded": 1
+        },
+        "one-answer": {
+          "passed": 1,
+          "graded": 1
+        },
+        "reads-alone": {
+          "passed": 1,
+          "graded": 1
+        },
+        "right-kind": {
+          "passed": 1,
+          "graded": 1
+        },
+        "supported-faithful": {
+          "passed": 1,
+          "graded": 1
+        }
+      }
+    },
+    {
+      "id": "InferenceStreamingExtensions.cs > InferenceStreamingExtensions.cs > public static class InferenceStreamingExtensions > public static IServiceCollection AddInferenceStreamAccumulator(this IServiceCollection services)",
+      "components": {
+        "accepted": {
+          "passed": 4,
+          "graded": 4
+        },
+        "named-in-full": {
+          "passed": 4,
+          "graded": 4
+        },
+        "one-answer": {
+          "passed": 4,
+          "graded": 4
+        },
+        "reads-alone": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-kind": {
+          "passed": 4,
+          "graded": 4
+        },
+        "supported-faithful": {
+          "passed": 4,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "StreamAccumulatorContext.cs > StreamAccumulatorContext.cs",
+      "components": {}
+    },
+    {
+      "id": "StreamAccumulatorContext.cs > StreamAccumulatorContext.cs > public sealed record StreamAccumulatorContext(Guid ThreadId, Guid MessageId, string OutputKey, string CollatingKey)",
+      "components": {
+        "accepted": {
+          "passed": 2,
+          "graded": 2
+        },
+        "one-answer": {
+          "passed": 2,
+          "graded": 2
+        },
+        "reads-alone": {
+          "passed": 2,
+          "graded": 2
+        },
+        "right-kind": {
+          "passed": 2,
+          "graded": 2
+        },
+        "supported-faithful": {
+          "passed": 2,
+          "graded": 2
+        }
+      }
+    },
+    {
+      "id": "StreamAccumulatorResult.cs > StreamAccumulatorResult.cs",
+      "components": {}
+    },
+    {
+      "id": "StreamAccumulatorResult.cs > StreamAccumulatorResult.cs > public sealed record StreamAccumulatorResult(string? Role, string? FinishReason, string? Reasoning, string? Content, string? Model, UsageDetails? Usage)",
+      "components": {
+        "accepted": {
+          "passed": 4,
+          "graded": 4
+        },
+        "one-answer": {
+          "passed": 4,
+          "graded": 4
+        },
+        "reads-alone": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-kind": {
+          "passed": 4,
+          "graded": 4
+        },
+        "supported-faithful": {
+          "passed": 4,
+          "graded": 4
+        }
+      }
+    }
+  ],
+  "gates": {
+    "sections-lost": {
+      "value": 0,
+      "count": 0,
+      "of": 11
+    }
+  },
+  "cost": {
+    "itemSecondsP95": 63.159,
+    "itemSecondsP99": null,
+    "items": 11,
+    "reasoningTokensP95": 8021,
+    "decodeTokensPerSecond": null,
+    "firstTokenSecondsP95": null,
+    "memoryMiB": 21728,
+    "loadsAlone": null
+  },
+  "times": {
+    "answers": 11,
+    "firstTokenMs": {
+      "value": 652.8,
+      "p99": null,
+      "answers": 11
+    },
+    "lastTokenMs": {
+      "value": 63155.3,
+      "p99": null,
+      "answers": 11
+    },
+    "tokensPerSecond": {
+      "value": 147.5,
+      "p99": null,
+      "answers": 11
+    },
+    "thinkingMs": {
+      "value": 53161.6,
+      "p99": null,
+      "answers": 11
+    },
+    "responseMs": {
+      "value": 9611.3,
+      "p99": null,
+      "answers": 11
+    }
+  },
+  "needs": {
+    "contextLength": 28672,
+    "contextUsed": 12949,
+    "answerCap": 16384,
+    "answerUsed": 2355,
+    "thinkingRoom": 8192,
+    "thinkingUsedP95": 8021,
+    "thinkingAtLimit": 0,
+    "items": 11
+  },
+  "anomalies": {
+    "over-claims": 1,
+    "needs-its-subject": 0,
+    "wrong-kind": 3,
+    "loops": 0,
+    "breaks-the-schema": 2,
+    "thinking-cut-short": 0,
+    "grader-cut-short": 7
+  },
+  "leftOut": {
+    "skipped": 0,
+    "in failed sections": 0
+  },
+  "run": {
+    "at": "2027-01-01T05:37:27.212991Z",
+    "paths": [
+      "artifacts/extract-code/swift-qwen3.8-27b/20261231-14/adapted"
+    ],
+    "collector": "extract"
+  }
+}

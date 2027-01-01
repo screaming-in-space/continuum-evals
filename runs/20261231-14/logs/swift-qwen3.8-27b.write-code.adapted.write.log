@@ -1,0 +1,41 @@
+04:45:27 cache csharp first: 66 s, 9657 tokens (7996 thinking), stop
+04:46:31 cache go first: 64 s, 9820 tokens (7902 thinking), stop
+04:47:38 cache java first: 67 s, 9719 tokens (8062 thinking), stop
+04:48:45 cache rust first: 67 s, 9638 tokens (7985 thinking), stop
+04:50:00 expr csharp first: 75 s, 10876 tokens (8094 thinking), stop
+04:51:09 expr go first: 69 s, 10573 tokens (8010 thinking), stop
+04:52:20 expr java first: 70 s, 10298 tokens (8059 thinking), stop
+04:53:32 expr rust first: 72 s, 10189 tokens (8087 thinking), stop
+04:54:44 csv csharp first: 73 s, 10633 tokens (8049 thinking), stop
+04:55:47 csv go first: 63 s, 9434 tokens (7881 thinking), stop
+04:56:55 csv java first: 68 s, 9866 tokens (8042 thinking), stop
+04:57:59 csv rust first: 64 s, 9499 tokens (7949 thinking), stop
+04:59:18 bookings csharp first: 79 s, 11236 tokens (8132 thinking), stop
+05:00:38 bookings go first: 80 s, 12100 tokens (8065 thinking), stop
+05:02:01 bookings java first: 82 s, 11539 tokens (8129 thinking), stop
+05:03:31 bookings rust first: 90 s, 13133 tokens (8106 thinking), stop
+05:04:33 limiter csharp first: 62 s, 9224 tokens (8012 thinking), stop
+05:05:34 limiter go first: 62 s, 9168 tokens (8085 thinking), stop
+05:06:37 limiter java first: 63 s, 9243 tokens (8127 thinking), stop
+05:07:39 limiter rust first: 61 s, 8741 tokens (8110 thinking), stop
+05:08:50 build csharp first: 71 s, 10525 tokens (8102 thinking), stop
+05:09:57 build go first: 67 s, 10250 tokens (7913 thinking), stop
+05:11:03 build java first: 66 s, 10009 tokens (8023 thinking), stop
+05:12:10 build rust first: 67 s, 9490 tokens (8034 thinking), stop
+05:13:22 semver csharp first: 72 s, 10459 tokens (7948 thinking), stop
+05:14:29 semver go first: 67 s, 9857 tokens (7988 thinking), stop
+05:15:39 semver java first: 70 s, 10345 tokens (7986 thinking), stop
+05:16:53 semver rust first: 74 s, 9992 tokens (8106 thinking), stop
+05:17:55 pool csharp first: 62 s, 8826 tokens (8079 thinking), stop
+05:19:00 pool go first: 65 s, 9134 tokens (8139 thinking), stop
+05:20:03 pool java first: 63 s, 9319 tokens (8051 thinking), stop
+05:21:05 pool rust first: 62 s, 8955 tokens (8106 thinking), stop
+RUNNER: csv go first was not tested: no result (container exit 125):               timeout -k 1 $lim $run < $i > got 2> err
+/tmp/i.sh: line 15:  2655 Killed                  timeout -k 1 $lim $run < $i > got 2> err
+/tmp/i.sh: line 15:  2672 Killed                  timeout -k 1 $lim $run < $i > got 2> err
+/tmp/i.sh: line 15:  2706 Killed                  timeout -k 1 $lim $run < $i > got 2> err
+/tmp/i.sh: line 15:  2724 Killed                  timeout -k 1 $lim $run < $i > got 2> err
+/tmp/i.sh: line 15:  2742 Killed                  timeout -k 1 $lim $run < $i > got 2> err
+time="2027-01-01T05:22:10Z" level=error msg="error waiting for container: unexpected EOF"
+
+== adapted: stopped. 1 program(s) were never tested, so nothing was scored. The answers are kept: fix the runner and run the arm again.

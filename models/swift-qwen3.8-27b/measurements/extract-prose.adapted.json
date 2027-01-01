@@ -1,0 +1,672 @@
+{
+  "suite": "roles/1",
+  "model": "swift-qwen3.8-27b",
+  "role": "extract-prose",
+  "configuration": "adapted",
+  "settings": {
+    "requestedId": "swift-qwen3.8-27b",
+    "prompt": [
+      "extract-facts/1"
+    ],
+    "schema": [
+      "fact/1"
+    ],
+    "sampling": {
+      "temperature": 1,
+      "top_p": 0.95,
+      "max_completion_tokens": 8192,
+      "seed": 42,
+      "top_k": 20,
+      "min_p": 0,
+      "repeat_penalty": 1,
+      "reasoning_effort": "none"
+    },
+    "promptSha256": [
+      "12dc5ce718b0db01"
+    ],
+    "producedBy": {
+      "code": {
+        "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+        "source": "as committed"
+      },
+      "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+      "model": {
+        "servedAs": "swift-qwen3.8-27b",
+        "id": "ukisai/Swift-Qwen3.8-27B",
+        "name": "Swift Qwen3.8 27B",
+        "developer": "UkisAI",
+        "quantization": "Q4_K_S",
+        "weights": "ukisai/Swift-Qwen3.8-27B-GGUF",
+        "files": [
+          {
+            "file": "Swift-Qwen3.8-27B-Q4_K_S.gguf",
+            "sha256": "974812e92df1ce82d91aa7aafa466ef1b707c91fdd3074dfb29438aa59d279d3"
+          }
+        ],
+        "virtualModel": null
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "version": "2.91.0",
+        "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+        "readFrom": "the answer to a one-token request made before the run",
+        "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+        "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+      },
+      "load": {
+        "contextLength": 12288,
+        "slots": 1,
+        "fields": {
+          "llm.load.contextLength": "12288",
+          "llm.load.numParallelSessions": "1",
+          "llm.load.llama.flashAttention": "true",
+          "llm.load.llama.keepModelInMemory": "true",
+          "llm.load.offloadKVCacheToGpu": "true",
+          "llm.load.seed": "{\"checked\":true,\"value\":42}",
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        }
+      }
+    },
+    "run": "20261231-14",
+    "instruments": "instruments/1",
+    "settingsFrom": "its maker's samplers, from its file, not thinking, room for 3,961 tokens in, 8,192 out",
+    "warmupTokensPerSecond": 161.8
+  },
+  "grader": {
+    "label": "gemma-facts",
+    "model": "gemma-4-26b-a4b-it",
+    "answeredBy": "gemma-4-26b-a4b-it",
+    "runtime": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+    "rubrics": [
+      "judge-claims/4 / claim-verdict/4"
+    ],
+    "sampling": {
+      "temperature": 1,
+      "top_p": 0.95,
+      "top_k": 64,
+      "min_p": 0,
+      "repeat_penalty": 1,
+      "reasoning_effort": "high",
+      "thinking_budget_tokens": 8192,
+      "max_output_tokens": 17408,
+      "seed": 42
+    },
+    "request": {
+      "temperature": 1,
+      "top_p": 0.95,
+      "model": "gemma-4-26b-a4b-it",
+      "max_completion_tokens": 17408,
+      "seed": 42,
+      "top_k": 64,
+      "min_p": 0,
+      "repeat_penalty": 1,
+      "reasoning_effort": "high",
+      "thinking_budget_tokens": 8192,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    }
+  },
+  "data": {
+    "name": "unseen-prose/1",
+    "hash": "50f0c36fd3aae083",
+    "clusteredBy": "section"
+  },
+  "components": {
+    "accepted": {
+      "passed": 153,
+      "graded": 181
+    },
+    "one-answer": {
+      "passed": 151,
+      "graded": 153
+    },
+    "reads-alone": {
+      "passed": 153,
+      "graded": 153
+    },
+    "right-kind": {
+      "passed": 143,
+      "graded": 153
+    },
+    "supported-faithful": {
+      "passed": 153,
+      "graded": 153
+    }
+  },
+  "notMeasured": {
+    "coverage": "no instrument yet"
+  },
+  "clusters": [
+    {
+      "id": "README.md > README.md",
+      "components": {
+        "accepted": {
+          "passed": 7,
+          "graded": 7
+        },
+        "one-answer": {
+          "passed": 7,
+          "graded": 7
+        },
+        "reads-alone": {
+          "passed": 7,
+          "graded": 7
+        },
+        "right-kind": {
+          "passed": 7,
+          "graded": 7
+        },
+        "supported-faithful": {
+          "passed": 7,
+          "graded": 7
+        }
+      }
+    },
+    {
+      "id": "README.md > README.md > AX and Agent Substrate",
+      "components": {
+        "accepted": {
+          "passed": 7,
+          "graded": 7
+        },
+        "one-answer": {
+          "passed": 7,
+          "graded": 7
+        },
+        "reads-alone": {
+          "passed": 7,
+          "graded": 7
+        },
+        "right-kind": {
+          "passed": 7,
+          "graded": 7
+        },
+        "supported-faithful": {
+          "passed": 7,
+          "graded": 7
+        }
+      }
+    },
+    {
+      "id": "README.md > README.md > CLI usage",
+      "components": {
+        "accepted": {
+          "passed": 3,
+          "graded": 3
+        },
+        "one-answer": {
+          "passed": 3,
+          "graded": 3
+        },
+        "reads-alone": {
+          "passed": 3,
+          "graded": 3
+        },
+        "right-kind": {
+          "passed": 3,
+          "graded": 3
+        },
+        "supported-faithful": {
+          "passed": 3,
+          "graded": 3
+        }
+      }
+    },
+    {
+      "id": "README.md > README.md > CLI usage > Everyday commands",
+      "components": {
+        "accepted": {
+          "passed": 11,
+          "graded": 14
+        },
+        "one-answer": {
+          "passed": 11,
+          "graded": 11
+        },
+        "reads-alone": {
+          "passed": 11,
+          "graded": 11
+        },
+        "right-kind": {
+          "passed": 11,
+          "graded": 11
+        },
+        "supported-faithful": {
+          "passed": 11,
+          "graded": 11
+        }
+      }
+    },
+    {
+      "id": "README.md > README.md > CLI usage > Global flags",
+      "components": {
+        "accepted": {
+          "passed": 14,
+          "graded": 14
+        },
+        "one-answer": {
+          "passed": 14,
+          "graded": 14
+        },
+        "reads-alone": {
+          "passed": 14,
+          "graded": 14
+        },
+        "right-kind": {
+          "passed": 14,
+          "graded": 14
+        },
+        "supported-faithful": {
+          "passed": 14,
+          "graded": 14
+        }
+      }
+    },
+    {
+      "id": "README.md > README.md > CLI usage > Works with `kubectx`",
+      "components": {
+        "accepted": {
+          "passed": 3,
+          "graded": 3
+        },
+        "one-answer": {
+          "passed": 3,
+          "graded": 3
+        },
+        "reads-alone": {
+          "passed": 3,
+          "graded": 3
+        },
+        "right-kind": {
+          "passed": 3,
+          "graded": 3
+        },
+        "supported-faithful": {
+          "passed": 3,
+          "graded": 3
+        }
+      }
+    },
+    {
+      "id": "README.md > README.md > Documentation",
+      "components": {
+        "accepted": {
+          "passed": 13,
+          "graded": 13
+        },
+        "one-answer": {
+          "passed": 13,
+          "graded": 13
+        },
+        "reads-alone": {
+          "passed": 13,
+          "graded": 13
+        },
+        "right-kind": {
+          "passed": 13,
+          "graded": 13
+        },
+        "supported-faithful": {
+          "passed": 13,
+          "graded": 13
+        }
+      }
+    },
+    {
+      "id": "README.md > README.md > License",
+      "components": {
+        "accepted": {
+          "passed": 2,
+          "graded": 2
+        },
+        "one-answer": {
+          "passed": 2,
+          "graded": 2
+        },
+        "reads-alone": {
+          "passed": 2,
+          "graded": 2
+        },
+        "right-kind": {
+          "passed": 0,
+          "graded": 2
+        },
+        "supported-faithful": {
+          "passed": 2,
+          "graded": 2
+        }
+      }
+    },
+    {
+      "id": "README.md > README.md > Quick start > 1. Install AX",
+      "components": {
+        "accepted": {
+          "passed": 2,
+          "graded": 2
+        },
+        "one-answer": {
+          "passed": 2,
+          "graded": 2
+        },
+        "reads-alone": {
+          "passed": 2,
+          "graded": 2
+        },
+        "right-kind": {
+          "passed": 1,
+          "graded": 2
+        },
+        "supported-faithful": {
+          "passed": 2,
+          "graded": 2
+        }
+      }
+    },
+    {
+      "id": "README.md > README.md > Quick start > 2. Start AX",
+      "components": {}
+    },
+    {
+      "id": "README.md > README.md > Quick start > Prebuilt agent images",
+      "components": {
+        "accepted": {
+          "passed": 3,
+          "graded": 3
+        },
+        "one-answer": {
+          "passed": 3,
+          "graded": 3
+        },
+        "reads-alone": {
+          "passed": 3,
+          "graded": 3
+        },
+        "right-kind": {
+          "passed": 2,
+          "graded": 3
+        },
+        "supported-faithful": {
+          "passed": 3,
+          "graded": 3
+        }
+      }
+    },
+    {
+      "id": "README.md > README.md > Quick start > Run your first task",
+      "components": {
+        "accepted": {
+          "passed": 5,
+          "graded": 5
+        },
+        "one-answer": {
+          "passed": 5,
+          "graded": 5
+        },
+        "reads-alone": {
+          "passed": 5,
+          "graded": 5
+        },
+        "right-kind": {
+          "passed": 5,
+          "graded": 5
+        },
+        "supported-faithful": {
+          "passed": 5,
+          "graded": 5
+        }
+      }
+    },
+    {
+      "id": "README.md > README.md > Why?",
+      "components": {
+        "accepted": {
+          "passed": 11,
+          "graded": 11
+        },
+        "one-answer": {
+          "passed": 10,
+          "graded": 11
+        },
+        "reads-alone": {
+          "passed": 11,
+          "graded": 11
+        },
+        "right-kind": {
+          "passed": 11,
+          "graded": 11
+        },
+        "supported-faithful": {
+          "passed": 11,
+          "graded": 11
+        }
+      }
+    },
+    {
+      "id": "TASK_QUEUES.md > Task queues: where slow work blocks fast work",
+      "components": {
+        "accepted": {
+          "passed": 6,
+          "graded": 6
+        },
+        "one-answer": {
+          "passed": 5,
+          "graded": 6
+        },
+        "reads-alone": {
+          "passed": 6,
+          "graded": 6
+        },
+        "right-kind": {
+          "passed": 4,
+          "graded": 6
+        },
+        "supported-faithful": {
+          "passed": 6,
+          "graded": 6
+        }
+      }
+    },
+    {
+      "id": "TASK_QUEUES.md > Task queues: where slow work blocks fast work > Every queue, as built",
+      "components": {}
+    },
+    {
+      "id": "TASK_QUEUES.md > Task queues: where slow work blocks fast work > The three ways a queue blocks",
+      "components": {
+        "accepted": {
+          "passed": 14,
+          "graded": 14
+        },
+        "one-answer": {
+          "passed": 14,
+          "graded": 14
+        },
+        "reads-alone": {
+          "passed": 14,
+          "graded": 14
+        },
+        "right-kind": {
+          "passed": 14,
+          "graded": 14
+        },
+        "supported-faithful": {
+          "passed": 14,
+          "graded": 14
+        }
+      }
+    },
+    {
+      "id": "TASK_QUEUES.md > Task queues: where slow work blocks fast work > What to change > In order",
+      "components": {
+        "accepted": {
+          "passed": 10,
+          "graded": 35
+        },
+        "one-answer": {
+          "passed": 10,
+          "graded": 10
+        },
+        "reads-alone": {
+          "passed": 10,
+          "graded": 10
+        },
+        "right-kind": {
+          "passed": 10,
+          "graded": 10
+        },
+        "supported-faithful": {
+          "passed": 10,
+          "graded": 10
+        }
+      }
+    },
+    {
+      "id": "TASK_QUEUES.md > Task queues: where slow work blocks fast work > What to change > The rule",
+      "components": {
+        "accepted": {
+          "passed": 6,
+          "graded": 6
+        },
+        "one-answer": {
+          "passed": 6,
+          "graded": 6
+        },
+        "reads-alone": {
+          "passed": 6,
+          "graded": 6
+        },
+        "right-kind": {
+          "passed": 6,
+          "graded": 6
+        },
+        "supported-faithful": {
+          "passed": 6,
+          "graded": 6
+        }
+      }
+    },
+    {
+      "id": "TASK_QUEUES.md > Task queues: where slow work blocks fast work > What to change > To verify before relying on it",
+      "components": {
+        "accepted": {
+          "passed": 4,
+          "graded": 4
+        },
+        "one-answer": {
+          "passed": 4,
+          "graded": 4
+        },
+        "reads-alone": {
+          "passed": 4,
+          "graded": 4
+        },
+        "right-kind": {
+          "passed": 4,
+          "graded": 4
+        },
+        "supported-faithful": {
+          "passed": 4,
+          "graded": 4
+        }
+      }
+    },
+    {
+      "id": "TASK_QUEUES.md > Task queues: where slow work blocks fast work > What to change > Workers, not one worker",
+      "components": {
+        "accepted": {
+          "passed": 32,
+          "graded": 32
+        },
+        "one-answer": {
+          "passed": 32,
+          "graded": 32
+        },
+        "reads-alone": {
+          "passed": 32,
+          "graded": 32
+        },
+        "right-kind": {
+          "passed": 28,
+          "graded": 32
+        },
+        "supported-faithful": {
+          "passed": 32,
+          "graded": 32
+        }
+      }
+    }
+  ],
+  "gates": {
+    "sections-lost": {
+      "value": 0.05,
+      "count": 1,
+      "of": 20
+    }
+  },
+  "cost": {
+    "itemSecondsP95": 25.067,
+    "itemSecondsP99": null,
+    "items": 20,
+    "reasoningTokensP95": 0,
+    "decodeTokensPerSecond": null,
+    "firstTokenSecondsP95": null,
+    "memoryMiB": 20629,
+    "loadsAlone": null
+  },
+  "times": {
+    "answers": 20,
+    "firstTokenMs": {
+      "value": 747.6,
+      "p99": null,
+      "answers": 20
+    },
+    "lastTokenMs": {
+      "value": 25064.7,
+      "p99": null,
+      "answers": 20
+    },
+    "tokensPerSecond": {
+      "value": 198,
+      "p99": null,
+      "answers": 19
+    },
+    "thinkingMs": null,
+    "responseMs": {
+      "value": 24654.3,
+      "p99": null,
+      "answers": 20
+    }
+  },
+  "needs": {
+    "contextLength": 12288,
+    "contextUsed": 8454,
+    "answerCap": 8192,
+    "answerUsed": 5466,
+    "thinkingRoom": null,
+    "thinkingUsedP95": 0,
+    "thinkingAtLimit": null,
+    "items": 20
+  },
+  "anomalies": {
+    "over-claims": 0,
+    "needs-its-subject": 0,
+    "wrong-kind": 10,
+    "loops": 1,
+    "breaks-the-schema": 28,
+    "thinking-cut-short": 0,
+    "grader-cut-short": 2
+  },
+  "leftOut": {
+    "skipped": 0,
+    "in failed sections": 0
+  },
+  "run": {
+    "at": "2027-01-01T05:30:56.2707245Z",
+    "paths": [
+      "artifacts/extract-prose/swift-qwen3.8-27b/20261231-14/adapted"
+    ],
+    "collector": "extract"
+  }
+}

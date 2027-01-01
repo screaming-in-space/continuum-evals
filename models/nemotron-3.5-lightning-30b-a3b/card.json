@@ -332,9 +332,26 @@
       "clusters": 15,
       "provisional": true,
       "measuredWeight": 90,
-      "verdict": "Could take it",
-      "reason": "the incumbent, swift-qwen3.8-27b (adapted), isn't measured",
-      "difference": null,
+      "verdict": "Not for this",
+      "reason": "behind the incumbent by more than the interval",
+      "difference": {
+        "points": -5.66,
+        "interval": {
+          "low": -10.21,
+          "high": -1.72
+        },
+        "toldApart": true,
+        "sharedClusters": 15,
+        "components": [
+          "supported-faithful",
+          "reads-alone",
+          "named-in-full",
+          "one-answer",
+          "right-kind",
+          "accepted"
+        ],
+        "noInterval": null
+      },
       "components": [
         {
           "id": "supported-faithful",
@@ -442,15 +459,34 @@
           "description": "fewer than half the incumbent's facts on the same files",
           "threshold": 0.5,
           "fails": "below",
-          "value": null,
-          "count": null,
-          "of": null,
+          "value": 0.6667,
+          "count": 40,
+          "of": 60,
           "failed": false,
-          "note": "not checked"
+          "note": "accepted facts, over the 15 clusters both hold"
         }
       ],
       "strengths": [],
-      "weaknesses": [],
+      "weaknesses": [
+        {
+          "id": "supported-faithful",
+          "text": "Supported and faithful: 8.3 points below the incumbent (95% -16.0 to -2.6)",
+          "difference": -0.0833,
+          "interval": {
+            "low": -0.16,
+            "high": -0.0256
+          }
+        },
+        {
+          "id": "accepted",
+          "text": "Accepted: 15.1 points below the incumbent (95% -37.7 to -0.5)",
+          "difference": -0.1514,
+          "interval": {
+            "low": -0.3768,
+            "high": -0.005
+          }
+        }
+      ],
       "anomalies": [
         {
           "tag": "breaks-the-schema",

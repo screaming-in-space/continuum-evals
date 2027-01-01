@@ -393,8 +393,25 @@
       "provisional": true,
       "measuredWeight": 90,
       "verdict": "Could take it",
-      "reason": "the incumbent, swift-qwen3.8-27b (adapted), isn't measured",
-      "difference": null,
+      "reason": "not told apart from the incumbent; the cost decides",
+      "difference": {
+        "points": -0.68,
+        "interval": {
+          "low": -4.52,
+          "high": 1.85
+        },
+        "toldApart": false,
+        "sharedClusters": 15,
+        "components": [
+          "supported-faithful",
+          "reads-alone",
+          "named-in-full",
+          "one-answer",
+          "right-kind",
+          "accepted"
+        ],
+        "noInterval": null
+      },
       "components": [
         {
           "id": "supported-faithful",
@@ -502,11 +519,11 @@
           "description": "fewer than half the incumbent's facts on the same files",
           "threshold": 0.5,
           "fails": "below",
-          "value": null,
-          "count": null,
-          "of": null,
+          "value": 0.9667,
+          "count": 58,
+          "of": 60,
           "failed": false,
-          "note": "not checked"
+          "note": "accepted facts, over the 15 clusters both hold"
         }
       ],
       "strengths": [],

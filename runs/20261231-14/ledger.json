@@ -1,0 +1,1290 @@
+{
+  "run": "20261231-14",
+  "planSha256": "b10220359bdb4c2c81700d2347ad206376e1f5944befc9a80ce097bba17973e5",
+  "steps": {
+    "write-code.cases": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T02:01:14.9504148Z",
+      "finishedAt": "2027-01-01T02:01:22.9408812Z",
+      "command": [
+        "node",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/experiments/code-generation/harness\\cases.mjs",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20261231-14\\cases"
+      ],
+      "exitCode": 0,
+      "log": "logs/write-code.cases.log",
+      "artifact": null,
+      "note": null
+    },
+    "swift-qwen3.8-27b.extract-prose.adapted.extract": {
+      "state": "incomplete",
+      "attempt": 1,
+      "startedAt": "2027-01-01T02:01:36.027189Z",
+      "finishedAt": "2027-01-01T02:04:19.1184897Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "extract",
+        "--dry-run",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42",
+        "--run",
+        "artifacts/extract-prose/swift-qwen3.8-27b/20261231-14/adapted",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-prose/TASK_QUEUES.md",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-prose/ax/README.md",
+        "--headless"
+      ],
+      "exitCode": 2,
+      "log": "logs/swift-qwen3.8-27b.extract-prose.adapted.extract.log",
+      "artifact": "artifacts/extract-prose/swift-qwen3.8-27b/20261231-14/adapted",
+      "note": "No facts from TASK_QUEUES.md > Task queues: where slow work blocks fast work > Every queue, as built: The extraction of 'TASK_QUEUES.md > Task queues: where slow work blocks fast work > Every queue, as built' reached the token cap (8192 output tokens) and was cut off. Raise the extraction capability's max output tokens, or split the section."
+    },
+    "swift-qwen3.8-27b.extract-code.adapted.extract": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T02:04:31.5267843Z",
+      "finishedAt": "2027-01-01T02:10:49.9156501Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "extract",
+        "--dry-run",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=16384,seed=42,thinking_budget_tokens=8192",
+        "--run",
+        "artifacts/extract-code/swift-qwen3.8-27b/20261231-14/adapted",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/InferenceStreamAccumulator.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/InferenceStreamingExtensions.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/StreamAccumulatorContext.cs",
+        "--file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/models/suites/data/unseen-code/StreamAccumulatorResult.cs",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.extract-code.adapted.extract.log",
+      "artifact": "artifacts/extract-code/swift-qwen3.8-27b/20261231-14/adapted",
+      "note": null
+    },
+    "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-1": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T02:11:03.0477934Z",
+      "finishedAt": "2027-01-01T02:23:03.8377529Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/01-lightning-plain",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.judge-prose-facts.adapted.judge-1.log",
+      "artifact": "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/01-lightning-plain",
+      "note": null
+    },
+    "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-2": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T02:23:03.8401623Z",
+      "finishedAt": "2027-01-01T02:38:16.3421378Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/02-lightning-think",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.judge-prose-facts.adapted.judge-2.log",
+      "artifact": "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/02-lightning-think",
+      "note": null
+    },
+    "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-3": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T02:38:16.3456382Z",
+      "finishedAt": "2027-01-01T02:54:13.4465663Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/03-qwen4-plain",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.judge-prose-facts.adapted.judge-3.log",
+      "artifact": "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/03-qwen4-plain",
+      "note": null
+    },
+    "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-4": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T02:54:13.4487791Z",
+      "finishedAt": "2027-01-01T03:10:07.284014Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/04-qwen4-think",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.judge-prose-facts.adapted.judge-4.log",
+      "artifact": "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/04-qwen4-think",
+      "note": null
+    },
+    "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-5": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T03:10:07.2863745Z",
+      "finishedAt": "2027-01-01T03:23:58.9340783Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/05-swift-qwen4-plain",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.judge-prose-facts.adapted.judge-5.log",
+      "artifact": "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/05-swift-qwen4-plain",
+      "note": null
+    },
+    "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-6": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T03:23:58.9361309Z",
+      "finishedAt": "2027-01-01T03:44:02.1620325Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/06-swift-qwen4-think",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.judge-prose-facts.adapted.judge-6.log",
+      "artifact": "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/06-swift-qwen4-think",
+      "note": null
+    },
+    "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-7": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T03:44:02.164141Z",
+      "finishedAt": "2027-01-01T03:49:25.1331742Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/07-lightning-prod-base",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.judge-prose-facts.adapted.judge-7.log",
+      "artifact": "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/07-lightning-prod-base",
+      "note": null
+    },
+    "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-8": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T03:49:25.1350873Z",
+      "finishedAt": "2027-01-01T03:54:09.8714882Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/08-qwen4-fable-base",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.judge-prose-facts.adapted.judge-8.log",
+      "artifact": "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/08-qwen4-fable-base",
+      "note": null
+    },
+    "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-9": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T03:54:09.8735135Z",
+      "finishedAt": "2027-01-01T04:00:44.8516518Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/09-qwen4-fable-best",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.judge-prose-facts.adapted.judge-9.log",
+      "artifact": "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/09-qwen4-fable-best",
+      "note": null
+    },
+    "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-10": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T04:00:44.8540769Z",
+      "finishedAt": "2027-01-01T04:04:18.3736161Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/10-qwen4-prod-base",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.judge-prose-facts.adapted.judge-10.log",
+      "artifact": "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/10-qwen4-prod-base",
+      "note": null
+    },
+    "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-11": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T04:04:18.3758522Z",
+      "finishedAt": "2027-01-01T04:11:34.509267Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/11-qwen4-prod-best",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.judge-prose-facts.adapted.judge-11.log",
+      "artifact": "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/11-qwen4-prod-best",
+      "note": null
+    },
+    "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-12": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T04:11:34.511624Z",
+      "finishedAt": "2027-01-01T04:17:42.2658537Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/12-swift-qwen4-fable-base",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.judge-prose-facts.adapted.judge-12.log",
+      "artifact": "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/12-swift-qwen4-fable-base",
+      "note": null
+    },
+    "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-13": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T04:17:42.2682277Z",
+      "finishedAt": "2027-01-01T04:23:29.6626759Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/13-swift-qwen4-fable-best",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.judge-prose-facts.adapted.judge-13.log",
+      "artifact": "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/13-swift-qwen4-fable-best",
+      "note": null
+    },
+    "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-14": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T04:23:29.664939Z",
+      "finishedAt": "2027-01-01T04:27:44.4727259Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/14-swift-qwen4-prod-base",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.judge-prose-facts.adapted.judge-14.log",
+      "artifact": "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/14-swift-qwen4-prod-base",
+      "note": null
+    },
+    "swift-qwen3.8-27b.judge-prose-facts.adapted.judge-15": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T04:27:44.4753224Z",
+      "finishedAt": "2027-01-01T04:32:52.7636505Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/15-swift-qwen4-prod-best",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--label",
+        "adapted",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=17408,seed=42,thinking_budget_tokens=8192",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.judge-prose-facts.adapted.judge-15.log",
+      "artifact": "artifacts/judge-prose-facts/swift-qwen3.8-27b/20261231-14/adapted/15-swift-qwen4-prod-best",
+      "note": null
+    },
+    "swift-qwen3.8-27b.chat.thinking.answer": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T04:32:52.7659114Z",
+      "finishedAt": "2027-01-01T04:38:01.4850371Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "model-quality",
+        "answer",
+        "--battery",
+        "chat-v2",
+        "--instances",
+        "swift-qwen3.8-27b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=high,max_output_tokens=16384,seed=42,thinking_budget_tokens=8192",
+        "--seeds",
+        "42",
+        "--run",
+        "artifacts/chat/swift-qwen3.8-27b/20261231-14/thinking",
+        "--role",
+        "chat",
+        "--documents-for",
+        "16384/8192",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.chat.thinking.answer.log",
+      "artifact": "artifacts/chat/swift-qwen3.8-27b/20261231-14/thinking",
+      "note": null
+    },
+    "swift-qwen3.8-27b.chat.adapted.answer": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T04:38:13.9276368Z",
+      "finishedAt": "2027-01-01T04:40:51.8772697Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "model-quality",
+        "answer",
+        "--battery",
+        "chat-v2",
+        "--instances",
+        "swift-qwen3.8-27b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,reasoning_effort=none,max_output_tokens=8192,seed=42",
+        "--seeds",
+        "42",
+        "--run",
+        "artifacts/chat/swift-qwen3.8-27b/20261231-14/adapted",
+        "--role",
+        "chat",
+        "--documents-for",
+        "16384/8192",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.chat.adapted.answer.log",
+      "artifact": "artifacts/chat/swift-qwen3.8-27b/20261231-14/adapted",
+      "note": null
+    },
+    "swift-qwen3.8-27b.durability.no-thinking.short": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T04:40:51.8796546Z",
+      "finishedAt": "2027-01-01T04:41:36.6658485Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "benchmark",
+        "durable-inference",
+        "--run",
+        "artifacts/durability/swift-qwen3.8-27b/20261231-14/no-thinking/short",
+        "--as-loaded",
+        "--run-id",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,max_output_tokens=256,seed=42,reasoning_effort=none",
+        "--prompt-file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\src/Core/Utilities/Continuum.Benchmarks/Models/Prompts/short.txt",
+        "--runs",
+        "40",
+        "--warmup",
+        "5",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.durability.no-thinking.short.log",
+      "artifact": "artifacts/durability/swift-qwen3.8-27b/20261231-14/no-thinking/short",
+      "note": null
+    },
+    "swift-qwen3.8-27b.durability.no-thinking.context-heavy-4k": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T04:41:36.6680906Z",
+      "finishedAt": "2027-01-01T04:44:08.1484133Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "benchmark",
+        "durable-inference",
+        "--run",
+        "artifacts/durability/swift-qwen3.8-27b/20261231-14/no-thinking/context-heavy-4k",
+        "--as-loaded",
+        "--run-id",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=20,min_p=0,repeat_penalty=1,max_output_tokens=256,seed=42,reasoning_effort=none",
+        "--prompt-file",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\src/Core/Utilities/Continuum.Benchmarks/Models/Prompts/context-heavy-4k.md",
+        "--runs",
+        "40",
+        "--warmup",
+        "5",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.durability.no-thinking.context-heavy-4k.log",
+      "artifact": "artifacts/durability/swift-qwen3.8-27b/20261231-14/no-thinking/context-heavy-4k",
+      "note": null
+    },
+    "swift-qwen3.8-27b.write-code.adapted.write": {
+      "state": "failed",
+      "attempt": 1,
+      "startedAt": "2027-01-01T04:44:21.0222371Z",
+      "finishedAt": "2027-01-01T05:22:10.3299289Z",
+      "command": [
+        "node",
+        "C:\\GitHub\\screaming-in-space\\continuum-engine\\context/experiments/code-generation/harness\\arm.mjs",
+        "--continuum",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "--url",
+        "http://127.0.0.1:1234",
+        "--model",
+        "swift-qwen3.8-27b",
+        "--arm",
+        "adapted",
+        "--settings",
+        "{\"temperature\":1,\"top_p\":0.95,\"top_k\":20,\"min_p\":0,\"repeat_penalty\":1,\"reasoning_effort\":\"high\",\"max_tokens\":24576,\"seed\":42,\"thinking_budget_tokens\":8192}",
+        "--out",
+        "artifacts/write-code/swift-qwen3.8-27b/20261231-14",
+        "--cases",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20261231-14\\cases",
+        "--work",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\runs\\20261231-14\\work\\swift-qwen3.8-27b"
+      ],
+      "exitCode": 2,
+      "log": "logs/swift-qwen3.8-27b.write-code.adapted.write.log",
+      "artifact": "artifacts/write-code/swift-qwen3.8-27b/20261231-14/adapted",
+      "note": "== adapted: stopped. 1 program(s) were never tested, so nothing was scored. The answers are kept: fix the runner and run the arm again."
+    },
+    "swift-qwen3.8-27b.extract-prose.adapted.grade": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T05:23:23.5083012Z",
+      "finishedAt": "2027-01-01T05:31:02.5411548Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/extract-prose/swift-qwen3.8-27b/20261231-14/adapted",
+        "--model",
+        "gemma-4-26b-a4b-it",
+        "--label",
+        "gemma-facts",
+        "--sampling",
+        "temperature=1,top_p=0.95,top_k=64,min_p=0,repeat_penalty=1,reasoning_effort=high,thinking_budget_tokens=8192,max_output_tokens=17408,seed=42",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.extract-prose.adapted.grade.log",
+      "artifact": null,
+      "note": null
+    },
+    "swift-qwen3.8-27b.chat.adapted.grade": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T05:31:08.4925128Z",
+      "finishedAt": "2027-01-01T05:31:48.7271646Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "model-quality",
+        "judge",
+        "--run",
+        "artifacts/chat/swift-qwen3.8-27b/20261231-14/adapted",
+        "--judge",
+        "gemma-4-26b-a4b-it",
+        "--as",
+        "gemma-chat",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.chat.adapted.grade.log",
+      "artifact": null,
+      "note": null
+    },
+    "swift-qwen3.8-27b.chat.thinking.grade": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T05:31:54.5000417Z",
+      "finishedAt": "2027-01-01T05:32:30.5731232Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "model-quality",
+        "judge",
+        "--run",
+        "artifacts/chat/swift-qwen3.8-27b/20261231-14/thinking",
+        "--judge",
+        "gemma-4-26b-a4b-it",
+        "--as",
+        "gemma-chat",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.chat.thinking.grade.log",
+      "artifact": null,
+      "note": null
+    },
+    "swift-qwen3.8-27b.extract-code.adapted.grade": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T05:33:04.5073655Z",
+      "finishedAt": "2027-01-01T05:37:33.4709261Z",
+      "command": [
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\.tools\\continuum\\continuum.exe",
+        "fact",
+        "judge",
+        "--run",
+        "artifacts/extract-code/swift-qwen3.8-27b/20261231-14/adapted",
+        "--model",
+        "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "--label",
+        "lightning-facts",
+        "--sampling",
+        "temperature=0.6,top_p=0.95,top_k=0,min_p=0.01,repeat_penalty=1,reasoning_effort=high,thinking_budget_tokens=8192,max_output_tokens=17408,seed=42",
+        "--report-to",
+        "C:\\GitHub\\screaming-in-space\\continuum-evals\\results\\eee",
+        "--headless"
+      ],
+      "exitCode": 0,
+      "log": "logs/swift-qwen3.8-27b.extract-code.adapted.grade.log",
+      "artifact": null,
+      "note": null
+    },
+    "swift-qwen3.8-27b.extract-prose.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T05:37:33.4752467Z",
+      "finishedAt": "2027-01-01T05:37:33.5561647Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\swift-qwen3.8-27b\\measurements\\extract-prose.adapted.json",
+      "note": null
+    },
+    "swift-qwen3.8-27b.extract-code.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T05:37:33.5573153Z",
+      "finishedAt": "2027-01-01T05:37:33.658813Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\swift-qwen3.8-27b\\measurements\\extract-code.adapted.json",
+      "note": null
+    },
+    "swift-qwen3.8-27b.judge-prose-facts.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T05:37:33.6599574Z",
+      "finishedAt": "2027-01-01T05:37:34.3756564Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\swift-qwen3.8-27b\\measurements\\judge-prose-facts.adapted.json",
+      "note": null
+    },
+    "swift-qwen3.8-27b.chat.adapted.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T05:37:34.3767298Z",
+      "finishedAt": "2027-01-01T05:37:34.4167388Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\swift-qwen3.8-27b\\measurements\\chat.adapted.json",
+      "note": null
+    },
+    "swift-qwen3.8-27b.chat.thinking.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T05:37:34.4183263Z",
+      "finishedAt": "2027-01-01T05:37:34.4316702Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\swift-qwen3.8-27b\\measurements\\chat.thinking.json",
+      "note": null
+    },
+    "swift-qwen3.8-27b.durability.no-thinking.score": {
+      "state": "done",
+      "attempt": 1,
+      "startedAt": "2027-01-01T05:37:34.4331367Z",
+      "finishedAt": "2027-01-01T05:37:34.4511312Z",
+      "command": [],
+      "exitCode": null,
+      "log": null,
+      "artifact": "C:\\GitHub\\screaming-in-space\\continuum-evals\\models\\swift-qwen3.8-27b\\durability\\no-thinking.json",
+      "note": null
+    }
+  },
+  "loads": [
+    {
+      "phase": "run",
+      "load": {
+        "model": "swift-qwen3.8-27b",
+        "contextLength": 12288,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "startedAt": "2027-01-01T02:01:22.9455554Z",
+      "readyAt": "2027-01-01T02:01:36.0218218Z",
+      "cardMiBBefore": 21049,
+      "cardMiBAfter": 20629,
+      "warmupTokensPerSecond": 161.8,
+      "provenance": {
+        "code": {
+          "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "swift-qwen3.8-27b",
+          "id": "ukisai/Swift-Qwen3.8-27B",
+          "name": "Swift Qwen3.8 27B",
+          "developer": "UkisAI",
+          "quantization": "Q4_K_S",
+          "weights": "ukisai/Swift-Qwen3.8-27B-GGUF",
+          "files": [
+            {
+              "file": "Swift-Qwen3.8-27B-Q4_K_S.gguf",
+              "sha256": "974812e92df1ce82d91aa7aafa466ef1b707c91fdd3074dfb29438aa59d279d3"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 12288,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "12288",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}",
+            "llm.load.llama.speculativeDecoding.draftMtp": "true"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "swift-qwen3.8-27b.extract-prose.adapted",
+          "answeredBy": "swift-qwen3.8-27b",
+          "content": "42",
+          "reasoningTokens": 0,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "run",
+      "load": {
+        "model": "swift-qwen3.8-27b",
+        "contextLength": 28672,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "startedAt": "2027-01-01T02:04:19.126635Z",
+      "readyAt": "2027-01-01T02:04:31.5243867Z",
+      "cardMiBBefore": 20770,
+      "cardMiBAfter": 21728,
+      "warmupTokensPerSecond": 162.5,
+      "provenance": {
+        "code": {
+          "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "swift-qwen3.8-27b",
+          "id": "ukisai/Swift-Qwen3.8-27B",
+          "name": "Swift Qwen3.8 27B",
+          "developer": "UkisAI",
+          "quantization": "Q4_K_S",
+          "weights": "ukisai/Swift-Qwen3.8-27B-GGUF",
+          "files": [
+            {
+              "file": "Swift-Qwen3.8-27B-Q4_K_S.gguf",
+              "sha256": "974812e92df1ce82d91aa7aafa466ef1b707c91fdd3074dfb29438aa59d279d3"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 28672,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "28672",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}",
+            "llm.load.llama.speculativeDecoding.draftMtp": "true"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "swift-qwen3.8-27b.extract-code.adapted",
+          "answeredBy": "swift-qwen3.8-27b",
+          "content": "42",
+          "reasoningTokens": 30,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "run",
+      "load": {
+        "model": "swift-qwen3.8-27b",
+        "contextLength": 32768,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "startedAt": "2027-01-01T02:10:49.9168322Z",
+      "readyAt": "2027-01-01T02:11:03.045296Z",
+      "cardMiBBefore": 21881,
+      "cardMiBAfter": 22013,
+      "warmupTokensPerSecond": 162.9,
+      "provenance": {
+        "code": {
+          "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "swift-qwen3.8-27b",
+          "id": "ukisai/Swift-Qwen3.8-27B",
+          "name": "Swift Qwen3.8 27B",
+          "developer": "UkisAI",
+          "quantization": "Q4_K_S",
+          "weights": "ukisai/Swift-Qwen3.8-27B-GGUF",
+          "files": [
+            {
+              "file": "Swift-Qwen3.8-27B-Q4_K_S.gguf",
+              "sha256": "974812e92df1ce82d91aa7aafa466ef1b707c91fdd3074dfb29438aa59d279d3"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 32768,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "32768",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}",
+            "llm.load.llama.speculativeDecoding.draftMtp": "true"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "swift-qwen3.8-27b.judge-prose-facts.adapted",
+          "answeredBy": "swift-qwen3.8-27b",
+          "content": "42",
+          "reasoningTokens": 30,
+          "problem": null,
+          "note": null
+        },
+        {
+          "item": "swift-qwen3.8-27b.chat.thinking",
+          "answeredBy": "swift-qwen3.8-27b",
+          "content": "42",
+          "reasoningTokens": 30,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "run",
+      "load": {
+        "model": "swift-qwen3.8-27b",
+        "contextLength": 16384,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "startedAt": "2027-01-01T04:38:01.4860002Z",
+      "readyAt": "2027-01-01T04:38:13.9251626Z",
+      "cardMiBBefore": 21988,
+      "cardMiBAfter": 20728,
+      "warmupTokensPerSecond": 162.6,
+      "provenance": {
+        "code": {
+          "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "swift-qwen3.8-27b",
+          "id": "ukisai/Swift-Qwen3.8-27B",
+          "name": "Swift Qwen3.8 27B",
+          "developer": "UkisAI",
+          "quantization": "Q4_K_S",
+          "weights": "ukisai/Swift-Qwen3.8-27B-GGUF",
+          "files": [
+            {
+              "file": "Swift-Qwen3.8-27B-Q4_K_S.gguf",
+              "sha256": "974812e92df1ce82d91aa7aafa466ef1b707c91fdd3074dfb29438aa59d279d3"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 16384,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "16384",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}",
+            "llm.load.llama.speculativeDecoding.draftMtp": "true"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "swift-qwen3.8-27b.chat.adapted",
+          "answeredBy": "swift-qwen3.8-27b",
+          "content": "42",
+          "reasoningTokens": 0,
+          "problem": null,
+          "note": null
+        },
+        {
+          "item": "swift-qwen3.8-27b.durability.no-thinking",
+          "answeredBy": "swift-qwen3.8-27b",
+          "content": "42",
+          "reasoningTokens": 0,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "run",
+      "load": {
+        "model": "swift-qwen3.8-27b",
+        "contextLength": 53248,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 110
+      },
+      "startedAt": "2027-01-01T04:44:08.1498649Z",
+      "readyAt": "2027-01-01T04:44:21.0199441Z",
+      "cardMiBBefore": 20890,
+      "cardMiBAfter": 23216,
+      "warmupTokensPerSecond": 162.9,
+      "provenance": {
+        "code": {
+          "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "swift-qwen3.8-27b",
+          "id": "ukisai/Swift-Qwen3.8-27B",
+          "name": "Swift Qwen3.8 27B",
+          "developer": "UkisAI",
+          "quantization": "Q4_K_S",
+          "weights": "ukisai/Swift-Qwen3.8-27B-GGUF",
+          "files": [
+            {
+              "file": "Swift-Qwen3.8-27B-Q4_K_S.gguf",
+              "sha256": "974812e92df1ce82d91aa7aafa466ef1b707c91fdd3074dfb29438aa59d279d3"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 53248,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "53248",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}",
+            "llm.load.llama.speculativeDecoding.draftMtp": "true"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "swift-qwen3.8-27b.write-code.adapted",
+          "answeredBy": "swift-qwen3.8-27b",
+          "content": "42",
+          "reasoningTokens": 30,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "grade",
+      "load": {
+        "model": "gemma-4-26b-a4b-it",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {},
+        "floor": 80
+      },
+      "startedAt": "2027-01-01T05:22:43.3513274Z",
+      "readyAt": "2027-01-01T05:23:17.9796491Z",
+      "cardMiBBefore": 23366,
+      "cardMiBAfter": 22721,
+      "warmupTokensPerSecond": 163,
+      "provenance": {
+        "code": {
+          "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "gemma-4-26b-a4b-it",
+          "id": "google/gemma-4-26B-A4B-it",
+          "name": "Gemma 4 26B-A4B",
+          "developer": "Google",
+          "quantization": "UD-Q4_K_S",
+          "weights": "unsloth/gemma-4-26B-A4B-it-GGUF",
+          "files": [
+            {
+              "file": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+              "sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 40960,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "40960",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "true",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "gemma-facts",
+          "answeredBy": "gemma-4-26b-a4b-it",
+          "content": "42",
+          "reasoningTokens": 75,
+          "problem": null,
+          "note": null
+        },
+        {
+          "item": "gemma-chat",
+          "answeredBy": "gemma-4-26b-a4b-it",
+          "content": "42",
+          "reasoningTokens": 58,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    },
+    {
+      "phase": "grade",
+      "load": {
+        "model": "nvidia-nemotron-3.5-lightning-30b-a3b",
+        "contextLength": 40960,
+        "slots": null,
+        "set": {
+          "llm.load.llama.speculativeDecoding.draftMtp": "true"
+        },
+        "floor": 340
+      },
+      "startedAt": "2027-01-01T05:32:30.5748937Z",
+      "readyAt": "2027-01-01T05:32:59.0137404Z",
+      "cardMiBBefore": 22856,
+      "cardMiBAfter": 29172,
+      "warmupTokensPerSecond": 416.4,
+      "provenance": {
+        "code": {
+          "commit": "e91de87b54a2d27ceef23f814ad54b76e68fc8b6",
+          "source": "as committed"
+        },
+        "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 94 GB, NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47), Microsoft Windows 10.0.26300",
+        "model": {
+          "servedAs": "nvidia-nemotron-3.5-lightning-30b-a3b",
+          "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+          "name": "Nemotron 3.5 Lightning 30B-A3B",
+          "developer": "NVIDIA",
+          "quantization": "UD-Q4_K_S",
+          "weights": "unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+          "files": [
+            {
+              "file": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_S.gguf",
+              "sha256": "98f35cfb211ee7e777f3d2625ba78931b1df870395b175ec98d775caf15705c6"
+            }
+          ],
+          "virtualModel": null
+        },
+        "engine": {
+          "name": "llama.cpp",
+          "version": "2.91.0",
+          "host": "LM Studio 0.4.32.0, llama.cpp-win-x86_64-nvidia-cuda13-avx2",
+          "readFrom": "the answer to a one-token request made before the run",
+          "reported": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0",
+          "pinned": "llama.cpp-win-x86_64-nvidia-cuda13-avx2 2.91.0"
+        },
+        "load": {
+          "contextLength": 40960,
+          "slots": 1,
+          "fields": {
+            "llm.load.contextLength": "40960",
+            "llm.load.numParallelSessions": "1",
+            "llm.load.llama.flashAttention": "false",
+            "llm.load.llama.keepModelInMemory": "true",
+            "llm.load.offloadKVCacheToGpu": "true",
+            "llm.load.seed": "{\"checked\":true,\"value\":42}",
+            "llm.load.llama.speculativeDecoding.draftMtp": "true"
+          }
+        }
+      },
+      "firstAnswers": [
+        {
+          "item": "lightning-facts",
+          "answeredBy": "nvidia-nemotron-3.5-lightning-30b-a3b",
+          "content": "42",
+          "reasoningTokens": 146,
+          "problem": null,
+          "note": null
+        }
+      ],
+      "problem": null,
+      "cardHeld": false
+    }
+  ]
+}
